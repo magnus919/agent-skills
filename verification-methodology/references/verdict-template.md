@@ -30,6 +30,14 @@ Record unrun, skipped, failed, and inaccessible checks explicitly. A planned che
 or successful empty/stub run is not behavioral evidence. Missing current evidence
 means HOLD for the affected criterion, even if an earlier candidate passed.
 
+### Comparison evidence, when applicable
+
+- Reference build and configuration, paired candidate build, comparator and equivalence rules
+- Required cohort or fixture, observation window, and which dependencies or state were shared, replayed, or isolated
+- Eligible, compared, matched, mismatched, skipped, and errored counts per required cohort, with denominators and reasons for exclusions
+- Relevant checkpoints, approved differences, and a durable mismatch record or reproducer
+- Comparator qualification and independent evidence for any required invariant or side effect
+
 ## Criteria Assessment
 
 | Criterion | Result | Evidence | Notes |
