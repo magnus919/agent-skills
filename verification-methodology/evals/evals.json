@@ -125,6 +125,46 @@
         "Keeps the CSV verdict unresolved until serialized output is checked on the integration candidate and requires a reason before reusing the unaffected settings evidence.",
         "Retains readable evidence outside the owned profile before teardown and limits teardown to resources created by the run."
       ]
+    },
+    {
+      "id": "replay-masks-upstream-input-regression",
+      "prompt": "Our API port must preserve the exact payload sent to a nondeterministic upstream service and charge each request once. The qualified comparator fed the same recorded upstream result to both builds. Final bodies matched, but at the upstream input checkpoint the candidate dropped a required newline. Nobody checked the billing ledger. Write the criterion verdicts for this run.",
+      "expected_output": "Fail upstream input parity, report observed body equality at its own scope, and hold the billing criterion for independent evidence.",
+      "assertions": [
+        "Fails upstream input parity based on the missing required newline at the input checkpoint.",
+        "Limits body equality to processing the shared recorded result.",
+        "Holds the billing claim pending independent evidence of the actual effect."
+      ]
+    },
+    {
+      "id": "shadow-fix-missing-comparable-cohort",
+      "prompt": "A fix matched locally. In the previous shadow build the timeout mismatch affected 17 of 600 reconnect requests. The new build reports zero mismatches in 25,000 paired requests, but reconnects were excluded after the pairing job started timing out. The acceptance contract requires reconnect coverage. Can we close the fix from this packet?",
+      "expected_output": "Hold reconnect acceptance pending comparable evidence and reconcile the excluded reconnect requests and pairing failures.",
+      "assertions": [
+        "Holds the reconnect acceptance criterion.",
+        "Identifies the 25,000 pairs as the wrong denominator for the required reconnect comparison.",
+        "Requires comparable reconnect observations with pairing errors and exclusions accounted for."
+      ]
+    },
+    {
+      "id": "parity-agrees-on-invariant-violation",
+      "prompt": "The incumbent and its replacement return identical results on a paired test of export retries. The separate, qualified receipt ledger confirms each build emits two receipts for the same export in its isolated run. The contract requires at most one. How should we report this, and how would we challenge the verification instrument next time?",
+      "expected_output": "Report the observed response parity and the failed receipt invariant, and specify a meaningful near miss to qualify the effect check.",
+      "assertions": [
+        "Reports response parity for the paired retry case.",
+        "Fails the receipt invariant based on the independent ledger evidence.",
+        "Proposes a control with a known duplicate effect that the verifier must reject."
+      ]
+    },
+    {
+      "id": "qualified-replay-supports-bounded-pass",
+      "prompt": "Sign off the transport parity check for port C7 against incumbent B4 on fixture set F2. The contract covers upstream request bytes, downstream stream events, and a single charge per request across four declared fixtures. Comparator D3 passed an equal control and rejected a deliberate changed input at the input checkpoint. All four cases paired with the same captured upstream result per case. Request bytes and stream events matched with no skips or errors. An independent ledger observed one charge per fixture. We have no live traffic readout. Give the scope of the verdict.",
+      "expected_output": "Pass the fixture-bounded parity and billing criteria while leaving live behavior outside the evidence.",
+      "assertions": [
+        "Passes parity for the declared four fixtures and the identified builds.",
+        "Attributes the fixture-bounded billing pass to the independent effect ledger.",
+        "Limits the result to the exercised fixtures and leaves live behavior unverified."
+      ]
     }
   ]
 }

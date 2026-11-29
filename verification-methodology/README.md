@@ -6,15 +6,15 @@ Replace completion claims with a disciplined evidence trail that shows what was 
 
 Replace completion claims with a disciplined evidence trail that shows what was checked, what passed, and what remains uncertain. It preserves a practical method, local reference material, and reusable templates so an agent can do more than produce a generic answer.
 
-Use it when the work needs a repeatable process and an inspectable result. It is portable across Agent Skills-compatible clients and does not require a profile system or a particular task orchestrator.
+Use it when the work needs a repeatable process and an inspectable result. For a migration or rewrite, it helps you decide what a comparison with the incumbent proves, even when production behavior changes or a shared dependency returns variable results. It is portable across Agent Skills-compatible clients and does not require a profile system or a particular task orchestrator.
 
 ## What You Get
 
 | Path | What it provides |
 |---|---|
 | `SKILL.md` | Trigger conditions, workflow, and guidance for loading deeper resources. |
-| `references/` | Reference material: `criteria-assessment.md`, `evidence-standards.md`, `verdict-template.md` |
-| `evals/evals.json` | Regression cases for direct-source selection, bundled executable discovery, failure reporting, fallback handling, and candidate-bound verdicts. |
+| `references/` | Evidence standards, criteria assessment, a worked live-reference comparison, and a verdict template. |
+| `evals/evals.json` | Cases for source selection, evidence tied to the candidate, and decisions based on replay or shadow comparisons. |
 
 ## Quick Start
 

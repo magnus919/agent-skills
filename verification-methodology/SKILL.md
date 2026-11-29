@@ -17,6 +17,7 @@ Pass/fail assessment against pre-defined criteria.
 
 1. **Receive** — restate the artifact, claim, or implementation being verified and the decision it will support.
 2. **Assess criteria** — convert requirements into observable pass/fail conditions; identify what would disprove each claim.
+   - Name the source of expected behavior and what it can establish. Use a specified rule or invariant, independently justified examples or properties, or a qualified reference system for compatibility. Identify any acceptance evidence that must come from outside the implementation feedback loop. For a changing reference, nondeterministic dependencies, or shadow traffic, use [live reference verification](references/live-reference-verification.md).
 3. **Investigate** — collect direct, reproducible evidence from the source named by the request and record commands, source locations, or source URLs. Own this collection when the source is accessible: do not ask the user to relay evidence you can retrieve yourself. Ask only for access you genuinely lack.
 4. **Decide** — mark each criterion passed, failed, blocked, or not applicable. Do not convert missing evidence into a pass.
    - Before passing a behavioral criterion on test evidence, confirm that the
@@ -62,8 +63,9 @@ Do not use this skill for open-ended exploration that has no artifact, claim, de
 |-----------|-------------|
 | `references/criteria-assessment.md` | You need to evaluate whether work meets completion criteria |
 | `references/evidence-standards.md` | You need to judge whether evidence supports the claims made |
+| `references/live-reference-verification.md` | You need to verify behavior against a reference system, including through controlled replay or shadow comparisons |
 | `references/model-evidence-sync.md` | A change may invalidate bounded model evidence, or a diagram may imply behavior the source does not support |
-| `references/magnus919-refine-to-ship-gate.md` | You are running the Magnus919 Refine-to-Ship verifier gate — 12 criteria, editorial change verification, output structure |
+| [Magnus919 Refine-to-Ship Gate Criteria](#magnus919-refine-to-ship-gate-criteria) | You are running the 12-criterion editorial verifier gate |
 | `references/verdict-template.md` | You need to produce a structured pass/fail/hold verdict |
 
 ## Magnus919 Refine-to-Ship Gate Criteria
