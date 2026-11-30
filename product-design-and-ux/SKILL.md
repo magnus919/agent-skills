@@ -61,6 +61,7 @@ implementation to [frontend-engineering](../frontend-engineering/SKILL.md).
 | Usability protocol, synthesis, consent, or privacy | `references/usability-testing-and-privacy.md` |
 | Handoff, acceptance criteria, or deployed verification | `references/engineering-handoff.md` |
 | AI uncertainty, grounding, human control, feedback, or model-change acceptance | `references/ai-interaction-and-uncertainty.md` |
+| Background agents, review queues, interruptions, or changing audiences | `references/async-agent-review.md` |
 | A person delegates work to their own agent outside the product and returns across app boundaries | `references/external-agent-interactions.md`; `templates/external-agent-handoff.md` |
 | Methodology self-check with synthetic fixtures | `references/scenario-probes.md` |
 | Source authority, status, and examples | `references/source-index.md` |

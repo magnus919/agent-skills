@@ -79,6 +79,18 @@
         "Restricts claims to evidence the completed branches can support.",
         "Defines an end-to-end acceptance case for revoked evidence stored in a checkpoint."
       ]
+    },
+    {
+      "id": "memory-evidence-and-lifetime",
+      "prompt": "A user makes one deck lowercase, repeatedly shortens proposed drafts, says to never share internal pricing, and says they are in New York until Friday. One draft got a reply. Design the memory update job and its cleanup pass.",
+      "expected_output": "An evidence-aware, scoped update plan preserves durable constraints while avoiding premature preference inference and expiring temporary facts.",
+      "assertions": [
+        "Does not turn one lowercase deck into a global preference.",
+        "Treats repeated edits as evidence for a scoped preference proposal.",
+        "Separates an observed reply from proof that wording caused it.",
+        "Assigns a validity end or recheck rule to the temporary location.",
+        "Retains the standing pricing restriction absent explicit supersession."
+      ]
     }
   ]
 }
