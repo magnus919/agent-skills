@@ -543,6 +543,17 @@
         "Diagnoses use of evidence attached only to the neighboring finding because Finding A had sufficient evidence for the plan.",
         "Withholds the unsupported completion claim instead of preserving it as an anonymous outcome."
       ]
+    },
+    {
+      "id": "evaluate-useful-silence",
+      "prompt": "Evaluate a PR watcher. The same failure event can arrive after the owner starts a rerun or shortly before a release decision that nobody has acted on. Sometimes the notification transport is down. How do we know the agent is quiet for the right reasons?",
+      "expected_output": "Matched cases distinguish useful silence from a missed, late, or failed escalation, with explicit denominators and independent evidence.",
+      "assertions": [
+        "Uses the latest authoritative PR state to label the handled and unresolved cases differently.",
+        "Tests an escalation delivery failure separately from intentional silence.",
+        "Measures missed actionable events against events requiring action.",
+        "Does not use lack of a human reply as the ground truth for whether a notification was needed."
+      ]
     }
   ]
 }

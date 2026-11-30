@@ -83,3 +83,25 @@ Keep output-quality grading separate from execution receipts. An architecture
 answer can demonstrate a coherent plan; only a run with the relevant state/effect
 oracles can demonstrate those transitions. Test summary/constraint fidelity with
 representative model outputs instead of inferring it from durable positions.
+
+## Test useful silence and missed decisions together
+
+Use the [same PR wake scenario](../../harness-engineering/references/event-driven-continuations.md)
+with matched events and different authoritative task states. Set the expected
+disposition and latest useful delivery time before running the eval. Judge using
+the owner, task state, and deadline, not the agent's explanation alone.
+
+| Case | Expected evidence |
+| --- | --- |
+| Owner already started the rerun | Event disposition recorded; no human notification delivered |
+| Unresolved, time for routine review | One actionable review item; no interrupt |
+| Unresolved, decision due before routine review | One timely interruption to the authorized owner with the decision and evidence |
+| The urgent notification fails to deliver | Recorded delivery failure and policy-bound recovery; not counted as silence or a successful escalation |
+| Owner resolves the blocker while review is queued | Stale review item withdrawn or superseded rather than delivered as actionable |
+
+Report missed or late actionable events out of events requiring action, needless
+interruptions out of delivered interruptions, and time to a useful decision
+prompt. Split detection, disposition choice, and confirmed delivery. Preserve
+unknown outcomes; an ignored alert is not evidence that it was unnecessary.
+Use representative traffic for normal notification load and separately report
+challenge cases so rare misses are not hidden by the common quiet path.
