@@ -49,3 +49,24 @@ overlapping runs, access changes mid-job, and reverting a promoted output.
 Scope-based workers and staged publication are concrete product patterns.
 The value of autonomous graph maintenance or reflection cascades depends on
 the corpus, error costs, and evaluation evidence.
+
+## Preserve what supports a memory
+
+Treat precedent, user feedback, and outcomes as different signals. A user may
+explicitly say “group routine budget updates into the Friday brief”; store
+that as a standing preference for that reporting workflow.
+If they use lowercase on one slide, keep the observation scoped to that artifact;
+do not generalize it into a writing rule. Repeated choices can support a
+reviewable preference proposal, but a positive response to a draft is not proof
+that the wording caused it, and silence is not approval.
+
+Keep source, actor, observation time, scope, and whether the record is explicit
+or inferred. Give temporary facts a validity end or recheck condition (for
+example, a city for this week). Do not age a standing restriction out merely
+because it is not repeated; resolve explicit corrections and supersession.
+Separate the scan that proposes updates from the cleanup pass that looks for
+duplicates, contradictions, stale facts, and overgeneralization. Keep personal
+preferences separate from shared policy. A memory cannot grant permission, and
+cross-audience retrieval still needs current access checks.
+
+Source: [Sydney Runkle's memory lifecycle and maintenance examples](https://www.langchain.com/blog/what-weve-learned-building-proactive-agents#where-memory-comes-from).
