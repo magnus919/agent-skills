@@ -985,6 +985,17 @@
         "Requires the retained representation to preserve the non-write condition before treating C8 as covered.",
         "Replays the affected path to verify the condition reaches the final brief."
       ]
+    },
+    {
+      "id": "wake-is-not-notification",
+      "prompt": "A required GitHub PR check failed. Two identical triggers reached our agent. The current head is unchanged and the owner already started a rerun. In a counterfactual, no rerun is underway and a release decision is due before routine review. Design the event handling.",
+      "expected_output": "A shared task records both variants; the handled case stays quiet and the urgent unresolved case produces one evidence-backed decision prompt.",
+      "assertions": [
+        "Rechecks PR head and current attempt before choosing a disposition.",
+        "Records the handled event without notifying the human.",
+        "Limits the urgent unresolved case to one interruption despite duplicate triggers.",
+        "Makes the needed human decision explicit without treating the event as authority to act."
+      ]
     }
   ]
 }
