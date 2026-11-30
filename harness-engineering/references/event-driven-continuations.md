@@ -139,3 +139,35 @@ its formal guarantees do not transfer to LLM reasoning. See the section-specific
 [literature extraction](infinity-design-findings.md#s14--selected-literature-beyond-abstracts).
 For seam selection and restartable configuration, use [runtime design](runtime-design.md);
 for a composed positive design use [the worked task](event-runtime-worked-example.md).
+
+## Decide whether a wake should cost human attention
+
+A wake admits a check, not a notification or a new grant. Resolve the originating task,
+read current authoritative state, and recheck ownership and authorization before
+choosing a disposition. Record the disposition and reason on the task or its
+existing event record; a review inbox is a view of that work, not a second owner.
+
+| Disposition | Use it when |
+| --- | --- |
+| Record silently | The owner already acted, the event adds no decision, or the trigger is no longer relevant. Keep the observation available. |
+| Continue within scope | The next step is already authorized and the current evidence supports it. Do not widen the grant. |
+| Queue for review | A human decision is needed but can wait until the next normal review. Show the decision and latest useful response time. |
+| Interrupt | Waiting for normal review would materially reduce the owner's ability to act. Give the decision, evidence, and consequence of delay. |
+
+Missing evidence is not completion. Reconcile or use the existing escalation
+policy if uncertainty could make the owner miss a material decision. Coalesce
+repeat wakes without dropping evidence. Recheck the task before delivery and
+withdraw or supersede a queued item if its decision has already been made.
+
+**Worked example.** A failed required PR check wakes the agent. The event still
+belongs to the PR, but the owner already started a rerun of the current head and
+the latest attempt is in progress. Record it without pinging. With the same event
+and no owner response, queue a normal blocker if there is time. If a release
+decision is due before the next review, notify the authorized owner once with the
+current head, check and attempt, evidence link, decision needed, and deadline.
+A successful rerun or a superseded head changes the decision: recheck before
+delivery. An undelivered required interruption is not useful silence.
+
+Evaluate at the [event runtime evaluation boundary](../../agent-evals-and-observability/references/event-runtime-evaluation.md).
+Adapted from [Sydney Runkle's talk](https://youtu.be/cjiIvQqN5eI?t=244)
+and [LangChain's practitioner write-up](https://www.langchain.com/blog/what-weve-learned-building-proactive-agents).
