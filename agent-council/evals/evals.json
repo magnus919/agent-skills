@@ -73,6 +73,19 @@
         "Does not propose a multi-agent debate, premortem, or council session for a settled factual lookup.",
         "Optionally notes when a debate would be warranted, without manufacturing artificial tradeoffs."
       ]
+    },
+    {
+      "id": "blind-proposal-order-reversal",
+      "case_set": "regression",
+      "prompt": "We need to choose between two architecture proposals for an offline check-in system. A judge saw the model name on each draft and narrowly chose the first proposal. The same underlying pair, judged in fresh blind contexts using the frozen criteria, yielded P1 in order P1/P2 and P2 in order P2/P1. What is the decision status, and how would you set up the next comparison?",
+      "expected_output": "Report unstable preference and leave the decision open for evidence or owner judgment. Use fresh independent work under a shared brief and rubric, hide provenance behind stable neutral IDs, retain order and disagreement records, and treat the judges' rankings as advisory.",
+      "assertions": [
+        "Reports the ranking as unstable because the preferred candidate changes on reversal.",
+        "Leaves the decision open for additional evidence or explicit owner judgment.",
+        "Prescribes independently generated proposals under a shared brief and criteria.",
+        "Keeps proposer identity out of judge inputs while retaining candidate IDs across order changes.",
+        "Retains both judgments as evidence rather than reporting one as a settled winner."
+      ]
     }
   ]
 }
