@@ -46,6 +46,7 @@ alone cannot disable a subscription that can wake it again.
 | [references/discovery-brief.md](references/discovery-brief.md) | Bounded discovery brief defining boundaries with agent-evals, release, SRE, security, and platform skills |
 | [references/agent-production-contract.md](references/agent-production-contract.md) | Production contract template — capability, authority, uncertainty, escalation, and side-effect contracts with production-readiness and incident-learning inputs |
 | [references/runtime-control-plan.md](references/runtime-control-plan.md) | Versioning (model, prompt, tool, policy, evaluator), four-stage rollout plan, and fallback paths with concrete triggers |
+| [Offboarding drill](references/agent-offboarding-drill.md) | Exercise scheduled work, revoked delegation, and pending-effect reconciliation with an offline fixture |
 | [references/tool-authority-health.md](references/tool-authority-health.md) | Health record schema for tracking tool availability, tool failure, authority usage, authority breaches, cost, and latency over time |
 | [references/trace-to-eval-feedback.md](references/trace-to-eval-feedback.md) | Production-to-evaluation feedback loop — how traces and incidents become eval cases and gate releases |
 | [evals/evals.json](evals/evals.json) | Integrated eval cases covering read-only agents, side-effect agents, model regression, tool outages, cost breaches, and human escalation |
