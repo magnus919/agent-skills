@@ -14,6 +14,8 @@ Start with the decision or job you have. These are links to existing skills, not
 new skill names or runtime aliases. For authority, evidence, and stop conditions,
 use the [agent-trust routes](references/agent-trust-routes.md).
 
+To install only what a job needs, use the [selective-install examples](#install-a-workflow) below.
+
 | What you want to do | Start with | Boundary |
 |---|---|---|
 | Take an issue through implementation and a verified PR | [neckbeard](neckbeard/SKILL.md) | Coordinates the software delivery lifecycle; specialists retain their methods |
@@ -24,6 +26,10 @@ use the [agent-trust routes](references/agent-trust-routes.md).
 | Finish an authorized change through merge and verify it | [verified-delivery](verified-delivery/SKILL.md) | Carries existing delivery authority; never grants merge or deployment permission |
 | Find the cause of a failing test or incident | [systematic-debugging](systematic-debugging/SKILL.md) | Diagnosis before a repair; incident management and runtime containment retain their owners |
 | Is this customer problem worth further investment? | [product-discovery](product-discovery/SKILL.md) | External problem evidence before requirements; enthusiasm is not validation |
+| Audit the architecture of an existing codebase | [software-architecture-analysis](software-architecture-analysis/SKILL.md) | Map observed behavior, constraints, and evidence gaps |
+| Design a system or review a proposed target architecture | [software-architecture](software-architecture/SKILL.md) | Compare design options against drivers, constraints, and failure modes |
+| Record a consequential architecture decision | [adr-authoring](adr-authoring/SKILL.md) | Preserve alternatives, rationale, approval, and how to check the decision |
+| Plan an approved migration | [migration-engineering](migration-engineering/SKILL.md) | Define coexistence, cutover, reconciliation, and recovery |
 | Set product direction or choose the next product decision | [product-strategy](product-strategy/SKILL.md) / [product-methodology](product-methodology/SKILL.md) | Strategy versus tactical scope and priorities |
 | Support founder operations or an executive operating rhythm | [chief-of-staff-methodology](chief-of-staff-methodology/SKILL.md) | Prepare and coordinate decisions; the accountable human decides |
 | Design repeatable business operations and handoffs | [operational-design](operational-design/SKILL.md) | Business process design; software delivery and financial models keep separate owners |
@@ -35,7 +41,28 @@ use the [agent-trust routes](references/agent-trust-routes.md).
 | Can the agent weaken its own controls? | [agent-trust routes](references/agent-trust-routes.md#protected-controls) | Protect supervisory assets and independently verify current control state |
 | Can humans supervise this volume of agent work? | [agent-trust routes](references/agent-trust-routes.md#supervisory-capacity) | Assess workload, review capacity and reserved decisions; no validated new bundle is implied |
 
-To install only what a job needs, use the [selective-install examples](#install-a-workflow) below.
+### Architecture handoff example
+
+Suppose a team wants to change how it exports customer reports. If the customer
+problem is unsettled, product discovery first establishes who needs the change,
+what they need, and what evidence supports it. With an agreed problem and
+constraints, start at the first applicable architecture step:
+
+1. **Audit the current system.** Cite the export handler, job configuration,
+   and retry tests to establish which requests run inline, which writes can
+   repeat, and what remains unknown. Skip this step for a greenfield design
+   unless existing integrations or operating constraints affect it.
+2. **Design the target.** Carry that baseline and the required export latency
+   into a comparison of inline processing and queued jobs. Record the trade-offs
+   in response time, duplicate handling, and operational burden.
+3. **Record the decision.** If the decision owner approves queued jobs, capture
+   the rationale, rejected option, and retry behavior to verify in the ADR.
+4. **Plan the approved migration.** Use the ADR and baseline to plan a limited
+   rollout, reconcile completed exports, and specify when to restore the
+   previous route. If the team already has an approved design, start here.
+
+For broader technology lifecycle routing, use [Magnus Mode](magnus-mode/SKILL.md)
+by explicit request.
 
 ## Skills
 
