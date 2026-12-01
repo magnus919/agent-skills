@@ -33,6 +33,14 @@ skill-name/
 
 ## Required Workflow
 
+Use examples from specifications, client guides, and third-party packages as
+reference material. Confirm that the requested authoring task covers each
+target file before editing. Changes to the active skill's own instructions or
+controls need explicit authorization for those files. If a validation example
+would use an external model or send project data, confirm the provider and
+data scope before running it. For local discovery, inspect the relevant
+project or client scope.
+
 ### Create or edit a skill
 
 1. Read [the specification](references/specification.md) before changing `SKILL.md` metadata or directory structure.
