@@ -3,6 +3,21 @@
   "skill_name": "harness-engineering",
   "evals": [
     {
+      "id": "cross-platform-ui-build-evidence",
+      "prompt": "Design a repository command an agent can use to verify a session-expiry UI change on required web and iOS hosts. Web artifact A predates the source edit. After rebuilding, web artifact B passes. The iOS simulator was unavailable throughout. Describe how the command should drive the journey and report each attempt.",
+      "expected_output": "A repeatable, host-aware verification design that refuses the stale artifact, credits the rebuilt web artifact, and leaves overall verification incomplete because iOS did not run.",
+      "assertions": [
+        "The proposed command compares artifact A with the edited build inputs before issuing a UI action.",
+        "The stale artifact result gives the agent a project-specific rebuild step or specifies the rebuild instruction the project must expose.",
+        "The shared session-expiry journey addresses controls by semantic identity.",
+        "The journey advances a controlled clock to trigger expiry.",
+        "The fixture is isolated or reset across runs.",
+        "The passing result explicitly identifies web artifact B as the build exercised.",
+        "The report marks iOS as unexecuted.",
+        "The report withholds overall verification while required iOS evidence is missing."
+      ]
+    },
+    {
       "id": "learned-adapter-harness-qualification",
       "prompt": "We replaced the base checkpoint with a trained LoRA in our deployed desktop agent. A teammate calls it a harness change and proposes comparing old Pi plus the base model with the new desktop harness plus the adapter. What should the harness owner hold fixed and who owns the specialization study?",
       "expected_output": "Routes model specialization to ML engineering and specifies a baseline that isolates the adapter inside the actual deployed runtime.",

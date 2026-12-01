@@ -50,7 +50,7 @@ Do not use this skill as a substitute for those specialist owners, as a code rev
 | Load when | Reference |
 |---|---|
 | Prioritizing qualities and comparing conflicting outcomes | `references/architecture-characteristics-and-tradeoffs.md` |
-| Comparing styles, deployment topology, or granularity | `references/styles-topologies-and-granularity.md` |
+| Comparing styles, deployment topology, granularity, or what app clients share across platforms | `references/styles-topologies-and-granularity.md` |
 | Testing modularity, coupling, boundaries, and data authority | `references/coupling-modularity-and-data-ownership.md` |
 | Designing distributed workflows, consistency, or failure behavior | `references/distributed-workflows-and-consistency.md` |
 | Choosing replication, partitioning, coordination, ordering, or transaction-isolation mechanisms | `references/distributed-workflows-and-consistency.md`, then the [DDIA mini reference](../programming-principles/references/designing-data-intensive-apps.mini.md); load the [full reference](../programming-principles/references/designing-data-intensive-apps.full.md) only when deeper mechanism analysis is necessary |

@@ -153,7 +153,7 @@ for worked examples and mode-specific exit artifacts.
 | Environment and custom runtime boundaries | [Runtime design](references/runtime-design.md) | [Runtime decision](templates/runtime-design.md) |
 | Credential handles, session reuse/handoff, revocation | [Credential/session authority](references/credential-session-authority.md) | Bind separate grants; challenge synthetic leaks and residual sessions |
 | Imported assistant memory, stale claims, rollback | [Memory import acceptance](references/memory-import-acceptance.md) | Stage reviewed claims; never import authority |
-| Tool contracts, events, authorization, hooks | [Tools and events](references/tool-and-event-contracts.md) | [Tool contract](templates/tool-contract.json), [event contract](templates/event-contract.md) |
+| Tool contracts, events, authorization, hooks, or verification of UI changes on a target host | [Tools and events](references/tool-and-event-contracts.md) | [Tool contract](templates/tool-contract.json), [event contract](templates/event-contract.md) |
 | Find task-relevant tools and operate on large result sets | [Tool discovery and bulk results](references/tool-discovery-and-bulk-results.md) | [Bulk result contract](templates/bulk-result-contract.json), [tool contract](templates/tool-contract.json) |
 | Actual runtime journey and trace-to-action loop | [Observability feedback](references/observability-and-feedback.md) | [Observability plan](templates/observability-plan.md) |
 | Optional, privacy-bounded intervention event detail | [Observability and feedback](references/observability-and-feedback.md#optional-typed-intervention-detail), [script contract](references/script-contract.md) | Aggregate-only run record by default; add detail only for the stated question |
