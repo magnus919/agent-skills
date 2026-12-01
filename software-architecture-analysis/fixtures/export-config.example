@@ -1,0 +1,2 @@
+CLASSIFIER_ENDPOINT=https://classifier.example.test
+CLASSIFIER_TOKEN=

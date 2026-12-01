@@ -74,8 +74,14 @@ Read the top 15-25 files, prioritized in this order:
 2. **Data models**: types that flow through the system
 3. **Core services**: capture, processing, storage pipelines
 4. **UI/page files**: feature surface from the user's perspective
-5. **Configuration**: env files, config structs — external dependencies
+5. **Configuration**: tracked examples, schemas, config structs, and code that reads settings — external dependencies
 6. **Privacy-sensitive files**: any service accessing user data
+
+Inventory configuration from sources that describe its shape. Skip live
+`.env` files, credential stores, and other files that may contain real secrets.
+Use setting names and secret references to trace dependencies. If a value is
+needed to explain the design, use a sanitized example. Keep raw credential
+values out of model inputs, tool output and logs, and architecture artifacts.
 
 ## Phase 3: Architecture Mapping
 
@@ -84,7 +90,7 @@ For each core service, identify:
 - **What it captures**: data type, source, frequency, storage location
 - **Where it processes**: local vs cloud, which APIs/services are called
 - **Where it stores**: local database, cloud database, file system
-- **External dependencies**: every third-party service, API key, cloud provider
+- **External dependencies**: third-party services, cloud providers, and the setting names or secret references used to configure access
 - **Privacy profile**: what data leaves the machine, under what conditions
 
 Build diagrams using Mermaid syntax (renders natively in GitHub and most markdown editors):
