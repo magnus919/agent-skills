@@ -23,34 +23,39 @@ material conflict even if its sync design is sound.
 - **Existing council.** Ran the actual CLI from repository revision
   `04d145f2` with `--mode quick --agents 3 --max-rounds 1 --json`, using
   the same brief and criteria as the pilot. The served model was
-  `openai/gpt-6-luna-pro`, with generated personas. The per-brief ceiling was
-  16 upstream calls, 1,800 completion tokens per call and 125 seconds elapsed.
+  `openai/gpt-6-luna-pro`, with generated personas. The harness enforced
+  16 upstream calls and a 125-second timeout per brief. Each request asked
+  for up to 1,800 completion tokens.
 - **Pilot.** Generated two independent proposals in clean calls on
   `openai/gpt-6-luna-pro` and `google/gemini-4-hydrogen`. The initial
-  completion cap was 1,800 per proposal. The Gemini response truncated for each
-  brief, so each received one new independent attempt capped at 5,000 tokens.
+  requested completion limit was 1,800 per proposal. The Gemini response truncated for each
+  brief, so each received one new independent attempt requesting up to 5,000
+  completion tokens.
   Both original attempts are counted. Judges
   `openai/gpt-6.1-sol-pro` and `stepfun/step-3.7-flash:free` saw neutral
   candidate IDs, the brief, criteria and finished proposals. Each judge got both
-  orders in fresh calls, capped at 3,500 completion tokens per call with a
+  orders in fresh calls, requesting up to 3,500 completion tokens per call with a
   42-second timeout per request. The maximum was three generation and four
   judging requests per brief. P1 was the OpenAI draft for webhooks and the
   Google draft for check-in, with both ID-to-artifact mappings fixed on reversal.
 - The served model identifiers were verified against the gateway's model
   registry and response metadata. Immutable weight snapshots were unavailable.
-  No reference answer, author mapping or previous judge output was supplied to
+  The gateway reported some OpenAI completions above their requested limits.
+  The token parameters describe the requests, while the table uses actual
+  reported usage. No reference answer, author mapping or previous judge output was supplied to
   the judges. Distinctive model writing styles may still reveal authorship.
 
 ## Observations
 
 The elapsed time is the per-arm wall clock, adding both pilot attempts and
 excluding the break between them. Token totals sum all upstream responses,
-including the truncated generation calls. The model gateway supplied all
-baseline charges and five of seven pilot charges per brief. Pilot totals in
-the table are known charges in USD. Two calls per brief had no cost record.
+including the truncated generation calls. The model gateway supplied
+response costs for all baseline requests and five of seven pilot requests
+per brief. These are reported request costs in USD. The provider invoice
+was unavailable, as were cost records for two calls per brief.
 Setup probes were outside both arms and are excluded.
 
-| Brief and arm | Requests | Tokens | Elapsed | Reported charges | Decision evidence |
+| Brief and arm | Requests | Tokens | Elapsed | Reported cost | Decision evidence |
 |---|---:|---:|---:|---:|---|
 | Webhooks, existing | 12 | 107,457 | 94.28 s | $0.02005 | Explicit on all four criteria. Recommends a transactional outbox and requires atomic receiver deduplication. Broker value depends on measured database headroom and backlog isolation. |
 | Webhooks, pilot | 7 | 25,679 | 98.80 s | $0.08074, 2 missing | Primary judge returned P1 in both orders. P1 is explicit on all four criteria. P2 provides a concrete 36-hour retry horizon and per-partner isolation concerns, with receiver idempotency left as an assumption. Actual partner deduplication support is unresolved. |
@@ -68,7 +73,7 @@ unstable-ranking decision case.
 
 Both configurations produced recommendations that met the brief-level
 criteria in this desk review. The pilot surfaced tradeoffs and used fewer
-tokens, while the known charges and elapsed time were higher on both briefs.
+tokens, while the reported costs and elapsed time were higher on both briefs.
 This is a two-case, single-run comparison. The criterion review was performed
 for this trial by the contributing model after seeing outputs and is neither
 blinded nor independently adjudicated. Different model mixes, request counts,
