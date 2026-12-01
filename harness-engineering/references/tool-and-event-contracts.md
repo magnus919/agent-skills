@@ -18,6 +18,46 @@ For task-to-tool matching and outputs too large for the model context, follow
 input schema alone does not establish that a tool is ready to call or that its
 result can be safely resumed.
 
+## Worked example: verify a UI change on the intended host
+
+Give the coding agent one project entry point to build or select a candidate,
+drive a named host, and collect evidence. In this illustrative sign-in change,
+web and iOS are required. Both hosts exercise an expired session with the same
+fixture response. The harness advances a controlled clock past expiry, invokes
+a named UI action, then checks that the sign-in form is shown and the protected
+screen is absent. Each host adapter implements those actions against its actual
+UI. Add an iOS-only assertion for initial field focus if that behavior matters.
+
+1. **Identify the candidate before driving it.** Compare the artifact's recorded
+   build inputs with the current sources, configuration and target. Include
+   uncommitted edits when the harness builds from the working tree. If identity
+   is missing or the artifact is stale, stop before running the journey. Name
+   the artifact and host, and return the project command to rebuild it.
+2. **Drive and observe.** Start from an isolated fixture and reset it between
+   runs. Address controls by stable semantic identity. Drive time explicitly
+   where the host supports it. Evaluate assertions against observed UI state
+   and retain the relevant tree, logs or trace. Label fixture-backed results
+   with their dependency scope.
+3. **Report per host.** Include source and build identity, fixture revision,
+   host and environment, assertions and result. Record failed, skipped and
+   unexecuted checks distinctly. Overall verification requires evidence for
+   every required host.
+
+| Attempt | Web | iOS | Report |
+|---|---|---|---|
+| Source edited after web build A | Build A refused before the journey | Simulator unavailable | Web blocked. Run the project's `ui-check build --host web` to rebuild and retry. iOS did not run. |
+| Rebuilt from the edited source | Journey passed on web build B | Simulator unavailable | Web verified on build B. Overall verification remains incomplete. |
+
+The command name above is illustrative. In an existing repository, use its
+actual build command in the diagnostic.
+
+Exact illustrates the common driver, controllable time and stale-build
+diagnostic. Rakazo's fixture-backed suite illustrates shared journeys and
+host-specific cases. Its fixture suite does not exercise live streams.
+See the [Exact agent loop](https://github.com/expo/exact/blob/4ee1c3d05c1d54ff4b986c7ad23af23e4caa2005/README.md#the-agent-loop),
+[stale-build check](https://github.com/expo/exact/blob/4ee1c3d05c1d54ff4b986c7ad23af23e4caa2005/scripts/agent-launch.mjs#L718-L731),
+and [Rakazo UI scenarios](https://github.com/elie222/rakazo/blob/fa7e069e6321e8c9a4ec027d7cffe1c0f130a401/apps/exact/app.test.contract).
+
 ## Authorization at the execution boundary
 
 Policy evaluates identity, scope, exact normalized operation, target resources,
