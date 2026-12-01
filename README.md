@@ -899,9 +899,7 @@ In Hermes, review the installed skill files, run `hermes skills trust` from that
 
 ### Updating and refreshing
 
-**Once a week, or whenever you want the latest catalog, rerun your harness's full-catalog install command above.** This refreshes the selection from this repository and includes newly added skills. Keep the same harness and global/project scope as your original install. Start a new agent session afterward unless your harness documents automatic refresh; verify that the refreshed skill is available.
-
-To update only skills you have already installed through the CLI, including those from other repositories:
+If you installed a selection through the CLI, use `skills update` to refresh installed skills while keeping the selection. The command also checks installed skills from other repositories in that scope.
 
 ```bash
 # Update globally installed skills
@@ -911,7 +909,7 @@ npx skills update --global
 npx skills update --project
 ```
 
-The [CLI update command](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-update) updates installed skills; rerun the full-catalog `add` command to pick up new catalog entries. Refreshes can replace installed files, so keep personal edits in a separate skill or fork.
+To add a newly published skill to a selection, use `skills add` with its name. Rerun your harness's full-catalog `add` command only if you want the whole catalog, including newly added skills. Keep the same harness and global or project scope as your original install. Start a fresh agent session unless your harness documents automatic refresh, and verify discovery. Refreshes can replace installed files, so keep personal edits in a separate skill or fork. See the [CLI update reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-update).
 
 Updates do not necessarily remove skills deleted or renamed upstream. Review obsolete entries separately, and use your installer's removal command for copies you no longer want.
 
@@ -1004,7 +1002,7 @@ Paths support `~` and `${VAR}` expansion. After pulling, start a new session and
 git -C "$HOME/agent-skills" pull --ff-only
 ```
 
-If you used the `skills` CLI instead, rerun its Hermes full-catalog command above.
+If you used the `skills` CLI instead, follow the [refresh instructions for your original scope](#updating-and-refreshing).
 
 Same-name skills resolve in order from project to local profile to `skills.create_dir` to external directories. A writable external checkout can be edited by Hermes skill-management actions. Mount it read-only or restrict the Hermes process's filesystem access if you want updates to come only from Git. See [Hermes discovery and refresh](docs/harness-installation.md#hermes-agent-discovery-and-refresh) for the installation and update details.
 

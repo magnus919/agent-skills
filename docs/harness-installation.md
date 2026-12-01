@@ -56,12 +56,14 @@ See the [Hermes skills reference](https://hermes-agent.nousresearch.com/docs/use
 and the [catalog installation commands](../README.md#hermes-agent).
 
 **Smoke tested 2026-12-01.** With Hermes Agent v0.23.4 (local revision
-`8fc037444731`) and Skills CLI 1.7.4, the README's selective commands installed
-all four named skills in a disposable Git project. `hermes skills list --enabled-only`
-confirmed project discovery after `hermes skills trust`. In a separate project,
-the same list command confirmed discovery before and after trust, project
-precedence over a duplicate external copy, and visibility of a new external
-skill. A fresh `skill_view` call returned an edited external skill's new text.
+`8fc037444731`) and Skills CLI 1.7.4 (equivalent to `npx skills@1.7.4 add …`),
+the README's selective commands installed all four named skills in a disposable
+Git project. `hermes skills list --enabled-only` confirmed project discovery
+after `hermes skills trust`. In a separate project, the list showed only the
+external copy of a duplicate before trust and only the project copy afterward.
+A project-only skill was absent before trust and appeared afterward. A new
+external skill appeared on the next list, and a fresh `skill_view` call
+returned an edited external skill's new text.
 Global, tap, and write-protection guidance follows the upstream documentation.
 
 ## Managed through the skills CLI
