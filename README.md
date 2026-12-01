@@ -6,7 +6,7 @@ A collection of AI agent skills — reusable workflows, protocols, and knowledge
 
 The project is also where I codify practical patterns for making agents more capable, governable, observable, and trustworthy in real work — from evaluations and production operations to AI governance, operating economics, and multi-agent collaboration.
 
-[Install the full catalog](#installation) · [Keep skills up to date](#updating-and-refreshing)
+[Install the full catalog](#installation) · [Start with a few skills](#install-a-workflow) · [Keep skills up to date](#updating-and-refreshing)
 
 ## Find a workflow
 
@@ -34,6 +34,8 @@ use the [agent-trust routes](references/agent-trust-routes.md).
 | Why did this agent fail, and may it resume? | [agent-trust routes](references/agent-trust-routes.md#failure-and-resumption) | Diagnosis, containment, incident evidence and renewed authority are separate decisions |
 | Can the agent weaken its own controls? | [agent-trust routes](references/agent-trust-routes.md#protected-controls) | Protect supervisory assets and independently verify current control state |
 | Can humans supervise this volume of agent work? | [agent-trust routes](references/agent-trust-routes.md#supervisory-capacity) | Assess workload, review capacity and reserved decisions; no validated new bundle is implied |
+
+To install only what a job needs, use the [selective-install examples](#install-a-workflow) below.
 
 ## Skills
 
@@ -835,7 +837,7 @@ Install the **full catalog** for your harness with the open [`skills` CLI](https
 | OpenClaw | `npx skills add magnus919/agent-skills --skill '*' --agent openclaw --global --yes` |
 | Hermes Agent | `npx skills add magnus919/agent-skills --skill '*' --agent hermes-agent --global --yes` |
 
-Keep the quotes around `'*'` so your shell passes the wildcard to the CLI. For a project-only install, omit `--global` and run from the project directory. For Hermes, keep `--global`: its project-scoped `.hermes/skills/` target is not auto-discovered by Hermes.
+Keep the quotes around `'*'` so your shell passes the wildcard to the CLI. For a project-only install, omit `--global` and run from the project directory. In Hermes releases with project-local skill support, [trust the project](#hermes-agent) to enable its installed skills.
 
 To inspect the catalog or install a smaller selection instead:
 
@@ -845,6 +847,28 @@ npx skills add magnus919/agent-skills --skill systematic-debugging --agent codex
 ```
 
 `--skill` matches the name in `SKILL.md`. Top-level bundle umbrellas such as `neckbeard` are included.
+
+#### Install a workflow
+
+Run one of these examples from a Git project to install the starting skill just for that project. The examples use Hermes Agent. For another harness, use its `--agent` value from the table above and follow its activation steps.
+
+**Review a pull request.** Start with [code-review](code-review/SKILL.md). Add [web-accessibility](web-accessibility/SKILL.md) when the change needs a browser accessibility review.
+
+```bash
+npx skills add magnus919/agent-skills --skill code-review --agent hermes-agent --yes
+# Optional
+npx skills add magnus919/agent-skills --skill web-accessibility --agent hermes-agent --yes
+```
+
+**Decide whether an agent may act.** Start with [ai-governance](ai-governance/SKILL.md). Add [agent-production-operations](agent-production-operations/SKILL.md) when you also need to put the decision into effect at runtime.
+
+```bash
+npx skills add magnus919/agent-skills --skill ai-governance --agent hermes-agent --yes
+# Optional
+npx skills add magnus919/agent-skills --skill agent-production-operations --agent hermes-agent --yes
+```
+
+In Hermes, review the installed skill files, run `hermes skills trust` from that project, and check `hermes skills list --enabled-only`. To find more starting points, use the [catalog](#skills) or list installable names with `npx skills add magnus919/agent-skills --list`.
 
 ### Updating and refreshing
 
@@ -931,7 +955,7 @@ Repeat for each installed plugin, or enable auto-update for this marketplace in 
 
 ### Hermes Agent
 
-Two options depending on whether you want the whole catalog or individual skills.
+Choose [project-local](docs/harness-installation.md#hermes-agent-discovery-and-refresh), a global CLI or tap install, or a configured checkout. For project-local skills, Hermes looks in `.hermes/skills/` and `.agents/skills/` at the Git root. Review the project skills and run `hermes skills trust` there to enable discovery. Start a new session from that project and verify the effective skill with `hermes skills list --enabled-only`. Use the documented global CLI command for releases without project-local discovery.
 
 **Mount the entire repository** — clone it first:
 
@@ -947,13 +971,15 @@ skills:
     - ~/agent-skills
 ```
 
-Every skill in the repository becomes available immediately (next session). Paths support `~` and `${VAR}` expansion. Refresh weekly to receive improvements and new skills, then start a new session:
+Paths support `~` and `${VAR}` expansion. After pulling, start a new session and verify the skills Hermes discovers:
 
 ```bash
 git -C "$HOME/agent-skills" pull --ff-only
 ```
 
 If you used the `skills` CLI instead, rerun its Hermes full-catalog command above.
+
+Same-name skills resolve in order from project to local profile to `skills.create_dir` to external directories. A writable external checkout can be edited by Hermes skill-management actions. Mount it read-only or restrict the Hermes process's filesystem access if you want updates to come only from Git. See [Hermes discovery and refresh](docs/harness-installation.md#hermes-agent-discovery-and-refresh) for the installation and update details.
 
 **Install individual skills** — add the repository as a tap, then cherry-pick:
 
