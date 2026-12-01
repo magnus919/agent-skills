@@ -30,7 +30,8 @@ see. If quoting is unnecessary or the message channel lacks the right audience,
 give a direct reference to the passage in the access-controlled source. Preserve
 conditions and exclusions that change the decision. Put the coordinator's
 summary or proposed plan in its own field. Follow the usual authorization
-checks before effects.
+checks before effects. If the accepted revision changes while work is
+pending, recheck the current scope before the affected effect.
 
 If a summary and a source instruction disagree, resolve the conflict against
 the current accepted revision and its authority. If access or revision cannot
@@ -46,6 +47,15 @@ and leaves execution pending a separate authorized instruction. Update the
 assignment when the correction is adopted. A report can state the intended
 action boundary. Establish whether execution actually occurred from a tool or
 effect record.
+
+[CooperBench, §§5–6](https://arxiv.org/html/2601.13295v2) found that adding a
+messaging channel reduced merge conflicts for several models without a
+significant gain in joint task success. Its traces also show failures to act
+on messages and honor commitments. The study concerns peer coding agents,
+while the scoped quotation above comes from
+[YK Sugi's practitioner example](https://www.youtube.com/watch?v=IA6tr2Vq-3s&t=615s).
+Evaluate receipt, adoption and the resulting action separately when testing
+whether this handoff pattern helps.
 
 ## Trusted feedback and narrow handoffs
 
