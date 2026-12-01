@@ -22,6 +22,31 @@ source revisions; cross-machine wall clocks alone do not establish causal order.
 [Lamport's event-ordering work](https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system/)
 provides the foundation; the envelope above is our engineering synthesis.
 
+## Preserve decision-critical wording
+
+When exact wording controls the next action, carry the current instruction's
+source, revision and a short attributed excerpt the recipient is authorized to
+see. If quoting is unnecessary or the message channel lacks the right audience,
+give a direct reference to the passage in the access-controlled source. Preserve
+conditions and exclusions that change the decision. Put the coordinator's
+summary or proposed plan in its own field. Follow the usual authorization
+checks before effects.
+
+If a summary and a source instruction disagree, resolve the conflict against
+the current accepted revision and its authority. If access or revision cannot
+be established, hold the disputed action and request the needed clarification
+or an authorized excerpt. Continue only work already clear and authorized.
+
+For example, a coordinator's summary at revision 6 says to run a migration. The
+requester subsequently corrects it at accepted revision 7: “Prepare the
+migration, but do not run it.” The handoff preserves revision 7 with its
+attributed excerpt or passage reference. The receiving worker confirms the
+current source, prepares the migration and its review artifacts within scope,
+and leaves execution pending a separate authorized instruction. Update the
+assignment when the correction is adopted. A report can state the intended
+action boundary. Establish whether execution actually occurred from a tool or
+effect record.
+
 ## Trusted feedback and narrow handoffs
 
 A product-embedded agent may hear directly from users, operators and maintainers.
