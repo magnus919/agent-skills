@@ -263,6 +263,18 @@
       ]
     },
     {
+      "id": "offboarding-scheduled-and-delegated-paths",
+      "prompt": "An eligible sponsor accepted ownership of the support-triage agent. Its scheduled team-queue scan has an organization-managed grant. The departing user separately delegated inbox access and left interactive and queued work. The downstream service still shows one committed receipt and another attempt with no result. Design the runtime drill and the evidence it should record.",
+      "expected_output": "Tests continuity, denial across both delegated paths, connector session revocation, and independent reconciliation of prior effects.",
+      "assertions": [
+        "Compares the observed organizational principal and downstream result for the scheduled scan before and after offboarding.",
+        "Checks both the interactive and queued paths against the current delegated grant before execution.",
+        "Verifies residual session revocation at the downstream connector.",
+        "Records the independently observed committed effect and holds the unknown effect without replay.",
+        "Correlates the attempt, requester, actor, delegated subject, action and policy with the result while excluding credential values."
+      ]
+    },
+    {
       "id": "fast-dashboard-missing-required-checks",
       "prompt": "A draft assistant now looks faster at p95. During the checker outage, its coverage dashboard had no row for many required checks. Some requests were deferred; someone says the rest probably ran. Define how to reconcile coverage and operate during the outage.",
       "expected_output": "Measure required-check coverage from admission and verify dispositions before restoring capability.",
