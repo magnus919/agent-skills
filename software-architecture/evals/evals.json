@@ -3,6 +3,19 @@
   "skill_name": "software-architecture",
   "evals": [
     {
+      "id": "cross-platform-client-ui-boundary",
+      "prompt": "A small team ships an account and attachment workflow on web, macOS and iOS against one backend. Accessible sign-in is required on all three, and iOS must offer the system file picker. Downloads and launch time matter. Compare separate platform UIs, a shared web runtime in native shells, and a shared declarative UI with host renderers. Recommend a starting decision and how to verify it.",
+      "expected_output": "A scenario-based architecture decision that compares the three designs under the same constraints and names host-specific qualification evidence.",
+      "assertions": [
+        "All three designs are compared using the same product requirements.",
+        "The comparison states where reusable domain logic and view state live.",
+        "The design identifies which layer owns the iOS file picker integration.",
+        "The comparison accounts for the compiler, runtime or bridge maintenance obligations of each design where applicable.",
+        "The evidence plan checks the required iOS picker journey on an actual target device.",
+        "The evidence plan measures startup to usable interaction under comparable conditions."
+      ]
+    },
+    {
       "id": "greenfield-design",
       "prompt": "Design the architecture for a new appointment platform. It has a small team, uncertain demand, strict audit needs, and a requirement to keep booking responsive when a notification provider is down. Compare a modular monolith with a distributed option and define the first evidence to collect.",
       "expected_output": "A decision brief that starts with drivers and scenarios, compares deployment shapes, makes audit and notification failure behavior explicit, recommends a proportionate starting shape, records uncertainty, and names specialist handoffs.",
