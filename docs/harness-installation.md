@@ -2,7 +2,7 @@
 
 Use one installation method per harness. The Agent Skills format defines a skill package; each harness defines where to find it, how to enable it, and when changes become visible. Similar names and support for `SKILL.md` do not establish interchangeable installation procedures.
 
-**Evidence checked: 2026-10-31.** This guide is based on upstream documentation and source inspection, not end-to-end installation tests. Paths below describe the cited upstream versions; custom homes, profiles, workspaces, containers, and remote servers can change the effective location. Install on the machine or container that performs discovery.
+**Baseline evidence checked 2026-10-31.** Unless a section records a smoke test, the guidance is based on upstream documentation and source inspection. Paths describe the cited upstream versions. Custom homes, profiles, workspaces, containers, and remote servers can change the effective location. Install on the machine or container that performs discovery.
 
 ## Choose a method
 
@@ -17,6 +17,7 @@ Use one installation method per harness. The Agent Skills format defines a skill
 
 | Harness | Documented discovery or installation | Refresh and activation | Evidence / limitation |
 |---------|--------------------------------------|------------------------|-----------------------|
+| Hermes Agent | Trusted Git project roots, profile-local skills, `skills.create_dir`, and configured `skills.external_dirs`; CLI target `hermes-agent` | Verify the effective copy from the target project with `hermes skills list --enabled-only` | [Hermes discovery and refresh](#hermes-agent-discovery-and-refresh) |
 | OpenClaw | Workspace `skills/`, workspace `.agents/skills/`, personal `~/.agents/skills` in default state, managed `<state-dir>/skills`, and `skills.load.extraDirs`; CLI target `openclaw` | CLI update/add, or refresh a configured checkout. Automatic rescans are supported by default; verify the effective skill after refresh. | [Discovery and precedence](https://docs.openclaw.ai/tools/skills), [CLI targets](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Configured state and sandbox copies matter. |
 | Moltis | Personal `<data_dir>/skills/<name>/SKILL.md`; imported repositories under `<data_dir>/installed-skills`, filtered by manifest trust and enablement | Refresh through the installed version's repository management flow; review source changes and trust/enable again when required. Personal skill changes are watched. | [Discovery source](https://github.com/moltis-org/moltis/blob/main/crates/skills/src/discover.rs), [watcher](https://docs.moltis.org/skill-tools.html), [trust lifecycle](https://docs.moltis.org/skills-security.html). Import does not imply activation. |
 | PicoClaw | Workspace `skills/`, then global `~/.picoclaw/skills`, then embedded skills; native installer accepts GitHub skill paths and ClawHub sources | Refresh copied directories from the source checkout; use `/list skills` and inspect the skill. Reload/restart according to the running version if content remains stale. | [Official guide](https://github.com/sipeed/picoclaw/blob/main/workspace/skills/picoclaw-agent/SKILL.md). A general native repository-update command is not established here. |
@@ -26,6 +27,44 @@ Use one installation method per harness. The Agent Skills format defines a skill
 | IronClaw | Has undergone a runtime/storage transition; legacy paths and current profile-scoped skill roots must not be assumed equivalent | Verify the installed release's import, storage, and refresh contract before using this catalog. | [Current project](https://github.com/nearai/ironclaw), [reported path mismatch](https://github.com/nearai/ironclaw/issues/6814). Catalog installation remains unverified. |
 | Grok Bot | Managed private skill library, with per-Bot enablement; team publishing provides a separate shared copy | Later published edits use Sync to update the team's copy. No Git-backed catalog refresh contract verified. | [Official skills guide](https://docs.x.ai/grok-bot/skills-routines-and-automations). The CLI's `grok` target is Grok Build, not Grok Bot. |
 | Meta Muse | Public personal-agent documentation describes built-in skills and connectors | Third-party `SKILL.md` import and Git repository update behavior are not verified | [Official product documentation](https://ai.meta.com/muse/). Do not infer personal-agent support from the separate Muse Code product. |
+
+## Hermes Agent discovery and refresh
+
+The nearest Git root defines project-local scope, including worktrees. Hermes
+looks for `.hermes/skills/` and `.agents/skills/` there. Inspect the skill files
+before running `hermes skills trust` from that checkout. Start a fresh session
+from the project after changing its skills or trust settings. Hermes scans
+project skills and can quarantine a skill even after you trust the project.
+
+| Installation | Refresh existing skills | Add newly published skills |
+|--------------|-------------------------|----------------------------|
+| `skills` CLI, project or global | Run `npx skills update --project` from the project or `npx skills update --global` for global installs | Select additional skill names or rerun the full-catalog `add` command in the same scope |
+| Skills copied or committed to a Git project | Update the project checkout or replace the copied directories | Add the new directories to the project and verify discovery |
+| Repository configured under `skills.external_dirs` | Pull the configured checkout and start a fresh session | The same pull brings new skill directories into range for discovery |
+| Hermes tap | Run `hermes skills check` and `hermes skills update` | Search the tap and explicitly install additional skills |
+
+For a duplicate name, Hermes uses the first matching scope in this order:
+project, profile-local, `skills.create_dir`, then `skills.external_dirs`. Run
+`hermes skills list --enabled-only` from the target project with the profile you
+intend to use. Check the source when the same skill exists in multiple scopes,
+and use `skill_view` in the session to confirm its contents. An external
+directory that Hermes can write to can be edited through skill management.
+Give Hermes read-only access to an externally managed checkout when Git should
+be its only update path.
+
+See the [Hermes skills reference](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills)
+and the [catalog installation commands](../README.md#hermes-agent).
+
+**Smoke tested 2026-12-01.** With Hermes Agent v0.23.4 (local revision
+`8fc037444731`) and Skills CLI 1.7.4 (equivalent to `npx skills@1.7.4 add …`),
+the README's selective commands installed all four named skills in a disposable
+Git project. `hermes skills list --enabled-only` confirmed project discovery
+after `hermes skills trust`. In a separate project, the list showed only the
+external copy of a duplicate before trust and only the project copy afterward.
+A project-only skill was absent before trust and appeared afterward. A new
+external skill appeared on the next list, and a fresh `skill_view` call
+returned an edited external skill's new text.
+Global, tap, and write-protection guidance follows the upstream documentation.
 
 ## Managed through the skills CLI
 
