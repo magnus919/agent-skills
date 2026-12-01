@@ -3,6 +3,7 @@
 - Transfer ID, causal parent and task/attempt:
 - Sender principal/run; receiver role/occupant:
 - Accepted intent/input/artifact versions:
+- Decision-critical wording, when applicable (authorized excerpt with source and revision, or access-controlled passage reference):
 - Facts, conclusions, uncertainty and evidence references:
 - Required next action and acceptance boundary:
 - Current authority/budget/resource lease; pending external effects:
