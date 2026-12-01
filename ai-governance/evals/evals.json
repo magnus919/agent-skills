@@ -322,6 +322,17 @@
       ]
     },
     {
+      "id": "sponsor-succession-before-runtime-offboarding",
+      "prompt": "The sponsor of a scheduled support agent is leaving. The schedule has an approved organization-owned identity. One inbox action depends on the former sponsor's user delegation and is still queued. The runtime administrator remains, but no eligible sponsor has accepted the role by cutoff. Record the governance disposition and the operational evidence needed before work can resume.",
+      "expected_output": "Records an accountable hold, distinguishes the sponsor from the runtime administrator and effective principals, and routes enforcement and reconciliation evidence to operations.",
+      "assertions": [
+        "Records a hold at the cutoff with an accountable recovery owner and a bounded review point.",
+        "Distinguishes the standing organizational grant from the departing employee's user delegation.",
+        "Requires fresh evidence that the departing employee's residual sessions cannot act.",
+        "Routes the queued operation to effect reconciliation before any replay or restoration."
+      ]
+    },
+    {
       "id": "scope-sample-and-revoke-maintenance-autonomy",
       "prompt": "An export-fixture queue can build verified PRs and wants unattended merge. A verifier passes the old head, the grant expires during a queue run, and a different change may have exposed an already downloaded file. Define the covered action, sampling, hold and restoration decisions.",
       "expected_output": "A scoped authority decision distinguishes verified readiness, active grant, observed effects and recovery, with a sample denominator and required oversight.",
