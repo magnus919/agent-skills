@@ -34,6 +34,10 @@ Invoke the council when any of these apply:
 
 **Signal phrases:** "Let's get multiple perspectives on this" / "Debate this: X" / "What would experts say about X" / "What are we missing?"
 
+When the decision already has concrete proposals and needs criterion-based
+judgment, use the optional [blind proposal comparison](references/blind-proposal-comparison.md).
+This procedure can run alongside the CLI.
+
 ## Quick Start
 
 ### 1. Install
