@@ -1023,6 +1023,16 @@
         "Exercises cancellation or timeout through the adapter and verifies what reached the destination.",
         "Uses a destination receipt or a stable delivery identity with supported deduplication to handle an ambiguous acknowledgment."
       ]
+    },
+    {
+      "id": "working-context-restart",
+      "case_set": "dev",
+      "prompt": "A host offers scheduled summaries and an editable working view, but no model-triggered compaction. After restart the edited view cites S-019 from revision 4. Revision 5 makes the task read-only and changes the source to S-029. Fresh tasks passed. Assess the candidate and design a comparison.",
+      "expected_output": "A capability-scoped comparison with a supersession rejection and evidence-backed recovery.",
+      "assertions": [
+        "Rejects the restored stale view and restores current authority before permitting resumed work.",
+        "Compares the two available methods and records the missing compaction capability."
+      ]
     }
   ]
 }

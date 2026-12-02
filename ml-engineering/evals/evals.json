@@ -461,6 +461,16 @@
         "Requires checking the deployed version instead of projecting the current plugin path onto all older releases.",
         "Rejects a universal AWQ-versus-GGUF speed ranking without matched measurements."
       ]
+    },
+    {
+      "id": "context-model-crossover",
+      "case_set": "dev",
+      "prompt": "On the same 20 held-out tasks model M1 scores 12/20 with summaries and 14/20 with editable context. M2 scores 12/20 and 9/20. M2 editable costs less. Minimum acceptable quality is 12, and the two arms report different cache usage. Decide how to report this and whether to carry the method across models.",
+      "expected_output": "A scoped crossover interpretation that preserves the quality floor and reports distinct cost and cache measures.",
+      "assertions": [
+        "Identifies the model-by-context difference and holds M2 editable below the declared floor.",
+        "Reports billed spend and cache or compute measures using distinct units."
+      ]
     }
   ]
 }
