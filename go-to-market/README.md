@@ -10,7 +10,7 @@ For outcome-linked partnerships, it compares selling leads with appointments and
 
 It also helps turn a confusing website offer into a clear customer message, with a realistic path to value, an explicit next step, and evidence behind consequential claims. The resulting brief can feed brand voice guidelines and website design. Complete service and enterprise examples show how to choose between message candidates and revise weak copy. The final-copy checklist covers service promises and claim scope; it does not certify model-generated copy.
 
-The experiment workflow separates research, drafting, sending, optimization, and reply handling into distinct authority levels. It ties expansion to downstream evidence, preserves explicit stop controls, and keeps campaign operation and legal decisions with their proper owners.
+Your agent can design dormant-account follow-up, lookalike prospecting, and qualified seller handoffs. It preserves why an account was selected, which evidence shaped the recommendation, and what happened next. Sellers can use those records to review the decision and test changes to their playbook before expanding the workflow.
 
 ## What You Get
 
@@ -19,6 +19,7 @@ The experiment workflow separates research, drafting, sending, optimization, and
 | `SKILL.md` | Core methodology, trigger conditions, reference index |
 | `references/` | Deep-dive frameworks, bounded launch decisions, and governed agent-assisted acquisition experiments |
 | `templates/customer-message-brief.md` | Customer message, evidence review, and brand/website handoff |
+| `templates/agent-assisted-sales-decision.md` | Evidence, seller handoff, and proposed playbook changes |
 | `templates/outcome-partnership-pilot.md` | Role/control matrix, commercial gates and a bounded partnership pilot |
 | `evals/evals.json` | Output-quality cases for positioning, acquisition, growth, launch decisions, and automation boundaries |
 

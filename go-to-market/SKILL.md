@@ -31,6 +31,7 @@ CMO-level methodology for go-to-market strategy, positioning, acquisition, brand
 | Develop competitive response | `references/acquisition-strategy.md` — pricing wars, feature races, brand defense |
 | Plan market entry | `references/growth-modeling.md` — beachhead, land-and-expand, channel economics |
 | Design AI-assisted or automated acquisition experiments | `references/agent-assisted-acquisition-experiments.md` — experiment contract, readiness gate, earned authority, signal quality, stop rules |
+| Design agent-assisted account selection, re-engagement, lookalikes, or seller handoffs | Read `references/agent-assisted-sales-decisions.md` alongside the experiment method; use `templates/agent-assisted-sales-decision.md` |
 | Evaluate lead, appointment or outcome-linked partnerships | Read `references/outcome-linked-partnerships.md` and its evidence ledger `references/outcome-partnership-sources.md`; fill `templates/outcome-partnership-pilot.md` |
 
 ## Loading Order
@@ -59,7 +60,8 @@ skill_view('go-to-market', file_path='references/agent-assisted-acquisition-expe
 | `templates/customer-message-brief.md` | Evidence-linked message draft and strategy/voice/UX handoff |
 | `references/decision-workflow.md` | Bounded launch/channel decisions, worked beachhead example, reusable memo, and owner routing matrix |
 | `references/agent-assisted-acquisition-experiments.md` | Bounded experiment contract, readiness and responsibility gate, capability-specific earned authority, signal-quality ladder, decision loop, and stop conditions |
-
+| `references/agent-assisted-sales-decisions.md` | Sales decisions, evidence capture, reviewed memory, seller-led evaluation, and worked examples |
+| `templates/agent-assisted-sales-decision.md` | Account decision, handoff, and candidate playbook update record |
 
 ## Outcome-Linked Partnerships
 

@@ -108,6 +108,11 @@ Jun    |  100%   |         |         |         |         |
 
 **Reading the table:** The vertical axis shows cohort quality (improving or declining over time). The horizontal axis shows stickiness (how quickly users fall off, and where they plateau).
 
+For an agent-assisted acquisition comparison, use the same cohort definitions and
+observation window for assisted and baseline groups. Include review labor in
+acquisition cost. Track reopened and new opportunities distinctly and preserve
+unmatched outcomes. Use realized contribution margin when it matures.
+
 ### Market Entry Strategy
 
 #### Beachhead Selection Matrix

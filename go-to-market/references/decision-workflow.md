@@ -10,6 +10,13 @@ Use this workflow when a launch, channel, or segment choice must be made rather 
 4. **Validate:** instrument activation, qualified demand, conversion, gross-margin payback, retention, and qualitative objections. Review weekly; stop or revise when a guardrail is breached.
 5. **Package evidence:** write `00-index.md`, assumptions, decision log, channel model, experiment results, and next review date. Use `artifact-pyramids` for durable evidence structure.
 
+When agent-assisted acquisition produces recurring objections, losses, or timing
+signals, preserve the source decisions, segment, stage, and counterexamples.
+Use that evidence to frame the next message, channel, or segment hypothesis.
+Compare outcomes with a credible baseline before changing the strategy. For
+recording observations and deciding whether to update a playbook, see
+[agent-assisted sales decisions](agent-assisted-sales-decisions.md).
+
 ## Worked Example
 
 A compliance automation startup compares fintech, healthcare, and manufacturing. Fintech wins the first beachhead because existing references and integrations support a 90-day launch, while healthcare requires unvalidated privacy integrations. The decision is: spend $30k on two fintech reference accounts and partner-led demand for one quarter; do not enter healthcare until two paid pilots, security review time under 30 days, and 40% gross-margin payback evidence exist. A weekly dashboard records qualified opportunities, activation, CAC estimate, and retention assumptions.

@@ -87,6 +87,17 @@ Top of Funnel (TOFU)
     Customer Onboarded
 ```
 
+### Agent-assisted steps in sales-led and sales-assisted motions
+
+Choose the step where evidence gathering or screening is a real constraint. For
+a self-serve account, the agent can summarize eligible product signals and route
+a potential expansion opportunity. In a sales-led motion, it can assemble account
+research, propose re-engagement, or prepare a qualification handoff. Keep seller
+ownership and the accepted handoff criteria explicit. Compare with the existing
+process, including seller rework and qualified outcomes. Use the
+[agent-assisted sales decision method](agent-assisted-sales-decisions.md) for the
+inputs and worked examples.
+
 ### Key SLG Ratios
 
 | Metric | Definition | Healthy range |
