@@ -111,6 +111,11 @@ def qualify_standby_reads():
         assert sql(TARGET, "SELECT pg_promote(true, 10)", port=5433) == "t"
         status, _ = waiting.communicate(timeout=10)
         assert waiting.returncode == 0 and status.strip() == "not in recovery", status
+    subprocess.run(
+        ["docker", "exec", "--user", "postgres", TARGET,
+         "pg_ctl", "-D", "/tmp/pg-standby", "-m", "fast", "-w", "stop"],
+        check=True, timeout=20,
+    )
     print("Verified standby replay timeout, fresh visibility, and promotion during the wait", flush=True)
 
 
