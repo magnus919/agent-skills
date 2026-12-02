@@ -94,6 +94,33 @@ SELECT * FROM ranked WHERE rn = 1;
 
 ---
 
+#### PostgreSQL 19 onward-fill over sparse events
+
+Use a stable tie-breaker and an explicit frame when the outcome must use only
+values observed through the current event.
+
+```sql
+SELECT device_id, event_at, event_id, reading,
+       last_value(reading) IGNORE NULLS OVER (
+           PARTITION BY device_id ORDER BY event_at, event_id
+           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+       ) AS most_recent_reading
+FROM device_events;
+```
+
+Test a leading gap, a later gap, and repeated timestamps with different
+event IDs. A reading after the current row must never fill an earlier row.
+Verify the engine/version before emitting this syntax. On an older engine,
+use its supported equivalent, such as grouping rows by a cumulative count
+of non-null observations and testing the same timeline fixture.
+
+For query-form `JSON_ARRAY(query)`, 19 returns an empty JSON array when the
+query returns no rows. Test that result separately from SQL NULL and a JSON
+array containing a null before changing a consumer contract.
+
+Sources [window functions](https://www.postgresql.org/docs/19/functions-window.html)
+and [release compatibility](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-MIGRATION).
+
 ### 1.2 Common Table Expressions (CTEs)
 
 CTEs improve query readability, enable recursion, and allow stepwise logic.

@@ -98,6 +98,29 @@
         "Uses an authorized live source for the exact record whose warehouse copy is stale.",
         "Verifies the warehouse map against the deployed relation before using the superseded entry."
       ]
+    },
+    {
+      "id": "postgres-19-sparse-event-frame",
+      "prompt": "A PostgreSQL 19 device event stream has null readings, repeated timestamps, and a device whose first event has no reading. Show how to carry forward the last non-null reading without using future events.",
+      "expected_output": "Show a PostgreSQL 19 window expression with IGNORE NULLS, stable ordering, and a frame ending at the current row, then give expected outcomes for leading gaps, ties, and later readings.",
+      "assertions": [
+        "Uses a PostgreSQL 19 function supporting IGNORE NULLS.",
+        "Defines deterministic order for repeated event timestamps.",
+        "Ends the window frame at the current row.",
+        "Tests that leading gaps remain null and future readings do not leak backward."
+      ]
+    },
+    {
+      "id": "postgres-19-copy-conversion-audit",
+      "prompt": "A daily PostgreSQL 19 CSV batch contains both genuinely null amounts and malformed amounts. The team wants to use COPY ON_ERROR set_null and export an archive from a partitioned table. Define release checks.",
+      "expected_output": "Capture conversion evidence and enforce a substitution threshold before publishing staged rows while preserving the distinction between source nulls and substitutions. Explain that REJECT_LIMIT applies only to ON_ERROR ignore. Verify partition coverage and output shape on the export.",
+      "assertions": [
+        "Identifies set_null as a conversion substitution and preserves the distinction from source nulls.",
+        "Defines a measurable substitution threshold before publishing staged rows.",
+        "Reserves REJECT_LIMIT for ON_ERROR ignore.",
+        "Specifies how to retain evidence of affected input rows.",
+        "Checks export shape and coverage of all target partitions."
+      ]
     }
   ]
 }

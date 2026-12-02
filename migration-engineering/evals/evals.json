@@ -150,6 +150,18 @@
       "files": [
         "evals/fixtures/audit-migration-parity.json"
       ]
+    },
+    {
+      "id": "postgres-18-to-19-allocator-cutover",
+      "prompt": "Our 18 publisher and 19 subscriber match by row count and checksums. The target identity sequence is still at 1, and cutover shifts all order writes to the subscriber. Draft the cutover and recovery record.",
+      "expected_output": "Hold cutover until writes are fenced, row and sequence checks both pass, and recovery accounts for writes accepted after transfer. Explain why an 18 publisher requires manual alignment.",
+      "assertions": [
+        "Records independent row-data and allocator acceptance results.",
+        "Requires source write fencing before final allocator alignment.",
+        "Avoids relying on PostgreSQL 19 sequence refresh against the PostgreSQL 18 publisher.",
+        "Tests the target allocation in a disposable rehearsal.",
+        "Identifies how target writes affect recovery after cutover."
+      ]
     }
   ]
 }
