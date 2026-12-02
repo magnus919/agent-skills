@@ -118,6 +118,17 @@ for operational reliability context.
 
 ## Routing Rules
 
+For recurring corrections to an AI-assisted draft, use the traceable
+[editable-output events](../../product-analytics-and-measurement/references/editable-output-events.md)
+and independent assessment to decide who can act. Route a confusing edit
+control to UX, a changed requirement to the product owner, incorrect source
+data to its steward, incorrect sourcing to retrieval, a prompt constraint
+failure to the workflow owner, and a residual demonstrated model failure to
+evaluation. Link the authorized signal, recipient, decision due, intervention,
+and comparable exposure window in the retained learning record. Close the
+recurrence finding only after the responsible owner reviews the new cohort
+under a comparable observation rule.
+
 1. **Every cycle routes to all five mandatory destinations.** The outputs may be brief ("no
    adoption-relevant patterns found") but must not be silent omissions.
 2. **Learning artifacts are routed, not duplicated.** The retained learning record is the

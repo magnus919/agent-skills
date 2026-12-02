@@ -196,6 +196,16 @@
       "files": [
         "fixtures/checkout-recovery-exemplar.md"
       ]
+    },
+    {
+      "id": "editable-draft-review",
+      "case_set": "dev",
+      "prompt": "Design the review UI for a support draft. A reviewer removes a false promise, changes the greeting, and later receives a newly requested refund instruction. They must be able to resume a partially edited draft.",
+      "expected_output": "A reviewable state flow with targeted edit, undo, retained work, and correctly interpreted edits.",
+      "assertions": [
+        "Provides targeted edits and keeps partial work available when the reviewer resumes.",
+        "Separates factual correction, preference and changed intent in the worked flow."
+      ]
     }
   ]
 }
