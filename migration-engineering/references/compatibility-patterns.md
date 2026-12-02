@@ -65,6 +65,39 @@ Both old and new stores are read during the transition for comparison.
 - **Consumer-driven read:** Individual consumers opt into reading from the new
   store. Track per-consumer migration status.
 
+### PostgreSQL 18→19 logical cutover rehearsal
+
+Example evidence from a rehearsal plan. A table has replicated its keys
+through 120, but the subscriber sequence would allocate 1 as its next value.
+The row reconciliation gate passes and the allocator gate fails. Leave the
+source authoritative until the following evidence is available.
+
+1. Inventory sequences used for identities, defaults and application-side
+   allocation, including shared sequences. Record the provider and consumer
+   versions, sequence definitions, and every source writer.
+2. Freeze source writes and prevent stale writer connections from allocating
+   again. Record a source replication watermark and verify target application
+   of the frozen changes and critical row invariants.
+3. Align sequence state with the final source state and target key space.
+   PostgreSQL sequence synchronization needs a 19+ publisher, so this
+   18→19 cutover needs an explicit alignment step. A 19→19 rehearsal can use
+   an explicit refresh after freezing writers. New allocations can still
+   cause drift after a refresh while writers remain active.
+4. Compare the target's expected next values with target key space and source
+   allocations. Account for shared or descending sequences, increment, bounds,
+   cycles and caching. In the disposable rehearsal, perform representative
+   inserts under the real write identity and retain the generated IDs.
+5. Transfer write authority once. Before enabling writes on the target,
+   confirm the old write path rejects traffic. After target writes begin,
+   reconcile or reverse those writes before returning authority to the
+   source. If the plan lacks that path, record the point after which recovery
+   is roll-forward or restore under the accepted loss budget.
+
+Record each checkpoint in the
+[cutover and recovery record](../templates/cutover-and-recovery-record.md).
+See [PostgreSQL sequence synchronization](https://www.postgresql.org/docs/19/logical-replication-sequences.html)
+and the [PostgreSQL operational procedure](../../postgres/references/05-replication-and-failover.md#postgresql-19-physical-replay-and-logical-replication).
+
 ## API compatibility
 
 ### Additive changes (safe)
