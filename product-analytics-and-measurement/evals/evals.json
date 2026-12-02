@@ -107,6 +107,17 @@
         "Identifies a live union over 1,200 BigQuery resources as requiring bounded consolidation against documented limits.",
         "Does not treat absent CrUX coverage as a performance pass."
       ]
+    },
+    {
+      "id": "generated-pipeline-conversion",
+      "prompt": "Our 30-day enterprise opportunity conversion definition is v1. As of October 15 UTC we had 12 of 40 mature eligible opportunities win within 30 days in the prior quarter and 8 of 40 in the current quarter. A few opportunities won after 30 days and a September 30 opportunity has an incomplete window. We have no evidence about contributing factors. Draft the answer to why conversion fell and say what would be needed if the report became recurring.",
+      "expected_output": "A dated, reproducible comparison reporting a 10-percentage-point decline, distinguishing the observed result from the unknown explanation, with ownership and freshness for recurring use.",
+      "assertions": [
+        "Reports both comparison counts as 12 of 40 and 8 of 40.",
+        "States the 30-day maturity rule at the specified observation cutoff.",
+        "Leaves the cause of the decline unresolved on the supplied evidence.",
+        "Specifies an owner and refresh expectation for recurring use."
+      ]
     }
   ]
 }

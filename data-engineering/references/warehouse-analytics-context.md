@@ -1,0 +1,30 @@
+# Warehouse context for analytics agents
+
+Treat an analytics agent as another consumer of the data products used by people. Start with the decision it must support and the caller's current access. Supply a small, searchable map of the approved sources and execution paths.
+
+## Choose the least flexible interface that answers the question
+
+| Question | Execution path | What to verify |
+| --- | --- | --- |
+| What was approved enterprise conversion last quarter by region? | Use the governed metric interface if it supports that metric, dimension, window, and identity. | Resolve the metric version and confirm the requested breakdown is supported. |
+| Run a recurring eligibility or reconciliation analysis whose shape the metric interface cannot express. | Use an independently reviewed parameterized query or curated view. | Verify the selected template, typed arguments, supported scope, and expected result. Route out-of-scope cases explicitly. |
+| Which shift in the mix of mature opportunities might account for the observed decline? | Use bounded, read-only SQL over curated models. | Check current schema, data grain, join cardinality, time semantics, access, and query budget before executing. Preserve executed SQL and result provenance. |
+| What is the current status of the opportunity that changed five minutes ago? | Use a targeted live source lookup when the warehouse watermark cannot meet the requirement. | Verify source identity and observed timestamp. Present the record lookup at its own freshness and scope. |
+| Update the opportunity. | Use the source system's authorized action interface. | Apply tool-level authorization and verify the effect separately from the analysis. |
+
+These interfaces can coexist. A tool protocol can expose any of them. A warehouse description can guide generated SQL, while a metric interface or reviewed query can constrain how it actually executes. Verify which path was used. See [harness tool discovery](../../harness-engineering/references/tool-discovery-and-bulk-results.md) and the [data product contract](../../data-architect/references/data-mesh-readiness-and-operating-model.md).
+
+## Publish enough to discover and validate the route
+
+1. Start with a small directory exposing owners, domains, and links to the relevant definitions and curated relations. `AGENTS.ROOT` is one implementation. The published specification keys free-form entries by provider and key. Keep the root small and load details on demand.
+2. Publish business definitions from the reviewed source of record. Include metric ID and version, grain, keys, authorized dimensions, known synonyms, time basis, calendar, numerator, denominator, exclusions, supported joins, and deprecation pointers. A transformation dependency is lineage. It does not establish an analytically valid join or its cardinality.
+3. Bind publication to the deployed model release. Test that references resolve, declared join cardinalities hold on challenge data, governed answers agree with an independent calculation, and withdrawn entries stop appearing. Record the definition revision and separate model, data, and index freshness. Restore the last consistent release or mark an affected route unavailable if publication is partial. Surface conflicting authoritative definitions for the owner to reconcile.
+4. Enforce caller access, query limits, and write authority at execution. Apply policy to discoverable metadata and cached material too. Consider a published recipe or instruction guidance from its named publisher. It cannot expand access or bypass policy.
+
+## Worked example and fixture
+
+The [synthetic SQLite fixture](../fixtures/warehouse-analytics.sql) uses one row per opportunity, keyed by `id`. Measure `enterprise-conversion-30d` v1 as the fraction of enterprise opportunities opened in each UTC calendar quarter that won within 30 calendar days of opening. Include only opportunities whose 30-day window has matured by the 2026-10-15 observation cutoff. The two half-open cohort intervals begin on 2026-04-01 and 2026-07-01 and end on 2026-07-01 and 2026-10-01, respectively. Late wins and the immature September 30 opportunity exercise the time boundary. Commercial records exercise the segment boundary. Expected counts are 12/40 and 8/40.
+
+The fixture illustrates the same definition behind all appropriate execution paths. An actual governed interface, query service, or warehouse deployment must enforce caller access and publish its own execution evidence. See [measurement and report guidance](../../product-analytics-and-measurement/references/generated-analyses.md).
+
+Sources: [Fraser's warehouse map example](https://youtu.be/sMkeP2FQWbc?t=638), [Agents Schema](https://github.com/dbt-labs/agents_schema/blob/main/SPEC.md), [dbt join logic](https://docs.getdbt.com/docs/build/join-logic), and [BigQuery verified queries](https://docs.cloud.google.com/bigquery/docs/create-data-agents). These describe distinct designs and supported mechanisms. They provide no cross-platform performance ranking.
