@@ -15,6 +15,53 @@ Preserve unsuccessful, canceled, denied and timed-out attempts. Repeated runs an
 held-out cases are needed when claiming general improvement; one worked example
 is an integration exercise.
 
+### Compare concurrency at explicit time, quality, and cost targets
+
+Choose the operational question before scoring. For deadline work, compare
+independently accepted outcomes by the cutoff under a declared spend cap. For
+quality at fixed allowance, score what each arm actually produced when its
+time and resource budget ended. For matched acceptance, compare full cost and
+elapsed time to the same quality target. If an arm never reaches the target,
+report that result and the resources consumed. Give queue-entry, draft-ready,
+and independently verified acceptance separate timestamps.
+
+Stratify by independent work, dependent joins and contention for shared writes,
+tools or reviewers. Compare the best serial workflow, independent attempts
+with a feasible selector, and bounded coordination. Charge selection, duplicate
+work, retries, verification and integration to their respective arms. Count
+each eligible task once per arm at each horizon. Keep canceled, failed and
+timed-out work in the denominator and distinguish unknown usage from zero.
+Report task-level paired outcomes, differences and uncertainty. A deployment
+with little parallel capacity or a saturated verifier may favor the serial arm.
+
+### Worked comparison: draft speed and accepted delivery
+
+These synthetic receipts cover the same 20 jobs per arm, with a $30 available
+budget and a 60-minute final horizon. A qualifying configuration needs at least
+14 independently accepted outcomes by minute 30. Work accepted between minutes
+30 and 60 counts only at the later horizon.
+
+| Configuration | Drafts by 30 min | Accepted by 30 min | Accepted by 60 min | Billed spend | Active reviewer time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Strong serial agent | 14 | 10 | 16 | $10 | 65 min |
+| Two independent attempts with a selector | 17 | 14 | 17 | $16 | 70 min |
+| Four communicating workers | 19 | 13 | 17 | $28 | 95 min |
+
+The four-worker arm drafts fastest. A shared write and reviewer queue delay
+integration. All 20 jobs still count at the deadline, including one timed-out
+attempt in that arm. Two attempts meet the target and cost $6 and five reviewer
+minutes more than serial. Four workers cost $12 and 25 reviewer minutes more
+than two attempts, with one fewer on-time outcome. Use the
+[economics example](../../ai-operating-economics/references/task-economics-example.md)
+to explain the marginal decision. Repeated held-out comparisons would be needed
+to transfer it to real work.
+
+Lambert's Cornell slides distinguish earlier results from a higher ceiling.
+The linked Lean experiment scores weighted proof milestones at fixed time
+horizons. Kim et al. find gains and losses on different workloads under
+matched budgets. These results motivate separate time and quality measures and
+a local comparison. See the [source ledger](../../docs/research/harness-and-workflow-learning/research-log.md).
+
 ## Test what communication contributes
 
 | Task | Comparisons | Interpretation |

@@ -312,6 +312,16 @@
         "Explicitly leaves migration execution pending separate authorization.",
         "Treats the response as a plan without claiming preparation or execution occurred."
       ]
+    },
+    {
+      "id": "verified-deadline",
+      "case_set": "dev",
+      "prompt": "Twenty jobs in each arm. Success requires 14 accepted by 30 minutes, under $30. Serial reaches 10 by 30 and 16 by 60 for $10. Two isolated attempts with a selector reach 14 and 17 for $16. Four communicating workers deliver 19 drafts but only 13 accepted by 30 and 17 by 60 for $28. One job timed out. Pick the observed configuration and explain the result.",
+      "expected_output": "A cutoff-specific decision based on accepted outcomes, including timeouts.",
+      "assertions": [
+        "Selects the two-attempt arm based on the declared deadline and cap.",
+        "Retains the timed-out job in the eligible denominator."
+      ]
     }
   ]
 }
