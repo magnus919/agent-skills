@@ -36,6 +36,24 @@ harness alongside the existing council CLI.
 
 For an example with measured results, see the [two-brief comparison](blind-proposal-trial.md).
 
+## Decide how much deliberation the decision needs
+
+Compare a strong single proposal, independent proposals with a blind selector,
+and the existing council deliberation on the same briefs when choosing a
+default. Start with the important unresolved criterion and a useful deadline.
+Pin allowable evidence, models or model mix, acceptance checks and total
+budget. Charge generation, judging, reversal and synthesis to each arm.
+Declare any difference in allowable resources. Keep unresolved judgments,
+missing responses and abstentions in the comparison.
+
+For example, one platform proposal may already satisfy the tested restoration
+target. An independent proposal can expose an uncovered dependency. Full
+deliberation is justified if the open decision depends on how alternate recovery
+paths trade off under that dependency and the council can resolve it within
+the decision budget. Record which disagreement changed the result or remained
+open. If reversing proposal order flips the preference, preserve the unstable
+verdict and return it to the decision owner.
+
 ## Worked reversal
 
 Two designs for offline registration both preserve locally durable actions.

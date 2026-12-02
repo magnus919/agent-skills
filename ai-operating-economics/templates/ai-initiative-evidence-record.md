@@ -129,3 +129,9 @@ Slices not available and why:
 - Changes since prior record:
 - Hypothesis update:
 - Follow-up artifact or owner:
+
+## Concurrency comparison, when applicable
+
+- Deadline and acceptance rule, spend cap and observed coverage:
+- Increment compared and changes in on-time acceptance, spend and active reviewer minutes:
+- Failed or canceled work included, and remaining uncertainty:
