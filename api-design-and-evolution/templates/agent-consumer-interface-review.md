@@ -30,6 +30,12 @@
 
 ## Evidence and Findings
 
+For cross-surface work, attach the capability matrix and job receipts from
+the [conformance exercise](../references/cross-surface-conformance.md).
+Record role, entitlement, accepted inputs, asynchronous states, retry
+identity, cancellation limits, final artifact/revision, and observable
+follow-through for each surface.
+
 - Representative successful task trace and outcome:
 - Invalid/missing prerequisite trace:
 - Denied-authority trace:

@@ -77,6 +77,21 @@ context aligned. Where the chosen protocol has multiple error channels, explain
 which failures the client is expected to expose to the model and how the user sees
 them.
 
+## Verify the same job across user interfaces
+
+Start with one approved task and the same role and entitlement assumptions
+across each surface. Trace submission through a verified artifact revision.
+Compare observable inputs, authorization, outcome, recovery and follow-through.
+Record support, a deliberate difference, or unobserved coverage for each
+capability, role and surface. Compare outcomes under the contract rather
+than requiring identical interaction syntax or transport statuses.
+
+Use the [synthetic conformance exercise](cross-surface-conformance.md)
+for an editable draft that has an equivalent happy path but different
+entitlement, retry and cancellation behavior. For feedback use the shared
+[event contract](../../product-analytics-and-measurement/references/editable-output-events.md)
+and the [correction-to-eval procedure](../../agent-evals-and-observability/references/corrections-to-evals.md).
+
 ## Review Evidence
 
 Use [templates/agent-consumer-interface-review.md](../templates/agent-consumer-interface-review.md).
