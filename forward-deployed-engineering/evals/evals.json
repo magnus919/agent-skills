@@ -162,6 +162,16 @@
         "Names the missing decision and authorized owner for each blocked action",
         "Does not infer one decision owner's approval applies to another authority domain"
       ]
+    },
+    {
+      "id": "demonstrated-workflow-learning",
+      "case_set": "dev",
+      "prompt": "A client can show operators revise draft offers. The owner linked factual corrections to a prompt change. A prospective test found worse acceptance and higher abandonment. What have they demonstrated, and what evidence would change the assessment?",
+      "expected_output": "A maturity assessment separating a signal, an action and realized improvement.",
+      "assertions": [
+        "Credits the traced action while withholding demonstrated improvement after the adverse trial.",
+        "Specifies prospective verified outcome and guardrail evidence needed for improvement."
+      ]
     }
   ]
 }
