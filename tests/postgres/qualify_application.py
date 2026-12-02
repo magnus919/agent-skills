@@ -55,6 +55,7 @@ def await_postmaster(container, major):
         check=True, timeout=35,
     )
     await_sql(container, "SELECT current_setting('server_version_num')::int / 10000", str(major))
+    print(f"{container}: PostgreSQL {sql(container, 'SHOW server_version')}", flush=True)
 
 
 def qualify_get_or_create():
