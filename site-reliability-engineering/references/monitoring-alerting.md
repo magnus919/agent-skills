@@ -818,3 +818,26 @@ annotations:
 - Prometheus Documentation — Alerting Rules: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
 - Alertmanager Documentation: https://prometheus.io/docs/alerting/latest/alertmanager/
 - Grafana Dashboard Design Best Practices: https://grafana.com/docs/grafana/latest/dashboards/
+
+## PostgreSQL 19 maintenance and replica freshness incident
+
+Example. Order details latency and freshness deteriorate during a table
+rewrite. First identify which endpoints route to the primary or a standby.
+Overlay application request tails, timeout and stale-read rates with lock
+waits, rewrite phase, eligible autovacuum backlog, WAL generation, and
+receive-versus-replay progress. Check the recovery timeline before comparing
+positions. High aggregate lock time alone does not identify this blocker.
+
+Use live blocker relationships and the rewrite's current phase to decide
+whether the swap is waiting on a reader. Use autovacuum scores with active
+worker and blocker evidence. Look for a changed WAL production rate or an
+apply bottleneck before attributing lag to the network. When an application
+budget is exhausted, use the approved mitigation for the verified cause.
+If terminating a rewrite is the agreed mitigation, check that the lock
+queue clears, latency and freshness recover, and the application can still
+read and write. Keep separate alert conditions for user impact and diagnostic
+signals. Version dashboard queries and mark unavailable or unauthorized
+series explicitly so a missing metric cannot masquerade as zero.
+
+See the [PostgreSQL diagnostic interpretation](../../postgres/references/08-diagnostics.md#postgresql-19-diagnostics)
+and [PostgreSQL statistics](https://www.postgresql.org/docs/19/monitoring-stats.html).

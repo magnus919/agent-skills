@@ -133,6 +133,17 @@
         "The response reports failures and incomplete work separately from successful latency",
         "The response does not use the measured ratio as evidence of user-facing speedup"
       ]
+    },
+    {
+      "id": "postgres-18-to-19-comparable-benchmark",
+      "prompt": "Our PostgreSQL 19 trial appears 30% faster than 18 on one analytical query. JIT and worker I/O defaults differ. Design a benchmark and tell me when the result would support an upgrade decision.",
+      "expected_output": "Compare equivalent work for controlled and default configurations, record settings, plans, and outcomes, and predeclare acceptance thresholds for representative workloads.",
+      "assertions": [
+        "Verifies equivalent query results or write effects between versions.",
+        "Distinguishes controlled settings from the shipped-default comparison.",
+        "Records JIT and asynchronous I/O settings in both arms.",
+        "Counts failures and describes distributions across representative workload slices."
+      ]
     }
   ]
 }

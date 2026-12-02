@@ -56,3 +56,25 @@ Verify that data is correct and consistent after a restore, failover, or recover
 | Restore process introduces corruption | Post-restore checksum mismatch | Use verified restore tooling; test restore procedure regularly |
 | Schema migration mismatch | Application errors on connect; foreign key failures | Record schema version at backup time; validate compatibility |
 | Replica lag captured in backup | Data inconsistency between related tables | Use consistent snapshot or transactionally-consistent backup |
+
+## PostgreSQL recovery and consumer exercise
+
+Record the recovery start when the service becomes unavailable in the
+exercise. Establish expected before-target and after-target application
+markers and the source WAL timeline. Verify the backup archive, restore on
+an isolated instance, replay to the declared target, and check that the
+before-target marker is present and the after-target marker is absent.
+Record the latest recovered application transaction to evaluate RPO.
+End the RTO timer only when the application has passed its recovery probes.
+
+For failover, verify write fencing and promote the intended standby. Check
+that an intended application read and write succeed on the new primary.
+Verify every required logical consumer against its own durable checkpoint
+and the new timeline or slot position. Observe a new event through each
+consumer's delivery boundary and check for unexpected loss or duplicate
+effects. Record missed checkpoints as separate failures even when SQL
+reads on the promoted node succeed. Escalate divergent history before
+re-enabling the old primary or replaying downstream effects.
+
+See [PostgreSQL recovery mechanics](../../postgres/references/04-backups-wal-pitr.md)
+and [PITR](https://www.postgresql.org/docs/19/continuous-archiving.html).

@@ -71,3 +71,33 @@ Never claim statistical certainty from a single measurement or infer field impac
 - [Google Benchmark: random interleaving](https://github.com/google/benchmark/blob/main/docs/random_interleaving.md) — repeated interleaved observations and their tradeoffs.
 - [Kohavi et al., Controlled Experiments on the Web](https://www.exp-platform.com/Documents/GuideControlledExperiments.pdf) — A/A testing, power and variability, assignment, and segment analysis.
 - [Kohavi et al., Controlled Experiments at Scale](https://www.exp-platform.com/Documents/2013%20controlledExperimentsAtScale.pdf) — guardrails, data quality, and risks from many metrics and slices.
+
+## Worked comparison for a PostgreSQL 18→19 upgrade
+
+Use the same seed, schema, ANALYZE policy, useful-work assertions, client
+protocol, concurrency, resource limits, and cache/warmup policy on both
+clusters. Run realistic slices for a common read, a join with aggregation,
+and a bulk insert with foreign keys. Try a null-containing anti-join fixture
+separately because an optimization must preserve SQL null semantics. Retain
+all attempts and compare result digests or write invariants before judging
+performance.
+
+Record `jit`, `io_method`, relevant worker settings, plan shape, estimates,
+and actual rows on each arm. An equal-settings run isolates the upgrade from
+config changes when the versions support equivalent settings. A separate
+default-config run answers what users see when adopting the new defaults.
+JIT is off by default in 19, and asynchronous worker I/O scales between
+configurable bounds instead of using the old fixed worker setting. Report
+per-arm throughput and p95, errors, buffers, I/O and WAL. Capture full-page
+image bytes or asynchronous I/O details when available and label metrics
+whose definitions are version-specific.
+
+If plan advice is a candidate, compare the unadvised and narrowly advised
+plans on the same target version before testing repeated and parameter-skewed
+workloads. Record how the advice and cached plans are returned to baseline.
+The [catalog qualification fixture](../../tests/postgres/qualify_assurance.py)
+gives a runnable small-workload example. Use workload-specific budgets and
+representative results for any rollout decision.
+
+Sources [PostgreSQL 19 compatibility and optimization changes](https://www.postgresql.org/docs/19/release-19.html)
+and [PostgreSQL EXPLAIN](https://www.postgresql.org/docs/19/sql-explain.html).
