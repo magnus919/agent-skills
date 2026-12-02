@@ -70,6 +70,27 @@ TRUNCATE TABLE dim_small;
 INSERT INTO dim_small SELECT * FROM source;
 ```
 
+## PostgreSQL 19 COPY and conversion evidence
+
+Use a staging relation, an immutable input file identifier, and source row
+identifiers when imports tolerate conversion errors. `COPY FROM` with
+`ON_ERROR set_null` can substitute nulls for failing text or CSV conversions.
+Require a batch-level threshold, retain affected row evidence, and keep real
+input nulls distinguishable from replacements. For a durable row-level
+audit, first load raw values as text and classify them before the typed
+transform. When using direct conversion, capture the COPY notices, and use
+verbose reporting for input line and column evidence where appropriate.
+Reconcile expected, substituted, rejected, and published records, including
+the case where the substituted value violates a target constraint.
+
+PostgreSQL 19 can export JSON via `COPY TO` and can export a partitioned
+table directly. Verify the requested JSON output shape, row counts per
+partition, and consumer parsing. Add an explicit ORDER BY in a query-form
+export when consumers need deterministic ordering. On older versions,
+retain the compatible query-form export and serialization path.
+
+Source [PostgreSQL COPY](https://www.postgresql.org/docs/19/sql-copy.html).
+
 ## Validation Gates
 
 Every pipeline stage should validate:

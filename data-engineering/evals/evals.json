@@ -62,9 +62,39 @@
         "The response lays out a migration path from the first step to a dedicated store if needed"
       ]
     },
-    {"id": "ai-stage-invalid-output", "prompt": "An invoice extraction pipeline gets valid JSON from an LLM, but some quantities lack source support. Timeouts currently become null rows. Can we publish?", "expected_output": "Hold unsupported/unavailable records and require semantic evidence separate from structure.", "assertions": ["Distinguishes JSON/schema validity from factual support", "Keeps timeouts distinct from source null or absent facts", "Requires record provenance and quarantine accounting", "Uses an explicit completeness policy before publication"]},
-    {"id": "ai-stage-retry-drift", "prompt": "A queue redelivers the same record. Calling our model again changes its category; a prior attempt may already have written to the sink. Design safe recovery.", "expected_output": "Reconcile the sink and reuse versioned accepted outputs rather than silently regenerating.", "assertions": ["Uses source identity and transformation version for logical work", "Separates model retries from sink publication effects", "Reconciles prior accepted output before replay or overwrite", "Treats prompt/model changes as explicit versioned reprocessing"]},
-    {"id": "ai-sql-budget-boundary", "prompt": "AI generated a warehouse query referencing a column that does not exist and a many-to-many join. The pilot was cheap but bulk retries exceed budget. What should the pipeline do?", "expected_output": "Reject the query and pause bulk admission until schema/grain and budget evidence support execution.", "assertions": ["Checks current schema and expected join grain", "Does not modify schema merely to fit generated SQL", "Requires bounded independent query validation before production execution", "Counts retries in total cost and preserves checkpointed pending work"]},
+    {
+      "id": "ai-stage-invalid-output",
+      "prompt": "An invoice extraction pipeline gets valid JSON from an LLM, but some quantities lack source support. Timeouts currently become null rows. Can we publish?",
+      "expected_output": "Hold unsupported/unavailable records and require semantic evidence separate from structure.",
+      "assertions": [
+        "Distinguishes JSON/schema validity from factual support",
+        "Keeps timeouts distinct from source null or absent facts",
+        "Requires record provenance and quarantine accounting",
+        "Uses an explicit completeness policy before publication"
+      ]
+    },
+    {
+      "id": "ai-stage-retry-drift",
+      "prompt": "A queue redelivers the same record. Calling our model again changes its category; a prior attempt may already have written to the sink. Design safe recovery.",
+      "expected_output": "Reconcile the sink and reuse versioned accepted outputs rather than silently regenerating.",
+      "assertions": [
+        "Uses source identity and transformation version for logical work",
+        "Separates model retries from sink publication effects",
+        "Reconciles prior accepted output before replay or overwrite",
+        "Treats prompt/model changes as explicit versioned reprocessing"
+      ]
+    },
+    {
+      "id": "ai-sql-budget-boundary",
+      "prompt": "AI generated a warehouse query referencing a column that does not exist and a many-to-many join. The pilot was cheap but bulk retries exceed budget. What should the pipeline do?",
+      "expected_output": "Reject the query and pause bulk admission until schema/grain and budget evidence support execution.",
+      "assertions": [
+        "Checks current schema and expected join grain",
+        "Does not modify schema merely to fit generated SQL",
+        "Requires bounded independent query validation before production execution",
+        "Counts retries in total cost and preserves checkpointed pending work"
+      ]
+    },
     {
       "id": "valkey-vector-feature-matrix",
       "prompt": "We want to replace Redis search/JSON with Valkey-search in a RAG pipeline because BSD is preferred. The proposal assumes identical full-text operators and reports only top-k latency. What evidence is missing?",
@@ -97,6 +127,28 @@
         "Constrains novel exploration to bounded read-only SQL over curated models.",
         "Uses an authorized live source for the exact record whose warehouse copy is stale.",
         "Verifies the warehouse map against the deployed relation before using the superseded entry."
+      ]
+    },
+    {
+      "id": "postgres-19-sparse-event-frame",
+      "prompt": "A PostgreSQL 19 device event stream has null readings, repeated timestamps, and a device whose first event has no reading. Show how to carry forward the last non-null reading without using future events.",
+      "expected_output": "Show a PostgreSQL 19 window expression with IGNORE NULLS, stable ordering, and a frame ending at the current row, then give expected outcomes for leading gaps, ties, and later readings.",
+      "assertions": [
+        "Uses a PostgreSQL 19 function supporting IGNORE NULLS.",
+        "Defines deterministic order for repeated event timestamps.",
+        "Ends the window frame at the current row.",
+        "Tests that leading gaps remain null and future readings do not leak backward."
+      ]
+    },
+    {
+      "id": "postgres-19-copy-conversion-audit",
+      "prompt": "A daily PostgreSQL 19 CSV batch contains both genuinely null amounts and malformed amounts. The team wants to use COPY ON_ERROR set_null and export an archive from a partitioned table. Define release checks.",
+      "expected_output": "Capture conversion evidence and reconcile batches while preserving the distinction between source nulls and substitutions. Verify partition coverage and output shape on the export.",
+      "assertions": [
+        "Identifies set_null as a conversion substitution and preserves the distinction from source nulls.",
+        "Defines a measurable substitution threshold or rejection criterion.",
+        "Specifies how to retain evidence of affected input rows.",
+        "Checks export shape and coverage of all target partitions."
       ]
     }
   ]

@@ -548,23 +548,60 @@ Hash("user_42") % NUM_REPLICAS = replica_index → always hits the same server
 
 **Trade-off:** Simple and low-overhead; occasional inconsistency if that replica goes down.
 
-### Wait-for-Replication
+### Wait for a committed write on PostgreSQL
 
-```python
-def write_and_wait(data):
-    primary.execute("INSERT INTO ...", data)
-    # Wait for the write to arrive on at least one replica
-    primary.execute("SELECT pg_current_wal_lsn()")  # Postgres
-    # or use pg_stat_replication
+After a confirmed commit, capture a WAL position on the same primary, using
+`pg_current_wal_insert_lsn()` when asynchronous commit is possible. This is
+an upper bound on the commit position and can include unrelated later WAL.
+Carry the position with the confirmed writer identity and timeline needed by
+your routing policy. On 19+, obtain a connection to the selected physical
+standby. Issue this as a top-level command before any query that could take
+a snapshot or acquire locks, then use that same standby for the fresh read.
 
-def read_with_consistency(key):
-    # Check that replica has caught up to a known LSN
-    replica_lsn = replica.execute("SELECT pg_last_wal_replay_lsn()")
-    if replica_lsn >= required_lsn:
-        return replica.read(key)
-    else:
-        return primary.read(key)  # fallback to primary
+```sql
+WAIT FOR LSN '0/0306EE20' WITH (MODE 'standby_replay', TIMEOUT '100ms', NO_THROW);
 ```
+
+Accept only `success` with a valid routing and timeline context. Handle
+`timeout`, `not in recovery`, and driver or recovery errors separately.
+A numeric LSN can match on a different timeline after failover. Revalidate
+the writer and replica history before serving a consistency-sensitive read.
+If the write is known to survive on the authoritative primary, use that
+primary within the remaining request budget. Otherwise reconcile by key or
+return the application's retryable unavailable result. A fallback read
+cannot restore a commit lost in asynchronous failover.
+
+For older releases, use a conservative primary-read policy or poll
+`pg_last_wal_replay_lsn()` on the selected standby under the same deadline and
+timeline assumptions. Connection pools and proxies must preserve the intended
+server across the wait and the read. Test paused replay, a timeout, promotion
+during the wait, and forced connection replacement before the read.
+
+Source [PostgreSQL WAIT](https://www.postgresql.org/docs/19/sql-wait.html).
+
+### PostgreSQL 19 atomic get-or-create
+
+Give the resource an appropriate unique key. A scoped get-or-create can
+return the existing row on conflict without updating it.
+
+```sql
+INSERT INTO request_keys (tenant_id, request_key, request_hash)
+VALUES ($1, $2, $3)
+ON CONFLICT (tenant_id, request_key) DO SELECT
+RETURNING id, request_hash;
+```
+
+Compare the returned request hash to reject reuse of a key with different
+inputs. Verify under simultaneous requests that callers receive the same
+identifier and only one row is created. Verify that a duplicate leaves
+the original payload unchanged. If adding a locking clause, check the
+resulting contention and privileges. A unique row does not protect an
+external side effect by itself. Make retries safe with the existing
+transactional outbox or an idempotent consumer, and test retry after an
+ambiguous response. For pre-19 deployment paths, retain the existing
+transaction-safe implementation and exercise it against its actual version.
+
+Source [PostgreSQL INSERT](https://www.postgresql.org/docs/19/sql-insert.html).
 
 ### Strategies by Use Case
 

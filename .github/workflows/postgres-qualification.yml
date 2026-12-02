@@ -4,11 +4,19 @@ on:
   pull_request:
     paths:
       - 'postgres/**'
+      - 'backend-engineering/**'
+      - 'migration-engineering/**'
+      - 'data-engineering/**'
+      - 'tests/postgres/**'
       - '.github/workflows/postgres-qualification.yml'
   push:
     branches: [main]
     paths:
       - 'postgres/**'
+      - 'backend-engineering/**'
+      - 'migration-engineering/**'
+      - 'data-engineering/**'
+      - 'tests/postgres/**'
       - '.github/workflows/postgres-qualification.yml'
   workflow_dispatch:
 
@@ -49,3 +57,36 @@ jobs:
           trap 'exit 143' TERM
           export PGDIAG_POSTGRES_CONTAINER="$cluster"
           python3 -B postgres/tests/qualify_pgdiag.py "$POSTGRES_MAJOR"
+
+  postgres-application:
+    name: PostgreSQL application and cutover examples
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Qualify application examples against isolated PostgreSQL 18 and 19 clusters
+        shell: bash
+        run: |
+          set -euo pipefail
+          network="pg-qualification-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          pg18="${network}-18"
+          pg19="${network}-19"
+          docker network create --internal "$network"
+          cleanup() {
+            for cluster in "$pg18" "$pg19"; do
+              docker logs "$cluster" >&2 || true
+              docker rm -f -v "$cluster" >/dev/null || true
+            done
+            docker network rm "$network" >/dev/null || true
+          }
+          trap cleanup EXIT
+          trap 'exit 130' INT
+          trap 'exit 143' TERM
+          docker run -d --name "$pg18" --network "$network" \
+            -e POSTGRES_HOST_AUTH_METHOD=trust postgres:18.7-bookworm -c wal_level=logical
+          docker run -d --name "$pg19" --network "$network" \
+            -e POSTGRES_HOST_AUTH_METHOD=trust postgres:19.0-bookworm
+          export POSTGRES_18_CONTAINER="$pg18" POSTGRES_19_CONTAINER="$pg19"
+          python3 -B tests/postgres/qualify_application.py
