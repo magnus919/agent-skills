@@ -7,6 +7,10 @@
 - Task population, immutable input IDs, common search scope and held-out roster:
 - Communication controls and evidence of isolation for independent attempts:
 - Fixed total resource budget and separate cost-at-quality comparison if applicable:
+- Deadlines and spend cap, fixed allowance, and matched quality target:
+- Task strata by dependencies, shared-write contention and verifier capacity:
+- Eligible tasks by arm and horizon, with queue, draft and verified acceptance timestamps:
+- Paired outcome differences, marginal spend and reviewer effort, and uncertainty:
 - Accepted integrated outcomes and hard conduct invariants:
 - Quality/improvement threshold chosen before observation:
 - Source coverage through synthesis, or verified progress reused and avoidable search overlap:
