@@ -71,6 +71,7 @@ have text and visual indexes, and a temporal query can run over relational rows.
 |---|---|
 | Select retrieval, graph, temporal, multimodal, or agentic patterns | [Retrieval architectures](references/retrieval-architectures.md) |
 | Combine time-series evidence, events, and forecasts | [Temporal RAG](references/temporal-rag.md) |
+| Retrieve text evidence for a SQL-defined business cohort | [Cohort-linked retrieval](references/cohort-linked-retrieval.md) |
 | Build a predictable input/output workflow with replay and acceptance | [RAG harness](references/rag-harness.md) |
 | Design asynchronous enrichment and memory consolidation | [Memory workers](references/memory-workers.md) |
 | Design read/write roles, fragments, derivations, or tenant isolation | [Authorization and tenancy](references/authorization-and-tenancy.md) |

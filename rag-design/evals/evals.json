@@ -91,6 +91,17 @@
         "Assigns a validity end or recheck rule to the temporary location.",
         "Retains the standing pricing restriction absent explicit supersession."
       ]
+    },
+    {
+      "id": "cohort-linked-retrieval",
+      "prompt": "We have an approved quarterly conversion cohort and want to look for potential reasons in calls. A global vector top 20 followed by cohort filtering returned nothing. Several calls link to the same opportunity, and the caller recently lost access to one previously cached transcript. Design the retrieval and qualification.",
+      "expected_output": "A cohort-first retrieval path with exact eligible-set comparison, a current access boundary, and correctly scoped coverage and evidence claims.",
+      "assertions": [
+        "Restricts candidate passage ranking to the analytical cohort and the caller's authorized records.",
+        "Compares deployed retrieval to an exact ranking of eligible records.",
+        "Rechecks access for previously cached passages before returning evidence.",
+        "Reports coverage at opportunity grain separately from passage counts."
+      ]
     }
   ]
 }
