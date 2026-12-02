@@ -52,7 +52,7 @@ integration. All 20 jobs still count at the deadline, including one timed-out
 attempt in that arm. Two attempts meet the target and cost $6 and five reviewer
 minutes more than serial. Four workers cost $12 and 25 reviewer minutes more
 than two attempts, with one fewer on-time outcome. Use the
-[economics example](../../ai-operating-economics/references/task-economics-example.md)
+[economics example](../../ai-operating-economics/references/concurrency-cost-example.md)
 to explain the marginal decision. Repeated held-out comparisons would be needed
 to transfer it to real work.
 

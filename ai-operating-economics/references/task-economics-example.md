@@ -31,24 +31,6 @@ These are scheduling scenarios, with the fixed-demand workflow costs outside thi
 
 If the operations lead can justify at least $30 per incremental timely decision against monthly and at least $15 for the last decision versus event-triggered, weekly is a candidate for a four-week pilot. Otherwise compare the remaining feasible options against the local value estimate. Track missed expedite windows and alert delay alongside review burden and spend. Keep analyst authority fixed. Revert to the existing schedule if critical errors arise, the review cap is breached, or the pilot fails to demonstrate decision value. Route demand, queue peaks and budget constraints to capacity-and-cost-engineering.
 
-## Price the next increment of concurrency
-
-Use the [coordination receipts](../../multi-agent-coordination/references/evaluation.md#worked-comparison-draft-speed-and-accepted-delivery)
-for a synthetic example. Two attempts buy four additional accepted outcomes by
-minute 30 for $6 more billed spend and five more reviewer minutes. Marginal
-billed cost is $1.50 per additional timely outcome. The next increment costs
-$12 more, calls for 25 more reviewer minutes and loses one timely outcome.
-Report the loss and the added cost directly. At minute 60 those arms tie on
-acceptance. Record queue and integration time before assuming draft speed
-removes a delivery bottleneck.
-
-Keep paid failures and tools in the cost totals. For example, an experimental
-arm that spends $5 and accepts zero jobs has a $5 cost and an undefined cost per
-accepted job. If its tool invoice is missing, $5 is the observed lower bound on
-spend. Mark comparisons that require total cost as inconclusive until the
-missing component is bounded or recovered. Report labor in time units unless
-the decision record includes a supported conversion rate.
-
 ## Source and adaptation
 
 Wharton–Accenture models how the task mix, work volume, model capability and deployment choices change cost. The activity-level scenario is described on pp. 10 and 16, with limits on p. 17. The worked figures, thresholds and outcomes above were created for this example. The report describes a cost floor for mature deployments, with some transformation, enablement and existing infrastructure costs outside its model. Add material local costs and validate incremental decision value separately. [Wharton–Accenture report](https://knowledge.wharton.upenn.edu/wp-content/uploads/2026/11/Wharton%E2%80%93Accenture-Agentic-Cost-Framework-2026.pdf)
