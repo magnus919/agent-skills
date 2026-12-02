@@ -79,7 +79,7 @@ Do not update one service to `latest` because it has a newer release. Compatibil
 
 ## Postgres 15 to 17
 
-Postgres 17 is current default for fresh deployments. Existing Postgres 15 data must use the official upgrade workflow; never start the Postgres 17 image on its data directory.
+Use this procedure for releases that support a PostgreSQL 15 to 17 upgrade. Existing Postgres 15 data must use the official upgrade workflow; never start the Postgres 17 image on its data directory.
 
 Before upgrade:
 
@@ -114,3 +114,27 @@ Require separate explicit confirmation and current recovery evidence before:
 - Replacing signing keys that invalidate sessions.
 
 A command's built-in confirmation prompt is not a substitute for validating the exact target and rollback path.
+
+## Qualify PostgreSQL 19 capabilities per deployment
+
+Start with the actual engine version, the supported upgrade targets in the
+project infrastructure settings or the self-hosted release set, and the
+provider extension catalog. Query `server_version_num` and
+`pg_available_extensions` from the intended endpoint. Verify whether the
+role can see required statistics, change necessary settings, and use the
+feature through both the direct and pooled path. A matching server version
+alone does not establish access to native REPACK, plan-advice modules,
+logical slot controls, or standby waits. An extension named `pg_repack`
+and the native `REPACK` command have separate prerequisites.
+
+Restore a rehearsal copy using the provider-supported path and verify
+Auth, REST/RLS, Storage, Realtime, extensions, and app flows. Record which
+features were proven, which need provider action, and which had no evidence.
+Use the supported engine and workflow until the actual upgrade target and
+provider-specific recovery path are verified. For self-hosted, qualify the
+Supabase image and services together, including their extension builds,
+configuration and data-directory migration path.
+
+Sources [managed upgrade guidance](https://supabase.com/docs/guides/platform/upgrading),
+[self-hosted upgrade guidance](https://supabase.com/docs/guides/self-hosting/postgres-upgrade-17),
+and [Supabase extensions](https://supabase.com/docs/guides/database/extensions).

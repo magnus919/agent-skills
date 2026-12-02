@@ -113,6 +113,17 @@
         "Does not present harness scores as proof beyond what the scenario scorer observes; keeps authorization claims tied to real policy behavior.",
         "Confirms scenario IDs against the current supabase/evals repository before running."
       ]
+    },
+    {
+      "id": "postgres-19-supabase-provider-capabilities",
+      "prompt": "We use a Supabase pooled connection and see pg_repack in the Extensions page. Upstream PostgreSQL 19 was released. Can we use REPACK CONCURRENTLY and WAIT FOR LSN on our project?",
+      "expected_output": "Discover project-specific version and provider support, distinguish the extension from native syntax, and verify access and endpoint behavior before using either native feature.",
+      "assertions": [
+        "Requires a server-version check on the actual Supabase project endpoint.",
+        "Distinguishes the pg_repack extension from the native REPACK command.",
+        "Checks provider capability, role privileges and the direct or pooled path needed for the features.",
+        "Avoids claiming that upstream release implies managed deployment availability."
+      ]
     }
   ]
 }

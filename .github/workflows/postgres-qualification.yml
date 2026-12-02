@@ -12,6 +12,9 @@ on:
       - 'site-reliability-engineering/**'
       - 'resilience-and-recovery/**'
       - 'rag-design/**'
+      - 'platform-engineering/**'
+      - 'secure-software-engineering/**'
+      - 'supabase/**'
       - '.github/workflows/postgres-qualification.yml'
   push:
     branches: [main]
@@ -25,6 +28,9 @@ on:
       - 'site-reliability-engineering/**'
       - 'resilience-and-recovery/**'
       - 'rag-design/**'
+      - 'platform-engineering/**'
+      - 'secure-software-engineering/**'
+      - 'supabase/**'
       - '.github/workflows/postgres-qualification.yml'
   workflow_dispatch:
 
@@ -102,3 +108,26 @@ jobs:
           export POSTGRES_18_CONTAINER="$pg18" POSTGRES_19_CONTAINER="$pg19"
           python3 -B tests/postgres/qualify_application.py
           python3 -B tests/postgres/qualify_assurance.py
+
+  postgres-deployment:
+    name: PostgreSQL deployment and authentication examples
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Qualify authentication, SNI, and restore scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          cluster=$(docker run -d --network none -e POSTGRES_HOST_AUTH_METHOD=trust \
+            postgres:19.0-bookworm -c ssl_sni=on)
+          cleanup() {
+            docker logs "$cluster" >&2 || true
+            docker rm -f -v "$cluster" >/dev/null || true
+          }
+          trap cleanup EXIT
+          trap 'exit 130' INT
+          trap 'exit 143' TERM
+          docker exec -i --user postgres "$cluster" sh -s < tests/postgres/qualify_deployment.sh
