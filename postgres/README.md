@@ -10,6 +10,8 @@ It ships a read-only diagnostic script (`pgdiag`) that collects the operator-cri
 
 The references are distilled from the official PostgreSQL documentation with dated sources and verification-first guidance. Schema design, application-level data access, and cross-engine methodology deliberately route to the skills that own them (`data-architect`, `backend-engineering`, `data-engineering`); this skill owns the day-to-day operation of PostgreSQL itself.
 
+For PostgreSQL 19, the skill covers concurrent table rewrites, autovacuum priorities, plan advice, replica replay waits, logical sequence synchronization, and checks to run before upgrading.
+
 ## What You Get
 
 | Directory | Purpose |
@@ -18,7 +20,7 @@ The references are distilled from the official PostgreSQL documentation with dat
 | `references/` | Nine dated references: configuration, indexes/plans, vacuum/bloat, backups/WAL/PITR, replication/failover, extensions, upgrades, diagnostics, source index |
 | `scripts/pgdiag` | Read-only diagnostic collector: stdlib-only Python, `--json`, `--check` subsets, `--plan-for` (EXPLAIN JSON), `--help` without a cluster |
 | `tests/` | Deterministic tests against a fake psql stub, including the read-only contract |
-| `evals/evals.json` | Six output-quality evaluation cases for agent runs |
+| `evals/evals.json` | Operational and upgrade scenarios for agent evaluation |
 
 ## Quick Start
 
@@ -34,6 +36,9 @@ scripts/pgdiag --host db1.example.com --dbname app --user ops --json
 
 # Targeted checks
 scripts/pgdiag --check identity --check wal_archive --check replication --json
+
+# PostgreSQL 19 diagnostics
+scripts/pgdiag --check lock_stats --check rewrite_progress --json
 
 # Add an EXPLAIN plan for one read-only statement
 scripts/pgdiag --plan-for "SELECT * FROM orders WHERE id = 42" --json

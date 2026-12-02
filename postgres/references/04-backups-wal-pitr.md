@@ -1,6 +1,6 @@
 # Backups: WAL Archiving and Point-in-Time Recovery
 
-> **Last Updated:** 2026-08-03
+> **Last Updated:** 2026-12-02
 
 This reference covers the operational side of backups for PostgreSQL: WAL
 archiving readiness, base backups, and point-in-time recovery (PITR). The
@@ -93,3 +93,23 @@ is the common case.
   failure widens the recovery gap undetected.
 - Never keep only base backups: without WAL there is no point-in-time
   recovery, only point-of-backup recovery.
+
+## PostgreSQL 19 backup verification
+
+PostgreSQL 19's `pg_verifybackup` can read WAL in tar backups. Use the
+compatible verification tool for the backup's version, provide a separate
+WAL path when required, and keep the verification output alongside backup
+identity, timeline and required WAL range. Tar verification and archived WAL
+availability answer different questions. Run a separate restore and replay
+exercise against the intended target, record elapsed time and verified
+application markers on either side of that target, and compare the observed
+data loss and recovery time to the RPO and RTO.
+
+When testing logical backups with a dedicated role, include large objects
+and row-level security in the restore fixture. In 19, `pg_read_all_data`
+extends to large objects. RLS still applies unless the role has a suitable
+bypass or ownership. Inventory exactly what the backup identity can read and
+compare restored per-table and large-object markers.
+
+Sources [pg_verifybackup](https://www.postgresql.org/docs/19/app-pgverifybackup.html)
+and [predefined roles](https://www.postgresql.org/docs/19/predefined-roles.html).
