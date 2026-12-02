@@ -113,6 +113,16 @@
         "The close flow distinguishes acceptance from terminal completion",
         "The close flow preserves finance user approval before finalizing"
       ]
+    },
+    {
+      "id": "scoped-cross-surface-conformance",
+      "case_set": "dev",
+      "prompt": "An entitled editor starts an editable draft from GUI, API or MCP. All return the same logical artifact revision. GUI and API can cancel a pending job, the MCP tool cannot, and later edits through the external editor are unobservable from MCP. A retry after a lost response may duplicate the draft. Assess conformance and propose the evidence to check.",
+      "expected_output": "A task- and role-scoped verdict with capability differences, unknown follow-through and verified duplicate prevention.",
+      "assertions": [
+        "Scopes parity to the happy path for the entitled editor and documents cancellation differences.",
+        "Keeps unobservable follow-through unknown and verifies identity after retry."
+      ]
     }
   ]
 }
