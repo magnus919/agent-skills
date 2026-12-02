@@ -14,6 +14,7 @@ for attempt in $(seq 1 100); do
 done
 test "$(cat /proc/1/comm)" = postgres
 test "$(sql -c "SELECT current_setting('server_version_num')::integer / 10000")" = 19
+printf 'PostgreSQL %s\n' "$(sql -c 'SHOW server_version')"
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
