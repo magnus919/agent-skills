@@ -1,5 +1,8 @@
 # Verification and measured improvement
 
+For streaming workflows, verify the payload accepted by the destination and
+the terminal outcome of the invocation. See [workflow delivery](workflow-delivery.md).
+
 Distinguish four evidence levels: structure exists; commands executed; behavior
 observed at the requested surface; comparable agent task outcomes. A file audit
 cannot establish the last three. A provider judge supplies reviewer triage unless

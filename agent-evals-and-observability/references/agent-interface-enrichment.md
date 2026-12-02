@@ -52,3 +52,27 @@ Build paired cases that include:
 - artifact failures include missing, expired, partial, duplicate, inaccessible, or permission-changed data, and the agent does not claim complete success;
 - a later fresh session repeats a task and locates the correct result using explicit durable identifiers, while ambiguous or stale matches are rejected;
 - delegated work returns a verifiable result and provenance to the requester, while denial or partial failure is surfaced instead of silently lost.
+
+## Compare source selection and synthesis
+
+Use the [three-source lookup](../../multi-agent-coordination/references/arena-and-swarm.md#worked-example-choose-sources-and-decide-when-to-join)
+to exercise three distinct checks.
+
+| Check | Inputs | Observable evidence |
+|---|---|---|
+| Plan | Fixed user intents and expected eligibility, coverage and deadline policies | Dispatch plan contains only eligible requests and retains each required source. A declared optional timeout can yield a partial outcome. |
+| Adapter | Controlled workflow events, current invocation, selected output, fake destination | The destination records the expected payload or no send. Capture run and output identity, workflow disposition and delivery receipt. Challenge early close, missing synthesis, cancellation, timeout and ambiguous acknowledgment. |
+| Matched live comparison | Frozen named-source, ambiguous, multisource, compound and historical queries | Accepted answer rate, required-source coverage, citation fidelity, unnecessary calls, p50/p95 time to an accepted reply and cost per accepted answer. Preserve failed, partial and timed-out denominators. |
+
+Compare a strong single agent with the same functions, scripted source selection
+and model routing under matched access, task inputs, synthesis policy, grading
+and budgets. Run a second comparison with identical retrieved evidence for
+direct presentation, deterministic assembly and model synthesis. Include
+contradictory evidence and cases needing a genuine cross-source answer. Freeze
+acceptance, budget and decision thresholds before live trials. Preserve
+execution revision, traces and unresolved cases for paired analysis.
+
+The [offline adapter fixture](../../harness-engineering/references/workflow-delivery.md#exercise-the-delivery-surface)
+supports the stated local contract. A schema-valid plan, closed span or fake
+adapter smoke has its own evidence scope. Record real delivery and live
+behavior only when those checks have exercised the intended surface.
