@@ -1,6 +1,6 @@
 # Vacuum and Bloat Management
 
-> **Last Updated:** 2026-08-03
+> **Last Updated:** 2026-12-02
 
 This reference covers the maintenance loop that keeps PostgreSQL tables
 healthy: autovacuum supervision, dead-tuple and bloat measurement, and the
@@ -75,3 +75,38 @@ The `pgdiag` `bloat` check reports the dead-tuple signal in one bounded payload.
 - Never present a high `n_dead_tup` as a diagnosis by itself; it is evidence
   that the vacuum loop needs attention, and the cause (long transactions,
   worker starvation, pacing) must be identified before acting.
+
+## PostgreSQL 19 table maintenance
+
+Use ordinary VACUUM for reusable heap space and transaction ID health. Use
+targeted index maintenance when the evidence isolates an index. Consider a
+table rewrite when the heap space must be returned to the filesystem or when
+physical ordering has a measured benefit. In 19, `REPACK` can rewrite the
+heap, optionally ordered using an index. Plain REPACK holds an exclusive
+lock during the rewrite. The concurrent form allows reads and writes during
+the bulk of the work and still takes `ACCESS EXCLUSIVE` for its final swap.
+
+Before an approved, table-scoped concurrent rewrite, confirm the relation is
+a supported logged heap with a primary key or index-based replica identity,
+that no invalid index blocks the operation, and that the role has MAINTAIN.
+Check the REPACK slot budget, available disk for the replacement and captured
+changes, WAL and replica headroom, long transactions, and competing DDL.
+A partitioned table cannot be the concurrent target. Run the command outside
+a transaction block. Rehearse the final lock acquisition under realistic
+traffic and agree on a lock-wait or service-latency abort threshold. Monitor
+`pg_stat_progress_repack`, `pg_blocking_pids()`, storage, and replication.
+If the window or budget is exhausted, cancel the scoped operation and verify
+that traffic, locks, and storage return to the expected state. After a
+successful swap, measure relation size and the workload outcome. A completed
+rewrite cannot be rolled back by cancelling it.
+
+For autovacuum, compare current `pg_stat_autovacuum_scores` component scores
+and wraparound urgency with progress, available workers, and blockers. Scores
+are a snapshot of priorities rather than a queue forecast. PostgreSQL 19 can
+use parallel workers for index vacuuming through
+`autovacuum_max_parallel_workers`. Account for the shared cost limit and
+measure I/O and application latency before changing worker budgets.
+
+Sources [REPACK](https://www.postgresql.org/docs/19/sql-repack.html),
+[routine vacuuming](https://www.postgresql.org/docs/19/routine-vacuuming.html),
+and [progress reporting](https://www.postgresql.org/docs/19/progress-reporting.html).

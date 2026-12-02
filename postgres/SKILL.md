@@ -16,7 +16,7 @@ compatibility: >-
   and socket or network access to the instance.
 metadata:
   source: https://www.postgresql.org/docs/current/
-  research_checked: "2026-08-03"
+  research_checked: "2026-12-02"
 ---
 
 # PostgreSQL Operations
@@ -40,10 +40,15 @@ scripts/pgdiag --help                      # no cluster needed
 scripts/pgdiag --json                      # all checks, machine-readable
 scripts/pgdiag --host db1 --dbname app --json
 scripts/pgdiag --check identity --check wal_archive --json
+scripts/pgdiag --check lock_stats --check recovery_progress --json  # PostgreSQL 19+
 scripts/pgdiag --plan-for "SELECT * FROM orders WHERE id = 42" --json
 ```
 
 Exit codes: 0 ok, 1 runtime/collection error, 2 usage error, 127 psql binary not found, 124 timeout. `--check` runs a named subset; `--plan-for` adds an `EXPLAIN (FORMAT JSON)` plan for one read-only statement. The script never issues data-changing statements, and the server-side read-only session setting rejects any that slip through.
+
+For PostgreSQL 19 incidents, request `lock_stats`, `recovery_progress`,
+`rewrite_progress`, `autovacuum_scores`, or `subscription_errors` explicitly.
+Read `references/08-diagnostics.md` for privileges and interpretation.
 
 ## Operating loop
 
@@ -65,16 +70,17 @@ Exit codes: 0 ok, 1 runtime/collection error, 2 usage error, 127 psql binary not
 
 - Evidence first: `pg_stat_user_indexes` shows `idx_scan`/`idx_tup_read`/`idx_tup_fetch`; a table scanned sequentially with a large `seq_tup_read` while a filter exists is a candidate for a missing index.
 - `EXPLAIN (ANALYZE, BUFFERS)` on the real workload query beats guessing; compare estimated to actual rows — a large mismatch points at stale planner statistics (a `pg_statistic` freshness problem) or a bad parameter (random_page_cost, effective_cache_size).
-- Unused indexes (`idx_scan = 0` over a long window) cost writes and maintenance; invalid indexes (`pg_index.indisvalid = false`) are dropped on next vacuum and should be repaired or removed deliberately.
+- Unused indexes (`idx_scan = 0` over a long window) cost writes and maintenance. Investigate invalid indexes (`pg_index.indisvalid = false`) and repair or remove them deliberately.
 - Index choices (BRIN vs btree, partial indexes, covering indexes) are schema design and belong to [data-architect](../data-architect/SKILL.md); this skill owns measuring and operating what exists.
 - Query-plan reading, index-usage SQL probes, and plan-review checklists: `references/02-indexes-and-query-plans.md`.
 
 ## Vacuum and bloat
 
-- Vacuum reclaims dead tuples and refreshes planner statistics; autovacuum should do this on its own. Verify it is actually running: `autovacuum=on`, worker count, and per-table `relfrozenxid`/`n_dead_tup` trends.
+- VACUUM reclaims dead tuples and ANALYZE refreshes planner statistics. Verify autovacuum workers and per-table `relfrozenxid`/`n_dead_tup` trends.
 - Bloat is the gap between table file size and live data: `pg_stat_user_tables.n_dead_tup` rising faster than vacuum runs is the leading signal; heap bloat from failed or skipped vacuum shows as large `relpages` with low live tuples.
 - If autovacuum lags, the response is a targeted, confirmed maintenance window (`VACUUM` on specific tables, not a firehose), then a check of why autovacuum fell behind (long transactions, connection saturation, worker starvation).
 - Never treat `VACUUM FULL` as routine: it rewrites the table, takes locks, and needs a maintenance window plus a verified backup path.
+- PostgreSQL 19 adds concurrent REPACK and new autovacuum visibility. Check eligibility, resource headroom and the final exclusive lock before approving a rewrite.
 - Bloat measurement probes and autovacuum tuning patterns: `references/03-vacuum-and-bloat.md`.
 
 ## Backups: WAL archiving and point-in-time recovery
@@ -83,7 +89,7 @@ Exit codes: 0 ok, 1 runtime/collection error, 2 usage error, 127 psql binary not
 - Recovery targets come in two families: time-based (the `pitr|point.in.time` pattern is the shorthand for this family — a wall-clock target such as "yesterday 02:00") and position-based (a specific LSN or timeline marker). Both are valid `recovery_target` inputs.
 - WAL archiving readiness is `archive_mode=on` with a working `archive_command` and a healthy archiver: `pg_stat_archiver` must show `archived_count` growing, `failed_count` stable, and `last_failed_wal` empty or old.
 - `wal_level` must be `replica` (or higher) for both archiving and streaming replication; changing it requires a restart.
-- Back up with `pg_basebackup` (or a dedicated tool) consistently with WAL: label each backup, record its `pg_stop_backup()` LSN / timeline, and test restore with the archive before trusting it.
+- Back up with `pg_basebackup` (or a dedicated tool) consistently with WAL. Record backup identity, WAL range and timeline, and test restore with the archive.
 - PITR procedure, `recovery_target` options, restore-to-point-in-time steps, and RPO/RTO framing (methodology in [data-engineering](../data-engineering/SKILL.md)): `references/04-backups-wal-pitr.md`.
 
 ## Replication and failover
@@ -92,11 +98,12 @@ Exit codes: 0 ok, 1 runtime/collection error, 2 usage error, 127 psql binary not
 - Decide synchronous vs asynchronous deliberately: synchronous (`synchronous_standby_names`) trades commit latency for a durability guarantee; asynchronous risks losing the last commits on failover.
 - A failover plan is more than a `pg_ctl promote`: it names who promotes, how clients are redirected, what happens to the old primary on return, and how to verify data (lag at promotion, timeline divergence).
 - Promotion is a mutation — confirm the target and scope first. With a replication-manager tool (Patroni, repmgr), use its switchover command instead of manual promotion; rejoin the old primary as a standby, never let two primaries write.
+- For PostgreSQL 19 replay waits or logical replication, check the timeline, effective WAL level, and publisher version. Sequence synchronization has its own cutover verification.
 - Streaming setup, slot management, lag measurement, and failover runbooks: `references/05-replication-and-failover.md`.
 
 ## Extensions
 
-- Inventory first: `pg_extension` (installed) and `pg_available_extensions` (available) tell you what exists and what versions are on disk; `pgdiag`'s `extensions` check does this.
+- Inventory installed extensions with `pg_extension` or `pgdiag --check extensions`. Query `pg_available_extensions` separately for available packages.
 - Extension installs change the shared catalog and some extensions change the database in ways that are hard to reverse — an install is a mutation with a rollback path, not a `CREATE EXTENSION` reflex.
 - Major-version upgrades usually require re-installing or re-building extensions (e.g., PostGIS, pgvector) on the new binaries; check each extension's upgrade notes before `pg_upgrade`.
 - Trusted extensions can be installed by non-superusers into their own databases; extension policy and shared-library availability are infrastructure decisions for [platform-engineering](../platform-engineering/SKILL.md).
@@ -106,6 +113,7 @@ Exit codes: 0 ok, 1 runtime/collection error, 2 usage error, 127 psql binary not
 
 - Minor upgrades are in-place binary swaps (restart); major upgrades (e.g., 15 → 16) change on-disk format and need `pg_upgrade` or a logical dump/restore.
 - Plan the path first: read the release notes and upgrade guide for the full version span, check extensions and unsupported features, pick the method (`pg_upgrade` with link mode, or logical), and rehearse in a scratch environment with the real data shape.
+- For PostgreSQL 19 run the version-specific preflight in `references/07-upgrades.md`, including authentication, incompatible objects, search data and monitoring.
 - `pg_upgrade` is a mutation requiring downtime and a verified backup: stop writes, run the upgrade with the `--old`/`--new` binaries, run `analyze` on the new cluster, and verify at the application boundary before decommissioning the old.
 - Logical replication (publisher/subscriber) can serve as a near-zero-downtime major-upgrade path; it is also a migration pattern whose methodology lives in [data-engineering](../data-engineering/SKILL.md).
 - Version matrices, upgrade runbooks, and rollback decisions: `references/07-upgrades.md`.

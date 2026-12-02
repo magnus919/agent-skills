@@ -1,6 +1,6 @@
 # Extensions
 
-> **Last Updated:** 2026-08-03
+> **Last Updated:** 2026-12-02
 
 This reference covers inventorying, installing, and upgrading PostgreSQL
 extensions, with attention to the upgrade and security gotchas that bite
@@ -64,3 +64,20 @@ The `pgdiag` `extensions` check reports the installed set.
 - Never load an extension via `shared_preload_libraries` without a restart
   plan and a check that the library exists on disk.
 - Never assume an extension survives a major upgrade; verify per extension.
+
+## PostgreSQL 19 extension qualification
+
+Inventory installed versions, available builds and their directory locations.
+The 19 extension-availability views expose a `location` column. Check the
+target packages and any provider allowlist before the rehearsal. Validate
+library loading, extension update scripts, dependent objects and representative
+queries on the target. Follow each extension's specific upgrade guidance for
+binary compatibility, rebuilds and ordering. Treat `pg_plan_advice` and
+`pg_stash_advice` as separate capabilities and check their loading,
+configuration and persistence needs before using the
+[plan advice workflow](02-indexes-and-query-plans.md#postgresql-19-plan-evidence-and-advice).
+
+When full-text search, `pg_trgm`, or `fuzzystrmatch` is in use, include the
+locale and stored search-value checks in the
+[upgrade preflight](07-upgrades.md#postgresql-19-preflight).
+See the [PostgreSQL 19 release notes](https://www.postgresql.org/docs/19/release-19.html).

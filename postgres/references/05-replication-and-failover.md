@@ -1,6 +1,6 @@
 # Replication and Failover
 
-> **Last Updated:** 2026-08-03
+> **Last Updated:** 2026-12-02
 
 This reference covers streaming replication setup, monitoring, and the
 failover runbook. Replication topology design (sync vs async, quorum, cluster
@@ -84,3 +84,49 @@ to the old primary when it returns, and how the result is verified.
 - Never fail over to a standby with unknown lag and call it "the same data".
 - Never disable `archive_mode`/WAL sending to "simplify" replication — the
   archive and the stream are both part of the recovery story.
+
+## PostgreSQL 19 physical replay and logical replication
+
+For physical standby visibility, use `WAIT FOR LSN` with a bounded timeout
+and replay mode. Obtain a position after commit on the primary, such as
+`pg_current_wal_insert_lsn()`. Wait on the intended standby before taking
+a snapshot or acquiring locks in that session, then read on that same
+standby. Write and flush modes are durability or transport evidence.
+A successful replay wait compares numeric LSNs, so validate the expected
+timeline where promotion or a cascading upstream switch can invalidate the
+position. On timeout, interruption, or promotion, recheck routing and
+timeline before any retry. Application behavior belongs to
+[backend-engineering](../../backend-engineering/SKILL.md). For planned
+logical-slot failover, verify each required slot's synchronization and
+restart position on the failover candidate, and confirm each consumer
+resumes after promotion. Inspect the slot skip reason and recovery timeline
+in 19 where available.
+
+For a 19 publisher configured at `wal_level = replica`, the first logical
+slot raises `effective_wal_level` to `logical` without a restart. Dropping
+or invalidating the last logical slot returns the effective level to
+`replica`. Check both settings and confirm slot capacity, WAL retention,
+consumer progress and storage headroom. Use publication exclusions when
+publishing all tables only after reviewing the resulting member set.
+
+Sequence synchronization requires a 19+ publisher and a subscriber that
+supports it. Publish the sequences and align their definitions first. The
+initial copy and `ALTER SUBSCRIPTION ... REFRESH SEQUENCES` are point-in-time
+synchronizations. Source allocations can drift again, and cached values can
+advance without a new sequence LSN. Quiesce source writers before the final
+refresh or manual alignment, verify both allocation safety and completed
+table replication, then enable target writes. An 18→19 logical cutover
+needs manual alignment since its source is the older publisher. Account for
+sequence increments, bounds and caching; avoid a universal `MAX(id)` recipe
+for descending or shared sequences.
+
+On subscribers, inspect table-sync and sequence-sync errors separately.
+For concurrent deletes, retaining dead tuples and tracking commit timestamps
+enable additional conflict detection. Evaluate storage and cleanup costs
+with `max_retention_duration` before opting in, and review the change in
+subscriber errors and conflicts.
+
+Sources [WAIT](https://www.postgresql.org/docs/19/sql-wait.html),
+[WAL configuration](https://www.postgresql.org/docs/19/runtime-config-wal.html),
+[sequence replication](https://www.postgresql.org/docs/19/logical-replication-sequences.html),
+and [logical replication conflicts](https://www.postgresql.org/docs/19/logical-replication-conflicts.html).

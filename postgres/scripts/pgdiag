@@ -160,7 +160,59 @@ CHECKS = [
     },
 ]
 
-CHECKS_BY_NAME = {check["name"]: check for check in CHECKS}
+POSTGRES_19_CHECKS = [
+    {
+        "name": "lock_stats",
+        "title": "Cumulative lock waits (PostgreSQL 19+)",
+        "sql": (
+            "SELECT locktype, waits, wait_time, fastpath_exceeded, stats_reset "
+            "FROM pg_catalog.pg_stat_lock ORDER BY locktype"
+        ),
+    },
+    {
+        "name": "recovery_progress",
+        "title": "Recovery progress and replay timeline (PostgreSQL 19+)",
+        "sql": (
+            "SELECT pg_catalog.pg_is_in_recovery(), "
+            "pg_catalog.pg_has_role(current_user, 'pg_read_all_stats', 'USAGE'), "
+            "r.promote_triggered, r.last_replayed_end_lsn, r.last_replayed_tli, r.pause_state "
+            "FROM (VALUES (1)) AS instance(id) "
+            "LEFT JOIN pg_catalog.pg_stat_recovery AS r ON true"
+        ),
+    },
+    {
+        "name": "rewrite_progress",
+        "title": "Table rewrite progress (PostgreSQL 19+)",
+        "sql": (
+            "SELECT pid, relid, command, phase, heap_blks_total, heap_blks_scanned "
+            "FROM pg_catalog.pg_stat_progress_repack WHERE datname = current_database() "
+            "ORDER BY pid LIMIT 20"
+        ),
+    },
+    {
+        "name": "autovacuum_scores",
+        "title": "Highest-priority eligible autovacuum tables (PostgreSQL 19+)",
+        "sql": (
+            "SELECT relid, schemaname, relname, score, do_vacuum, do_analyze, for_wraparound "
+            "FROM pg_catalog.pg_stat_autovacuum_scores WHERE do_vacuum OR do_analyze "
+            "ORDER BY score DESC NULLS LAST, relid LIMIT 20"
+        ),
+    },
+    {
+        "name": "subscription_errors",
+        "title": "Logical subscription and sequence errors (PostgreSQL 19+)",
+        "sql": (
+            "SELECT s.subname, s.apply_error_count, s.sync_table_error_count, "
+            "s.sync_seq_error_count, s.stats_reset FROM pg_catalog.pg_stat_subscription_stats AS s "
+            "JOIN pg_catalog.pg_subscription AS sub ON sub.oid = s.subid "
+            "WHERE sub.subdbid = (SELECT oid FROM pg_catalog.pg_database "
+            "WHERE datname = current_database()) ORDER BY s.subname LIMIT 20"
+        ),
+    },
+]
+
+CHECKS_BY_NAME = {check["name"]: check for check in CHECKS + POSTGRES_19_CHECKS}
+POSTGRES_19_CHECK_NAMES = {check["name"] for check in POSTGRES_19_CHECKS}
 
 
 def emit(payload: Dict[str, Any], as_json: bool) -> None:
@@ -173,6 +225,9 @@ def emit(payload: Dict[str, Any], as_json: bool) -> None:
         lines.append(f"== {check['name']}: {check['title']} ==")
         if check["status"] == "error":
             lines.append(f"  error: {check['error']}")
+            continue
+        if check["status"] == "unavailable":
+            lines.append(f"  unavailable: {check['reason']}")
             continue
         for row in check.get("rows", []):
             lines.append("  " + " | ".join(str(value) for value in row))
@@ -284,6 +339,37 @@ def run_plan(binary: str, args: argparse.Namespace, query: str) -> Dict[str, Any
     return result
 
 
+def run_selected_checks(
+    binary: str, args: argparse.Namespace, selected: List[Dict[str, Any]]
+) -> List[Dict[str, Any]]:
+    version_status: Dict[str, str] = {}
+    if any(check["name"] in POSTGRES_19_CHECK_NAMES for check in selected):
+        version_probe = run_check(binary, args, {
+            "name": "server_version",
+            "title": "Server version for PostgreSQL 19 diagnostics",
+            "sql": "SHOW server_version_num",
+        })
+        rows = version_probe.get("rows", [])
+        if not rows or not rows[0][0].isdecimal():
+            version_status = {
+                "status": "error",
+                "error": version_probe.get("error", "Could not determine server_version_num"),
+            }
+        elif int(rows[0][0]) < 190000:
+            version_status = {
+                "status": "unavailable",
+                "reason": "Requires PostgreSQL 19 or later",
+            }
+
+    results = []
+    for check in selected:
+        if version_status and check["name"] in POSTGRES_19_CHECK_NAMES:
+            results.append({"name": check["name"], "title": check["title"], **version_status})
+        else:
+            results.append(run_check(binary, args, check))
+    return results
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         prog="pgdiag",
@@ -325,7 +411,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         metavar="NAME",
         help=(
             "run only the named check; repeatable. Names: "
-            + ", ".join(check["name"] for check in CHECKS)
+            + ", ".join(CHECKS_BY_NAME)
+            + ". PostgreSQL 19 diagnostics are opt-in."
         ),
     )
     parser.add_argument(
@@ -363,7 +450,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     else:
         selected = list(CHECKS)
 
-    results = [run_check(binary, args, check) for check in selected]
+    results = run_selected_checks(binary, args, selected)
 
     if args.plan_for:
         query = validate_plan_query(args.plan_for)
