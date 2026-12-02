@@ -1,0 +1,405 @@
+{
+  "retrieved": "2026-12-02",
+  "provider": "GroktoCrawl",
+  "search_scope": "Selected GroktoCrawl capture and query receipts. First captured upstream pages were inspected using their returned offsets. Hashes refer to the original capture bytes.",
+  "receipts": [
+    {
+      "capture": "adaptorch",
+      "sha256": "f1a6aa51bcba0613efde0542b40d5af134ca3ce533cf23c77789955ffd9b443c",
+      "source_url": "https://arxiv.org/html/2602.16873",
+      "body_characters": 0,
+      "status": "failed",
+      "quality": null,
+      "error": "Could not extract content from https://arxiv.org/html/2602.16873"
+    },
+    {
+      "capture": "anthropic",
+      "sha256": "e3724702bba8b145ac67d57fb5dcb57d3d3cb27492d5f8a3834a38b49bc32403",
+      "source_url": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+      "body_characters": 24019,
+      "status": "extracted",
+      "quality": {
+        "score": 1.0,
+        "checks": {
+          "boilerplate": "pass",
+          "completeness": "pass",
+          "block_detected": "pass",
+          "volume": "pass"
+        },
+        "detail": "all checks passed"
+      },
+      "error": null
+    },
+    {
+      "capture": "asl",
+      "sha256": "20a4db3e39e6190615dc6d97319693acbb34653fd67eb1eba2068f361f3934f6",
+      "source_url": "https://states-language.net/spec.html",
+      "body_characters": 120126,
+      "status": "extracted",
+      "quality": {
+        "score": 1.0,
+        "checks": {
+          "boilerplate": "pass",
+          "completeness": "pass",
+          "block_detected": "pass",
+          "volume": "pass"
+        },
+        "detail": "all checks passed"
+      },
+      "error": null
+    },
+    {
+      "capture": "elastic",
+      "sha256": "67724d9b418e18d182d8c69ee8b69d9f2789b5bce072ac2082360353dd3bc708",
+      "source_url": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search",
+      "body_characters": 93343,
+      "status": "extracted",
+      "quality": {
+        "score": 1.0,
+        "checks": {
+          "boilerplate": "pass",
+          "completeness": "pass",
+          "block_detected": "pass",
+          "volume": "pass"
+        },
+        "detail": "all checks passed"
+      },
+      "error": null
+    },
+    {
+      "capture": "illusion",
+      "sha256": "3c7985ea4773d96a6536166c9b43c33e8241cae690d6c507416ccf32f2537ba2",
+      "source_url": "https://arxiv.org/html/2606.13003v1",
+      "body_characters": 22363,
+      "status": "extracted",
+      "quality": {
+        "score": 1.0,
+        "checks": {
+          "boilerplate": "pass",
+          "completeness": "pass",
+          "block_detected": "pass",
+          "volume": "pass"
+        },
+        "detail": "all checks passed"
+      },
+      "error": null
+    },
+    {
+      "capture": "langgraph",
+      "sha256": "b5154fb779be454853f0cf4b645cc521b5d87faada5fd39868b6d03d6fe3d519",
+      "source_url": "https://docs.langchain.com/oss/python/langgraph/streaming",
+      "body_characters": 45245,
+      "status": "extracted",
+      "quality": {
+        "score": 1.0,
+        "checks": {
+          "boilerplate": "pass",
+          "completeness": "pass",
+          "block_detected": "pass",
+          "volume": "pass"
+        },
+        "detail": "all checks passed"
+      },
+      "error": null
+    },
+    {
+      "capture": "orchbench",
+      "sha256": "2127547dc4afbcbec71ec2a76162cefd09d1cae12bf8097e5318d4a1a285ffa3",
+      "source_url": "https://arxiv.org/html/2607.25656",
+      "body_characters": 137031,
+      "status": "extracted",
+      "quality": {
+        "score": 1.0,
+        "checks": {
+          "boilerplate": "pass",
+          "completeness": "pass",
+          "block_detected": "pass",
+          "volume": "pass"
+        },
+        "detail": "all checks passed"
+      },
+      "error": null
+    },
+    {
+      "capture": "python",
+      "sha256": "bd5a44696c378ddc2f883aacbfd9dbb321800efac92c9c7aee3b42bc6eb97468",
+      "source_url": "https://docs.python.org/3.13/library/asyncio-task.html",
+      "body_characters": 53566,
+      "status": "extracted",
+      "quality": {
+        "score": 1.0,
+        "checks": {
+          "boilerplate": "pass",
+          "completeness": "pass",
+          "block_detected": "pass",
+          "volume": "pass"
+        },
+        "detail": "all checks passed"
+      },
+      "error": null
+    },
+    {
+      "capture": "scaling",
+      "sha256": "f76d57b5eb15710fa7bb704830e3e42f8aa4a6b70806e1ea37b7ecf817c1588d",
+      "source_url": "https://arxiv.org/html/2512.08296v3",
+      "body_characters": 22469,
+      "status": "extracted",
+      "quality": {
+        "score": 1.0,
+        "checks": {
+          "boilerplate": "pass",
+          "completeness": "pass",
+          "block_detected": "pass",
+          "volume": "pass"
+        },
+        "detail": "all checks passed"
+      },
+      "error": null
+    },
+    {
+      "capture": "search-contract-continuation-1",
+      "sha256": "36b6b1252b1df466f33d5e497c15439a5e5540c947b4db228e3fb95b5cbbda0d",
+      "query": "workflow result terminal state cancellation child fork join join policies AWS Step Functions Amazon States Language parallel branch failure Temporal child workflow cancellation",
+      "coverage": {
+        "scope": "upstream_page",
+        "page": 1,
+        "offset": 8,
+        "captured_results": 20,
+        "returned_results": 8,
+        "omitted_results": 12,
+        "has_more_in_page": true,
+        "upstream_has_more": null,
+        "complete": false,
+        "pagination_enforcement": null,
+        "next_upstream_page": 2,
+        "continuation_consistency": "repeat upstream query; ordering may change (not a snapshot)"
+      }
+    },
+    {
+      "capture": "search-contract-continuation-2",
+      "sha256": "a1fc076780ef84b6841ddcacb26d1bd3571d25371afcc3f26e32ddf5d358d283",
+      "query": "workflow result terminal state cancellation child fork join join policies AWS Step Functions Amazon States Language parallel branch failure Temporal child workflow cancellation",
+      "coverage": {
+        "scope": "upstream_page",
+        "page": 1,
+        "offset": 16,
+        "captured_results": 20,
+        "returned_results": 4,
+        "omitted_results": 16,
+        "has_more_in_page": false,
+        "upstream_has_more": null,
+        "complete": false,
+        "pagination_enforcement": null,
+        "next_upstream_page": 2,
+        "continuation_consistency": "repeat upstream query; ordering may change (not a snapshot)"
+      }
+    },
+    {
+      "capture": "search-contract",
+      "sha256": "c2747146f0b5f734845993a3540489d98a8f00bf5190b38206fc0ee7569ce263",
+      "query": "workflow result terminal state cancellation child fork join join policies AWS Step Functions Amazon States Language parallel branch failure Temporal child workflow cancellation",
+      "coverage": {
+        "scope": "upstream_page",
+        "page": 1,
+        "offset": 0,
+        "captured_results": 20,
+        "returned_results": 8,
+        "omitted_results": 12,
+        "has_more_in_page": true,
+        "upstream_has_more": null,
+        "complete": false,
+        "pagination_enforcement": null,
+        "next_upstream_page": 2,
+        "continuation_consistency": "repeat upstream query; ordering may change (not a snapshot)"
+      }
+    },
+    {
+      "capture": "search-controls-continuation-1",
+      "sha256": "d88dd73369a698496102cd31a03a459138805f1571a84fef0eb6e7ffdafe3de3",
+      "query": "MCP architecture in process tools interoperability official spec OpenTelemetry genai privacy HTTP RFC 9111 cache freshness age grounding current date",
+      "coverage": {
+        "scope": "upstream_page",
+        "page": 1,
+        "offset": 8,
+        "captured_results": 16,
+        "returned_results": 8,
+        "omitted_results": 8,
+        "has_more_in_page": false,
+        "upstream_has_more": null,
+        "complete": false,
+        "pagination_enforcement": null,
+        "next_upstream_page": 2,
+        "continuation_consistency": "repeat upstream query; ordering may change (not a snapshot)"
+      }
+    },
+    {
+      "capture": "search-controls",
+      "sha256": "5a80b3d9d24f145e3033cf3387fd9a66b531ed7019c9aaaa78af8b263bed35da",
+      "query": "MCP architecture in process tools interoperability official spec OpenTelemetry genai privacy HTTP RFC 9111 cache freshness age grounding current date",
+      "coverage": {
+        "scope": "upstream_page",
+        "page": 1,
+        "offset": 0,
+        "captured_results": 16,
+        "returned_results": 8,
+        "omitted_results": 8,
+        "has_more_in_page": true,
+        "upstream_has_more": null,
+        "complete": false,
+        "pagination_enforcement": null,
+        "next_upstream_page": 2,
+        "continuation_consistency": "repeat upstream query; ordering may change (not a snapshot)"
+      }
+    },
+    {
+      "capture": "search-topology-continuation-1",
+      "sha256": "fe6ea1cef94cb30a87f6300f21fca20ca4f166d20bbbaa3ef4a9f31ac83f99ce",
+      "query": "multi-agent orchestration parallelizable tasks synthesis overhead single agent static routing Anthropic system Kim scaling agent systems benchmark multi-agent failure MAST",
+      "coverage": {
+        "scope": "upstream_page",
+        "page": 1,
+        "offset": 8,
+        "captured_results": 18,
+        "returned_results": 8,
+        "omitted_results": 10,
+        "has_more_in_page": true,
+        "upstream_has_more": null,
+        "complete": false,
+        "pagination_enforcement": null,
+        "next_upstream_page": 2,
+        "continuation_consistency": "repeat upstream query; ordering may change (not a snapshot)"
+      }
+    },
+    {
+      "capture": "search-topology-continuation-2",
+      "sha256": "703d08a9e99a53c8e21d53e6d40fc469fb50373ba802d6f55ec4cc1cf38449fd",
+      "query": "multi-agent orchestration parallelizable tasks synthesis overhead single agent static routing Anthropic system Kim scaling agent systems benchmark multi-agent failure MAST",
+      "coverage": {
+        "scope": "upstream_page",
+        "page": 1,
+        "offset": 16,
+        "captured_results": 18,
+        "returned_results": 2,
+        "omitted_results": 16,
+        "has_more_in_page": false,
+        "upstream_has_more": null,
+        "complete": false,
+        "pagination_enforcement": null,
+        "next_upstream_page": 2,
+        "continuation_consistency": "repeat upstream query; ordering may change (not a snapshot)"
+      }
+    },
+    {
+      "capture": "search-topology",
+      "sha256": "3b254b5c28697dd7f7eb017b55ddcec2e0efae9d6afa035e2e5ab1945423662d",
+      "query": "multi-agent orchestration parallelizable tasks synthesis overhead single agent static routing Anthropic system Kim scaling agent systems benchmark multi-agent failure MAST",
+      "coverage": {
+        "scope": "upstream_page",
+        "page": 1,
+        "offset": 0,
+        "captured_results": 18,
+        "returned_results": 8,
+        "omitted_results": 10,
+        "has_more_in_page": true,
+        "upstream_has_more": null,
+        "complete": false,
+        "pagination_enforcement": null,
+        "next_upstream_page": 2,
+        "continuation_consistency": "repeat upstream query; ordering may change (not a snapshot)"
+      }
+    },
+    {
+      "capture": "search-transfer-continuation-1",
+      "sha256": "32e9dfdd69477c22f19313b4d196534ca11d117e41b74fb69a8bd2fa4c936b10",
+      "query": "distributed search fan-out partial results required optional shards deadline Google Tail at Scale Elasticsearch search allow partial results OR OpenTelemetry GenAI workflow spans",
+      "coverage": {
+        "scope": "upstream_page",
+        "page": 1,
+        "offset": 8,
+        "captured_results": 19,
+        "returned_results": 8,
+        "omitted_results": 11,
+        "has_more_in_page": true,
+        "upstream_has_more": null,
+        "complete": false,
+        "pagination_enforcement": null,
+        "next_upstream_page": 2,
+        "continuation_consistency": "repeat upstream query; ordering may change (not a snapshot)"
+      }
+    },
+    {
+      "capture": "search-transfer-continuation-2",
+      "sha256": "2d6e62452442dea6d34a1d680ef0373ca75148b7ef672f44ba9a2bf222398ede",
+      "query": "distributed search fan-out partial results required optional shards deadline Google Tail at Scale Elasticsearch search allow partial results OR OpenTelemetry GenAI workflow spans",
+      "coverage": {
+        "scope": "upstream_page",
+        "page": 1,
+        "offset": 16,
+        "captured_results": 19,
+        "returned_results": 3,
+        "omitted_results": 16,
+        "has_more_in_page": false,
+        "upstream_has_more": null,
+        "complete": false,
+        "pagination_enforcement": null,
+        "next_upstream_page": 2,
+        "continuation_consistency": "repeat upstream query; ordering may change (not a snapshot)"
+      }
+    },
+    {
+      "capture": "search-transfer",
+      "sha256": "95278e597d4685412d6feaf4808747efee13a18a3cae15a7e084f240e0df62bc",
+      "query": "distributed search fan-out partial results required optional shards deadline Google Tail at Scale Elasticsearch search allow partial results OR OpenTelemetry GenAI workflow spans",
+      "coverage": {
+        "scope": "upstream_page",
+        "page": 1,
+        "offset": 0,
+        "captured_results": 19,
+        "returned_results": 8,
+        "omitted_results": 11,
+        "has_more_in_page": true,
+        "upstream_has_more": null,
+        "complete": false,
+        "pagination_enforcement": null,
+        "next_upstream_page": 2,
+        "continuation_consistency": "repeat upstream query; ordering may change (not a snapshot)"
+      }
+    },
+    {
+      "capture": "tail-paper",
+      "sha256": "6a0b085d043a79165ebf6fd082ff3461eda461ccce2f8ab6c491f1543181aea6",
+      "source_url": "https://barroso.org/publications/TheTailAtScale.pdf",
+      "body_characters": 0,
+      "status": "failed",
+      "quality": null,
+      "error": "Could not extract content from https://barroso.org/publications/TheTailAtScale.pdf"
+    },
+    {
+      "capture": "tail",
+      "sha256": "9b394fdbaf732fb74380ad7371486166a33e950fef3db3bed15119c64adeb9e0",
+      "source_url": "https://research.google/pubs/the-tail-at-scale/",
+      "body_characters": 2176,
+      "status": "extracted",
+      "quality": {
+        "score": 0.95,
+        "checks": {
+          "boilerplate": "pass",
+          "completeness": "pass",
+          "block_detected": "pass",
+          "volume": "fail"
+        },
+        "detail": "volume:fail"
+      },
+      "error": null
+    },
+    {
+      "capture": "temporal",
+      "sha256": "d355336586e3db2dd20fb22cd1b98d6a8750e839e6cc96140281596cbbd17f98",
+      "source_url": "https://docs.temporal.io/encyclopedia/workflow/cancellation-and-termination",
+      "body_characters": 0,
+      "status": "failed",
+      "quality": null,
+      "error": "CAPTCHA challenge could not be resolved"
+    }
+  ]
+}

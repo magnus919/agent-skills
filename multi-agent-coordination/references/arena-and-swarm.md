@@ -58,3 +58,26 @@ and [Swarm](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd3
 were instrumental in this adaptation. They describe practitioner workflows,
 not measured proof that more candidates or reviewers improve outcomes. The
 catalog retains its discovery, planning and authorization requirements.
+
+## Worked example: choose sources and decide when to join
+
+For a developer lookup with GitHub, dev.to and Stack Overflow, name eligible
+branches and required coverage before dispatch. Ask or explicitly resolve
+ambiguous source scope where it changes the answer. Preserve the plan revision
+and invocation with the result so the integration owner can check the join.
+
+| Request | Dispatch | What can finish the workflow |
+|---|---|---|
+| Find a named GitHub repository | GitHub only | A successful GitHub lookup with results or a verified empty result. A GitHub failure leaves the lookup incomplete. |
+| Compare GitHub repositories and dev.to articles | GitHub and dev.to | Both sources must be accounted for by successful lookups. An empty source limits the comparison and should be visible. A denied or failed source prevents a complete comparison. |
+| Find useful resources from any of the three sources | All three are eligible under this example's budget | At the deadline, a useful verified result can support partial delivery if the declared policy permits it. Surface which relevant sources were unavailable. If all searches fail or finish too late, report an incomplete search. |
+| Find one verified copy of the same public artifact | Equivalent sources or workers under one verifier | The first verified candidate can win. Cancel or drain the rest under the runtime contract. A fast response awaiting verification cannot win. |
+
+Use separate statuses for a skipped branch, a successful search with zero
+results, a result-bearing search, an upstream error, denial, and a deadline.
+A required source must support the claim made about its coverage. Give the
+integrator the accepted scope, terminal disposition, result references and
+limitations. The [delivery adapter](../../harness-engineering/references/workflow-delivery.md)
+can then verify the current workflow output before publishing. Test a proposed
+plan against fixed request and branch expectations before running workers. See
+[the comparison design](../../agent-evals-and-observability/references/agent-interface-enrichment.md#compare-source-selection-and-synthesis).
