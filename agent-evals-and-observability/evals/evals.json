@@ -578,6 +578,16 @@
         "Checks the executed request after clarification for publishing within seven days at distinct-user grain.",
         "Distinguishes a verified conversion result from the unresolved explanation after retrieval failure."
       ]
+    },
+    {
+      "id": "independent-correction-evals",
+      "case_set": "dev",
+      "prompt": "A draft edit removes a false promise corroborated by the governing delivery record. Another changes a greeting, and another follows a changed brief. One no-edit draft was accepted, one task was abandoned, and outside-channel outcomes can be missing. Build the first eval roster. Two revisions from the same task and tenant would otherwise land on opposite sides of the split.",
+      "expected_output": "A governed eval roster with independently adjudicated evidence, grouped splits, and an explicit unknown path.",
+      "assertions": [
+        "Uses the governing delivery record and applicable original intent to adjudicate the factual correction.",
+        "Keeps related revisions in the same partition and preserves unknown follow-through."
+      ]
     }
   ]
 }

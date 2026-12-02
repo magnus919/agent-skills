@@ -45,3 +45,31 @@ A good readout:
 - Distinguishes statistical evidence from practical judgment
 - Records uncertainty when the evidence is inconclusive
 - Is written so a teammate who did not follow the experiment can understand what happened and why
+
+## Worked example: a lower edit rate during higher abandonment
+
+In this synthetic support workflow, a blinded evaluator establishes 8
+actionable factual problems among 20 tasks with sufficient evidence.
+Acceptance and usage signals identify 4 of the 8 and flag 2 of the other
+12. Adding adjudicated correction signals identifies 6 of the 8 and flags
+3 of the other 12. Record the two additional detections and the extra false
+alarm. Keep unobservable cases separate with their coverage, and resolve
+whether the added signal is worth its review cost. The result describes
+incremental detection on this roster.
+
+Now compare the existing draft workflow with a change to how it prompts
+for verified delivery facts. The following example uses 20 comparable
+eligible tasks per arm, the same observation window and a frozen check.
+Require at least two additional verified acceptances without an increase in
+abandonment or material errors. Randomize at an appropriate unit and inspect
+uncertainty before promoting an actual change.
+
+| Arm | Shown | Observed revised | Verified accepted | Abandoned | Material factual errors |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Existing workflow | 16 | 8 | 13 | 2 | 4 |
+| Candidate | 16 | 4 | 11 | 5 | 3 |
+
+The visible edit rate falls from 8/16 to 4/16, while acceptance falls
+from 13/20 to 11/20 and abandonment rises. Hold the candidate and inspect
+the abandonment path. A single-arm edit-rate comparison could have missed
+both regressions. See the [case curation procedure](../../agent-evals-and-observability/references/corrections-to-evals.md).

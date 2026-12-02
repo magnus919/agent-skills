@@ -17,6 +17,10 @@ Select evidence rather than requiring every evaluation type:
 Use synthetic, curated, replayed-production, adversarial, and regression cases as distinct declared sources. Choose a mix based on task harm, reversibility, novelty, external side effects, and availability of valid evidence.
 
 
+For recurring workflow corrections, use
+[corrections to evaluation cases](corrections-to-evals.md) to build an
+authorized, independently labeled roster and qualify its rubric.
+
 ## Compare software review configurations
 
 For a model or reviewer-topology comparison, reuse the same pinned candidate

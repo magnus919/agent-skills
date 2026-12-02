@@ -118,6 +118,16 @@
         "Leaves the cause of the decline unresolved on the supplied evidence.",
         "Specifies an owner and refresh expectation for recurring use."
       ]
+    },
+    {
+      "id": "editable-output-coverage",
+      "case_set": "dev",
+      "prompt": "Five eligible draft tasks. Four shown. A revision event arrives twice with the same idempotency key, and two other shown drafts each have one revision. Two tasks have verified acceptance. One shown task's follow-through takes place outside the observed channel. Compute and explain the rates.",
+      "expected_output": "Versioned event semantics, deduplication, exposure denominators and explicitly unknown follow-through.",
+      "assertions": [
+        "Reports four of five exposed, three of four observed revised, and two of five verified accepted.",
+        "Keeps the unobserved channel outcome unknown."
+      ]
     }
   ]
 }

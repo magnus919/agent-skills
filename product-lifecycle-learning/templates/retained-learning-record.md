@@ -66,6 +66,10 @@ What approaches failed or produced misleading results that should be avoided in 
 
 ## Feedback Routed
 
+For recurring corrections, record the cause owner, authorized evidence
+pointer, response due date, intervention and revision, denominator and
+follow-up window, and the observed outcome under comparable exposure.
+
 | Destination | What was routed | Date |
 |---|---|---|
 | Roadmap (product-roadmapping-and-portfolio) | | |

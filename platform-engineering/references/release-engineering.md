@@ -49,3 +49,25 @@ Before promoting any artifact to production:
 - [ ] Rollback plan documented (previous version, restore command)
 - [ ] Smoke test passes against staging
 - [ ] Release notes drafted for communication
+
+## PostgreSQL major-version deployment qualification
+
+Build a matrix with the server build or provider release, supported source
+and target versions, client drivers, connection proxies, required extensions
+and restoration tools. Record what was actually present at both endpoints
+using server version, installed extensions and effective settings, and
+verify each switch through the same client path used in production.
+For PostgreSQL 19, check removed settings, extension paths and binaries,
+client failover and session pinning, RADIUS replacement, and hostname-based
+TLS certificates where enabled. Use the
+[PostgreSQL 19 preflight](../../postgres/references/07-upgrades.md#postgresql-19-preflight)
+for engine-specific checks.
+
+Rehearse deployment with a representative restored copy. Run direct and
+pooled reads and writes, extension-backed queries, backup and recovery
+probes, and a check for dashboards that depend on renamed metrics. For a
+managed deployment, verify the provider supports the target artifact,
+configuration changes, and extensions needed by the app. Capture the last
+safe point to return traffic and how writes accepted after cutover will be
+reconciled. Require positive results in the relevant matrix cells before
+advancing the rollout.
