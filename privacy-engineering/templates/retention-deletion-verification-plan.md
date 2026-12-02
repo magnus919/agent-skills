@@ -87,6 +87,13 @@ Template for designing a retention and deletion verification plan with measurabl
 
 ## Measurable success conditions
 
+When exercising a correction signal, include one upstream revision and at
+least one authorized derivative. Verify future processing stops for the
+withdrawn purpose, query each covered store with a scope-appropriate identity,
+and check that retry/replay does not recreate an erased row. Record remaining
+backups, exports or trained artifacts with their documented handling, owner
+and verification status.
+
 | Condition ID | Description | Measurement | Target | Pass/Fail criteria |
 |---|---|---|---|---|
 | DEL-SLA-01 | PII deleted from primary store within SLA | Time from trigger to zero rows | ≤ 72 hours | PASS: actual ≤ SLA. FAIL: actual > SLA |

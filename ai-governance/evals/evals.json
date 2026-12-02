@@ -341,6 +341,16 @@
         "Defines a sample population and records mandatory review or exception handling separately.",
         "Holds on the stale or expired boundary and requires effect reconciliation and authorized restoration."
       ]
+    },
+    {
+      "id": "correction-reuse-authorization",
+      "case_set": "dev",
+      "prompt": "We were approved to count draft edits per tenant with opaque IDs. A vendor asks for the raw corrected snippets to personalize across customers and train a model. What should the owner decide and what records are needed?",
+      "expected_output": "A purpose-specific reuse decision with owner, trace, and tenant scope.",
+      "assertions": [
+        "Holds personalization and training export pending explicit purpose-specific authorization.",
+        "Records permitted fields, recipients, tenant scope and ownership for proposed uses."
+      ]
     }
   ]
 }

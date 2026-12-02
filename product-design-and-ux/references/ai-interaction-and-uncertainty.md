@@ -53,6 +53,21 @@ Design the smallest useful feedback signal: accepted, edited, rejected, correcte
 
 Define the improvement loop: signal → triage → representative fixture or test case → proposed UX/content/context/model change → independent evaluation → release decision. A feedback signal alone is not permission to change behavior or evidence that the change improved correctness.
 
+### Worked example: editing a reviewable draft
+
+Show the current draft revision and supporting source, with targeted editing,
+undo and an explicit approval action. Preserve edited text when reopening a
+draft and keep an optional reason near the edited span. In a support example,
+removing an unsupported delivery promise is a candidate factual correction,
+rewriting a greeting is a preference, and responding to a newly requested
+refund changes the task. Keep the original and current intent distinguishable
+so an edit can be assessed in context. A missing reason can remain unknown.
+
+Use the [measurement example](../../product-analytics-and-measurement/references/editable-output-events.md)
+for versioned signals, duplicate deliveries and absent surface coverage.
+Keep telemetry minimal, with access to necessary content controlled by the
+[reuse decision](../../ai-governance/references/privacy-and-data-governance.md#decide-how-corrections-can-be-reused).
+
 ## Acceptance for model, prompt, or retrieval changes
 
 When a model, system prompt, retrieval index, ranking method, tool policy, or grounding source changes, rerun the approved behavior boundary. Use authorized representative fixtures covering:
