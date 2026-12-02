@@ -168,9 +168,10 @@ def qualify_data_shapes():
         "CREATE TABLE copy_export_first PARTITION OF copy_export FOR VALUES FROM (0) TO (2)",
         "CREATE TABLE copy_export_second PARTITION OF copy_export FOR VALUES FROM (2) TO (4)")
     loaded = run_sql(TARGET, "COPY copy_input FROM STDIN "
-                     "WITH (FORMAT csv, ON_ERROR set_null, LOG_VERBOSITY verbose, REJECT_LIMIT 1)",
+                     "WITH (FORMAT csv, ON_ERROR set_null, LOG_VERBOSITY verbose)",
                      input_text="1,42\n2,\n3,bad\n")
-    assert 'column "amount"' in loaded.stderr and "line 3" in loaded.stderr, loaded.stderr
+    notices = [line for line in loaded.stderr.splitlines() if "line " in line and "amount" in line]
+    assert len(notices) == 1 and "line 3" in notices[0], loaded.stderr
     sql(TARGET, "INSERT INTO copy_export SELECT * FROM copy_input")
     output = sql(TARGET, "COPY copy_export TO STDOUT WITH (FORMAT json, FORCE_ARRAY true)")
     assert sorted(json.loads(output), key=lambda item: item["id"]) == [

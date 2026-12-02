@@ -113,10 +113,11 @@
     {
       "id": "postgres-19-copy-conversion-audit",
       "prompt": "A daily PostgreSQL 19 CSV batch contains both genuinely null amounts and malformed amounts. The team wants to use COPY ON_ERROR set_null and export an archive from a partitioned table. Define release checks.",
-      "expected_output": "Capture conversion evidence and reconcile batches while preserving the distinction between source nulls and substitutions. Verify partition coverage and output shape on the export.",
+      "expected_output": "Capture conversion evidence and enforce a substitution threshold before publishing staged rows while preserving the distinction between source nulls and substitutions. Explain that REJECT_LIMIT applies only to ON_ERROR ignore. Verify partition coverage and output shape on the export.",
       "assertions": [
         "Identifies set_null as a conversion substitution and preserves the distinction from source nulls.",
-        "Defines a measurable substitution threshold or rejection criterion.",
+        "Defines a measurable substitution threshold before publishing staged rows.",
+        "Reserves REJECT_LIMIT for ON_ERROR ignore.",
         "Specifies how to retain evidence of affected input rows.",
         "Checks export shape and coverage of all target partitions."
       ]

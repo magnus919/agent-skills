@@ -78,8 +78,11 @@ identifiers when imports tolerate conversion errors. `COPY FROM` with
 Require a batch-level threshold, retain affected row evidence, and keep real
 input nulls distinguishable from replacements. For a durable row-level
 audit, first load raw values as text and classify them before the typed
-transform. When using direct conversion, capture the COPY notices, and use
-verbose reporting for input line and column evidence where appropriate.
+transform. Enforce the conversion threshold before publishing staged rows.
+PostgreSQL's `REJECT_LIMIT` applies only to `ON_ERROR ignore`, which skips
+rejected rows. When using direct conversion with `set_null`, capture the
+COPY notices and use verbose reporting for input line and column evidence
+where appropriate.
 Reconcile expected, substituted, rejected, and published records, including
 the case where the substituted value violates a target constraint.
 
