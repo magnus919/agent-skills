@@ -1,6 +1,6 @@
 # Diagnostics with Evidence
 
-> **Last Updated:** 2026-08-03
+> **Last Updated:** 2026-12-02
 
 This reference maps symptoms to probes and fixes for PostgreSQL incidents,
 with the evidence discipline that separates a real diagnosis from a guess.
@@ -66,3 +66,27 @@ scripts/pgdiag --plan-for "SELECT ..." --json                    # layer 4 probe
   `pg_stat_replication` for the recovery story.
 - Never parse the full server log into a response; extract the bounded window
   relevant to the incident.
+
+## PostgreSQL 19 diagnostics
+
+Use the opt-in `pgdiag` checks against a direct instance endpoint when
+interpreting individual instances. Default checks continue to work with
+older versions.
+
+| Check | Interpretation |
+|---|---|
+| `lock_stats` | Sample cumulative lock-wait counters with their reset time. The counters omit ongoing waits and only count successful acquisitions that waited beyond `deadlock_timeout`. Use `pg_locks` and `pg_blocking_pids()` for active blockers. |
+| `recovery_progress` | The first two fields show recovery state and access through `pg_read_all_stats`. Replay and promotion fields can be empty on a primary or when the role lacks visibility. Check the timeline before comparing LSNs. |
+| `rewrite_progress` | Observe the phase for REPACK, CLUSTER or VACUUM FULL in the connected database. Sample live blockers and the workload before deciding a phase is stalled. |
+| `autovacuum_scores` | Review eligible tables, current priority and wraparound risk alongside actual worker progress. |
+| `subscription_errors` | Compare apply, table-sync and sequence-sync counts with their reset time. Check logs and worker state before counting failed objects from worker error totals. |
+
+A version below 19 is reported as `unavailable` for these checks. Access
+errors or SQL failures on a supported version are reported as `error`.
+Empty results can also mean nothing was active or the role could not see the
+detail. Confirm privileges and role before interpreting absence. Migrate
+dashboards referencing `sync_error_count`, `BufferPin`, or
+`BufferContent` using version-specific queries and mappings.
+
+Sources [monitoring statistics](https://www.postgresql.org/docs/19/monitoring-stats.html)
+and [progress reporting](https://www.postgresql.org/docs/19/progress-reporting.html).

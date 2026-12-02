@@ -45,7 +45,18 @@ if os.environ.get("PGDIAG_STUB_FAIL") == "1":
     print("injected psql failure", file=sys.stderr)
     sys.exit(1)
 
-if "server_version" in sql:
+if sql == "SHOW server_version_num":
+    print(os.environ.get("PGDIAG_STUB_VERSION", "160004"))
+elif "pg_catalog.pg_stat_" in sql:
+    if int(os.environ.get("PGDIAG_STUB_VERSION", "160004")) < 190000:
+        print("queried a PostgreSQL 19 view on an older server", file=sys.stderr)
+        sys.exit(1)
+    if os.environ.get("PGDIAG_STUB_RESTRICTED") == "1":
+        print("permission denied for diagnostic view", file=sys.stderr)
+        sys.exit(1)
+    if "pg_stat_lock" in sql:
+        print("relation|2|300|0|2026-12-02 10:00:00+00")
+elif "server_version" in sql:
     print("mydb|dba|16.4|160004|f|2026-07-01 08:00:00+00")
 elif "pg_stat_archiver" in sql:
     print("42|0|00000001000000000000002A|2026-07-01 00:00:00+00||")
@@ -90,8 +101,16 @@ def write_stub(directory: Path) -> Path:
     return stub
 
 
-def run_script(*args: str, fail: bool = False) -> subprocess.CompletedProcess:
+def run_script(
+    *args: str,
+    fail: bool = False,
+    server_version: str = "160004",
+    restricted: bool = False,
+) -> subprocess.CompletedProcess:
     env = os.environ.copy()
+    env["PGDIAG_STUB_VERSION"] = server_version
+    if restricted:
+        env["PGDIAG_STUB_RESTRICTED"] = "1"
     if fail:
         env["PGDIAG_STUB_FAIL"] = "1"
     with tempfile.TemporaryDirectory() as tmp:
@@ -161,6 +180,40 @@ class JsonRunTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         payload = json.loads(proc.stdout)
         self.assertEqual([check["name"] for check in payload["checks"]], ["identity", "config"])
+
+    def test_opt_in_checks_are_unavailable_before_postgres_19(self):
+        proc = run_script("--check", "identity", "--check", "lock_stats", "--json")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        checks = json.loads(proc.stdout)["checks"]
+        self.assertEqual(checks[0]["status"], "ok")
+        self.assertEqual(checks[1]["status"], "unavailable")
+        self.assertIn("PostgreSQL 19", checks[1]["reason"])
+
+    def test_postgres_19_checks_remain_opt_in(self):
+        proc = run_script("--json", server_version="190000")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertNotIn("lock_stats", {check["name"] for check in json.loads(proc.stdout)["checks"]})
+
+    def test_opt_in_check_reports_postgres_19_rows(self):
+        proc = run_script("--check", "lock_stats", "--json", server_version="190000")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        check = json.loads(proc.stdout)["checks"][0]
+        self.assertEqual(check["status"], "ok")
+        self.assertEqual(check["rows"][0][:3], ["relation", "2", "300"])
+
+    def test_permissions_error_is_not_an_unsupported_version(self):
+        proc = run_script("--check", "lock_stats", "--json", server_version="190000", restricted=True)
+        self.assertEqual(proc.returncode, 1, proc.stderr)
+        check = json.loads(proc.stdout)["checks"][0]
+        self.assertEqual(check["status"], "error")
+        self.assertIn("permission denied", check["error"])
+
+    def test_version_probe_failure_remains_a_collection_error(self):
+        proc = run_script("--check", "recovery_progress", "--json", fail=True)
+        self.assertEqual(proc.returncode, 1, proc.stderr)
+        check = json.loads(proc.stdout)["checks"][0]
+        self.assertEqual(check["status"], "error")
+        self.assertIn("injected psql failure", check["error"])
 
     def test_unknown_check_is_usage_error(self):
         proc = run_script("--check", "bogus", "--json")

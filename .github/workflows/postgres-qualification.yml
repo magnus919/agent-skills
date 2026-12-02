@@ -1,0 +1,51 @@
+name: PostgreSQL qualification
+
+on:
+  pull_request:
+    paths:
+      - 'postgres/**'
+      - '.github/workflows/postgres-qualification.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'postgres/**'
+      - '.github/workflows/postgres-qualification.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pgdiag-live:
+    name: PostgreSQL ${{ matrix.major }} diagnostics
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - major: 18
+            image: postgres:18.7-bookworm
+          - major: 19
+            image: postgres:19.0-bookworm
+    env:
+      POSTGRES_IMAGE: ${{ matrix.image }}
+      POSTGRES_MAJOR: ${{ matrix.major }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run diagnostics and operations on a disposable cluster
+        shell: bash
+        run: |
+          set -euo pipefail
+          cluster=$(docker run -d --network none -e POSTGRES_HOST_AUTH_METHOD=trust "$POSTGRES_IMAGE")
+          cleanup() {
+            docker logs "$cluster" >&2 || true
+            docker rm -f -v "$cluster" >/dev/null || true
+          }
+          trap cleanup EXIT
+          trap 'exit 130' INT
+          trap 'exit 143' TERM
+          export PGDIAG_POSTGRES_CONTAINER="$cluster"
+          python3 -B postgres/tests/qualify_pgdiag.py "$POSTGRES_MAJOR"

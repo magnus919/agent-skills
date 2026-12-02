@@ -1,6 +1,6 @@
 # PostgreSQL Configuration Operations
 
-> **Last Updated:** 2026-08-03
+> **Last Updated:** 2026-12-02
 
 This reference covers reading, changing, and verifying PostgreSQL configuration
 safely. The runtime source of truth is `pg_settings`, not the configuration
@@ -78,3 +78,24 @@ Hard boundaries:
 - Connection pooling for application workloads is an application-architecture
   decision that routes to `backend-engineering`; `max_connections` tuning here
   is server capacity, not app design.
+
+## PostgreSQL 19 startup and workload comparison
+
+Inventory both clusters with `pg_settings`, including `source`, `context`,
+`unit`, and `pending_restart`. Validate the target configuration with its
+binaries and extensions before using it with production data. An old static
+`io_workers` assignment must be removed from the PostgreSQL 19 configuration;
+for `io_method = worker`, review `io_min_workers` and `io_max_workers` and
+measure I/O concurrency under representative load. Preserve settings such as
+JIT explicitly for the first controlled comparison. PostgreSQL 19 disables JIT
+by default, and the default TOAST compressor can change to LZ4 when available.
+The 19 lock table uses a different allocation, so an explicitly tuned
+`max_locks_per_transaction` needs a capacity review even though the default
+increased from 64 to 128. Use wide transactions and partition-heavy queries to
+verify the resulting lock capacity.
+
+Record supported settings and extension binaries from the actual deployment.
+Managed services can expose a different subset of parameters and reload
+controls. Check boot, connection, latency and throughput on the staged
+configuration before promoting it. See [PostgreSQL 19 compatibility
+notes](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-MIGRATION).
