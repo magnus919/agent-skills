@@ -86,6 +86,16 @@
         "Keeps proposer identity out of judge inputs while retaining candidate IDs across order changes.",
         "Retains both judgments as evidence rather than reporting one as a settled winner."
       ]
+    },
+    {
+      "id": "deliberation-budget-decision",
+      "case_set": "dev",
+      "prompt": "A platform choice has a verified base option plus unresolved failure-domain tradeoffs. You have two minutes and a strict combined inference budget. Explain what comparison would show whether the full council helps. A blind judge reverses its preference under reversed order.",
+      "expected_output": "A bounded comparison of one proposal, independent proposals, and full council with an unresolved order-sensitive judgment.",
+      "assertions": [
+        "Compares one proposal, independent proposals and full deliberation under a common budget including judging and synthesis.",
+        "Reports the order reversal as unstable and leaves the choice unresolved on that evidence."
+      ]
     }
   ]
 }
