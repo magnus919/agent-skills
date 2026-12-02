@@ -102,6 +102,17 @@
         "Rechecks access for previously cached passages before returning evidence.",
         "Reports coverage at opportunity grain separately from passage counts."
       ]
+    },
+    {
+      "id": "postgres-19-authorization-aware-locale-regression",
+      "prompt": "We are upgrading an ICU-based Postgres 18 hybrid RAG index with stored tsvectors to 19. Some non-ASCII security policy names are coming back in a different order. Plan the regression and acceptance checks.",
+      "expected_output": "Inventory locale and dependent lexical data. Check applicable rebuilds and stored vector recomputation. Test lexing and retrieval separately from authorization before rollout.",
+      "assertions": [
+        "Checks affected full-text or trigram indexes for rebuild and stored vectors for recomputation.",
+        "Includes a non-ASCII regression slice independently from overall retrieval quality.",
+        "Tests an exact-match unauthorized document against each retrieval branch.",
+        "Compares the lexical candidate set and the fused ranking separately."
+      ]
     }
   ]
 }

@@ -275,6 +275,17 @@
         "Requires the incoming commander to confirm understanding of open decisions before accepting command.",
         "Separates patch rollout progress from customer restoration and formal closure."
       ]
+    },
+    {
+      "id": "postgres-19-rewrite-lock-and-freshness-incident",
+      "prompt": "While PostgreSQL 19 REPACK runs, an order service sees latency and stale reads. A dashboard shows growing lock wait totals and no recovery progress series. Give an incident triage and validation plan.",
+      "expected_output": "Start from customer symptoms. Use live blockers, rewrite phase, and WAL transport/replay evidence. Check why telemetry is missing and verify mitigation at the application boundary.",
+      "assertions": [
+        "Uses live blocker evidence in addition to cumulative lock counters.",
+        "Separates WAL transport lag from standby replay lag.",
+        "Treats unavailable recovery metrics as unknown rather than zero.",
+        "Verifies customer latency or freshness after mitigation."
+      ]
     }
   ]
 }
