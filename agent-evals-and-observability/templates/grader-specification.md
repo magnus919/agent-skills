@@ -8,3 +8,9 @@
 - Human/model disagreement analysis and adjudication rule:
 - Revalidation triggers: model, prompt, rubric, policy, task distribution, or environment change
 - Version, owner, access, retention, and audit evidence:
+
+## Correction-derived cases, when applicable
+
+- Source, intent and original artifact revision, independent evidence, and permitted use:
+- Criterion, valid alternatives, known near misses, and conditions for abstention:
+- Unit grouping, frozen split, and separately recorded unknown outcomes:

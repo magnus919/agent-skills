@@ -35,6 +35,11 @@ Translate an assumption into a testable experiment. Fill every section before ru
 
 ## Instrumentation
 
+For correction-signal experiments, freeze the coarse-signal baseline, the
+opportunity and exposure denominators, the channel observation window, and
+an independently verifiable outcome. Specify how unknown follow-through,
+abandonment, and changed intent enter the analysis.
+
 - **Metric definitions:** (how each metric is computed)
 - **Data sources:**
 - **Measurement contract:** (link or reference product-analytics-and-measurement)
