@@ -93,6 +93,9 @@ safe to repeat. Exactly-once behavior must not be promised from retries alone.
 
 ## Event pipeline and plugin seams
 
+For branch events, workflow completion, and selecting what the delivery
+adapter may publish, see [workflow delivery](workflow-delivery.md).
+
 Separate durable events from extension callbacks. A useful pipeline is task
 claimed → context assembled → proposal validated → permission decided → action
 started → result observed → checkpoint persisted → continuation decided.

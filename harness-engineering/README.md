@@ -47,6 +47,7 @@ Business-policy placement guidance that separates explanations, eligibility, and
 | `scripts/contracts.py` | State/graph/run declaration checks and compatible-run comparison |
 | `scripts/decision_examples.py` | Offline synthetic typed-decision examples for selection, action, and review boundaries |
 | `scripts/test_*.py` | Safety, near-miss, and evidence-boundary regression tests |
+| [Workflow delivery example](references/workflow-delivery.md) | Inspect how a streaming workflow selects the reply and verifies delivery |
 | `evals/` | Representative output-quality cases and rubric challenge examples |
 
 Run records keep an aggregate human-intervention count by default. When an
