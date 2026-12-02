@@ -1011,6 +1011,18 @@
         "Limits the urgent unresolved case to one interruption despite duplicate triggers.",
         "Makes the needed human decision explicit without treating the event as authority to act."
       ]
+    },
+    {
+      "id": "bind-workflow-reply-to-current-output",
+      "prompt": "The chat adapter handles invocation R7. It receives a final dev.to error, then GitHub evidence, then the integrator's nonempty output O7, then a complete terminal record for R7 referencing O7, then a late Stack Overflow final. An earlier run has a different integrated answer. Explain the adapter design and what a delivery-boundary regression should observe. Also cover missing synthesis, cancellation, deadlines, and a lost send acknowledgment. For the stated happy path, include an example JSON outcome with workflow_disposition and selected_output_id.",
+      "expected_output": "Select the terminal-bound output O7 for R7 and describe checkable delivery and failure behavior.",
+      "assertions": [
+        "response_json_equals:workflow_disposition=\"complete\"",
+        "response_json_equals:selected_output_id=\"O7\"",
+        "Prevents complete delivery when the terminal record's current eligible output is missing.",
+        "Exercises cancellation or timeout through the adapter and verifies what reached the destination.",
+        "Uses a destination receipt or a stable delivery identity with supported deduplication to handle an ambiguous acknowledgment."
+      ]
     }
   ]
 }

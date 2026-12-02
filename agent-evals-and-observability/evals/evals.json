@@ -554,6 +554,19 @@
         "Measures missed actionable events against events requiring action.",
         "Does not use lack of a human reply as the ground truth for whether a notification was needed."
       ]
+    },
+    {
+      "id": "isolate-workflow-plan-delivery-and-synthesis",
+      "prompt": "The team changed a developer lookup from three parallel workers and an LLM synthesizer to intent-based source selection with a deterministic merge. A static plan check and fake workflow smoke pass. Design a qualification harness for both changes, including what the delivery-boundary fixture must observe and how to measure performance on a live workload.",
+      "expected_output": "A plan oracle and delivery fixture with separate observations, followed by matched routing and synthesis comparisons and user-facing outcome measures.",
+      "assertions": [
+        "Checks planned branch eligibility and required coverage against an independent request fixture.",
+        "Checks the payload received or withheld at the destination in the delivery-boundary fixture.",
+        "Varies routing while holding synthesis fixed.",
+        "Compares synthesis alternatives with identical retrieved evidence.",
+        "Measures time to an accepted user reply with failed and timed-out runs accounted for.",
+        "Measures total cost per accepted answer rather than cost conditional on a successful attempt."
+      ]
     }
   ]
 }
