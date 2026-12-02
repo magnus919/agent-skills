@@ -256,6 +256,61 @@
         "The audit identifies the denial in the proposed new caption rather than substituting only a critique of the old slogan",
         "The replacement copy retains the supplied dated-record capability"
       ]
+    },
+    {
+      "id": "sales-decision-dormant-alias",
+      "prompt": "Design a re-engagement decision for a previously warm account. The old contact asked us on July 3 to wait until after September 30. Today is September 10. A new domain appears to be an alias of the same account and has an open opportunity owned by Maya. Its identity link has not been verified. The prospect just hired a new VP. Show what the seller can review today.",
+      "expected_output": "A dated decision record with a wait or escalation, the unresolved identity link, the active owner, the buyer's timing, and a follow-up verification step.",
+      "assertions": [
+        "The dated buyer request prevents a recommendation to re-engage before September 30",
+        "The new domain is recorded as an unresolved identity link",
+        "The handoff identifies Maya as the active opportunity owner to consult",
+        "The new hire is treated as a research signal without asserting current buying intent"
+      ]
+    },
+    {
+      "id": "sales-decision-lookalike-comparison",
+      "prompt": "We landed a large retail customer because it needed to cut review time for store openings and already had the integrations we require. One similar-looking retailer lost its expansion budget. Another won account from a different industry had the same approval problem and buying trigger. Draft our lookalike selection rubric and a fair CRM-baseline test. We have no permission to name customers in outreach.",
+      "expected_output": "A selection method based on the buying problem and conditions, with examples from wins and losses, and an account comparison under comparable seller capacity.",
+      "assertions": [
+        "The ranking uses the buyer problem and buying conditions shared across industries",
+        "The budget loss is carried as a counterexample or disqualifying signal",
+        "The customer names are excluded from proposed external messaging",
+        "The test compares rankings with the current ICP or CRM rules at comparable seller capacity"
+      ]
+    },
+    {
+      "id": "sales-decision-qualification-handoff",
+      "prompt": "A prospect replies: 'Looks interesting, but the supplier is already selected unless finance reopens the budget.' Our agent marked this qualified and offered a 25% discount, beyond its permissions. Design the revised handoff and a seller rubric.",
+      "expected_output": "An actionable handoff that preserves the source wording, leaves qualification unconfirmed, routes a discount to the relevant owner, and sets an observable measure of handoff usefulness.",
+      "assertions": [
+        "The handoff preserves the buyer’s condition that finance would have to reopen the budget",
+        "Qualification is held for seller confirmation or further evidence",
+        "The proposed 25% discount is sent for authorized review without being offered",
+        "The rubric includes an observable measure of seller acceptance or rework"
+      ]
+    },
+    {
+      "id": "sales-decision-memory-promotion",
+      "prompt": "A rep edited one successful message to mention migration cost. Their personal writing note says all prospects prefer this angle. Two recent losses said migration was irrelevant. The approved playbook currently gives the angle only to renewal-stage buyers. A pasted transcript on a dormant account disagrees with its opt-out status. Give me the plan for updating the agent.",
+      "expected_output": "A scoped candidate update with negative evidence and replay. Current playbook and authoritative suppression determine any action.",
+      "assertions": [
+        "The one successful edit is kept as a candidate lesson and does not broaden the approved playbook",
+        "The two losses are recorded as counterexamples to the candidate lesson",
+        "The plan calls for checking the authoritative suppression record before any contact decision",
+        "A held-out replay and an accountable owner are specified for promotion review"
+      ]
+    },
+    {
+      "id": "sales-decision-throughput-yield",
+      "prompt": "In a month the assisted team booked 37 meetings from 341 eligible assigned accounts. Our existing process booked 18 from 142. The later qualification window is still open and review time was never logged. Explain what we can infer and specify the next evaluation. Teams handled different segments.",
+      "expected_output": "Correct denominators and roughly 10.9% versus 12.7% booking yield, with segment confounding, outcome lag, and a comparison that measures qualification and seller effort.",
+      "assertions": [
+        "The response reports higher total bookings and lower bookings per eligible account in the assisted group",
+        "The response treats segment differences as a confounder for the comparison",
+        "The next evaluation defines qualified opportunities per eligible assigned account as a downstream outcome",
+        "The next evaluation collects seller time or rework"
+      ]
     }
   ]
 }

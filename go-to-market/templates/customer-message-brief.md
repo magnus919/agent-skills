@@ -51,6 +51,7 @@ unsupported claims before rendering copy; a legacy-copy revision table is separa
 - Selected candidate and input-based reason (or hypothesis to test):
 - Capability → changed customer activity → supported outcome:
 - Decision-blocking objection and supported answer / open question:
+- If using sales feedback, source decision or buyer evidence, segment, stage, and counterexamples:
 
 | Original passage | Diagnosis | Replacement copy | Evidence or input supporting the change |
 |------------------|-----------|------------------|-----------------------------------------|
