@@ -45,6 +45,18 @@ def await_sql(container, statement, expected, port=5432):
     raise AssertionError(f"Expected {expected!r}, last {last!r}: {statement}")
 
 
+def await_postmaster(container, major):
+    # The image starts a temporary postmaster before replacing PID 1 with
+    # the persistent server. Do not create fixtures against the temporary one.
+    subprocess.run(
+        ["docker", "exec", container, "sh", "-ec",
+         'for n in $(seq 1 120); do if [ "$(cat /proc/1/comm)" = postgres ] && '
+         'pg_isready -q -U postgres; then exit 0; fi; sleep 0.25; done; exit 1'],
+        check=True, timeout=35,
+    )
+    await_sql(container, "SELECT current_setting('server_version_num')::int / 10000", str(major))
+
+
 def qualify_get_or_create():
     sql(TARGET, """
         CREATE TABLE request_keys (
@@ -120,9 +132,10 @@ def qualify_mixed_major_cutover():
     fenced = run_sql(PUBLISHER, "INSERT INTO order_cutover (item) VALUES ('late')",
                      user="fixture_writer", check=False)
     assert fenced.returncode != 0 and "permission denied" in fenced.stderr, fenced.stderr
-    watermark = sql(PUBLISHER, "SELECT pg_current_wal_insert_lsn()")
-    await_sql(TARGET, f"SELECT COALESCE(latest_end_lsn >= '{watermark}'::pg_lsn, false) "
-              "FROM pg_stat_subscription WHERE relid IS NULL AND pid IS NOT NULL", "t")
+    # The fixture administrator emits a final replicated marker after fencing
+    # the application writer. Verify applied row visibility on the subscriber.
+    sql(PUBLISHER, "UPDATE order_cutover SET item = 'final source marker' WHERE id = 3")
+    await_sql(TARGET, "SELECT item FROM order_cutover WHERE id = 3", "final source marker")
     last, called = sql(PUBLISHER, "SELECT last_value, is_called FROM order_cutover_id_seq").split("|")
     assert (last, called) == ("3", "t"), (last, called)
     sql(TARGET, f"SELECT setval('order_cutover_id_seq', {int(last)}, true)")
@@ -161,8 +174,8 @@ def qualify_data_shapes():
 
 
 if __name__ == "__main__":
-    await_sql(PUBLISHER, "SELECT current_setting('server_version_num')::int / 10000", "18")
-    await_sql(TARGET, "SELECT current_setting('server_version_num')::int / 10000", "19")
+    await_postmaster(PUBLISHER, 18)
+    await_postmaster(TARGET, 19)
     qualify_get_or_create()
     qualify_standby_reads()
     qualify_mixed_major_cutover()
