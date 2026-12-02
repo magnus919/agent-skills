@@ -109,6 +109,17 @@
         "The response provides a feedback loop for false positives, missing signals, and unused dashboards",
         "The response states an observable readiness gate and stops when ownership or failure routing is unknown"
       ]
+    },
+    {
+      "id": "postgres-19-deployment-capability-matrix",
+      "prompt": "We are qualifying a PostgreSQL 19 rollout with a pooler, one legacy driver, and several extensions. A staging database starts, but the production provider controls which parameters and extensions are available. Define the rollout gates.",
+      "expected_output": "Validate the actual server/client/proxy/extension/restore matrix. Exercise production-like routes and characterize rollback after new writes.",
+      "assertions": [
+        "Requires positive capability evidence for the actual target provider and roles.",
+        "Exercises direct and pooled client paths with their real driver versions.",
+        "Qualifies installed extension binaries and behavior after the upgrade.",
+        "Records recovery treatment for writes accepted after promotion."
+      ]
     }
   ]
 }

@@ -108,6 +108,18 @@
         "Requires enforcement outside the controlled workload authority.",
         "Requires independent evidence of intended alert delivery."
       ]
+    },
+    {
+      "id": "postgres-19-auth-sni-and-backup-identity",
+      "prompt": "A PostgreSQL 19 upgrade replaces RADIUS, rotates legacy MD5 users, and adds SNI for two database hostnames. Our non-superuser dump role needs large objects and some tables use RLS. What do we test before promotion?",
+      "expected_output": "Qualify the replacement authentication and SCRAM-positive and negative cases, verify both hostname certificates through clients, and independently verify required rows and large objects after restore.",
+      "assertions": [
+        "Rehearses the new authentication path before removing RADIUS.",
+        "Orders SCRAM compatibility, credential rotation and HBA changes.",
+        "Includes hostname-specific TLS evidence and a negative validation case.",
+        "Checks that the backup role can read required large objects while recognizing row-level security applies.",
+        "Verifies the restored data scope."
+      ]
     }
   ]
 }
