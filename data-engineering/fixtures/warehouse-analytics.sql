@@ -21,3 +21,15 @@ FROM ordinal;
 INSERT INTO opportunity VALUES
     (81, 'enterprise', '2026-09-30', NULL),
     (82, 'commercial', '2026-07-01', '2026-07-20');
+
+-- Minimal provider directory and model registry for this SQLite example.
+CREATE TABLE context_root (provider TEXT, key TEXT, content TEXT, PRIMARY KEY (provider, key));
+INSERT INTO context_root VALUES ('sales', 'models', 'Read context_model for curated opportunities');
+CREATE TABLE context_model (
+    relation_name TEXT PRIMARY KEY,
+    release TEXT NOT NULL,
+    replacement TEXT REFERENCES context_model(relation_name)
+);
+INSERT INTO context_model VALUES
+    ('opportunity', 'r2', NULL),
+    ('opportunity_legacy', 'r1', 'opportunity');

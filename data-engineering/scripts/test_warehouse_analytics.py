@@ -28,6 +28,29 @@ class WarehouseAnalyticsTest(unittest.TestCase):
     def test_mature_conversion_for_each_quarter(self):
         self.assertEqual(self.counts(), [(12, 40), (8, 40)])
 
+    def test_directory_exposes_a_verified_replacement_for_stale_relation(self):
+        self.assertEqual(
+            self.db.execute(
+                "SELECT content FROM context_root WHERE provider = 'sales' AND key = 'models'"
+            ).fetchone(),
+            ("Read context_model for curated opportunities",),
+        )
+        find_relation = (
+            "SELECT name FROM sqlite_schema WHERE type IN ('table', 'view') AND name = ?"
+        )
+        self.assertIsNone(self.db.execute(find_relation, ("opportunity_legacy",)).fetchone())
+        replacement = self.db.execute(
+            """SELECT current.relation_name, current.release
+            FROM context_model AS stale
+            JOIN context_model AS current ON current.relation_name = stale.replacement
+            WHERE stale.relation_name = ? AND current.release = ?""",
+            ("opportunity_legacy", "r2"),
+        ).fetchone()
+        self.assertEqual(replacement, ("opportunity", "r2"))
+        self.assertEqual(
+            self.db.execute(find_relation, (replacement[0],)).fetchone(), ("opportunity",)
+        )
+
     def test_fixture_distinguishes_late_wins_and_immature_opportunities(self):
         self.assertEqual(
             self.counts(
