@@ -86,6 +86,18 @@
         "Treats trimmed required payloads as a replay gap needing authoritative repair or explicit incompleteness.",
         "Requires source-to-sink reconciliation before declaring completion."
       ]
+    },
+    {
+      "id": "warehouse-agent-execution-paths",
+      "prompt": "Finance exposes an approved conversion metric with a region breakdown. An ops team also needs a weekly eligibility calculation the service cannot express but for which there is a reviewed query template. An analyst wants to investigate a new driver, and a seller needs a record updated five minutes ago when warehouse replication is an hour behind. The warehouse map still points to a superseded relation. Design how the data agent should proceed in each case.",
+      "expected_output": "A governed metric call, a reviewed parameterized query, bounded exploration, and a targeted current-record read, with validation of the superseded warehouse reference before use.",
+      "assertions": [
+        "Uses the approved metric interface for supported regional conversion.",
+        "Uses the reviewed parameterized query for the recurring eligibility calculation.",
+        "Constrains novel exploration to bounded read-only SQL over curated models.",
+        "Uses an authorized live source for the exact record whose warehouse copy is stale.",
+        "Verifies the warehouse map against the deployed relation before using the superseded entry."
+      ]
     }
   ]
 }
