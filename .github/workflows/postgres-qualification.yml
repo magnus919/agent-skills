@@ -92,11 +92,13 @@ jobs:
           trap cleanup EXIT
           trap 'exit 130' INT
           trap 'exit 143' TERM
+          archive_options='archive_command=mkdir -p /tmp/pg-archives && cp %p /tmp/pg-archives/%f'
           docker run -d --name "$pg18" --network "$network" \
-            -e POSTGRES_HOST_AUTH_METHOD=trust postgres:18.7-bookworm -c wal_level=logical
+            -e POSTGRES_HOST_AUTH_METHOD=trust postgres:18.7-bookworm \
+            -c wal_level=logical -c archive_mode=on -c "$archive_options"
           docker run -d --name "$pg19" --network "$network" \
-            -e POSTGRES_HOST_AUTH_METHOD=trust postgres:19.0-bookworm -c archive_mode=on \
-            -c 'archive_command=test -d /tmp/pg-archives && cp %p /tmp/pg-archives/%f'
+            -e POSTGRES_HOST_AUTH_METHOD=trust postgres:19.0-bookworm \
+            -c wal_level=logical -c archive_mode=on -c "$archive_options"
           export POSTGRES_18_CONTAINER="$pg18" POSTGRES_19_CONTAINER="$pg19"
           python3 -B tests/postgres/qualify_application.py
           python3 -B tests/postgres/qualify_assurance.py

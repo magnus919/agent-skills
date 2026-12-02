@@ -19,6 +19,14 @@ def in_cluster(cluster, script, *, input_text=None):
 
 
 def qualify_benchmark():
+    wal_configuration = "SELECT current_setting('wal_level'), current_setting('archive_mode')"
+    baseline_wal_configuration = sql(PUBLISHER, wal_configuration)
+    target_wal_configuration = sql(TARGET, wal_configuration)
+    assert baseline_wal_configuration == target_wal_configuration, (
+        baseline_wal_configuration, target_wal_configuration,
+    )
+    print(f"Matched WAL level and archival settings: {baseline_wal_configuration}", flush=True)
+
     query = (
         "SELECT count(*), sum(o.amount) FROM benchmark_orders o "
         "JOIN benchmark_customers c ON c.id = o.customer_id WHERE c.id <= 80"
