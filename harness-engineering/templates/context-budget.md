@@ -16,3 +16,12 @@
 - Facts that must survive compaction and fidelity probes:
 - Recovery when a decisive source is inaccessible:
 - Comparison tasks, quality guardrails, and observed cost/latency:
+
+## Working-context comparison, when applicable
+
+- Host capabilities and authority boundary for each supported operation:
+- Task roster, model revision, available context and work allowance:
+- Rendered view revision, authoritative intent revision and checkpoint links:
+- Required exact facts and supersession, restart and rollback probes:
+- Verified outcomes, elapsed time, rereads, cache measurements and cost units:
+- Unsupported alternatives and scope of the resulting decision:

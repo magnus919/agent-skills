@@ -66,3 +66,10 @@ Evidence that would change the decision:
 For descriptive saved-receipt comparison, use `scripts/compare_task_runs.py` and
 synthetic `templates/task-run-{baseline,candidate}.json` as contract examples.
 Those examples are authored fixtures, not model outcomes or release evidence.
+
+## Context or correction study, when applicable
+
+- Context operation and capability variation under test:
+- Fixed-model comparison and model-by-context portability contrast:
+- Accepted quality, recovery probes, cache counts, spend and compute units:
+- Attributed correction, authorized purpose, and prompt/retrieval/UX baselines:

@@ -26,6 +26,27 @@ Start with a hybrid: small authoritative map plus on-demand sources. Do not
 force resets on a newer model because they helped a previous one. Run long-task
 and interruption cases on the actual model/runtime before adopting that cost.
 
+### Compare who controls the working context
+
+Choose among the capabilities the host exposes. A scheduled summary changes
+context on a host threshold. Model-triggered compaction lets the model
+choose when a supported operation runs. An editable working view also lets
+the model choose what to retain, rewrite, offload or restore. Record the
+available operation and permissions for each arm. When a capability is
+absent, compare the supported alternatives and scope the result.
+
+Keep user-approved intent, permission policy, effect receipts and
+checkpoint provenance in the authoritative record. Render the editable
+working view from versioned inputs and retain a recovery path to the last
+accepted checkpoint. On restart, validate surviving constraints and exact
+references against current authority. Reject a stale view or recover it from
+the authoritative record before resuming effects. A correct final answer
+alone leaves restart and recovery unverified.
+
+The [context ownership exercise](context-ownership-comparison.md) provides a
+portable fixture. Route model or serving differences to
+[ML engineering](../../ml-engineering/references/specialization-decisions.md).
+
 ## Budget design
 
 Set reserves for tool results, acceptance verification, final reporting, and

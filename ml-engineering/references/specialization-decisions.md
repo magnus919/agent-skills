@@ -271,3 +271,30 @@ serving execution route to `unsloth`, `llama-cpp` and `vllm`.
 For a measured failure potentially amenable to direct tensor repair, use
 `references/weight-space-programming.md`. Treat editing as a bounded experimental
 alternative with its own feedback budget, not as an established training replacement.
+
+## Compare context capability and model portability
+
+First compare the supported context operations with the same model revision,
+task roster, verifier, access and allotted work. Use the
+[checkpoint and restart exercise](../../harness-engineering/references/context-ownership-comparison.md)
+to qualify task correctness and recovery. Once a method clears the primary
+comparison, cross the current and candidate context method with two relevant
+model revisions on the same tasks if the decision depends on porting it.
+A model change and context change together can hide an interaction.
+
+Report accepted task rate with paired differences and uncertainty. Record
+cached and uncached tokens or cache hits, billed serving and tool spend,
+repeated fetches, elapsed time and estimated compute in their own units.
+An illustrative crossover can score 12/20 with summaries and 14/20 with
+editable views on one model. Another model can score 12/20 and 9/20 under
+the same comparison even at lower spend. Hold the second rollout when 9/20
+misses the predeclared minimum. Preserve the recovery probes in both arms.
+
+When recurring, adjudicated edits reveal a quality problem, route the cause
+first. Compare a prompt constraint, retrieval repair, or UX correction with
+the incumbent where the evidence identifies one of these causes. Consider a
+trained candidate when the failure remains attributable to the model and
+the reuse decision covers training. Freeze the independent eval and evaluate
+again after the adaptation. See the
+[research ledger](../../docs/research/harness-and-workflow-learning/research-log.md)
+for the benchmark and edit-signal transfer limits.
