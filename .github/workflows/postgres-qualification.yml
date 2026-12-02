@@ -8,6 +8,10 @@ on:
       - 'migration-engineering/**'
       - 'data-engineering/**'
       - 'tests/postgres/**'
+      - 'performance-optimization/**'
+      - 'site-reliability-engineering/**'
+      - 'resilience-and-recovery/**'
+      - 'rag-design/**'
       - '.github/workflows/postgres-qualification.yml'
   push:
     branches: [main]
@@ -17,6 +21,10 @@ on:
       - 'migration-engineering/**'
       - 'data-engineering/**'
       - 'tests/postgres/**'
+      - 'performance-optimization/**'
+      - 'site-reliability-engineering/**'
+      - 'resilience-and-recovery/**'
+      - 'rag-design/**'
       - '.github/workflows/postgres-qualification.yml'
   workflow_dispatch:
 
@@ -59,7 +67,7 @@ jobs:
           python3 -B postgres/tests/qualify_pgdiag.py "$POSTGRES_MAJOR"
 
   postgres-application:
-    name: PostgreSQL application and cutover examples
+    name: PostgreSQL application, cutover, and recovery examples
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -87,6 +95,8 @@ jobs:
           docker run -d --name "$pg18" --network "$network" \
             -e POSTGRES_HOST_AUTH_METHOD=trust postgres:18.7-bookworm -c wal_level=logical
           docker run -d --name "$pg19" --network "$network" \
-            -e POSTGRES_HOST_AUTH_METHOD=trust postgres:19.0-bookworm
+            -e POSTGRES_HOST_AUTH_METHOD=trust postgres:19.0-bookworm -c archive_mode=on \
+            -c 'archive_command=test -d /tmp/pg-archives && cp %p /tmp/pg-archives/%f'
           export POSTGRES_18_CONTAINER="$pg18" POSTGRES_19_CONTAINER="$pg19"
           python3 -B tests/postgres/qualify_application.py
+          python3 -B tests/postgres/qualify_assurance.py
