@@ -46,6 +46,12 @@ Numbers below are firmware versions. Companion, repeater and room entries summar
 | Did 1.16 introduce universal extended-ACK behavior? | The firmware added an extended format and preparation for subsequent client behavior. Check mixed repeater paths and supported clients before diagnosing retry limits from the version alone. Host frame changes in this release also do not define message payload limits. | [v1.16 release notes](https://blog.meshcore.io/2026/06/06/release-1-16-0) |
 | Can I roll back across v1.17? | Upstream describes migration from binary config to JSON while retaining the old config for a possible revert. Preserve an authorized backup before upgrading and verify that subsequently changed settings and any identity/storage behavior are recoverable. | [v1.17 config migration](https://blog.meshcore.io/2026/08/09/release-1-17-0#json-config) |
 
+### Selected v1.19.0 fixes
+
+- Diagnose retries and long-running observer stats with the v1.19 ACK flood-path retry correction and duplicate-counter saturation change in mind. Reproduce with a comparable traffic window and firmware mix. [Retry fix](https://github.com/meshcore-dev/MeshCore/pull/3903) · [Counter fix](https://github.com/meshcore-dev/MeshCore/pull/3688)
+- Check the exact board/radio when troubleshooting a companion USB link or a radio change. The release includes a Xiao ESP32-S3 WIO serial correction and a hot frequency-change fix for LR2021. [USB fix](https://github.com/meshcore-dev/MeshCore/pull/3726) · [LR2021 fix](https://github.com/meshcore-dev/MeshCore/pull/3692)
+- KISS builds have separate board-specific fixes. v1.19 corrects build issues on several ESP32-S3 environments and the M5Stack Unit C6L USB CDC flags. These fixes are build evidence. Verify the actual modem artifact and serial session before diagnosing its RF path. [ESP32-S3 build fixes](https://github.com/meshcore-dev/MeshCore/pull/3667) · [C6L build fix](https://github.com/meshcore-dev/MeshCore/pull/3099)
+
 ### Earlier patch fixes worth checking in mixed fleets
 
 - **v1.2.2:** early CRC/radio and board work is noted for all roles. Repeater adds logging options. v1.2.1 fixes selected OLED and TX LED behavior. [Release index](firmware-release-index.md)
