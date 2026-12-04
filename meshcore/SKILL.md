@@ -1,5 +1,5 @@
 ---
-name: meshcore-packet-capture
+name: meshcore
 description: >-
   Capture MeshCore Companion packets over BLE, serial, or TCP and operate CoreScope
   for MeshCore MQTT monitoring, installation, configuration, troubleshooting, and

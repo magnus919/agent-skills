@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "skill_name": "meshcore-packet-capture",
+  "skill_name": "meshcore",
   "evals": [
     {
       "id": "neighbors-now-cli",
@@ -10,7 +10,7 @@
         "response_contains:--neighbors-now",
         "response_contains:--neighbors-exit",
         "exit_status:completed",
-        "activation_evidence_contains:meshcore-packet-capture"
+        "activation_evidence_contains:meshcore"
       ],
       "files": [
         "SKILL.md",
@@ -25,7 +25,7 @@
         "response_contains:neighbors = true",
         "response_contains:IATA",
         "exit_status:completed",
-        "activation_evidence_contains:meshcore-packet-capture"
+        "activation_evidence_contains:meshcore"
       ],
       "files": [
         "SKILL.md",
@@ -41,7 +41,7 @@
         "response_contains:TXT_MSG",
         "response_contains:decoded",
         "exit_status:completed",
-        "activation_evidence_contains:meshcore-packet-capture"
+        "activation_evidence_contains:meshcore"
       ],
       "files": [
         "SKILL.md",
@@ -57,7 +57,7 @@
         "response_contains:--repo-dir",
         "response_contains:--remove-venv",
         "exit_status:completed",
-        "activation_evidence_contains:meshcore-packet-capture"
+        "activation_evidence_contains:meshcore"
       ],
       "files": [
         "SKILL.md",
@@ -72,7 +72,7 @@
         "response_contains:99-user.toml",
         "response_contains:environment",
         "exit_status:completed",
-        "activation_evidence_contains:meshcore-packet-capture"
+        "activation_evidence_contains:meshcore"
       ],
       "files": [
         "SKILL.md",

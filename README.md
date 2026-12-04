@@ -439,7 +439,7 @@ Plan purposeful meetings, relationship-sensitive one-on-ones and invitees; estab
 
 Create maintainable diagrams that render reliably in the documentation surfaces where readers actually encounter them.
 
-### [meshcore-packet-capture](meshcore-packet-capture/SKILL.md)
+### [meshcore](meshcore/SKILL.md)
 
 Operate MeshCore Companion radio packet capture over BLE, serial, or TCP. Covers MQTT publishing, TOML and environment configuration, token authentication, Docker, systemd, launchd, NixOS, and evidence-first troubleshooting. Install, configure, troubleshoot, and tune CoreScope for MeshCore MQTT monitoring.
 

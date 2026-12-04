@@ -111,7 +111,7 @@
     "./managing-editor",
     "./meetings",
     "./mermaid-diagrams",
-    "./meshcore-packet-capture",
+    "./meshcore",
     "./migration-engineering",
     "./ml-engineering",
     "./mobile-development",

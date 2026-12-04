@@ -246,7 +246,7 @@
         "camera-hacking",
         "esp32-development",
         "fpga-development",
-        "meshcore-packet-capture"
+        "meshcore"
       ]
     },
     {
