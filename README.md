@@ -459,6 +459,10 @@ Machine learning engineering methodology — model training, fine-tuning (LoRA/Q
 
 Build, test, sign, and ship mobile apps across iOS, Android, Flutter, and React Native as ONE family skill with per-framework references: project scaffolding, builds and code signing, device and emulator testing, store submission (App Store/TestFlight and Google Play), app lifecycle and backgrounding, offline and sync, and mobile-specific testing. Ships 4 framework references (ios, android, flutter, react-native) and 6 evals. Routes web UI work to frontend-engineering and server-side work to backend-engineering.
 
+### [mosquitto](mosquitto/SKILL.md)
+
+Deploy, secure, tune, and troubleshoot Eclipse Mosquitto brokers. Covers TLS, ACLs, Dynamic Security, MQTT delivery, persistence and recovery, and bridges. Includes configuration templates and a local diagnostic probe.
+
 ### [multi-agent-coordination](multi-agent-coordination/SKILL.md)
 
 Design and diagnose coordination across agent harnesses: decomposition and topology, owned work, distributed context, communication, integration, recovery and shared learning. Includes research and comparative lessons from OpenRig, HERDR and Block/Buzz, practical templates, and a read-only snapshot/exposure helper. Routes runtime mechanics to harness-engineering and production controls to agent-production-operations.

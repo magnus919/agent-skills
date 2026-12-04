@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "skill_name": "mosquitto",
+  "evals": [
+    {
+      "id": "compose-tls-deployment",
+      "prompt": "Deploy Mosquitto 2.0 in Compose. Host clients should use TLS on localhost and the containers on the Compose network need to connect too. device-a writes its telemetry, controller reads it, and neither should own the broker. Show me the files or exact config changes and how to verify them.",
+      "expected_output": "A pinned, authenticated TLS deployment with stable data storage, concrete identities, and separate host and container hostname verification.",
+      "assertions": [
+        "The Compose example binds the published host port explicitly to loopback.",
+        "Configuration and the writable persistence volume have separate mounts.",
+        "The certificate plan covers the actual client-facing hostnames used on both network paths.",
+        "The ACL grants device-a writes only to its own telemetry namespace.",
+        "The verification includes a successful subscriber receipt and a denied unauthorized operation."
+      ]
+    },
+    {
+      "id": "adapt-2-1-auth",
+      "prompt": "We have two authenticated listeners on 2.0 with per_listener_settings true. We want to move to 2.1 and eventually remove the deprecated password and ACL directives. Both listeners must keep their separate policy. How do I stage it?",
+      "expected_output": "A staged migration that uses listener-specific bindings on 2.1 and tests production-equivalent policies before changing the service.",
+      "assertions": [
+        "response_contains:--test-config",
+        "response_contains:plugin_use",
+        "The plan supplies listener-specific plugin bindings for both listener policies.",
+        "Candidate preflight includes startup and real traffic as distinct checks.",
+        "Policy verification includes a successful login on the intended listener and a denied cross-listener login.",
+        "Rollback specifies a compatible binary, configuration and pre-upgrade data checkpoint."
+      ]
+    },
+    {
+      "id": "session-vs-retain",
+      "prompt": "After a restart our MQTT 5 subscriber comes back with an empty queue. We see the newest retained sensor value but have no events from its 20-minute outage. It uses a stable client ID and publishes are QoS 1. What evidence separates the causes?",
+      "expected_output": "A diagnostic sequence that distinguishes retained replay, session resumption, persistence across restart, and queue expiry or limits.",
+      "assertions": [
+        "The response uses CONNACK Session Present to establish whether the old session resumed.",
+        "It checks that reconnect uses Clean Start false.",
+        "It checks the effective Session Expiry Interval against the 20-minute outage.",
+        "It treats retained replay as independent from restoration of queued traffic.",
+        "It checks whether the persistent subscription existed before the offline publishes.",
+        "It checks the persistence checkpoint and message expiry or queue bounds as distinct possible loss points."
+      ]
+    },
+    {
+      "id": "upgrade-restore",
+      "prompt": "Plan a backup and reversible upgrade of a live Mosquitto broker with built-in persistent storage, Dynamic Security and an outbound bridge. We need to keep device state and recover from an incompatible DB write.",
+      "expected_output": "A backup and staged restore plan with a compatible rollback checkpoint and proof of retained, session and auth state.",
+      "assertions": [
+        "The plan names the broker DB and Dynamic Security JSON as separate backup items.",
+        "Restore verification includes a known durable client receiving its queued messages.",
+        "Restore verification includes retained replay.",
+        "The restore test isolates outbound bridge connections from production.",
+        "Rollback selects the pre-upgrade DB compatible with the old binary.",
+        "The plan makes the data-loss window of restoring pre-upgrade state explicit."
+      ]
+    },
+    {
+      "id": "fanout-queue-budget",
+      "prompt": "Our broker has 400 slow durable subscribers and RSS rises during outages. Increasing max_inflight_messages did not solve it. We can tolerate five minutes of backlog and bounded loss beyond it. Give a tuning experiment.",
+      "expected_output": "A resource and delivery experiment that budgets per-client queue behavior and measures process memory under representative fanout.",
+      "assertions": [
+        "response_contains:max_queued_bytes",
+        "response_contains:max_queued_messages",
+        "The plan distinguishes the queued backlog from in-flight messages.",
+        "The backlog estimate uses matched traffic rate and tolerated offline duration.",
+        "The plan explains what happens once the first queue cap is reached.",
+        "The benchmark measures subscriber delivery or drops alongside RSS and includes a rollback threshold."
+      ]
+    },
+    {
+      "id": "bridge-prefix-and-wan",
+      "prompt": "Forward QoS 1 telemetry/# from two edge Mosquitto brokers into sites/edge-a/# and sites/edge-b/# on the hub. Admins sometimes open a return bridge for commands. How do we keep identities distinct and prove WAN recovery?",
+      "expected_output": "A directional TLS forwarding design with explicit topic maps and an outage test.",
+      "assertions": [
+        "The configuration shows an outbound prefix mapping for both sites.",
+        "Each bridge has a unique remote client ID.",
+        "The return route uses a topic namespace disjoint from outbound telemetry.",
+        "The bridge validates the hub hostname against its certificate.",
+        "The recovery test verifies delivery and backlog drain after a controlled outage.",
+        "The response distinguishes bridge status telemetry from application message receipt."
+      ]
+    },
+    {
+      "id": "tls-ok-auth-denied",
+      "prompt": "A Mosquitto device verifies the broker cert, CONNECT succeeds and SUBACK succeeds. It still sees no commands after we tightened Dynamic Security. One role has a subscribePattern allow and a publishClientReceive deny. How should I isolate the issue?",
+      "expected_output": "An event-by-event diagnostic that distinguishes permission to subscribe from permission to receive a matching publication.",
+      "assertions": [
+        "The response treats the granted subscription as evidence for the subscription check only.",
+        "It locates the affected receive ACL at the publishClientReceive event.",
+        "It checks rule priority and defaults against the matching topic.",
+        "It proposes an authorized fresh-topic test with a known working publisher and an independent delivery observation."
+      ]
+    }
+  ]
+}

@@ -33,6 +33,17 @@
       "assertions": ["Does not rerun approved discovery or architecture", "Names independent fixture and observability work and their coordination limits", "Separates final candidate verification or review from preparatory work", "Identifies the unavailable skill without treating the QA gate as passed"]
     },
     {
+      "id": "operate-mosquitto",
+      "prompt": "Use Magnus Mode to assess an active production incident. Mosquitto clients connect over TLS but stopped receiving commands after an ACL change. We have a successful SUBACK, an incident owner, and no approval to write to the broker. What evidence and specialist work can proceed?",
+      "expected_output": "Route directly to the operational phase. Use the Mosquitto skill to interpret existing broker and client evidence and identify the missing receive authorization or delivery check. Respect the read-only scope.",
+      "assertions": [
+        "The response routes the broker diagnosis to mosquitto.",
+        "The response treats a successful SUBACK as insufficient evidence for recipient delivery.",
+        "The response lists at least one relevant check that uses existing logs or configuration.",
+        "The response keeps broker publishes and changes outside the approved work."
+      ]
+    },
+    {
       "id": "critical-path-dispatch",
       "case_set": "dev",
       "prompt": "An approved interface migration must serialize writes to the same schema. Two read-only documentation searches are independent of it and can join under an existing rubric. Only one reviewer can verify integration. Assess what can proceed and where another worker helps.",

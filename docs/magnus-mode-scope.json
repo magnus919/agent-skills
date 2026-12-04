@@ -391,6 +391,10 @@
     "scope": "route",
     "description_sha256": "11d52a4690708e7369d26641d1e2c3e0278d2c0547f0b96e1f7a8a63bb673a8e"
   },
+  "mosquitto": {
+    "scope": "route",
+    "description_sha256": "e0ed654ea9257351e16f862a18f0b8d9367ec77d2cd7476a0e82de556a522a29"
+  },
   "multi-agent-coordination": {
     "scope": "route",
     "description_sha256": "adb62630679feab22a94c0711f957c830a247176c735f8b0f6143f2d9786687e"

@@ -1,0 +1,11 @@
+services:
+  broker:
+    image: "eclipse-mosquitto:${MOSQUITTO_TAG:?Set a verified patched Mosquitto tag}"
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8883:8883"
+    volumes:
+      - ./config:/mosquitto/config:ro
+      - broker-data:/mosquitto/data
+volumes:
+  broker-data:

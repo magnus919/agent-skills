@@ -116,6 +116,7 @@
     "./migration-engineering",
     "./ml-engineering",
     "./mobile-development",
+    "./mosquitto",
     "./multi-agent-coordination",
     "./multi-tenant-saas-architecture",
     "./neckbeard",
