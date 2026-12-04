@@ -1,0 +1,11 @@
+# Explicit roles for the example identities. Add one block per device.
+user device-a
+topic write devices/device-a/telemetry/#
+topic read devices/device-a/commands/#
+
+user controller
+topic read devices/+/telemetry/#
+topic write devices/+/commands/#
+
+user observer
+topic read $SYS/#
