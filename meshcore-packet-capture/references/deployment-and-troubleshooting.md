@@ -4,15 +4,19 @@ Source basis: `agessaman/meshcore-packet-capture` commit `c011f4e` (v2.2.0), ins
 
 ## Manual install
 
-For a CLI/manual run:
+For a CLI/manual run, follow the Git checkout workflow introduced in v2.2.1.
 
 ```bash
-pipx install meshcore-packet-capture
+git clone --branch v2.2.1 https://github.com/agessaman/meshcore-packet-capture.git
+cd meshcore-packet-capture
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -e .
 meshcore-packet-capture --help
 meshcore-packet-capture --debug --no-mqtt
 ```
 
-The package requires Python 3.11+ and installs `meshcore==2.3.8` (pinned as of v2.2.0), `paho-mqtt`, BLE, serial, telemetry, and signing dependencies. A pipx install does not create a service or write `/etc` configuration.
+The v2.2.1 package requires Python 3.11+ and declares `meshcore>=2.3.8` plus its MQTT, BLE, serial, telemetry and signing dependencies. Installing into a virtual environment leaves service and system configuration to the operator. [v2.2.1 release](https://github.com/agessaman/meshcore-packet-capture/releases/tag/v2.2.1)
 
 ## Managed installer
 
