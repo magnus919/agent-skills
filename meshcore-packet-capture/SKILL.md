@@ -1,19 +1,24 @@
 ---
 name: meshcore-packet-capture
 description: >-
-  Capture MeshCore Companion packets via BLE, serial, or TCP. Do not use this skill for
-  unrelated requests; route to the nearest named specialist.
+  Capture MeshCore Companion packets over BLE, serial, or TCP and operate CoreScope
+  for MeshCore MQTT monitoring, installation, configuration, troubleshooting, and
+  tuning. Do not use for direct repeater or RoomServer capture or generic MQTT administration.
 license: MIT
-compatibility: Requires Python 3.11+, a MeshCore Companion radio, and the project's runtime dependencies.
+compatibility: Companion capture requires Python 3.11+, a Companion radio, and the publisher dependencies. CoreScope needs an MQTT feed for live monitoring and Docker or native CoreScope binaries for self-hosting.
 ---
 
 # MeshCore Packet Capture
 
 Use this skill when operating, configuring, deploying, or troubleshooting [meshcore-packet-capture](https://github.com/agessaman/meshcore-packet-capture), especially requests involving Companion radios, BLE/serial/TCP capture, MQTT publishing, LetsMesh, TOML configuration, Docker, systemd, launchd, or NixOS.
 
+## CoreScope monitoring
+
+For CoreScope requests, start at the relevant boundary. Load `references/corescope-deployment.md` for install, broker setup, configuration and first-packet acceptance. Load `references/corescope-monitoring.md` for packet analysis, paths, signal and node health. Load `references/corescope-operations.md` for incident diagnosis, optimization, backup and upgrades. CoreScope ingests MQTT from either a Companion publisher or another compatible gateway.
+
 ## Scope boundary
 
-This project captures from MeshCore **Companion radios only**. Do not route repeater or RoomServer capture here; use `meshcoretomqtt` instead.
+The Python publisher captures from MeshCore **Companion radios only**. Use `meshcoretomqtt` for repeater or RoomServer capture. CoreScope can monitor the resulting observer MQTT feed.
 
 ## Operating workflow
 
@@ -95,7 +100,7 @@ Read `references/configuration.md` for the complete option map, broker authentic
 
 Legacy hybrid installs are possible: a systemd or launchd unit may wrap a checkout under a user's home directory and load `.env.local`, without `/opt` or `/etc` TOML files. Inspect the running command, working directory, service unit, and environment/config source before choosing the modern managed-install path.
 
-- **Manual/PyPI:** `pipx install meshcore-packet-capture` gives the CLI and does not install a background service.
+- **Manual:** Use the upstream Git checkout instructions for v2.2.1. Installing the checkout into a virtual environment gives the CLI without installing a background service.
 - **Managed Linux/macOS:** the root bootstrap installer creates `/opt/meshcore-packet-capture`, `/etc/meshcore-packet-capture`, a virtual environment, and a system service. It installs the latest published release by default; use `--tag` or `--branch` to pin.
 - **User service (v2.1.0+):** for a local checkout on Linux, `./install.sh --user-service` creates a per-user systemd service that runs from the checkout's `.venv` (pass `--repo-dir PATH` if the checkout is not the script's directory). Config files live in the repo itself (`.env`, `.env.local`, `config.toml`, `config.d/`). Remove with `./uninstall.sh --user-service` from the same checkout; add `--remove-venv` to also delete the local `.venv`. Manage with `systemctl --user status|restart meshcore-packet-capture` and `journalctl --user -u meshcore-packet-capture -f`.
 - **macOS BLE:** use the per-user LaunchAgent because Bluetooth permission belongs to the login user. Serial/TCP can use a LaunchDaemon.
@@ -128,8 +133,12 @@ Do not use this skill for MeshCore repeater or RoomServer packet capture, generi
 |---|---|
 | `references/configuration.md` | Writing TOML/env configuration, MQTT topics, authentication, or packet filters |
 | `references/deployment-and-troubleshooting.md` | Installing, upgrading, running Docker/systemd/launchd/NixOS, or debugging a failed service |
+| `references/corescope-deployment.md` | Installing CoreScope, configuring HTTP and MQTT, connecting a gateway, or verifying ingest |
+| `references/corescope-monitoring.md` | Interpreting CoreScope views, packet routes, signal, observer health, or channel visibility |
+| `references/corescope-operations.md` | Debugging CoreScope, tuning SQLite and memory, backing up, or upgrading |
+| `references/corescope-sources.md` | Reviewing source provenance, version differences, or verification limits |
 | `references/source-index.md` | Checking source coverage, version markers, or revalidating this skill against upstream |
 
 ## Completion condition
 
-Stop when the selected transport connects, a packet is observed locally, the intended MQTT topic receives data if MQTT is in scope, and the relevant service/container reports healthy. If hardware, credentials, or broker access is unavailable, report that exact unverified boundary instead of claiming success.
+For a capture rollout, verify the selected transport, one locally received packet, the intended MQTT publication when in scope, and the running service or container. For a CoreScope rollout, confirm a fresh MQTT publication appears as a packet observation in CoreScope and the Live feed advances. For diagnostics or tuning, record the failing boundary or comparable before/after measurements. Report unavailable hardware, credentials, broker, or instance evidence.

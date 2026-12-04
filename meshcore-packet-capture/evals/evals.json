@@ -12,7 +12,10 @@
         "exit_status:completed",
         "activation_evidence_contains:meshcore-packet-capture"
       ],
-      "files": ["SKILL.md", "references/configuration.md"]
+      "files": [
+        "SKILL.md",
+        "references/configuration.md"
+      ]
     },
     {
       "id": "neighbors-broker-optin",
@@ -24,7 +27,10 @@
         "exit_status:completed",
         "activation_evidence_contains:meshcore-packet-capture"
       ],
-      "files": ["SKILL.md", "references/configuration.md"]
+      "files": [
+        "SKILL.md",
+        "references/configuration.md"
+      ]
     },
     {
       "id": "payload-decoding-limits",
@@ -37,7 +43,10 @@
         "exit_status:completed",
         "activation_evidence_contains:meshcore-packet-capture"
       ],
-      "files": ["SKILL.md", "references/configuration.md"]
+      "files": [
+        "SKILL.md",
+        "references/configuration.md"
+      ]
     },
     {
       "id": "user-service-install",
@@ -50,7 +59,10 @@
         "exit_status:completed",
         "activation_evidence_contains:meshcore-packet-capture"
       ],
-      "files": ["SKILL.md", "references/deployment-and-troubleshooting.md"]
+      "files": [
+        "SKILL.md",
+        "references/deployment-and-troubleshooting.md"
+      ]
     },
     {
       "id": "config-precedence",
@@ -62,7 +74,95 @@
         "exit_status:completed",
         "activation_evidence_contains:meshcore-packet-capture"
       ],
-      "files": ["SKILL.md", "references/configuration.md"]
+      "files": [
+        "SKILL.md",
+        "references/configuration.md"
+      ]
+    },
+    {
+      "id": "corescope-companion-feed",
+      "prompt": "My Companion capture publishes locally. I want CoreScope on the same Docker host for a private pilot. Which MQTT publication does it consume, and what would show that the dashboard has really ingested it?",
+      "expected_output": "Give a loopback/private broker setup, use the full packet envelope, and reconcile one fresh MQTT packet with an expanded CoreScope observation.",
+      "assertions": [
+        "The proposed test binds the anonymous bundled broker to loopback or confines it to a private container network.",
+        "The publisher-to-ingestor mapping uses IATA before the observer public key.",
+        "The integration uses the packets JSON envelope containing raw hex.",
+        "Acceptance correlates a fresh broker packet with a CoreScope observation."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/corescope-deployment.md"
+      ]
+    },
+    {
+      "id": "corescope-external-broker",
+      "prompt": "CoreScope is containerized with DISABLE_MOSQUITTO=true. I have two authenticated TLS MQTT feeds in config.json but only see the environment-defined broker. I want one feed to carry only SEA data including observer status. What settings should I review?",
+      "expected_output": "Remove the conflicting broker override when using mqttSources and scope the broker subscription to the desired region, including status.",
+      "assertions": [
+        "The answer explains that a nonempty MQTT_BROKER replaces the configured mqttSources list.",
+        "The proposed configuration uses a region-specific status subscription to scope status traffic."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/corescope-deployment.md"
+      ]
+    },
+    {
+      "id": "corescope-receipt-write-gap",
+      "prompt": "CoreScope /api/healthz returns 200, lastReceiptUnix advances, and lastMessageUnix is stale. New broker messages appear each minute but the Packets view is frozen. What does this narrow down and what should I inspect?",
+      "expected_output": "Treat readiness and feed health separately, then investigate accepted packet fields, filters and database writes.",
+      "assertions": [
+        "The diagnosis recognizes that recent MQTT receipts do not establish successful database writes.",
+        "The diagnostic sequence checks at least one filtering or decoding cause.",
+        "The diagnostic sequence checks at least one database write-path cause."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/corescope-operations.md"
+      ]
+    },
+    {
+      "id": "corescope-signal-attribution",
+      "prompt": "CoreScope v3.19.0 shows a strong SNR for a flooded packet with an ambiguous one-byte last hop, but the originating repeater has no node-level SNR. What can I conclude?",
+      "expected_output": "Attribute the observation reading to the last-transmitter link and leave ambiguous identity unresolved. The node-level metric needs eligible direct receptions.",
+      "assertions": [
+        "The observed SNR is attributed to the last-transmitter-to-observer link.",
+        "The answer leaves the one-byte last hop unresolved when multiple candidates remain.",
+        "The answer explains missing node SNR in terms of eligible direct receptions."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/corescope-monitoring.md"
+      ]
+    },
+    {
+      "id": "corescope-disk-and-memory",
+      "prompt": "CoreScope on an ARM64 host is low on disk and takes minutes to warm up. I want 30 days of on-disk packets and a short initial warm-up. How would you tune it and verify the changes?",
+      "expected_output": "Use disk retention and startup working-set controls independently, then verify disk/WAL growth and comparable readiness and load timing.",
+      "assertions": [
+        "The answer uses retention.packetDays for on-disk telemetry retention.",
+        "The answer uses packetStore.hotStartupHours for the initial recent slice.",
+        "The verification measures startup timing on comparable runs.",
+        "The verification measures database or WAL growth across comparable windows."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/corescope-operations.md"
+      ]
+    },
+    {
+      "id": "corescope-upgrade-rollback",
+      "prompt": "We run CoreScope v3.18.x with accounts and want v3.19.0. What must we back up, and when would reverting the image alone fail?",
+      "expected_output": "Verify a telemetry snapshot and preserve a pre-upgrade users.db snapshot with the old deployment configuration. Account schema v10 is incompatible with v3.18.x.",
+      "assertions": [
+        "The backup plan uses a consistent telemetry snapshot.",
+        "The backup plan preserves a separate pre-upgrade users.db snapshot.",
+        "The rollback explanation identifies the account-schema incompatibility with v3.18.x."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/corescope-operations.md"
+      ]
     }
   ]
 }

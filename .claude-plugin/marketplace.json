@@ -849,7 +849,7 @@
         "./meshcore-packet-capture"
       ],
       "strict": false,
-      "description": "Capture MeshCore Companion packets via BLE, serial, or TCP. Do not use this skill for unrelated requests; route to the nearest named specialist."
+      "description": "Capture MeshCore Companion packets over BLE, serial, or TCP and operate CoreScope for MeshCore MQTT monitoring, installation, configuration, troubleshooting, and tuning. Do not use for direct repeater or RoomServer capture or generic MQTT administration."
     },
     {
       "name": "migration-engineering",
