@@ -26,3 +26,9 @@ Sources checked December 4, 2026.
 
 - The [publisher’s chapter 12 preview](https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/ch12.html) introduces the book’s treatment of STPA and CAST. The [MIT handbooks](https://psas.mit.edu/handbooks) and [Google’s published account](https://www.usenix.org/publications/loginonline/evolution-sre-google) anchor the procedures in [the safety analysis reference](stamp-safety-analysis.md).
 - [Google Maps CAST case presentation abstract](https://www.usenix.org/conference/srecon26americas/presentation/barroso). It reports what the later analysis added to the initial postmortem. The reference uses separate synthetic examples to teach application.
+
+### Change, capacity, and recovery
+
+- [Google Cloud’s approach to change](https://docs.cloud.google.com/docs/cloud-approach-to-change) describes qualification and progressive waves. Its [June 2025 incident report](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW) identifies globally propagated data and monitoring continuity as areas for improvement. The design review translates those lessons into checks on publication and recovery.
+- [Google Cloud disaster recovery design](https://docs.cloud.google.com/architecture/disaster-recovery) provides public recovery and availability examples. The design review adds a catalog scenario for discovering corruption after a recent backup was taken.
+- The [publisher contents](https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/ch01.html) identify automation, testing, capacity, data management, and resilience in chapters 13–17. The precise second-edition definition of Restore Window Objective remains pending full-text review.
