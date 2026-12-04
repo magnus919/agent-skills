@@ -311,6 +311,32 @@
         "Requires a drill that verifies delivery to the responder after the primary monitoring path fails.",
         "Accounts for the regional dependency when choosing fallback telemetry."
       ]
+    },
+    {
+      "id": "stpa-conflicting-traffic-control-actions",
+      "prompt": "Before launch, review two autonomous traffic controllers. The first can shift checkout traffic to a healthy pool while the second marks that pool for draining. Each reads its own health cache and both caches can lag. Work out what needs to be true before approving the design.",
+      "expected_output": "Use prospective control-based hazard analysis to derive a testable, owned safety constraint.",
+      "assertions": [
+        "Identifies the hazard of shifting checkout traffic to a pool that is already draining.",
+        "Models both controllers and the relevant feedback used to decide whether the receiving pool is available.",
+        "Explains how delayed feedback can let individually permitted commands combine unsafely.",
+        "Specifies an enforceable constraint that prevents the harmful combination.",
+        "Defines a test with competing actions and delayed or missing feedback.",
+        "Names the role responsible for providing the verification evidence."
+      ]
+    },
+    {
+      "id": "cast-stale-approval-feedback",
+      "prompt": "After a serious incident, logs show a successful configuration approval and a later downstream alert. Components were healthy. A retrospective claims the operator ignored a known stale prerequisite, but the old approval screen is unavailable and the operator has not been interviewed. What investigation and follow-up should we do?",
+      "expected_output": "Propose a human-led retrospective using the control structure, preserve the unsupported inference, obtain the missing perspectives, and tie repair to verification.",
+      "assertions": [
+        "Routes the incident to retrospective CAST or an equivalent retrospective control-structure investigation.",
+        "Distinguishes the approval record from what the operator could see or knew.",
+        "Assigns a human owner to obtain the missing perspective or equivalent contemporaneous evidence.",
+        "Connects a potential repair to the feedback or control gap.",
+        "Specifies how to verify that the repair handles stale or missing feedback.",
+        "Keeps the attribution preliminary while material evidence is missing."
+      ]
     }
   ]
 }

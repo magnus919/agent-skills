@@ -75,6 +75,7 @@ For post-incident work, follow [Incident Learning](references/incident-learning.
 | Error Budget Governance | `templates/error-budget-policy.md` and `references/slo-sli-framework.md` | Policy design, burn rate alerts |
 | Incident Command System | `references/incident-command-system.md` | During/after incident, training |
 | Incident Learning | `references/incident-learning.md` | Choosing review depth, human interviews, transcript handoff, and evidence synthesis |
+| STAMP Safety Analysis | `references/stamp-safety-analysis.md` | Prospective STPA for design hazards and retrospective CAST for complex incidents |
 | Blameless Postmortems | `references/postmortem-culture.md` | After incident, process design |
 | Monitoring & Alerting | `references/monitoring-alerting.md` | Observability design, alert rules |
 | On-Call Best Practices | `references/oncall-best-practices.md` | Rotation design, team sizing |

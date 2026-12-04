@@ -232,48 +232,7 @@ The video gallery is best used as a **just-in-time learning resource**. When pre
 
 ## 6. STPA — System Theoretic Process Analysis
 
-**URL:** https://sre.google/resources/practices-and-processes/stpa/
-
-STPA is a hazard analysis technique developed by Nancy Leveson at MIT. Google has adopted it for analyzing complex system failures. It is fundamentally different from the postmortem and root-cause analysis (RCA) approaches most SREs know.
-
-### How STPA Differs from Traditional RCA
-
-| Dimension | 5 Whys / RCA | STPA |
-|-----------|-------------|------|
-| Unit of analysis | Linear chain of events | Control loops and constraints |
-| Causal model | Root cause (single failure) | Emergent from interactions |
-| Scope | Individual incident | System design |
-| Output | Corrective actions on specific components | Design changes to control structure |
-| Best for | Simple, well-understood failures | Complex, socio-technical failures |
-
-### Control Loops as the Unit of Analysis
-
-STPA treats every system as a set of **control loops**: a controller (human or automated) that sends control actions to a process, and receives feedback from sensors. Failures occur when:
-
-1. Control actions are missing (the controller doesn't act when it should)
-2. Control actions are provided incorrectly (wrong action)
-3. Control actions are provided at the wrong time (too early, too late, or out of order)
-4. Control actions stop too soon or continue too long
-
-This framing is powerful for SRE because it encompasses **both technical and human failures** in a single model. An on-call engineer who doesn't respond to an alert (a missing control action) can be analyzed using the same framework as a load balancer that fails to route traffic away from a degraded backend.
-
-### When to Use STPA vs. 5 Whys vs. Fault Tree Analysis
-
-| Scenario | Recommended Method | Why |
-|----------|-------------------|-----|
-| Simple, isolated failure (e.g., single server crash) | 5 Whys | Fast, cheap, sufficient |
-| Known failure mode with clear path (e.g., disk full) | Fault Tree Analysis | Systematic, covers combinatorics |
-| Complex socio-technical failure (e.g., cascading outage across teams) | STPA | Captures control loop dynamics |
-| Safety-critical or ML system failure | STPA | Handles non-deterministic behavior |
-| Postmortem after a major incident | 5 Whys + STPA | Whys for immediate actions, STPA for systemic redesign |
-
-### Value for ML and Safety-Critical Systems
-
-Traditional RCA assumes a **deterministic causal chain**: A caused B which caused C. This breaks down for ML systems where the same input can produce different outputs (model drift, non-deterministic inference) and for safety-critical systems where the cost of failure is so high that you need to prevent it before it occurs.
-
-STPA is **proactive**: it analyzes the design of the control structure and identifies unsafe control actions before they cause failures. For ML systems, this means analyzing the feedback loop between training data quality, model deployment, and production monitoring — a control structure that traditional RCA is ill-equipped to model.
-
-**Synthesis:** STPA is an advanced technique, not a replacement for postmortems. Every SRE should be proficient in 5 Whys. Senior SREs should add STPA to their analysis toolkit for complex, non-deterministic, and safety-critical systems.
+Google’s [STAMP practice guide](https://sre.google/resources/practices-and-processes/stpa/) explains how its SREs use control and feedback models to study interactions among people and software. Use [STPA](stamp-safety-analysis.md#stpa-before-a-change) to anticipate how control actions could create hazards. Use [CAST](stamp-safety-analysis.md#cast-after-an-event) to investigate how the controls in place shaped a complex incident. See the focused reference for procedures, examples and evidence requirements.
 
 ---
 

@@ -49,6 +49,11 @@ reviewers: "[Names / Teams]"
 
 Include retry amplification, timeout behavior, dependency failure, quota exhaustion, bad configuration, partial rollout, data corruption, and loss of observability where relevant.
 
+**Control interactions, where applicable**
+
+- **Hazard and controls:** [Loss, hazardous state, controllers and feedback, conflicting or unavailable actions]
+- **Constraint and evidence:** [Enforceable constraint, test including degraded feedback, verification owner, decision if evidence is missing]
+
 **Failover and traffic return, where applicable**
 
 - **Shared failure risks:** [Source/receiver dependencies and deployed changes that can fail together; evidence of isolation for this failure mode]

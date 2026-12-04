@@ -21,3 +21,8 @@ The enrichment references paraphrase and synthesize the supplied books' implemen
 - [NIST binomial proportion intervals](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm) support the interval terminology in the monitoring guide. The composition example is a worked catalog example using the intersection of two required outcomes.
 
 Sources checked December 4, 2026.
+
+### Systems-theoretic safety
+
+- The [publisher’s chapter 12 preview](https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/ch12.html) introduces the book’s treatment of STPA and CAST. The [MIT handbooks](https://psas.mit.edu/handbooks) and [Google’s published account](https://www.usenix.org/publications/loginonline/evolution-sre-google) anchor the procedures in [the safety analysis reference](stamp-safety-analysis.md).
+- [Google Maps CAST case presentation abstract](https://www.usenix.org/conference/srecon26americas/presentation/barroso). It reports what the later analysis added to the initial postmortem. The reference uses separate synthetic examples to teach application.

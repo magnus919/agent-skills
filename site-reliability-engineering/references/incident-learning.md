@@ -12,6 +12,8 @@ Use this procedure after stabilization. The incident's recovery status and the q
 
 Follow the organization's incident-review thresholds. Use judgment about the value of additional evidence, not severity alone. A report can be enough for a well-understood, low-impact event. Do not call it a completed investigation if a material evidentiary gap remains.
 
+For a serious incident or consequential near miss involving interactions among working components, stale feedback, or cross-team controls, consider [CAST](stamp-safety-analysis.md#cast-after-an-event) within the human-led investigation. Keep the usual evidence, interview and sign-off requirements. Use prospective STPA when a resulting redesign needs its own hazard review.
+
 ## Human interview, agent synthesis
 
 1. **Prepare a brief.** The agent drafts a timeline from available evidence and marks where accounts conflict or the record is silent. For each key decision, identify missing perspectives; include the people who actually made or carried out the decision, not just their managers.

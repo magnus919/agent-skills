@@ -21,6 +21,8 @@ A reliability design review must include the user journey, not just the service 
 
 A design that meets an availability target by silently corrupting data or violating privacy is not reliable.
 
+When a design can reach a hazardous state through conflicting actions, stale feedback, or ordinary behavior across multiple controllers, use [STPA](stamp-safety-analysis.md#stpa-before-a-change) and attach the constraints and tests to the review.
+
 ## Non-Abstract Large System Design (NALSD-style review)
 
 Use concrete boundaries and numbers rather than “high scale” or “resilient.” Record:
