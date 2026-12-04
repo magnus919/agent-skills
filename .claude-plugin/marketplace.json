@@ -849,7 +849,7 @@
         "./meshcore"
       ],
       "strict": false,
-      "description": "Capture MeshCore Companion packets over BLE, serial, or TCP and operate CoreScope for MeshCore MQTT monitoring, installation, configuration, troubleshooting, and tuning. Do not use for direct repeater or RoomServer capture or generic MQTT administration."
+      "description": "Set up, operate, troubleshoot, and develop for MeshCore LoRa networks. Covers Companion, Repeater, Room Server and sensor firmware, on-air and host protocols, release compatibility, meshcore-packet-capture, MQTT observers, and CoreScope. Do not use for Meshtastic, generic LoRa or electronics work, or unrelated MQTT administration."
     },
     {
       "name": "migration-engineering",

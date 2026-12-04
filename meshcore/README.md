@@ -1,46 +1,32 @@
-# MeshCore Packet Capture and CoreScope Monitoring
-
-Operate MeshCore Companion radio packet capture without reconstructing the upstream repository each time. The skill covers BLE, serial, and TCP connections, MQTT output, authentication, Docker, system services, NixOS, and evidence-first troubleshooting.
+# MeshCore — operate LoRa meshes and build connected devices
 
 ## Why Install This Skill
 
-After installing it, your agent can configure and run the right transport, distinguish Companion radios from repeaters and RoomServers, publish packets to one or more MQTT brokers, and troubleshoot failures at the radio, broker, container, and service layers.
+Choose firmware for a Companion, Repeater, Room Server, or Sensor. Your agent can guide first setup, troubleshoot with RF and observer evidence, and check which version introduced a feature or fixed a bug.
 
-Your agent can also install and configure CoreScope, connect it to an MQTT feed, interpret packet paths and observer health, recover from ingestion stalls, and tune storage and memory based on measured workload.
+For integrations, use the on-air and host protocol references to choose the right interface and interpret captures. For development, start with a pinned Heltec V3 Sensor build and an offline telemetry example. The skill also covers the standalone `meshcore-packet-capture` publisher and CoreScope installation, monitoring, and operations.
 
 ## What You Get
 
-| Path | Purpose |
+| Reference | What it helps with |
 |---|---|
-| `SKILL.md` | Operational workflow, safety boundaries, routing, and completion checks |
-| `references/configuration.md` | TOML/env schema, broker auth, topic templates, and packet filters |
-| `references/deployment-and-troubleshooting.md` | Manual, managed, Docker, NixOS, and diagnostic procedures |
-| [CoreScope deployment](references/corescope-deployment.md) | Install modes, MQTT configuration, and first-packet verification |
-| [CoreScope monitoring](references/corescope-monitoring.md) | Packet, path, signal, observer, and channel workflows |
-| [CoreScope operations](references/corescope-operations.md) | Troubleshooting, SQLite and memory tuning, backup, and upgrades |
-| [Source indexes](references/source-index.md) | Upstream versions, evidence, and refresh notes |
+| [First setup](references/getting-started.md) and [network operations](references/network-operations.md) | Hardware and role selection, pairing, first exchange, repeater and room setup, and troubleshooting |
+| [On-air protocol](references/packet-format-and-routing.md) and [host interfaces](references/companion-and-host-interfaces.md) | Packet path interpretation, Companion transport framing, SDKs, and KISS |
+| [Sensor-node development](references/sensor-node-development.md) | A build-qualified Sensor target, extension points, and what to verify at the receiver |
+| [Release history](references/release-history.md) and [release inventory](references/firmware-release-index.md) | Role-specific features, patch fixes, and tagged evidence |
+| [Packet capture](references/capture-workflow.md) and [CoreScope](references/corescope-deployment.md) | Companion capture, observation publishing, broker setup, dashboard analysis, and tuning |
+| [Firmware source audit](references/firmware-source-audit.md) and [source index](references/source-index.md) | Pinned sources, verification details, and separately versioned tooling |
 
 ## Quick Start
 
-```bash
-git clone --branch v2.2.1 https://github.com/agessaman/meshcore-packet-capture.git
-cd meshcore-packet-capture
-python3 -m venv .venv
-. .venv/bin/activate
-python3 -m pip install -e .
-meshcore-packet-capture --debug --no-mqtt
-# Configure IATA + MQTT, then run:
-meshcore-packet-capture --debug
-```
+Install the catalog skill as `meshcore`. Give your agent the radio model, firmware role/version, app or transport, and intended task. Start with the [setup guide](references/getting-started.md) for a new node or [release history](references/release-history.md) for a mixed fleet. For an installed capture publisher, try `meshcore-packet-capture --debug --no-mqtt` on the selected Companion to verify local reception before configuring its MQTT outputs.
 
-For CoreScope, start with the loopback Docker example and MQTT setup in the [deployment guide](references/corescope-deployment.md).
+Already installed the former catalog entry? See [migration steps](references/skill-migration.md).
 
 ## Triggers
 
-Use this skill for `meshcore-packet-capture`, MeshCore Companion radios, BLE/serial/TCP packet capture, MQTT packet publishing, LetsMesh, `PACKETCAPTURE_*`, `config.toml`, Docker Compose deployment, systemd, launchd, NixOS, connection troubleshooting, or CoreScope installation, monitoring, and operations.
+Use this skill for MeshCore firmware and protocol questions, LoRa setup for a MeshCore network, sensor telemetry development, release compatibility, `meshcore-packet-capture`, MeshCore MQTT observers, or CoreScope.
 
 ## Requirements
 
-Python 3.11+, the upstream runtime dependencies, a MeshCore Companion radio, and access to the selected transport. MQTT publishing additionally requires a reachable broker and either password or token authentication. Docker hardware access is most reliable on Linux.
-
-CoreScope self-hosting uses Docker or the native CoreScope services and needs a compatible MQTT feed for live monitoring.
+The documentation has no runtime dependencies. Radio workflows need matching hardware and a suitable client. The sensor example uses PlatformIO and the specified board target. The Python capture publisher and CoreScope have their own runtime and installation requirements in the linked references.

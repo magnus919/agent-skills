@@ -441,7 +441,7 @@ Create maintainable diagrams that render reliably in the documentation surfaces 
 
 ### [meshcore](meshcore/SKILL.md)
 
-Operate MeshCore Companion radio packet capture over BLE, serial, or TCP. Covers MQTT publishing, TOML and environment configuration, token authentication, Docker, systemd, launchd, NixOS, and evidence-first troubleshooting. Install, configure, troubleshoot, and tune CoreScope for MeshCore MQTT monitoring.
+Set up and troubleshoot MeshCore networks, select firmware by role and release, develop sensor nodes, and integrate on-air or host protocols. Covers Companion packet capture, MQTT publishing, and CoreScope. Existing users can follow the [skill migration guide](meshcore/references/skill-migration.md).
 
 ### [migration-engineering](migration-engineering/SKILL.md)
 

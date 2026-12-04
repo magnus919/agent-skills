@@ -1,144 +1,52 @@
 ---
 name: meshcore
 description: >-
-  Capture MeshCore Companion packets over BLE, serial, or TCP and operate CoreScope
-  for MeshCore MQTT monitoring, installation, configuration, troubleshooting, and
-  tuning. Do not use for direct repeater or RoomServer capture or generic MQTT administration.
+  Set up, operate, troubleshoot, and develop for MeshCore LoRa networks. Covers
+  Companion, Repeater, Room Server and sensor firmware, on-air and host protocols,
+  release compatibility, meshcore-packet-capture, MQTT observers, and CoreScope.
+  Do not use for Meshtastic, generic LoRa or electronics work, or unrelated MQTT administration.
 license: MIT
-compatibility: Companion capture requires Python 3.11+, a Companion radio, and the publisher dependencies. CoreScope needs an MQTT feed for live monitoring and Docker or native CoreScope binaries for self-hosting.
+compatibility: Documentation requires no runtime. Identifying and testing radio behavior requires the relevant MeshCore hardware and firmware. Capture, firmware builds, and monitoring need the tools specified in their references.
 ---
 
-# MeshCore Packet Capture
+# MeshCore
 
-Use this skill when operating, configuring, deploying, or troubleshooting [meshcore-packet-capture](https://github.com/agessaman/meshcore-packet-capture), especially requests involving Companion radios, BLE/serial/TCP capture, MQTT publishing, LetsMesh, TOML configuration, Docker, systemd, launchd, or NixOS.
+Start with the task and identify the relevant firmware role, exact version/build, board revision, radio parameters, host transport and client version. For an existing installation, use inventory and readback before proposing changes. A current documentation example can describe firmware newer than the installed release.
 
-## CoreScope monitoring
+**External state changes.** Confirm the target, scope, and rollback path before acting. Read-only discovery may proceed without confirmation. Apply the gate before flashing, erasing, transmitting, changing an RF preset or identity, modifying a mesh node, or restarting a service. Use authorized captures, redact credentials and private channel material, and verify location disclosure preferences.
 
-For CoreScope requests, start at the relevant boundary. Load `references/corescope-deployment.md` for install, broker setup, configuration and first-packet acceptance. Load `references/corescope-monitoring.md` for packet analysis, paths, signal and node health. Load `references/corescope-operations.md` for incident diagnosis, optimization, backup and upgrades. CoreScope ingests MQTT from either a Companion publisher or another compatible gateway.
+## Choose the reference
 
-## Scope boundary
+| Task | Load |
+|---|---|
+| Select firmware and radio, flash or pair, test a first message | `references/getting-started.md` |
+| Operate or troubleshoot companions, repeaters, rooms and mesh coverage | `references/network-operations.md` |
+| Interpret packet bytes, path hashes, forwarding, scopes, or reception evidence | `references/packet-format-and-routing.md` |
+| Develop a client, integrate a serial/BLE/Wi-Fi device, use KISS or parse stats | `references/companion-and-host-interfaces.md` |
+| Build or extend a telemetry/alarm node | `references/sensor-node-development.md` |
+| Find which firmware version added a feature, fixed a bug, or changed defaults | `references/release-history.md` |
+| Use the `meshcore-packet-capture` CLI, BLE/serial/TCP, MQTT, LetsMesh, or service installs | `references/capture-workflow.md`, then `references/configuration.md` or `references/deployment-and-troubleshooting.md` |
+| Install CoreScope and connect a broker | `references/corescope-deployment.md` |
+| Interpret CoreScope views, node and observer health, routes, signal and channels | `references/corescope-monitoring.md` |
+| Diagnose ingest and Live feed, tune memory/SQLite, back up or upgrade CoreScope | `references/corescope-operations.md` |
+| Verify source evidence, resolve a disagreement or refresh this skill | `references/source-index.md` and `references/firmware-source-audit.md` |
 
-The Python publisher captures from MeshCore **Companion radios only**. Use `meshcoretomqtt` for repeater or RoomServer capture. CoreScope can monitor the resulting observer MQTT feed.
+To migrate an existing installation of the former catalog entry, use `references/skill-migration.md`.
 
-## Operating workflow
+## Apply the right boundary
 
-1. Identify the transport before changing configuration:
-   - `ble`: direct address, device name, or general scan.
-   - `serial`: one or more serial ports; the runtime uses the first configured port.
-   - `tcp`: host and port, with SDK auto-reconnect enabled by default.
-2. Prefer the installed CLI:
-   ```bash
-   meshcore-packet-capture --help
-   meshcore-packet-capture --debug
-   ```
-   For a checkout, use `python3 -m meshcore_packet_capture` or `python3 packet_capture.py`.
-   **Verified CLI boundary (v2.2.0):** the parser exposes `--output`, `--verbose`, `--debug`, `--no-mqtt`, repeatable `--config`, and the neighbors on-demand pair `--neighbors-now` / `--neighbors-exit` (run one zero-hop neighbor discovery + scopes cycle immediately; with `--neighbors-exit`, quit when the cycle finishes). It does not expose `--show-config` or a dry-run flag. Run the exact installed binary with `--help` before documenting or using any other flag; do not invent a configuration-preview command.
-3. Configure one IATA code and at least one MQTT broker before expecting network uploads. `LOC` is a placeholder, not a useful deployment identity.
-4. Start with `--no-mqtt` when isolating radio connectivity. Add MQTT only after the device captures packets locally.
-5. Verify the actual boundary after every change: device connection logs, packet output, broker connection, and service/container status. Do not treat a successful install as proof of a working capture.
+- A **Companion** is the radio endpoint for a client. Identify whether the selected build offers BLE, USB, TCP over Wi-Fi or Ethernet, or multiple interfaces. A **Repeater** forwards traffic according to its firmware and policy. A **Room Server** hosts its own room and access controls. A **Sensor** serves the telemetry supported by its board, firmware and receiver. Treat hardware and roles as separate attributes.
+- Identify the protocol surface before decoding. On-air MeshCore bytes, Companion protocol messages, KISS modem records and MQTT observations have different envelopes and semantics.
+- Preserve version boundaries. For a feature or fix, report the first verified published role tag, hardware/build or client constraints and the evidence. When a feature needs both endpoints or a repeater path, check the full chain.
+- The Python capture publisher connects to **Companion** firmware. Route repeater or Room Server RF logging through a compatible observer gateway such as `meshcoretomqtt` and the exact build's logging support. CoreScope consumes compatible MQTT and does not depend on one specific upstream gateway.
 
-**Mutation gate:** when the request is read-only or plan-only, do not present stop/start/edit/delete/restart commands as actions to perform. Describe future mutations separately, label every example as unexecuted, and require target, scope, and rollback confirmation before the first mutation.
+## Done when
 
-## Configuration rules
-
-Configuration precedence is highest to lowest:
-
-1. Real `PACKETCAPTURE_*` process environment.
-2. TOML: `/etc/meshcore-packet-capture/config.toml`, then sorted `config.d/*.toml`.
-3. Legacy `.env.local`, then `.env` in the working/package directory.
-
-Use `--config PATH` more than once to load only the named TOML files in order. Later files override earlier files. TOML broker blocks merge by `name`; enabled brokers are flattened into sequential `PACKETCAPTURE_MQTT<n>_*` slots. Keep user overrides in `config.d/99-user.toml`.
-
-Minimal TOML shape:
-
-```toml
-[general]
-iata = "SEA"
-
-[capture]
-connection_type = "serial"
-# ble_pin = "123456"   # optional six-digit PIN for BLE connections
-
-[serial]
-ports = ["/dev/ttyUSB0"]
-
-[[broker]]
-name = "home"
-enabled = true
-server = "mqtt.example.com"
-port = 1883
-transport = "tcp"
-# include_decoded = true   # publish the nested "decoded" object to this broker
-# neighbors = true         # publish the neighbors snapshot to this broker
-
-[broker.auth]
-method = "password"
-username = "user"
-password = "secret"
-```
-
-Read `references/configuration.md` for the complete option map, broker authentication, topic templates, packet filters, and precedence edge cases.
-
-### Optional feature blocks (v2.1.0+)
-
-- **Payload decoding** (`decode_payloads`, `include_decoded`, `decode_hashtag_channels`, `decode_channel_keys`, `decode_include_public`): adds a nested `decoded` object with plain-text / structured fields. GRP_TXT channel messages are decrypted (sender, text), ADVERTs are parsed (name, role, lat/lon), and human-readable type/route labels plus path are included. Raw fields are unchanged. Direct messages (TXT_MSG) cannot be decrypted by a passive observer. Off by default; opt in per broker with `include_decoded = true` in its `[[broker]]` block.
-- **Neighbors publishing** (`neighbors` per broker plus `neighbors_interval_hours`, `neighbors_discover_window`, `neighbors_command_timeout`, `neighbors_scope_timeout`, `neighbors_scope_min_timeout`, `neighbors_scope_gap`, `neighbors_cycle_timeout`, `neighbors_max`, `neighbors_self_scopes`): publishes a periodic zero-hop neighbor table plus each neighbor's region scopes to the `neighbors` topic. Off by default; the cycle only runs when at least one enabled broker sets `neighbors = true`. Requires an IATA (or an explicit `[broker.topics] neighbors`). The interval is clamped to 12–336 hours to match the observer firmware. `--neighbors-now` / `--neighbors-exit` trigger a cycle on demand.
-- **Log rotation** (`log_rotation` = off|size|time, `log_max_bytes`, `log_rotation_when`, `log_backup_count`): only applies when an output file is given with `--output`.
-
-## MQTT and authentication
-
-- Brokers are sequential and have no fixed upper limit. A missing `MQTT<n>_ENABLED` terminates discovery, so do not leave a numbering gap.
-- Supported transports are `tcp` and `websockets`; use TLS explicitly for secure transport.
-- Password auth uses `username` and `password`.
-- Token auth uses Ed25519 JWT-style tokens. On-device signing is preferred when a connected radio supports it; Python signing is the fallback when a valid 64-byte private key is available.
-- Never put private keys in a public skill, command transcript, committed `.env`, or shared Docker Compose file. Prefer a protected key file or secret injection.
-- Topic placeholders are `{IATA}`, `{IATA_lower}`, `{PUBLIC_KEY}`, and `{TOKEN}`. Per-broker topics override global topics. `RAW` is not published unless explicitly configured. Topics per broker: `status`, `packets`, `decoded`, `debug`, `raw`, `neighbors`. The `decoded` topic carries the nested decoded object when `include_decoded` is enabled; the `neighbors` topic carries the periodic neighbor snapshot when `neighbors` is enabled.
-- Per-broker `owner` and `email` override the global `capture.owner_public_key` / `capture.owner_email` for token-auth brokers.
-- LetsMesh Analyzer brokers require a configured IATA. Do not silently accept the default `LOC` for a LetsMesh deployment.
-
-## Deployment defaults
-
-Legacy hybrid installs are possible: a systemd or launchd unit may wrap a checkout under a user's home directory and load `.env.local`, without `/opt` or `/etc` TOML files. Inspect the running command, working directory, service unit, and environment/config source before choosing the modern managed-install path.
-
-- **Manual:** Use the upstream Git checkout instructions for v2.2.1. Installing the checkout into a virtual environment gives the CLI without installing a background service.
-- **Managed Linux/macOS:** the root bootstrap installer creates `/opt/meshcore-packet-capture`, `/etc/meshcore-packet-capture`, a virtual environment, and a system service. It installs the latest published release by default; use `--tag` or `--branch` to pin.
-- **User service (v2.1.0+):** for a local checkout on Linux, `./install.sh --user-service` creates a per-user systemd service that runs from the checkout's `.venv` (pass `--repo-dir PATH` if the checkout is not the script's directory). Config files live in the repo itself (`.env`, `.env.local`, `config.toml`, `config.d/`). Remove with `./uninstall.sh --user-service` from the same checkout; add `--remove-venv` to also delete the local `.venv`. Manage with `systemctl --user status|restart meshcore-packet-capture` and `journalctl --user -u meshcore-packet-capture -f`.
-- **macOS BLE:** use the per-user LaunchAgent because Bluetooth permission belongs to the login user. Serial/TCP can use a LaunchDaemon.
-- **Docker:** use the published image or `docker compose up -d`; serial needs a device mapping, while BLE generally needs `privileged: true` and may need host networking. Linux is the most reliable container host for hardware access.
-- **NixOS:** use `services.meshcore-packet-capture` and rebuild with `sudo nixos-rebuild switch`.
-
-Read `references/deployment-and-troubleshooting.md` for service commands, Docker hardware access, migration/update behavior, and bounded diagnostics.
-
-## Output and verification
-
-Normal mode prints minimal packet information. `--verbose` adds JSON packet data; `--debug` adds connection, retry, packet parsing, and MQTT diagnostics. `--output PATH` writes packet data to a file. Captured records include device identity, timestamp, packet type, route, payload length, raw hex, SNR, RSSI, and a hash. When `decode_payloads` is enabled, records also carry a nested `decoded` object with human-readable fields (channel message sender/text, ADVERT name/role/coordinates, type/route labels).
-
-When troubleshooting, collect evidence in this order:
-
-1. `meshcore-packet-capture --debug --no-mqtt` and confirm a real BLE, serial, or TCP connection.
-2. Confirm packet records appear in console or the `--output` file.
-3. Enable one broker and inspect broker connection/reconnect messages.
-4. Check the resolved environment/config and topic names, without printing secrets.
-5. For a managed service, inspect the service's own logs and status. For Docker, use `docker compose config`, `docker compose ps`, and `docker compose logs`.
-
-Do not delete the install directory, state directory, or configuration during diagnosis. The uninstaller is interactive and backs up user configuration, but it still performs destructive removal only after confirmation.
+- For setup, identify the running role/version and prove the intended exchange between known endpoints. For diagnosis, state the first failing boundary and the evidence. Separate end-to-end success from a single observed packet.
+- For firmware development, name the exact build target and source revision, verify the output artifact, and report host, bench and on-air results separately.
+- For capture, verify a local observation and, when relevant, its expected MQTT publish. For CoreScope, correlate one fresh broker observation with the dashboard and advancing Live feed.
+- For release questions, state the affected role and build, evidence and remaining uncertainty. Preserve the distinction between a tag, a released asset, and a feature exercised locally.
 
 ## When not to use
 
-Do not use this skill for MeshCore repeater or RoomServer packet capture, generic MQTT administration, or implementing changes inside the upstream repository. For code changes, use the repository's contribution workflow and verify the project tests separately.
-
-## References
-
-| File | Load when |
-|---|---|
-| `references/configuration.md` | Writing TOML/env configuration, MQTT topics, authentication, or packet filters |
-| `references/deployment-and-troubleshooting.md` | Installing, upgrading, running Docker/systemd/launchd/NixOS, or debugging a failed service |
-| `references/corescope-deployment.md` | Installing CoreScope, configuring HTTP and MQTT, connecting a gateway, or verifying ingest |
-| `references/corescope-monitoring.md` | Interpreting CoreScope views, packet routes, signal, observer health, or channel visibility |
-| `references/corescope-operations.md` | Debugging CoreScope, tuning SQLite and memory, backing up, or upgrading |
-| `references/corescope-sources.md` | Reviewing source provenance, version differences, or verification limits |
-| `references/source-index.md` | Checking source coverage, version markers, or revalidating this skill against upstream |
-
-## Completion condition
-
-For a capture rollout, verify the selected transport, one locally received packet, the intended MQTT publication when in scope, and the running service or container. For a CoreScope rollout, confirm a fresh MQTT publication appears as a packet observation in CoreScope and the Live feed advances. For diagnostics or tuning, record the failing boundary or comparable before/after measurements. Report unavailable hardware, credentials, broker, or instance evidence.
+Use `electronics` or `esp32-development` for generic circuit, board bring-up and ESP32 work. Use the relevant deployment or broker specialist for general host and MQTT administration. This skill covers MeshCore-specific setup, interfaces and operational behavior. Meshtastic uses its own firmware and protocol.

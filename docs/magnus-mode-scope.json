@@ -373,7 +373,7 @@
   },
   "meshcore": {
     "scope": "route",
-    "description_sha256": "a3a1867740c4ce22f90e3df9c826aaee2e0d0e0ac341f76436fe0dd503905a18"
+    "description_sha256": "c3855eb3decebd53608b490a47a298f3374b0096c6bff4142765055ddf181c4c"
   },
   "migration-engineering": {
     "scope": "route",

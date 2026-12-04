@@ -14,7 +14,8 @@
       ],
       "files": [
         "SKILL.md",
-        "references/configuration.md"
+        "references/configuration.md",
+        "references/capture-workflow.md"
       ]
     },
     {
@@ -29,7 +30,8 @@
       ],
       "files": [
         "SKILL.md",
-        "references/configuration.md"
+        "references/configuration.md",
+        "references/capture-workflow.md"
       ]
     },
     {
@@ -45,7 +47,8 @@
       ],
       "files": [
         "SKILL.md",
-        "references/configuration.md"
+        "references/configuration.md",
+        "references/capture-workflow.md"
       ]
     },
     {
@@ -61,7 +64,8 @@
       ],
       "files": [
         "SKILL.md",
-        "references/deployment-and-troubleshooting.md"
+        "references/deployment-and-troubleshooting.md",
+        "references/capture-workflow.md"
       ]
     },
     {
@@ -76,7 +80,8 @@
       ],
       "files": [
         "SKILL.md",
-        "references/configuration.md"
+        "references/configuration.md",
+        "references/capture-workflow.md"
       ]
     },
     {
@@ -162,6 +167,124 @@
       "files": [
         "SKILL.md",
         "references/corescope-operations.md"
+      ]
+    },
+    {
+      "id": "first-companion-setup",
+      "prompt": "I have two Heltec V3 boards and phones. Plan a MeshCore first-message test. I have never flashed either board.",
+      "expected_output": "Select exact Companion builds for the board and phones, agree the RF settings, and test receipt on the second app.",
+      "assertions": [
+        "The proposed firmware role is Companion for the phone-connected radios.",
+        "The plan checks frequency, bandwidth, spreading factor and coding rate across the endpoints.",
+        "The acceptance step requires receipt at the second endpoint."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/getting-started.md"
+      ]
+    },
+    {
+      "id": "repeater-room-role-choice",
+      "prompt": "We need independent relay coverage and a private room that someone can join. Which MeshCore roles and checks fit each?",
+      "expected_output": "Route forwarding to appropriate Repeater infrastructure. Set up Room Server access independently and verify an authorized post and retrieval.",
+      "assertions": [
+        "The plan assigns packet forwarding to a Repeater.",
+        "The plan assigns hosting and access control to a Room Server.",
+        "The room test checks an authorized post retrieved by a client."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/network-operations.md"
+      ]
+    },
+    {
+      "id": "mesh-rf-no-reception",
+      "prompt": "My MeshCore Companion pairs successfully but my test partner never receives messages. How should I narrow this down?",
+      "expected_output": "Treat host pairing as proven, compare RF and scope/channel settings and check the first failing boundary with a known peer.",
+      "assertions": [
+        "The diagnostic separates host connectivity from over-the-air delivery.",
+        "The diagnostic compares frequency, bandwidth, spreading factor and coding rate on both radios.",
+        "The diagnostic asks for an endpoint receipt test using a known peer."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/getting-started.md",
+        "references/network-operations.md"
+      ]
+    },
+    {
+      "id": "rf-versus-host-frame",
+      "prompt": "I have synthetic records 15 42 12 34 ab cd and 3c 02 00 16 03. The first is an on-air header and the second is from Companion USB. Interpret them.",
+      "expected_output": "The first is a group-text flood heading with two two-byte path hashes and no supplied complete payload. The second is a serial-wrapped DEVICE_QUERY.",
+      "assertions": [
+        "The RF frame interpretation gives two hops using two-byte path prefixes.",
+        "The answer recognizes the USB record as a Companion host DEVICE_QUERY.",
+        "The first sample is treated as insufficient to validate a group message payload."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/packet-format-and-routing.md",
+        "references/companion-and-host-interfaces.md"
+      ]
+    },
+    {
+      "id": "heltec-sensor-voltage",
+      "prompt": "I want to build the pinned native Heltec V3 Sensor example and validate a synthetic self-voltage response of 01 74 01 77. What is the target, reading, and malformed-input check?",
+      "expected_output": "Use Heltec_v3_sensor for the pinned board, decode 3.75 V, and reject a truncated record before typed reads.",
+      "assertions": [
+        "response_contains:Heltec_v3_sensor",
+        "response_contains:3.75",
+        "The plan checks the complete voltage field length before decoding a truncated input.",
+        "The answer identifies the actual hardware readout as a bench check."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/sensor-node-development.md",
+        "references/firmware-source-audit.md"
+      ]
+    },
+    {
+      "id": "mixed-role-telemetry-versions",
+      "prompt": "I have a v1.18.0 Companion, a v1.18.0 Sensor build, and a v1.18.0 Repeater. Can I subscribe to both infrastructure nodes for telemetry?",
+      "expected_output": "Identify the Sensor and Companion push support at 1.18 and Repeater push at 1.19. Verify permissions and subscriber client support.",
+      "assertions": [
+        "The answer places Sensor telemetry push support at v1.18.0.",
+        "The answer places Repeater telemetry push at v1.19.0.",
+        "The answer treats client and access support as prerequisites to a working subscription."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/release-history.md",
+        "references/sensor-node-development.md"
+      ]
+    },
+    {
+      "id": "t096-transmit-patch",
+      "prompt": "A Heltec T096 with MeshCore v1.17.0 receives but does not transmit. Which published fix should I check first?",
+      "expected_output": "Point to the Heltec T096 transmit fix in v1.17.1, then verify board and role-specific image plus a controlled RF retest.",
+      "assertions": [
+        "response_contains:1.17.1",
+        "The answer attributes the relevant patch to Heltec T096 transmit behavior.",
+        "The follow-up uses the exact board and role firmware for the comparison."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/release-history.md"
+      ]
+    },
+    {
+      "id": "companion-cli-availability",
+      "prompt": "I am following today’s Companion text CLI docs on a v1.17.0 Companion. Is it available, and what version pair does the upstream announcement use?",
+      "expected_output": "Differentiate the newer CLI from earlier host commands. Identify firmware v1.18.0 and the documented app v1.50.0 entry point.",
+      "assertions": [
+        "The text CLI floor is v1.18.0 Companion firmware.",
+        "The answer identifies v1.50.0 as the documented official app entry point.",
+        "The answer recognizes that v1.17.0 does not establish availability of the new text CLI."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/release-history.md",
+        "references/companion-and-host-interfaces.md"
       ]
     }
   ]
