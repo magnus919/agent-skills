@@ -11,3 +11,13 @@
 - *The Site Reliability Workbook*, Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne, O'Reilly, 2018. Local source supplied by the user: `thesitereliabilityworkbook.epub`.
 
 The enrichment references paraphrase and synthesize the supplied books' implementation lessons. They do not reproduce chapter text. Chapter-level source anchors are recorded in each new reference so an agent can distinguish book-derived practice from the skill's own synthesis.
+
+## Google SRE book editions and practice sources
+
+- [First edition (2016)](https://sre.google/sre-book/table-of-contents/). The [legacy chapter notes](sre-book-chapters.md) cover selected chapters of this edition.
+- [Second edition (2026)](https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/ch01.html). Chapter numbers follow the later publisher contents. Chapter 8 identifies per-customer objectives and measurement quality, chapter 9 identifies telemetry availability and analysis, and appendices E–G identify composition and statistical topics. Public contents and previews provide topic-level evidence. Procedures below use public practice sources and catalog synthesis.
+- [Google Cloud’s approach to change](https://docs.cloud.google.com/docs/cloud-approach-to-change) documents cohort monitoring for release regressions. The SLO implementation recipe makes eligibility, missing observations and action ownership explicit.
+- [Google Cloud’s June 2025 incident report](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW) identifies monitoring and communications continuity among its remediation commitments. The monitoring guide applies this to alert delivery and fallback design.
+- [NIST binomial proportion intervals](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm) support the interval terminology in the monitoring guide. The composition example is a worked catalog example using the intersection of two required outcomes.
+
+Sources checked December 4, 2026.

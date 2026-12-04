@@ -69,9 +69,9 @@ For post-incident work, follow [Incident Learning](references/incident-learning.
 
 | Topic | File | When to Load |
 |---|---|---|
-| SRE Book Chapter Summaries | `references/sre-book-chapters.md` | Design engagement, first principles review |
+| Selected First-Edition SRE Book Chapters | `references/sre-book-chapters.md` | Design engagement, first principles review |
 | SLO/SLI Framework | `references/slo-sli-framework.md` | Defining reliability targets |
-| SLO Implementation Recipe | `references/slo-implementation-recipe.md` | Agent-executable SLO adoption sequence and stakeholder review |
+| SLO Implementation Recipe | `references/slo-implementation-recipe.md` | SLO adoption, customer-level evidence, and stakeholder review |
 | Error Budget Governance | `templates/error-budget-policy.md` and `references/slo-sli-framework.md` | Policy design, burn rate alerts |
 | Incident Command System | `references/incident-command-system.md` | During/after incident, training |
 | Incident Learning | `references/incident-learning.md` | Choosing review depth, human interviews, transcript handoff, and evidence synthesis |

@@ -286,6 +286,31 @@
         "Treats unavailable recovery metrics as unknown rather than zero.",
         "Verifies customer latency or freshness after mitigation."
       ]
+    },
+    {
+      "id": "customer-cohort-reliability-with-missing-outcomes",
+      "prompt": "Fleet checkout is green during a mobile release. A regulated tenant has 100 independently counted unique checkout starts, 70 confirmed completions and 10 confirmed failures. Outcomes for 20 starts are missing. The tenant asks if its 95% checkout objective held. Advise the release and service owners.",
+      "expected_output": "Use tenant checkout starts as the eligible population, calculate the supported success range, explain what is unknown, and prescribe a scoped release decision and verification.",
+      "assertions": [
+        "Uses the 100 independently counted tenant starts as the denominator.",
+        "Reports that the tenant success rate is bounded between 70% and 90%.",
+        "Treats the 20 missing outcomes as unknown.",
+        "Concludes that the tenant objective was missed even under the upper bound.",
+        "Holds further exposure for the affected population pending evidence of recovery.",
+        "Assigns a service or release owner to confirm checkout from the affected client."
+      ]
+    },
+    {
+      "id": "paging-path-loss-with-healthy-analytics",
+      "prompt": "Analytics dashboards are green, but both the checkout metric that drives paging and its alert delivery heartbeat have stopped. The monitoring stack shares a regional dependency with checkout. Decide what operators should do now and what to exercise before the next release.",
+      "expected_output": "Treat service impact as unknown from the affected signals, verify the user journey and notification independently, and exercise the failover path.",
+      "assertions": [
+        "Treats missing checkout measurements as unknown service state.",
+        "Uses independent customer-boundary evidence to assess checkout.",
+        "Calls for an independently usable notification path.",
+        "Requires a drill that verifies delivery to the responder after the primary monitoring path fails.",
+        "Accounts for the regional dependency when choosing fallback telemetry."
+      ]
     }
   ]
 }

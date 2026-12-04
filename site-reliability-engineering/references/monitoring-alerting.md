@@ -6,6 +6,20 @@ Monitoring and alerting form the operational backbone of any production system. 
 
 ---
 
+## Design for telemetry loss and customer visibility
+
+- Identify the minimum signals needed to page and operate during an incident. State how long they can be stale, which dependencies they share with the service, and what evidence confirms delivery to on-call. Choose an independent customer probe, paging path, or status channel where losing a shared dependency would silence the primary path.
+- Exercise missing data separately from negative measurements. Send a synthetic end-to-end signal through collection, evaluation and delivery, then verify the watchdog and fallback when the primary path stops. Report healthy, unhealthy and unknown explicitly. Unavailable telemetry warrants investigating visibility and checking the customer journey through another path.
+- Budget analytics and paging independently. Give investigations the dimensions and sampling they need within a cost and cardinality budget. Keep the paging path able to operate under analytics loss or saturation. Review collection purpose, sensitive dimensions, access, retention and deletion with [privacy engineering](../../privacy-engineering/SKILL.md). Use [telemetry](../../telemetry/SKILL.md) for instrumentation and pipeline implementation.
+
+See [Google’s June 2025 incident report](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW) for the operational need for monitoring and communications that survive an outage of the primary systems.
+
+### Check the assumptions behind statistical alerts
+
+- Use an appropriate binomial interval for sparse binary observations when trials can reasonably be treated as independent with a common event probability. Validate coverage and alert behavior on representative traffic. A retry storm or one tenant’s burst can cluster observations and make a naive request-level interval misleading. Zero observed failures in five attempts provides little evidence for a high availability target. [NIST binomial proportion intervals](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm)
+- Compare latency using consistent populations, baselines and units, including comparable time-of-day or workload mix when it matters. Report sample count and baseline drift. Verify decision quality on incident and healthy windows before promoting a statistical signal to paging. Use a separately actionable symptom or fallback when the estimator lacks coverage.
+- Prefer measuring success end to end. For two required steps each with 99.9% success on the same attempt population, their combined success is 99.8001% if failures are independent. If their failures coincide exactly, it is 99.9%. With only those marginals, combined success is bounded by 99.8% and 99.9%. For hedges, check shared failure paths, deadlines and extra load. Derive a target or page threshold only after validating the model against journey evidence.
+
 ## 1. The Four Golden Signals
 
 Coined by Google's SRE team, the Four Golden Signals are the highest-level metrics every distributed system should track. They provide a minimal, universally applicable set of health indicators that cut across application domains.
