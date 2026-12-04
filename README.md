@@ -351,6 +351,10 @@ Design, build, diagnose, and evolve agent harnesses across instructions, tools, 
 
 An expert-level skill for building **production search and NLP pipelines** with Haystack. Pipelines are validated DAGs with typed components and explicit connections.
 
+### [houseplants](houseplants/SKILL.md)
+
+Choose indoor plants for your space, establish a care routine, diagnose problems, propagate healthy stock, and build terrariums. Includes guides for indoor herbs and specialist plants, reusable care templates, and calculators for light, potting mix, and observed dry-down.
+
 ### [hugo-theme](hugo-theme/SKILL.md)
 
 Build, customize, and debug advanced Hugo CMS themes. Covers template architecture, asset pipeline (Hugo Pipes, Tailwind CSS, PostCSS, images), shortcodes and render hooks, page bundles and content adapters, Hugo Modules, performance optimization, SEO/structured data, design/UX/accessibility, custom output formats, and CI/CD. Ships 7 reference files covering each topic area.
