@@ -34,6 +34,7 @@ All first-party sources below are from the pinned CoreScope release unless marke
 ## Verification and refresh
 
 - Local checks parsed the JSON/TOML examples, checked shell syntax and pinned source paths, and executed the upstream publisher configuration flattener and topic resolver in v2.2.0 and v2.2.1. The example resolved to `meshcore/SEA/<observer-key>/packets` and `meshcore/SEA/<observer-key>/status` in both releases. Source reconciliation establishes what the tagged implementations accept and how they are wired. Follow the linked rollout acceptance workflow for actual MQTT, RF, SQLite, WebSocket and dashboard behavior. Hardware, a broker/container deployment, restore and performance trials were outside this verification. The host lacked Docker and had under 15 GiB free on the boot volume, so no heavy local build was run.
+- Registry inspection confirmed Linux amd64 and arm64 images for `v3.19.0`. The amd64 image declares the source revision above, the expected entrypoint and exposed ports, and no image-level health check. [Published image](https://github.com/Kpa-clawbot/CoreScope/pkgs/container/corescope)
 - Before updating the references, resolve the latest release tag to its commit. Recheck the Docker image and Compose ports, configure source precedence and subscriptions, compare publisher and ingestor envelopes, and inspect API changes and migrations. Re-run first-packet acceptance and repeat any claimed tuning measurements under matched conditions on a target deployment.
 
 ## Eval review examples
