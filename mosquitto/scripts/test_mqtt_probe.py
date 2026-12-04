@@ -26,9 +26,11 @@ class ProbeTests(unittest.TestCase):
             self.assertNotEqual(str(config), os.environ.get("XDG_CONFIG_HOME"))
             return subprocess.CompletedProcess(command, 0, b"mosquitto version 2.1.4\n")
 
-        with patch.object(mqtt_probe.subprocess, "run", side_effect=receive):
-            with contextlib.redirect_stdout(io.StringIO()) as output:
-                self.assertEqual(mqtt_probe.main(["version", "--port", "18883"]), 0)
+        with (
+            patch.object(mqtt_probe.subprocess, "run", side_effect=receive),
+            contextlib.redirect_stdout(io.StringIO()) as output,
+        ):
+            self.assertEqual(mqtt_probe.main(["version", "--port", "18883"]), 0)
         self.assertEqual(json.loads(output.getvalue())["version"], "mosquitto version 2.1.4")
 
     def test_publish_retries_without_retaining_and_requires_matching_payload(self):
@@ -74,13 +76,13 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(subscriber.communicate.call_count, 2)
 
     def test_times_out_with_structured_failure(self):
-        with patch.object(
-            mqtt_probe.subprocess, "run", side_effect=subprocess.TimeoutExpired("sub", 1)
+        with (
+            patch.object(
+                mqtt_probe.subprocess, "run", side_effect=subprocess.TimeoutExpired("sub", 1)
+            ),
+            contextlib.redirect_stdout(io.StringIO()) as output,
         ):
-            with contextlib.redirect_stdout(io.StringIO()) as output:
-                self.assertEqual(
-                    mqtt_probe.main(["version", "--port", "18883", "--timeout", "1"]), 1
-                )
+            self.assertEqual(mqtt_probe.main(["version", "--port", "18883", "--timeout", "1"]), 1)
         self.assertEqual(
             json.loads(output.getvalue()),
             {
