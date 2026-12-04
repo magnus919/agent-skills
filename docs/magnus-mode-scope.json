@@ -283,6 +283,10 @@
     "scope": "route",
     "description_sha256": "f1f042c1d3dc0ec12b46ea8224cda9acbc1e8efad7aa3bccf7b2d8cfc9fcbb4c"
   },
+  "houseplants": {
+    "scope": "unrelated",
+    "description_sha256": "46b6b794ebafed6888129f78df286965a3a799f8b2f6371f7adb3a4a8b17922c"
+  },
   "hugo-theme": {
     "scope": "route",
     "description_sha256": "a7535c3b86971f05dee2ea2cfdee228ed98076eba01218f9a8e9d0b4d9e75ce3"

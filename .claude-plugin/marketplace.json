@@ -645,6 +645,15 @@
       "description": "Build production search and NLP pipelines with Haystack. Pipeline DAG composition, document stores, retrievers, PromptBuilder (Jinja2), generators, evaluation, Hayhooks deployment. Use when building search pipelines or comparing NLP application frameworks. Do not use this skill for unrelated requests; route to the nearest named specialist."
     },
     {
+      "name": "houseplants",
+      "source": "./",
+      "skills": [
+        "./houseplants"
+      ],
+      "strict": false,
+      "description": "Maintain, identify, select, propagate, and troubleshoot indoor houseplants, including tropical foliage, orchids, succulents, indoor herbs, and terrariums. Use for watering, light and grow lights, potting mixes, pests, rescue, flowering, and collection care. Do not use for outdoor landscape design, commercial crop production, or diagnosis and treatment of human or animal poisoning."
+    },
+    {
       "name": "hugo-theme",
       "source": "./",
       "skills": [
