@@ -1,6 +1,6 @@
 import contextlib
-import io
 import importlib.util
+import io
 import json
 import os
 import subprocess
@@ -32,7 +32,10 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(json.loads(output.getvalue())["version"], "mosquitto version 2.1.4")
 
     def test_publish_retries_without_retaining_and_requires_matching_payload(self):
-        with patch.object(mqtt_probe.subprocess, "Popen") as popen, patch.object(mqtt_probe.subprocess, "run") as run:
+        with (
+            patch.object(mqtt_probe.subprocess, "Popen") as popen,
+            patch.object(mqtt_probe.subprocess, "run") as run,
+        ):
             subscriber = popen.return_value.__enter__.return_value
             subscriber.poll.return_value = None
             subscriber.returncode = 0
@@ -59,7 +62,10 @@ class ProbeTests(unittest.TestCase):
         subscriber.poll.return_value = None
         subscriber.returncode = 0
         subscriber.communicate.return_value = (b"wrong\n", None)
-        with patch.object(mqtt_probe.subprocess, "Popen") as popen, patch.object(mqtt_probe.subprocess, "run") as run:
+        with (
+            patch.object(mqtt_probe.subprocess, "Popen") as popen,
+            patch.object(mqtt_probe.subprocess, "run") as run,
+        ):
             popen.return_value.__enter__.return_value = subscriber
             run.return_value.returncode = 0
             with self.assertRaisesRegex(RuntimeError, "expected nonce"):
@@ -68,12 +74,21 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(subscriber.communicate.call_count, 2)
 
     def test_times_out_with_structured_failure(self):
-        with patch.object(mqtt_probe.subprocess, "run", side_effect=subprocess.TimeoutExpired("sub", 1)):
+        with patch.object(
+            mqtt_probe.subprocess, "run", side_effect=subprocess.TimeoutExpired("sub", 1)
+        ):
             with contextlib.redirect_stdout(io.StringIO()) as output:
-                self.assertEqual(mqtt_probe.main(["version", "--port", "18883", "--timeout", "1"]), 1)
-        self.assertEqual(json.loads(output.getvalue()), {
-            "ok": False, "mode": "version", "error": "MQTT probe timed out",
-        })
+                self.assertEqual(
+                    mqtt_probe.main(["version", "--port", "18883", "--timeout", "1"]), 1
+                )
+        self.assertEqual(
+            json.loads(output.getvalue()),
+            {
+                "ok": False,
+                "mode": "version",
+                "error": "MQTT probe timed out",
+            },
+        )
 
 
 if __name__ == "__main__":

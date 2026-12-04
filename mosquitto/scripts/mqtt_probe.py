@@ -15,23 +15,44 @@ def roundtrip(connection, timeout, env):
     nonce = uuid.uuid4().hex
     topic = f"health/mosquitto/{nonce}"
     subscribe = [
-        "mosquitto_sub", *connection, "-t", topic, "-q", "1", "-C", "1",
+        "mosquitto_sub",
+        *connection,
+        "-t",
+        topic,
+        "-q",
+        "1",
+        "-C",
+        "1",
     ]
     publish = [
-        "mosquitto_pub", *connection, "-t", topic, "-q", "1", "-m", nonce,
+        "mosquitto_pub",
+        *connection,
+        "-t",
+        topic,
+        "-q",
+        "1",
+        "-m",
+        nonce,
     ]
     deadline = time.monotonic() + timeout
     with subprocess.Popen(
-        subscribe, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-        stderr=subprocess.DEVNULL, env=env,
+        subscribe,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        env=env,
     ) as subscriber:
         try:
             while time.monotonic() < deadline:
                 if subscriber.poll() is None:
                     remaining = deadline - time.monotonic()
                     publisher = subprocess.run(
-                        publish, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                        stderr=subprocess.DEVNULL, timeout=max(0.001, remaining), env=env,
+                        publish,
+                        stdin=subprocess.DEVNULL,
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                        timeout=max(0.001, remaining),
+                        env=env,
                     )
                     if publisher.returncode:
                         raise RuntimeError(f"publisher exited with status {publisher.returncode}")
@@ -57,8 +78,11 @@ def roundtrip(connection, timeout, env):
 def read_version(connection, timeout, env):
     result = subprocess.run(
         ["mosquitto_sub", *connection, "-t", "$SYS/broker/version", "-C", "1"],
-        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-        timeout=timeout, env=env,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        timeout=timeout,
+        env=env,
     )
     value = result.stdout.decode("utf-8", errors="replace").strip()
     if result.returncode != 0 or not value:
@@ -69,10 +93,20 @@ def read_version(connection, timeout, env):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["roundtrip", "version"])
-    parser.add_argument("--port", required=True, type=int,
-                        metavar="PORT", help="explicit loopback MQTT port (1–65535)")
-    parser.add_argument("--timeout", type=int, default=8, metavar="SECONDS",
-                        help="deadline from 1 to 60 seconds (default 8)")
+    parser.add_argument(
+        "--port",
+        required=True,
+        type=int,
+        metavar="PORT",
+        help="explicit loopback MQTT port (1-65535)",
+    )
+    parser.add_argument(
+        "--timeout",
+        type=int,
+        default=8,
+        metavar="SECONDS",
+        help="deadline from 1 to 60 seconds (default 8)",
+    )
     args = parser.parse_args(argv)
     if os.name != "posix":
         parser.error("the probe requires Unix-style client config isolation")
