@@ -14,11 +14,13 @@ For incident reviews, it can build a timeline from evidence, identify where huma
 
 For a major outage, the skill helps check whether a backup can carry the work and gives responders a practical way to keep decisions and evidence in one place.
 
+The second-edition update adds ways to measure customer-specific reliability, analyze complex control failures, qualify recovery, review AI workloads, and evaluate on-call readiness. The [source index](references/source-index.md) links the public practice material behind these methods.
+
 ## What You Get
 
 | Path | What it provides |
 |---|---|
-| `references/in-memory-store-reliability.md` | For incident reviews, it can build a timeline from evidence, identify where human interviews are needed, and turn those conversations into lessons the team can verify. |
+| `references/in-memory-store-reliability.md` | Review in-memory datastore durability, failover, and consumer recovery evidence. |
 | `references/incident-learning.md` | Choose how deeply to investigate and turn responder interviews into verified findings. |
 | `SKILL.md` | Trigger conditions, workflow, operational closure gate, and guidance for loading deeper resources. |
 | `references/` | Reference material for SLOs, incidents, on-call, toil, troubleshooting, product engagement, adoption, reliability design, human systems, and the SRE learning ecosystem. |

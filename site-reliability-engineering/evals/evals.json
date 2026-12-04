@@ -386,6 +386,30 @@
         "Seeks a scoped customer-journey check independent of the aggregate dashboard.",
         "Labels the checkout regression as unconfirmed and supplies an evidence-linked next check to the commander."
       ]
+    },
+    {
+      "id": "reliability-engagement-with-external-dependency",
+      "prompt": "A three-person payments product team has an unreliable managed provider. The provider owns its backend and offers a support SLA. Current fleet-wide status is green, but one geography sees failed checkout. Leadership wants the lone SRE to own all reliability work permanently. Draft a practical engagement.",
+      "expected_output": "Define a bounded engagement with customer impact, ownership, escalation, response options and an exit condition.",
+      "assertions": [
+        "Gives the product or service team a named accountable role for checkout outcomes.",
+        "Assigns an owner and path for escalation to the provider.",
+        "Uses affected-geography checkout evidence to define the user outcome.",
+        "Proposes a local containment or graceful degradation option the team can control.",
+        "Defines measurable exit or transition evidence for the engagement."
+      ]
+    },
+    {
+      "id": "scorecard-up-while-responder-burden-increases",
+      "prompt": "A platform scorecard improved from 72 to 92 after teams adopted automatic triage. The staff on call now spend more time correcting triage and two trainees have never handled a case with automation disabled. Design a review and an on-call readiness decision.",
+      "expected_output": "Review the scorecard against burden and impact, use supervised agent-free practice, and decide on independent rotation with evidence.",
+      "assertions": [
+        "Checks whether scorecard movement reflects user impact or responder burden before claiming improved reliability.",
+        "Specifies how to measure responder correction effort on comparable cases.",
+        "Requires a supervised exercise that can be completed without the triage automation.",
+        "Names a readiness criterion based on observed decisions or handoff.",
+        "Keeps backup coverage until readiness evidence is reviewed."
+      ]
     }
   ]
 }

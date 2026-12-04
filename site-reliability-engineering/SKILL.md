@@ -92,9 +92,10 @@ For post-incident work, follow [Incident Learning](references/incident-learning.
 | Product-Focused Reliability | `references/product-focused-reliability.md` | Product-centric SRE, CUJ-based SLOs, JTBD model |
 | Twenty Years of Lessons | `references/twenty-years-lessons.md` | Incident-derived tactical lessons, Prodverbs |
 | SRE Ecosystem Guide | `references/sre-ecosystem-guide.md` | Curated guide to all SRE resources (Workbook, Secure Systems, Classroom, Prodcast, STPA, Video Gallery, Mobaa, fundamentals, AI ops) |
-| Adoption and Engagement | `references/sre-adoption-and-engagement.md` | Starting SRE, dedicated and non-dedicated team models, maturity, change adoption |
+| Adoption and Engagement | `references/sre-adoption-and-engagement.md` | Reliability investment, service ownership, platform boundaries, and evidence for engagement decisions |
 | Reliability Design and Change | `references/reliability-design-and-change.md` | Capacity under failure, configuration and rollout safety, incident exercises, data recovery, dependencies |
-| Human Systems and Learning | `references/human-systems-and-learning.md` | Cognitive work, sustainable on-call, psychological safety, documentation, exercises |
+| Human Systems and Learning | `references/human-systems-and-learning.md` | Sustainable on-call, supervised readiness, psychological safety, documentation, exercises |
+| Source Index | `references/source-index.md` | Book editions, public practice sources, and full-text evidence gaps |
 | Third-Party Dependency Reliability | `references/third-party-dependency-reliability.md` | Vendor boundaries, failure modes, fallbacks, and provider evidence |
 | Operational Documentation | `references/operational-documentation.md` | Functional quality, ownership, testing, and staleness lifecycle |
 
