@@ -1,0 +1,54 @@
+name: Advisory skill security scan
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: State scope exclusions
+        if: github.event.repository.private || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
+        run: |
+          echo "## Advisory skill security scan" >> "$GITHUB_STEP_SUMMARY"
+          echo "Skipped: scan is limited to public same-repository PRs and manual runs on main." >> "$GITHUB_STEP_SUMMARY"
+      - name: Check out the exact public revision
+        id: checkout
+        if: '!github.event.repository.private && (github.event_name == ''pull_request'' && github.event.pull_request.head.repo.full_name == github.repository || github.event_name == ''workflow_dispatch'' && github.ref == ''refs/heads/main'')'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install uv
+        if: steps.checkout.outcome == 'success'
+        run: python3 -m pip install uv==0.10.4
+      - name: Scan changed skills or compare the Magnus Mode revisions
+        if: steps.checkout.outcome == 'success'
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          CANDIDATE: ${{ github.event.pull_request.head.sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [[ "$EVENT" == pull_request ]]; then
+            python3 scripts/skill_security_scan.py --base "$(git merge-base "$BASE" "$CANDIDATE")" --head "$CANDIDATE" --output "$RUNNER_TEMP/skill-security.json"
+          else
+            python3 scripts/skill_security_scan.py --compare-magnus-mode \
+              --base 3715f81a978712f0e751ecb3f06421624c80e44a \
+              --head 6dc5faf3aa0103ac008a812dca0b9eee07f42501 \
+              --output "$RUNNER_TEMP/skill-security.json"
+          fi
+      - name: Upload advisory evidence
+        if: always() && steps.checkout.outcome == 'success'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: skill-security-scan
+          path: ${{ runner.temp }}/skill-security.json
+          retention-days: 7

@@ -3,3 +3,4 @@ binary-analysis/tests/
 docs/experiments/jev-ranking/test_offline_evidence.py
 infra/agent-skills-ci/test_supervise.py
 scripts/test_validate_frontmatter_audit.py
+scripts/test_skill_security_scan.py
