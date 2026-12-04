@@ -9,6 +9,10 @@ review_date: [YYYY-MM-DD]
 
 # Reliability Ownership Charter — [Service]
 
+## Mission
+
+- **Purpose and expected outcome:** [Who the team supports, the reliability decision it owns, and how people will know it succeeded]
+
 ## Service and user journeys
 
 - **Service:** [ ]
@@ -37,6 +41,7 @@ review_date: [YYYY-MM-DD]
 - **Expected maintenance / engineering allocation:** [ ]
 - **Escalation and handoff rules:** [ ]
 - **Conditions that make the rotation unsafe:** [ ]
+- **Readiness and backup:** [Observed supervised response, fallback coverage, owner who signs off independent pager work]
 
 ## Engagement agreement
 
@@ -50,7 +55,8 @@ review_date: [YYYY-MM-DD]
 ## Evidence and review
 
 - **Baseline incident and toil evidence:** [ ]
-- **Success measures:** [ ]
+- **Success measures:** [User outcome, leading indicator, baseline and exposure, decision and next checkpoint]
+- **Shared capability and exception:** [Platform or vendor owner, supported path, exception authority, limits, evidence, expiry and re-entry]
 - **Review cadence:** [ ]
 - **Open risks and owners:** [ ]
 

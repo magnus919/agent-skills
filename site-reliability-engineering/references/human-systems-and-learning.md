@@ -74,6 +74,16 @@ Incident command and mitigation are skills. Use bounded, low-risk practice:
 
 After an exercise, record what participants could and could not find, decide, or execute. The learning objective is not theatrical realism. It is to expose missing context, unsafe defaults, confusing roles, and untested recovery paths before a real incident.
 
+### Verify readiness for independent on-call
+
+1. Pick the journeys and failure classes the rotation actually owns. Start with shadowing, use a supervised exercise, then delegate a bounded response with an experienced backup. A calendar milestone alone provides no evidence of readiness.
+2. Check that the learner can find the decision record and evidence, explain impact and uncertainty, choose a bounded action within authority, and hand off or escalate while protecting the service. Keep independent coverage until the accountable rotation owner reviews the observed work.
+3. Repeat exercises after major system or tooling changes and include an agent-free or impaired-tooling scenario when automation handles normal diagnosis. Measure preparedness through successful decisions and handoffs. Compare the benefits of training with time spent by the learner and mentor and any change in responder load. Record assumptions and avoid treating attendance as a proxy for operational judgment.
+
+See [Google’s SRE training resource](https://sre.google/resources/practices-and-processes/training-site-reliability-engineers/) for program context. The readiness checks here are catalog guidance.
+
+For a training investment decision, compare equivalent hiring and staffing windows. Estimate the cost of ramp-up under current practice and the proposed program, including learner time, mentoring capacity, and replacement effort from plausible attrition. Keep person-time and money visible as distinct quantities unless a cost model converts them consistently. Count overlapping learner training and ramp-up time once. Use a low/base/high estimate for uncertain effects and replace estimates with observed cohort outcomes. The [appendix A preview](https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/app01.html) provides a worked hypothetical comparison.
+
 ## Learning loops
 
 A postmortem is useful only when it changes future capability. Link each action to:
