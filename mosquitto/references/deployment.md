@@ -54,7 +54,7 @@ not restrict peers on that network.
 | Transition | Reverify |
 | --- | --- |
 | 1.x to 2.0 | Local-only implicit listener. Explicit listener authentication. Earlier privilege drop means config, TLS, and auth files must be readable by the broker user. Recheck the negotiated TLS versions and persistence compatibility. |
-| 2.0 to 2.1 | `--test-config` and client `-o` available. The default inbound packet limit becomes 2,000,000 bytes. Static password/ACL and `per_listener_settings` directives are deprecated. Check plugin paths and listener scope. Invalid auth files can abort a reload. 2.1 also introduces built-in WebSockets. Rehearse your exact packaged transport and file modes. |
+| 2.0 to 2.1 | `--test-config` and pub/sub client `-o` available. The default inbound packet limit becomes 2,000,000 bytes. Static password/ACL and `per_listener_settings` directives are deprecated. Check plugin paths and listener scope. Invalid auth files can abort a reload. 2.1 also introduces built-in WebSockets. Rehearse your exact packaged transport and file modes. |
 
 During a package upgrade, validate password hashes, cert chains, long packets,
 bridge resumption, retained topics, and versioned backup restoration. Use

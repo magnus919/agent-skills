@@ -67,8 +67,8 @@ layer independent auth backends without establishing the order and how
 their allow, deny and defer decisions interact.
 
 For example, provision a service that can send events for device-a and
-does not need subscriber access. Here `admin.opts` is a protected Mosquitto
-2.1 client options file for the admin endpoint and trust settings. Confirm
+does not need subscriber access. Here `admin.opts` is a protected
+`mosquitto_ctrl` options file for the admin endpoint and trust settings. Confirm
 the authorization change before running the mutating commands.
 
 ```sh
@@ -82,8 +82,9 @@ mosquitto_ctrl -o /private/admin.opts dynsec getRole device-a-publisher
 ```
 
 Check inherited group membership and default ACLs before assuming this role
-is the entire effective policy. For 2.0 omit `-o`, supplying trust and
-endpoint settings explicitly and entering admin credentials interactively.
+is the entire effective policy. If the installed tool omits support for `-o`,
+supply trust and endpoint settings explicitly and enter the admin password
+interactively.
 
 A client maps through roles and groups to event-specific ACLs. Test
 `publishClientSend`, `publishClientReceive`, and the permitted subscriber
