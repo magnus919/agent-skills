@@ -19,8 +19,9 @@ Use it from discovery through production operations. It keeps steps that can hap
 
 ## Quick Start
 
-Ask “Use Magnus Mode to assess this repo. Stop at a recommendation.” Point it at
-a brief, issue, branch, or deployment record if you have one.
+Ask “Use Magnus Mode to assess this repo. Stop at a recommendation.” Share a local
+brief, candidate revision, or the specific check or approval status you want it
+to consider. The assessment uses supplied facts and scoped local evidence.
 
 ## Triggers
 
