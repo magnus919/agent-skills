@@ -1,0 +1,31 @@
+name: MeshCore sensor qualification
+
+on:
+  push:
+    branches: [docs/meshcore-skill]
+    paths: [.github/workflows/meshcore-sensor-qualification.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  sensor-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out pinned upstream firmware
+        uses: actions/checkout@v6
+        with:
+          repository: meshcore-dev/MeshCore
+          ref: a2921870ce519bc05db29e1a8aa6d717ba19624c
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Compile Heltec V3 sensor target
+        run: |
+          python -m pip install platformio==6.1.19
+          git rev-parse HEAD
+          python -m platformio --version
+          python -m platformio run --jobs 2 -e Heltec_v3_sensor
+          sha256sum .pio/build/Heltec_v3_sensor/firmware.bin
