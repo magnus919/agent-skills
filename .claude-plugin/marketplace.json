@@ -843,13 +843,13 @@
       "description": "Author, render, troubleshoot, and review Mermaid diagrams for documentation, architecture, processes, and technical communication. Use when a versionable diagram must communicate a defined audience job across a real renderer, including narrative, hierarchy, labels, legends, accessibility fallback, and uncertainty. Do not use for C4 level/model ownership, architecture decisions, or full accessibility conformance."
     },
     {
-      "name": "meshcore-packet-capture",
+      "name": "meshcore",
       "source": "./",
       "skills": [
-        "./meshcore-packet-capture"
+        "./meshcore"
       ],
       "strict": false,
-      "description": "Capture MeshCore Companion packets over BLE, serial, or TCP and operate CoreScope for MeshCore MQTT monitoring, installation, configuration, troubleshooting, and tuning. Do not use for direct repeater or RoomServer capture or generic MQTT administration."
+      "description": "Set up, operate, troubleshoot, and develop for MeshCore LoRa networks. Covers Companion, Repeater, Room Server and sensor firmware, on-air and host protocols, release compatibility, meshcore-packet-capture, MQTT observers, and CoreScope. Do not use for Meshtastic, generic LoRa or electronics work, or unrelated MQTT administration."
     },
     {
       "name": "migration-engineering",

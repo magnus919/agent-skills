@@ -114,7 +114,7 @@ and their own triggers and permissions still apply.
 
 - **Applies:** For hardware, embedded work, or device interfaces.
 - **Owner:** `electronics`.
-- **Supporting skills, only when relevant:** `camera-hacking`, `esp32-development`, `fpga-development`, `meshcore-packet-capture`.
+- **Supporting skills, only when relevant:** `camera-hacking`, `esp32-development`, `fpga-development`, `meshcore`.
 - **Hard predecessors when applicable:** `plan`.
 - **Exit evidence:** Bench evidence, integration boundaries and safe recovery path where relevant.
 

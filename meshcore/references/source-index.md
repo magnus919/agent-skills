@@ -1,5 +1,7 @@
 # Source index
 
+For MeshCore firmware, role releases and protocol research, use the [firmware audit](firmware-source-audit.md) and [release history](release-history.md). The inventory below concerns the separately versioned Python publisher.
+
 This skill was built from the public repository [agessaman/meshcore-packet-capture](https://github.com/agessaman/meshcore-packet-capture), inspected at commit `c011f4e` on 2026-08-09. The checkout reported release `v2.2.0`, published 2026-07-30. Upstream is the source of truth when this skill conflicts with a newer release.
 
 See the [CoreScope research ledger](corescope-sources.md) for the v3.19.0 monitoring platform, deployment and MQTT interoperability findings. That review also checked the relevant v2.2.1 capture publisher paths.

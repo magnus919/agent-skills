@@ -1,24 +1,6 @@
----
-name: meshcore-packet-capture
-description: >-
-  Capture MeshCore Companion packets over BLE, serial, or TCP and operate CoreScope
-  for MeshCore MQTT monitoring, installation, configuration, troubleshooting, and
-  tuning. Do not use for direct repeater or RoomServer capture or generic MQTT administration.
-license: MIT
-compatibility: Companion capture requires Python 3.11+, a Companion radio, and the publisher dependencies. CoreScope needs an MQTT feed for live monitoring and Docker or native CoreScope binaries for self-hosting.
----
+# MeshCore Companion packet capture
 
-# MeshCore Packet Capture
-
-Use this skill when operating, configuring, deploying, or troubleshooting [meshcore-packet-capture](https://github.com/agessaman/meshcore-packet-capture), especially requests involving Companion radios, BLE/serial/TCP capture, MQTT publishing, LetsMesh, TOML configuration, Docker, systemd, launchd, or NixOS.
-
-## CoreScope monitoring
-
-For CoreScope requests, start at the relevant boundary. Load `references/corescope-deployment.md` for install, broker setup, configuration and first-packet acceptance. Load `references/corescope-monitoring.md` for packet analysis, paths, signal and node health. Load `references/corescope-operations.md` for incident diagnosis, optimization, backup and upgrades. CoreScope ingests MQTT from either a Companion publisher or another compatible gateway.
-
-## Scope boundary
-
-The Python publisher captures from MeshCore **Companion radios only**. Use `meshcoretomqtt` for repeater or RoomServer capture. CoreScope can monitor the resulting observer MQTT feed.
+Use the Python publisher for a MeshCore Companion. For a repeater or Room Server, verify its firmware logging and use a compatible observer gateway. For downstream analysis and operations use [CoreScope deployment](corescope-deployment.md).
 
 ## Operating workflow
 
@@ -77,7 +59,7 @@ username = "user"
 password = "secret"
 ```
 
-Read `references/configuration.md` for the complete option map, broker authentication, topic templates, packet filters, and precedence edge cases.
+Read `configuration.md` for the complete option map, broker authentication, topic templates, packet filters, and precedence edge cases.
 
 ### Optional feature blocks (v2.1.0+)
 
@@ -107,7 +89,7 @@ Legacy hybrid installs are possible: a systemd or launchd unit may wrap a checko
 - **Docker:** use the published image or `docker compose up -d`; serial needs a device mapping, while BLE generally needs `privileged: true` and may need host networking. Linux is the most reliable container host for hardware access.
 - **NixOS:** use `services.meshcore-packet-capture` and rebuild with `sudo nixos-rebuild switch`.
 
-Read `references/deployment-and-troubleshooting.md` for service commands, Docker hardware access, migration/update behavior, and bounded diagnostics.
+Read `deployment-and-troubleshooting.md` for service commands, Docker hardware access, migration/update behavior, and bounded diagnostics.
 
 ## Output and verification
 
@@ -122,23 +104,3 @@ When troubleshooting, collect evidence in this order:
 5. For a managed service, inspect the service's own logs and status. For Docker, use `docker compose config`, `docker compose ps`, and `docker compose logs`.
 
 Do not delete the install directory, state directory, or configuration during diagnosis. The uninstaller is interactive and backs up user configuration, but it still performs destructive removal only after confirmation.
-
-## When not to use
-
-Do not use this skill for MeshCore repeater or RoomServer packet capture, generic MQTT administration, or implementing changes inside the upstream repository. For code changes, use the repository's contribution workflow and verify the project tests separately.
-
-## References
-
-| File | Load when |
-|---|---|
-| `references/configuration.md` | Writing TOML/env configuration, MQTT topics, authentication, or packet filters |
-| `references/deployment-and-troubleshooting.md` | Installing, upgrading, running Docker/systemd/launchd/NixOS, or debugging a failed service |
-| `references/corescope-deployment.md` | Installing CoreScope, configuring HTTP and MQTT, connecting a gateway, or verifying ingest |
-| `references/corescope-monitoring.md` | Interpreting CoreScope views, packet routes, signal, observer health, or channel visibility |
-| `references/corescope-operations.md` | Debugging CoreScope, tuning SQLite and memory, backing up, or upgrading |
-| `references/corescope-sources.md` | Reviewing source provenance, version differences, or verification limits |
-| `references/source-index.md` | Checking source coverage, version markers, or revalidating this skill against upstream |
-
-## Completion condition
-
-For a capture rollout, verify the selected transport, one locally received packet, the intended MQTT publication when in scope, and the running service or container. For a CoreScope rollout, confirm a fresh MQTT publication appears as a packet observation in CoreScope and the Live feed advances. For diagnostics or tuning, record the failing boundary or comparable before/after measurements. Report unavailable hardware, credentials, broker, or instance evidence.

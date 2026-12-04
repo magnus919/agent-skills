@@ -5493,7 +5493,7 @@
       "assertions_grounded": true
     },
     {
-      "skill": "meshcore-packet-capture",
+      "skill": "meshcore",
       "case_id": "neighbors-now-cli",
       "capability": "A user wants to run a single neighbors discovery + scopes cycle against their connected MeshCore companion right now, then have the capture process keep running afterward",
       "classification": "positive",
@@ -5503,7 +5503,7 @@
       "assertions_grounded": true
     },
     {
-      "skill": "meshcore-packet-capture",
+      "skill": "meshcore",
       "case_id": "neighbors-broker-optin",
       "capability": "A deployment publishes packet captures to an MQTT broker but no neighbors snapshot ever appears, even though the firmware supports it",
       "classification": "positive",
@@ -5513,7 +5513,7 @@
       "assertions_grounded": true
     },
     {
-      "skill": "meshcore-packet-capture",
+      "skill": "meshcore",
       "case_id": "payload-decoding-limits",
       "capability": "With decode_payloads enabled, which MeshCore packet types gain a nested decoded object, and which type remains opaque to a passive observer?",
       "classification": "positive",
@@ -5523,7 +5523,7 @@
       "assertions_grounded": true
     },
     {
-      "skill": "meshcore-packet-capture",
+      "skill": "meshcore",
       "case_id": "user-service-install",
       "capability": "A Linux user has a local checkout of meshcore-packet-capture and wants a per-user systemd service without root install under /opt or /etc",
       "classification": "positive",
@@ -5533,7 +5533,7 @@
       "assertions_grounded": true
     },
     {
-      "skill": "meshcore-packet-capture",
+      "skill": "meshcore",
       "case_id": "config-precedence",
       "capability": "In meshcore-packet-capture, which source wins when the same setting appears in the process environment, an explicit --config TOML file, and a",
       "classification": "positive",
