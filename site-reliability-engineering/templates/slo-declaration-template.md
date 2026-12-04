@@ -79,6 +79,14 @@ Each SLI is defined with an explicit metric name, data source, and measurement m
 
 ---
 
+### 3.3. Customer and cohort evidence (when material)
+
+- Population, membership rule, and handling for overlapping cohorts
+- Eligible attempt and deduplication rule
+- Expected count, observed good and bad counts, unknown outcomes, independent coverage check and blind spots
+- Minimum evidence and handling of zero or sparse traffic
+- Customer commitment or diagnostic purpose, decision threshold, owner, and conditions to pause or resume rollout
+
 ## 4. SLO Targets & Error Budgets
 
 | SLI ID | SLO Target | Measurement Window | Error Budget | Budget per Window | Consumed So Far |

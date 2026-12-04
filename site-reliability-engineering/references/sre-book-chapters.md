@@ -1,8 +1,8 @@
-# Google SRE Book — Comprehensive Chapter Summaries
+# Selected chapters from the first Google SRE book
 
 > **Source:** *Site Reliability Engineering: How Google Runs Production Systems* (Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Richard Murphy, eds.)
 > **Online:** https://sre.google/sre-book/
-> **Purpose:** Quick reference for SRE agents and practitioners — core theses, key principles, actionable takeaways, and direct quotes from each chapter.
+> **Purpose:** Quick reference for SRE agents and practitioners — core principles and takeaways from the selected 2016 chapters.
 
 ---
 
