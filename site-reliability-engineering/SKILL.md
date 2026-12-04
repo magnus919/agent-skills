@@ -51,6 +51,10 @@ For any automated mitigation, rollback, recovery action, or incident closeout:
 
 For traffic shifts or rejoining capacity, use [the receiving-side checks](references/reliability-design-and-change.md#check-the-receiver-before-moving-traffic). For concurrent response teams or impaired incident tooling, use [workstream coordination under load](references/incident-command-system.md#64-workstream-coordination-under-load) and the incident checklist.
 
+## AI workload reliability
+
+For AI inference, training, and batch reliability, use [the workload review](references/ai-workload-reliability.md) with the SLO declaration and design review. Verify user-visible serving behavior, output quality, and useful batch progress at their respective boundaries.
+
 ## Agentic operations
 
 When operating an SRE agent, read `references/agentic-operations.md` and fill `templates/agentic-action-contract.md` before proposing execution. For autonomy evidence or replay design, also read `references/agentic-evidence-and-evals.md`; use `templates/agentic-governance-evidence.md` to hand operational evidence to governance.

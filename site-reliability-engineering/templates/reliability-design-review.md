@@ -82,6 +82,8 @@ Include retry amplification, timeout behavior, dependency failure, quota exhaust
 - **Privacy or security failure modes:** [ ]
 - **Access and break-glass controls:** [ ]
 
+- **AI workload evidence, when applicable:** [Streaming deadline and completion, quality coverage, durable batch progress, checkpoint restore, qualified fallback and owner]
+
 ## 7. Operations and human work
 
 - **Dashboards and alerts:** [Links; each page has an action]
