@@ -71,10 +71,14 @@ Include retry amplification, timeout behavior, dependency failure, quota exhaust
 - **Rollback or roll-forward:** [ ]
 - **Configuration validation and audit path:** [ ]
 
+- **Shared-state propagation and overlap:** [Publication scope, versions visible to consumers, concurrent changes, independent detection, pause and recovery action]
+- **Emergency exercise:** [Failure or uncertainty being tested, environment, scope, authorization and stop owner, user-level verification]
+
 ## 6. Data, privacy, and security reliability
 
 - **Correctness and completeness checks:** [ ]
 - **Durability, backup, restore, and replay evidence:** [ ]
+- **Corruption discovered late:** [Detection lag, oldest clean recovery point needed, independent retained evidence, replay controls and reconciliation]
 - **Privacy or security failure modes:** [ ]
 - **Access and break-glass controls:** [ ]
 

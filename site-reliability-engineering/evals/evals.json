@@ -337,6 +337,31 @@
         "Specifies how to verify that the repair handles stale or missing feedback.",
         "Keeps the attribution preliminary while material evidence is missing."
       ]
+    },
+    {
+      "id": "global-policy-propagation-escapes-local-canary",
+      "prompt": "A policy change passed the first local checkout canary. Its configuration publisher pushes each policy revision to all regions at once. Checkout analytics share the policy-dependent API path and there is another regional change in flight. Advise the release owner.",
+      "expected_output": "Hold broad propagation until control scope and independent journey evidence are verified, and specify how to stop or recover partial adoption.",
+      "assertions": [
+        "Identifies global policy publication as a separate exposure from the local process rollout.",
+        "Holds broad publication until the rollout exposure is bounded.",
+        "Requires a detection signal independent of the affected API path.",
+        "Accounts for the second change when interpreting the canary or preserving a valid control.",
+        "Defines a stop or recovery action that handles consumers that already adopted the policy.",
+        "Requires verification of an affected checkout journey before expansion."
+      ]
+    },
+    {
+      "id": "late-corruption-recovery-evidence",
+      "prompt": "A billing datastore first alerted on corruption this morning. The same bad application revision may have written corrupt records for six days. The latest snapshot is only one hour old and mounted cleanly. Older weekly backups and transaction logs exist. Decide what a restore review needs before billing is served from the restored copy.",
+      "expected_output": "Require evidence for a clean point before the possible corruption window, isolated verification, controlled replay and user or downstream correctness.",
+      "assertions": [
+        "Identifies that the recent snapshot may contain the corruption despite mounting successfully.",
+        "Calls for establishing a clean recovery point from retained evidence before the affected period.",
+        "Requires an isolated restore before rejoining active billing.",
+        "Accounts for replay reintroducing the bad writes.",
+        "Requires reconciliation or a user-boundary correctness check before recovery is declared."
+      ]
     }
   ]
 }
