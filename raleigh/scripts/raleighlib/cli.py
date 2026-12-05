@@ -319,6 +319,7 @@ def build_parser() -> argparse.ArgumentParser:
     dev_search.add_argument("--type", dest="type_opt", default=None, help=argparse.SUPPRESS)
     dev_search.add_argument("--query")
     dev_search.add_argument("--limit", type=_positive_int, default=20)
+    dev_search.add_argument("--page", type=_positive_int, default=1, help="1-based search page.")
     dev_permit = dev_sub.add_parser("permit", help="Show permit details.")
     dev_permit.add_argument("record")
     dev_insp = dev_sub.add_parser("inspections", help="Inspections for a record.")
@@ -1015,7 +1016,9 @@ def cmd_development_search(args: argparse.Namespace) -> int:
     if record_type not in type_map:
         print(f"Error: invalid record type '{record_type}'", file=sys.stderr)
         return 2
-    result = development.public_search(type_map[record_type], query=args.query, limit=args.limit)
+    result = development.public_search(
+        type_map[record_type], query=args.query, limit=args.limit, page=args.page
+    )
     if args.json:
         _output_json(result)
     else:
