@@ -18,7 +18,7 @@ from typing import Any
 
 from raleighlib import core
 from raleighlib import hub
-from raleighlib import arcgis
+from raleighlib import arcgis, city_gis
 from raleighlib import imagery
 from raleighlib import geocode
 from raleighlib import transit
@@ -218,7 +218,23 @@ def build_parser() -> argparse.ArgumentParser:
     download_p.add_argument("-o", "--output", required=True, help="Output file path.")
     download_p.add_argument("--force", action="store_true", help="Overwrite an existing output file.")
 
+    for dataset_parser in (info_p, query_p, download_p):
+        dataset_parser.add_argument(
+            "--city-service", action="store_true",
+            help="Interpret dataset as a City GIS service ID from gis services.",
+        )
+        dataset_parser.add_argument(
+            "--layer", type=_nonnegative_int, help="Explicit layer or table ID for a City GIS service.",
+        )
+
     sub.add_parser("categories", help="List catalog categories.")
+
+    gis = sub.add_parser("gis", help="Discover public City ArcGIS directory services.")
+    gis_sub = gis.add_subparsers(dest="gis_cmd", required=True)
+    directories = gis_sub.add_parser("services", help="List City GIS folders and services.")
+    directories.add_argument("--folder", help="List services in one named folder.")
+    layers = gis_sub.add_parser("layers", help="List layer and table IDs for a City GIS service.")
+    layers.add_argument("service")
 
     # Imagery commands.
     img = sub.add_parser("imagery", help="ArcGIS ImageServer imagery operations.")
@@ -575,9 +591,43 @@ def cmd_search(args: argparse.Namespace) -> int:
     return 0
 
 
+def _dataset_item(args: argparse.Namespace) -> dict[str, Any]:
+    if args.city_service:
+        if args.layer is None:
+            raise ValueError("--city-service requires --layer. Use gis layers to list IDs.")
+        return city_gis.select_layer(args.dataset, args.layer)
+    if args.layer is not None:
+        raise ValueError("--layer requires --city-service")
+    return hub.resolve_item(args.dataset, catalog=_ensure_catalog(args))
+
+
+def cmd_gis(args: argparse.Namespace) -> int:
+    if args.gis_cmd == "services":
+        result = city_gis.list_services(args.folder)
+        if args.json:
+            _output_json(result)
+        elif result["status"] == "restricted":
+            print(f"City GIS folder {args.folder} requires a token.")
+        else:
+            _output_table(
+                ["TYPE", "ID"],
+                [["Folder", name] for name in result["folders"]]
+                + [[service["type"], service["id"]] for service in result["services"]],
+            )
+    else:
+        result = city_gis.list_layers(args.service)
+        if args.json:
+            _output_json(result)
+        else:
+            _output_table(
+                ["ID", "TYPE", "NAME"],
+                [[str(layer["id"]), layer["type"], layer["name"]] for layer in result["layers"]],
+            )
+    return 0
+
+
 def cmd_info(args: argparse.Namespace) -> int:
-    catalog = _ensure_catalog(args)
-    item = hub.resolve_item(args.dataset, catalog=catalog)
+    item = _dataset_item(args)
     url = item.get("url", "")
     resolved_url: str | None = None
     fields: list[dict[str, Any]] = []
@@ -622,8 +672,7 @@ def _query_dataset(
     max_records: int | None = None,
     offset: int = 0,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    catalog = _ensure_catalog(args)
-    item = hub.resolve_item(args.dataset, catalog=catalog)
+    item = _dataset_item(args)
     url = item.get("url")
     if not url:
         raise cli_error("Dataset has no queryable URL.")
@@ -1629,6 +1678,7 @@ _COMMANDS: dict[str, Any] = {
     "query": cmd_query,
     "download": cmd_download,
     "categories": cmd_categories,
+        "gis": cmd_gis,
     "catalog-check": cmd_catalog_check,
 }
 
