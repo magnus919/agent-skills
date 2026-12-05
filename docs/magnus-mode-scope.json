@@ -283,6 +283,10 @@
     "scope": "route",
     "description_sha256": "f1f042c1d3dc0ec12b46ea8224cda9acbc1e8efad7aa3bccf7b2d8cfc9fcbb4c"
   },
+  "houseplants": {
+    "scope": "unrelated",
+    "description_sha256": "46b6b794ebafed6888129f78df286965a3a799f8b2f6371f7adb3a4a8b17922c"
+  },
   "hugo-theme": {
     "scope": "route",
     "description_sha256": "a7535c3b86971f05dee2ea2cfdee228ed98076eba01218f9a8e9d0b4d9e75ce3"
@@ -371,9 +375,9 @@
     "scope": "route",
     "description_sha256": "676678ffe940af5930ca3edc2b03fb7d319d08bae3c52e035d72bd962d32e074"
   },
-  "meshcore-packet-capture": {
+  "meshcore": {
     "scope": "route",
-    "description_sha256": "1655f5052d1c47ce615eff1ef1b25245e28c674cee4f7b90cbbfa70cd3afc6fc"
+    "description_sha256": "c3855eb3decebd53608b490a47a298f3374b0096c6bff4142765055ddf181c4c"
   },
   "migration-engineering": {
     "scope": "route",
@@ -386,6 +390,10 @@
   "mobile-development": {
     "scope": "route",
     "description_sha256": "11d52a4690708e7369d26641d1e2c3e0278d2c0547f0b96e1f7a8a63bb673a8e"
+  },
+  "mosquitto": {
+    "scope": "route",
+    "description_sha256": "e0ed654ea9257351e16f862a18f0b8d9367ec77d2cd7476a0e82de556a522a29"
   },
   "multi-agent-coordination": {
     "scope": "route",

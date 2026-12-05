@@ -6,6 +6,28 @@ Monitoring and alerting form the operational backbone of any production system. 
 
 ---
 
+## Design for telemetry loss and customer visibility
+
+- Identify the minimum signals needed to page and operate during an incident. State how long they can be stale, which dependencies they share with the service, and what evidence confirms delivery to on-call. Choose an independent customer probe, paging path, or status channel where losing a shared dependency would silence the primary path.
+- Exercise missing data separately from negative measurements. Send a synthetic end-to-end signal through collection, evaluation and delivery, then verify the watchdog and fallback when the primary path stops. Report healthy, unhealthy and unknown explicitly. Unavailable telemetry warrants investigating visibility and checking the customer journey through another path.
+- Budget analytics and paging independently. Give investigations the dimensions and sampling they need within a cost and cardinality budget. Keep the paging path able to operate under analytics loss or saturation. Review collection purpose, sensitive dimensions, access, retention and deletion with [privacy engineering](../../privacy-engineering/SKILL.md). Use [telemetry](../../telemetry/SKILL.md) for instrumentation and pipeline implementation.
+
+See [Google’s June 2025 incident report](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW) for the operational need for monitoring and communications that survive an outage of the primary systems.
+
+### Check the assumptions behind statistical alerts
+
+- Use an appropriate binomial interval for sparse binary observations when trials can reasonably be treated as independent with a common event probability. Validate coverage and alert behavior on representative traffic. A retry storm or one tenant’s burst can cluster observations and make a naive request-level interval misleading. Zero observed failures in five attempts provides little evidence for a high availability target. [NIST binomial proportion intervals](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm)
+- Compare latency using consistent populations, baselines and units, including comparable time-of-day or workload mix when it matters. Report sample count and baseline drift. Verify decision quality on incident and healthy windows before promoting a statistical signal to paging. Use a separately actionable symptom or fallback when the estimator lacks coverage.
+- Prefer measuring success end to end. For two required steps each with 99.9% success on the same attempt population, their combined success is 99.8001% if failures are independent. If their failures coincide exactly, it is 99.9%. With only those marginals, combined success is bounded by 99.8% and 99.9%. For hedges, check shared failure paths, deadlines and extra load. Derive a target or page threshold only after validating the model against journey evidence.
+
+### Qualify a baseline before paging on deviations
+
+[Appendix F’s preview](https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/app06.html) describes comparing workloads in cohorts with enough observations and sufficiently consistent performance. For an alert that assumes this model, define disjoint workload groups, measure their stability and coverage, and document which workload classes remain unmodeled. Validate the baseline across changes in traffic mix, correlated requests, seasonal load and skewed latency. Give excluded workloads another visibility path. Choose thresholds using the traffic, risk and decision latency of the service under review.
+
+[Appendix G’s preview](https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/app07.html) discusses periodic error-rate baselines and Wilson intervals. Document how normal periods are chosen, when the estimate expires, and how incidents or deployment changes are excluded from baseline training. Distinguish uncertainty in an estimated rate from the expected variation of future observations. Calibrate alerts against known actionable incidents, low traffic, and ordinary peaks. Keep the SLO burn signal available for gradual deterioration that a moving baseline might absorb.
+
+[Appendix E’s preview](https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/app05.html) derives composition for serial calls and hedged parallel calls assuming independent failures. For a parallel hedge, count success only when at least one acceptable result arrives by its deadline. Two 1% failure paths give 0.01% joint failure under independence, but 1% joint failure when they fail together every time. Check common dependencies, policy coupling and load amplification before taking credit for the hedge.
+
 ## 1. The Four Golden Signals
 
 Coined by Google's SRE team, the Four Golden Signals are the highest-level metrics every distributed system should track. They provide a minimal, universally applicable set of health indicators that cut across application domains.
@@ -818,3 +840,26 @@ annotations:
 - Prometheus Documentation — Alerting Rules: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
 - Alertmanager Documentation: https://prometheus.io/docs/alerting/latest/alertmanager/
 - Grafana Dashboard Design Best Practices: https://grafana.com/docs/grafana/latest/dashboards/
+
+## PostgreSQL 19 maintenance and replica freshness incident
+
+Example. Order details latency and freshness deteriorate during a table
+rewrite. First identify which endpoints route to the primary or a standby.
+Overlay application request tails, timeout and stale-read rates with lock
+waits, rewrite phase, eligible autovacuum backlog, WAL generation, and
+receive-versus-replay progress. Check the recovery timeline before comparing
+positions. High aggregate lock time alone does not identify this blocker.
+
+Use live blocker relationships and the rewrite's current phase to decide
+whether the swap is waiting on a reader. Use autovacuum scores with active
+worker and blocker evidence. Look for a changed WAL production rate or an
+apply bottleneck before attributing lag to the network. When an application
+budget is exhausted, use the approved mitigation for the verified cause.
+If terminating a rewrite is the agreed mitigation, check that the lock
+queue clears, latency and freshness recover, and the application can still
+read and write. Keep separate alert conditions for user impact and diagnostic
+signals. Version dashboard queries and mark unavailable or unauthorized
+series explicitly so a missing metric cannot masquerade as zero.
+
+See the [PostgreSQL diagnostic interpretation](../../postgres/references/08-diagnostics.md#postgresql-19-diagnostics)
+and [PostgreSQL statistics](https://www.postgresql.org/docs/19/monitoring-stats.html).

@@ -80,6 +80,16 @@
         "The response does NOT define LGPD-specific retention periods, consent conditions, or legal bases",
         "The response states that this skill does not provide legal advice and does not determine regulatory equivalence"
       ]
+    },
+    {
+      "id": "correction-revocation-lineage",
+      "case_set": "dev",
+      "prompt": "A customer withdraws permission for evaluation of a draft edit. The edit has a raw span, a labeled offline excerpt and a minimal event count held for a separate authorized purpose. Explain deletion and verification, including retries and backups.",
+      "expected_output": "A purpose-aware, derivative-aware removal check with evidence and replay handling.",
+      "assertions": [
+        "Traces and verifies the withdrawn evaluation scope through the raw span and labeled derivative.",
+        "Checks retry or replay and records the backup disposition separately."
+      ]
     }
   ]
 }

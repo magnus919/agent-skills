@@ -1,6 +1,6 @@
 # PostgreSQL Operations — Source Index
 
-> **Last Updated:** 2026-08-03
+> **Last Updated:** 2026-12-02
 
 This index tracks the authoritative sources behind the PostgreSQL operational
 skill and the refresh procedure for keeping it current.
@@ -19,6 +19,17 @@ skill and the refresh procedure for keeping it current.
 | Continuous archiving and PITR | https://www.postgresql.org/docs/current/continuous-archiving.html |
 | `pg_stat_archiver` and statistics views | https://www.postgresql.org/docs/current/monitoring-stats.html |
 
+## PostgreSQL 19 sources
+
+| Topic | Pinned documentation |
+|---|---|
+| Compatibility changes and defaults | [PostgreSQL 19 release notes](https://www.postgresql.org/docs/19/release-19.html) |
+| Table rewrites and autovacuum | [REPACK](https://www.postgresql.org/docs/19/sql-repack.html), [routine vacuuming](https://www.postgresql.org/docs/19/routine-vacuuming.html) |
+| Plan diagnostics and advice | [EXPLAIN](https://www.postgresql.org/docs/19/sql-explain.html), [pg_plan_advice](https://www.postgresql.org/docs/19/pgplanadvice.html), [pg_stash_advice](https://www.postgresql.org/docs/19/pgstashadvice.html) |
+| Physical and logical replication | [WAIT](https://www.postgresql.org/docs/19/sql-wait.html), [WAL settings](https://www.postgresql.org/docs/19/runtime-config-wal.html), [sequence synchronization](https://www.postgresql.org/docs/19/logical-replication-sequences.html) |
+| Versioned statistics and progress | [Statistics](https://www.postgresql.org/docs/19/monitoring-stats.html), [progress reporting](https://www.postgresql.org/docs/19/progress-reporting.html) |
+| Upgrades and backup verification | [pg_upgrade](https://www.postgresql.org/docs/19/pgupgrade.html), [pg_verifybackup](https://www.postgresql.org/docs/19/app-pgverifybackup.html) |
+
 ## Version observations (as of this refresh)
 
 - `pg_stat_replication` exposes `sent_lsn`/`write_lsn`/`flush_lsn`/`replay_lsn`
@@ -30,8 +41,10 @@ skill and the refresh procedure for keeping it current.
 - Recovery configuration moved from `recovery.conf` to `recovery.signal`/
   `standby.signal` in PostgreSQL 12. `recovery_target_*` parameters are set in
   `postgresql.conf` (or via `ALTER SYSTEM`) and take effect at start time.
-- `VACUUM` progress is observable through `pg_stat_progress_vacuum`
-  (PostgreSQL 9.6+) and `pg_stat_progress_cluster` (12+).
+- Ordinary vacuum progress uses `pg_stat_progress_vacuum` (9.6+).
+  Table rewrites use `pg_stat_progress_repack` (19+), with
+  `pg_stat_progress_cluster` available for compatible CLUSTER and
+  VACUUM FULL monitoring (12+).
 - `pg_promote()` (PostgreSQL 12+) promotes a standby without shelling out.
 
 ## Refresh procedure
@@ -39,8 +52,9 @@ skill and the refresh procedure for keeping it current.
 1. Re-check the sources above for a new minor or major release.
 2. Update the version observations that changed (column renames, renamed
    functions, moved configuration files).
-3. Re-run the bundled diagnostic script against a test instance and confirm
-   every check still parses: `scripts/pgdiag --psql /path/to/psql --json`.
+3. Run the default diagnostic set on the previous and target major versions.
+   Exercise opt-in checks separately with a monitoring role and a restricted
+   role. Record both command results and which data each role could see.
 4. Re-verify the SKILL.md keyword sweep from the validation contract and the
    routing links to `backend-engineering`, `data-architect`, and
    `data-engineering`.

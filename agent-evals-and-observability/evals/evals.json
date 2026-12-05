@@ -554,6 +554,40 @@
         "Measures missed actionable events against events requiring action.",
         "Does not use lack of a human reply as the ground truth for whether a notification was needed."
       ]
+    },
+    {
+      "id": "isolate-workflow-plan-delivery-and-synthesis",
+      "prompt": "The team changed a developer lookup from three parallel workers and an LLM synthesizer to intent-based source selection with a deterministic merge. A static plan check and fake workflow smoke pass. Design a qualification harness for both changes, including what the delivery-boundary fixture must observe and how to measure performance on a live workload.",
+      "expected_output": "A plan oracle and delivery fixture with separate observations, followed by matched routing and synthesis comparisons and user-facing outcome measures.",
+      "assertions": [
+        "Checks planned branch eligibility and required coverage against an independent request fixture.",
+        "Checks the payload received or withheld at the destination in the delivery-boundary fixture.",
+        "Varies routing while holding synthesis fixed.",
+        "Compares synthesis alternatives with identical retrieved evidence.",
+        "Measures time to an accepted user reply with failed and timed-out runs accounted for.",
+        "Measures total cost per accepted answer rather than cost conditional on a successful attempt."
+      ]
+    },
+    {
+      "id": "analytics-agent-independent-evidence",
+      "prompt": "Two SQL queries both return 20% conversion. One computes 8/40 and the other duplicates linked calls and computes 9/45. The agent has seen some reviewed SQL in production. In another case a user corrects activation from onboarding in three days to publishing in seven; users may publish repeatedly. In a third, conversion executes successfully but calls retrieval times out. Design independent evals for these cases.",
+      "expected_output": "An execution-backed evaluation with discriminating fixture variants, held-out reference evidence, a clarification trace test, and an explicit unknown-explanation verdict for a partial result.",
+      "assertions": [
+        "Grades component counts independently of the conversion percentage.",
+        "Withholds grading queries and held-out cases from candidate runtime context.",
+        "Checks the executed request after clarification for publishing within seven days at distinct-user grain.",
+        "Distinguishes a verified conversion result from the unresolved explanation after retrieval failure."
+      ]
+    },
+    {
+      "id": "independent-correction-evals",
+      "case_set": "dev",
+      "prompt": "A draft edit removes a false promise corroborated by the governing delivery record. Another changes a greeting, and another follows a changed brief. One no-edit draft was accepted, one task was abandoned, and outside-channel outcomes can be missing. Build the first eval roster. Two revisions from the same task and tenant would otherwise land on opposite sides of the split.",
+      "expected_output": "A governed eval roster with independently adjudicated evidence, grouped splits, and an explicit unknown path.",
+      "assertions": [
+        "Uses the governing delivery record and applicable original intent to adjudicate the factual correction.",
+        "Keeps related revisions in the same partition and preserves unknown follow-through."
+      ]
     }
   ]
 }

@@ -16,6 +16,9 @@ can be batched as tools, another agent may add no useful context boundary.
 
 ## Choose by failure surface
 
+Use the [worked source-selection example](arena-and-swarm.md#worked-example-choose-sources-and-decide-when-to-join)
+to specify eligible branches and the join policy before implementing fan-out.
+
 | Shape | Choose when | Challenge before adopting |
 |---|---|---|
 | Single agent / sequential pipeline | Decisions depend heavily on common context or ordered effects | Context limits and total latency |

@@ -84,6 +84,16 @@
         "The response explains that lifecycle-learning consumes incident signals as input but does not produce postmortems",
         "The response describes how lifecycle-learning could use postmortem output as input to a feature health assessment"
       ]
+    },
+    {
+      "id": "correction-recurrence-routing",
+      "case_set": "dev",
+      "prompt": "Draft corrections include a broken undo control, stale inventory data and a changed product requirement. A UX fix shipped, but the post-fix sample has half the exposure and a different follow-up window. Route the learning and decide if the issue is closed.",
+      "expected_output": "A record with cause ownership and a comparable follow-up requirement.",
+      "assertions": [
+        "Routes the observed issues to their distinct accountable owners.",
+        "Keeps the recurrence finding open pending comparable exposure and an explicit review."
+      ]
     }
   ]
 }

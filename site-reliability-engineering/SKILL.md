@@ -51,6 +51,10 @@ For any automated mitigation, rollback, recovery action, or incident closeout:
 
 For traffic shifts or rejoining capacity, use [the receiving-side checks](references/reliability-design-and-change.md#check-the-receiver-before-moving-traffic). For concurrent response teams or impaired incident tooling, use [workstream coordination under load](references/incident-command-system.md#64-workstream-coordination-under-load) and the incident checklist.
 
+## AI workload reliability
+
+For AI inference, training, and batch reliability, use [the workload review](references/ai-workload-reliability.md) with the SLO declaration and design review. Verify user-visible serving behavior, output quality, and useful batch progress at their respective boundaries.
+
 ## Agentic operations
 
 When operating an SRE agent, read `references/agentic-operations.md` and fill `templates/agentic-action-contract.md` before proposing execution. For autonomy evidence or replay design, also read `references/agentic-evidence-and-evals.md`; use `templates/agentic-governance-evidence.md` to hand operational evidence to governance.
@@ -69,12 +73,13 @@ For post-incident work, follow [Incident Learning](references/incident-learning.
 
 | Topic | File | When to Load |
 |---|---|---|
-| SRE Book Chapter Summaries | `references/sre-book-chapters.md` | Design engagement, first principles review |
+| Selected First-Edition SRE Book Chapters | `references/sre-book-chapters.md` | Design engagement, first principles review |
 | SLO/SLI Framework | `references/slo-sli-framework.md` | Defining reliability targets |
-| SLO Implementation Recipe | `references/slo-implementation-recipe.md` | Agent-executable SLO adoption sequence and stakeholder review |
+| SLO Implementation Recipe | `references/slo-implementation-recipe.md` | SLO adoption, customer-level evidence, and stakeholder review |
 | Error Budget Governance | `templates/error-budget-policy.md` and `references/slo-sli-framework.md` | Policy design, burn rate alerts |
 | Incident Command System | `references/incident-command-system.md` | During/after incident, training |
 | Incident Learning | `references/incident-learning.md` | Choosing review depth, human interviews, transcript handoff, and evidence synthesis |
+| STAMP Safety Analysis | `references/stamp-safety-analysis.md` | Prospective STPA for design hazards and retrospective CAST for complex incidents |
 | Blameless Postmortems | `references/postmortem-culture.md` | After incident, process design |
 | Monitoring & Alerting | `references/monitoring-alerting.md` | Observability design, alert rules |
 | On-Call Best Practices | `references/oncall-best-practices.md` | Rotation design, team sizing |
@@ -87,9 +92,10 @@ For post-incident work, follow [Incident Learning](references/incident-learning.
 | Product-Focused Reliability | `references/product-focused-reliability.md` | Product-centric SRE, CUJ-based SLOs, JTBD model |
 | Twenty Years of Lessons | `references/twenty-years-lessons.md` | Incident-derived tactical lessons, Prodverbs |
 | SRE Ecosystem Guide | `references/sre-ecosystem-guide.md` | Curated guide to all SRE resources (Workbook, Secure Systems, Classroom, Prodcast, STPA, Video Gallery, Mobaa, fundamentals, AI ops) |
-| Adoption and Engagement | `references/sre-adoption-and-engagement.md` | Starting SRE, dedicated and non-dedicated team models, maturity, change adoption |
-| Reliability Design and Change | `references/reliability-design-and-change.md` | Capacity, overload, configuration, canaries, data durability, dependencies, design review |
-| Human Systems and Learning | `references/human-systems-and-learning.md` | Cognitive work, sustainable on-call, psychological safety, documentation, exercises |
+| Adoption and Engagement | `references/sre-adoption-and-engagement.md` | Reliability investment, service ownership, platform boundaries, and evidence for engagement decisions |
+| Reliability Design and Change | `references/reliability-design-and-change.md` | Capacity under failure, configuration and rollout safety, incident exercises, data recovery, dependencies |
+| Human Systems and Learning | `references/human-systems-and-learning.md` | Sustainable on-call, supervised readiness, psychological safety, documentation, exercises |
+| Source Index | `references/source-index.md` | Book editions, public practice sources, and full-text evidence gaps |
 | Third-Party Dependency Reliability | `references/third-party-dependency-reliability.md` | Vendor boundaries, failure modes, fallbacks, and provider evidence |
 | Operational Documentation | `references/operational-documentation.md` | Functional quality, ownership, testing, and staleness lifecycle |
 

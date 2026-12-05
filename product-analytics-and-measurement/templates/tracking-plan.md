@@ -97,6 +97,12 @@ _[fill: One table per event. Create as many as needed.]_
 
 ## Event Versioning and Deprecation
 
+For an editable AI output, attach the
+[editable-output event contract](../references/editable-output-events.md).
+Record the eligible unit, exposure and outcome denominators, version and
+revision joins, event idempotency identity, terminal observation window, and
+which events each surface can actually observe.
+
 | Rule | Description |
 |------|-------------|
 | **Additive changes** | Adding new optional properties: minor version bump, no breaking change. |

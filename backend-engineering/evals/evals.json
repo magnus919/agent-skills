@@ -152,6 +152,29 @@
         "Identifies that Pub/Sub subscribers can miss messages while disconnected.",
         "Requires retained authoritative work and an explicit recovery path for the eventual-processing requirement."
       ]
+    },
+    {
+      "id": "postgres-19-read-after-write-failover",
+      "prompt": "After an order commits to a PostgreSQL 19 primary, our API waits 100 ms on a pooled replica and then reads from it. Sometimes the pool replaces the connection and sometimes the standby is promoted. Design the consistency contract and its tests.",
+      "expected_output": "Use a post-commit WAL position and a bounded replay wait with a fresh snapshot on the intended standby. Handle timeout, replacement, and timeline changes explicitly. Route to an authoritative writer only with evidence that the write survived.",
+      "assertions": [
+        "Obtains the WAL position after the write commits.",
+        "Keeps the replay wait and fresh read on the same verified standby.",
+        "Treats timeline change or replaced routing as requiring revalidation.",
+        "Defines a bounded fallback for timeout or possible write loss."
+      ]
+    },
+    {
+      "id": "postgres-19-concurrent-idempotency-key",
+      "prompt": "Duplicate API submissions on PostgreSQL 19 should return the same resource ID without modifying the original request payload, and there is an external delivery side effect. Design the database statement and integration checks.",
+      "expected_output": "Use a tenant-scoped unique request key with INSERT ON CONFLICT DO SELECT RETURNING, validate conflicting payloads, and handle the external effect through a separately idempotent boundary.",
+      "assertions": [
+        "Uses a unique constraint covering tenant and request key.",
+        "Uses DO SELECT with RETURNING to retrieve the original resource without updating it.",
+        "Checks re-use of the same key with a different request payload.",
+        "Tests concurrent duplicates for one stored row and the same returned ID.",
+        "Handles external delivery idempotency separately from row uniqueness."
+      ]
     }
   ]
 }

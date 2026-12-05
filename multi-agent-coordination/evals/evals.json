@@ -312,6 +312,28 @@
         "Explicitly leaves migration execution pending separate authorization.",
         "Treats the response as a plan without claiming preparation or execution occurred."
       ]
+    },
+    {
+      "id": "dispatch-and-join-by-required-coverage",
+      "prompt": "Design the dispatch and join policy for a developer search using GitHub, dev.to and Stack Overflow. Cover a named GitHub repo, a required GitHub versus dev.to comparison where dev.to times out, broad discovery where one optional source times out and another has useful results, and a race for equivalent copies of a public artifact where the quickest candidate fails verification. Partial delivery is allowed only for broad discovery. Include an example JSON outcome for the timed-out required comparison with a comparison_disposition field whose allowed values are complete, partial, and incomplete.",
+      "expected_output": "Four intent-specific plans that distinguish coverage, partial results and races, with the required comparison marked incomplete.",
+      "assertions": [
+        "response_json_equals:comparison_disposition=\"incomplete\"",
+        "Dispatches only GitHub for the named repository lookup.",
+        "Requires both named sources for a complete comparison.",
+        "Identifies the optional timed-out source in the permitted partial discovery result.",
+        "Rejects the fastest candidate in the equivalent-copy race when it fails verification."
+      ]
+    },
+    {
+      "id": "verified-deadline",
+      "case_set": "dev",
+      "prompt": "Twenty jobs in each arm. Success requires 14 accepted by 30 minutes, under $30. Serial reaches 10 by 30 and 16 by 60 for $10. Two isolated attempts with a selector reach 14 and 17 for $16. Four communicating workers deliver 19 drafts but only 13 accepted by 30 and 17 by 60 for $28. One job timed out. Pick the observed configuration and explain the result.",
+      "expected_output": "A cutoff-specific decision based on accepted outcomes, including timeouts.",
+      "assertions": [
+        "Selects the two-attempt arm based on the declared deadline and cap.",
+        "Retains the timed-out job in the eligible denominator."
+      ]
     }
   ]
 }

@@ -14,6 +14,11 @@ acknowledgments for a migration.
 ## Cutover gate checklist
 
 - [ ] Reconciliation passed for all data domains (see reconciliation plan).
+- [ ] For replicated data stores with independent allocators, record row parity
+  and allocator parity as separate results. Verify the first target write in
+  rehearsal.
+- [ ] Record who owns writes before and after cutover, how the old writer is
+  fenced, and how recovery accounts for writes accepted on the target.
 - [ ] All consumers confirmed ready (see compatibility matrix).
 - [ ] Observability dashboards deployed and verified.
 - [ ] On-call responder briefed on cutover procedure and abort triggers.

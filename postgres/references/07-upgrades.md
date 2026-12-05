@@ -1,6 +1,6 @@
 # Upgrades
 
-> **Last Updated:** 2026-08-03
+> **Last Updated:** 2026-12-02
 
 This reference covers upgrading PostgreSQL safely, distinguishing minor
 in-place upgrades from major-version upgrades, and the rollback decision at
@@ -76,3 +76,18 @@ each step.
   they were config problems.
 - Never decommission the old cluster until the new one is verified at the
   application boundary.
+
+## PostgreSQL 19 preflight
+
+| Check | Acceptance evidence |
+|---|---|
+| Authentication and transport | Identify RADIUS rules before upgrade because 19 removes the method. Check clients and proxies against the approved replacement. Inventory MD5-authenticated roles and rehearse SCRAM cutover where applicable. If using server-side SNI, test the certificate and hostname from each actual client path. |
+| Dumps and object names | Look for pre-19 dumps made with `standard_conforming_strings=off`; generate a compatible dump and restore it in rehearsal. Check for carriage returns or line feeds in database, role, and tablespace names. |
+| Index and extension blockers | Run target `pg_upgrade --check` with the required extension libraries. Identify legacy `btree_gist` `inet` and `cidr` indexes that block the upgrade and plan an explicit correction before the window. |
+| Application compatibility | Compare the empty-result behavior of query-form `json_array()` and foreign writes inside read-only transactions through `postgres_fdw`. Inspect `COPY FROM ... WHERE` for system-column references. |
+| Text and locale | Inventory indexes and stored `tsvector` values for full-text search, `pg_trgm` and affected `fuzzystrmatch` functions. Rehearse required reindexing and recomputation under the target locale provider. Verify representative non-ASCII inputs and queries. |
+| Configuration and telemetry | Review removed `io_workers`, JIT, lock capacity, wait-event changes, and subscription counter renames. Run staged application traffic and dashboard queries with the actual target binaries and settings. |
+| Cutover and recovery | Prove application reads and writes, backup/restore, and any replication cutover separately. Record the last recoverable source state and what happens to writes accepted after cutover. In link mode, once the new cluster starts against linked files, use the verified backup for recovery rather than starting the old cluster. |
+
+Use the [19 release compatibility notes](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-MIGRATION)
+and [pg_upgrade guide](https://www.postgresql.org/docs/19/pgupgrade.html).

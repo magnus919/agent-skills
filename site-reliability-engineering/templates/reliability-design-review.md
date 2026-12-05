@@ -49,6 +49,11 @@ reviewers: "[Names / Teams]"
 
 Include retry amplification, timeout behavior, dependency failure, quota exhaustion, bad configuration, partial rollout, data corruption, and loss of observability where relevant.
 
+**Control interactions, where applicable**
+
+- **Hazard and controls:** [Loss, hazardous state, controllers and feedback, conflicting or unavailable actions]
+- **Constraint and evidence:** [Enforceable constraint, test including degraded feedback, verification owner, decision if evidence is missing]
+
 **Failover and traffic return, where applicable**
 
 - **Shared failure risks:** [Source/receiver dependencies and deployed changes that can fail together; evidence of isolation for this failure mode]
@@ -66,12 +71,18 @@ Include retry amplification, timeout behavior, dependency failure, quota exhaust
 - **Rollback or roll-forward:** [ ]
 - **Configuration validation and audit path:** [ ]
 
+- **Shared-state propagation and overlap:** [Publication scope, versions visible to consumers, concurrent changes, independent detection, pause and recovery action]
+- **Emergency exercise:** [Failure or uncertainty being tested, environment, scope, authorization and stop owner, user-level verification]
+
 ## 6. Data, privacy, and security reliability
 
 - **Correctness and completeness checks:** [ ]
 - **Durability, backup, restore, and replay evidence:** [ ]
+- **Corruption discovered late:** [Detection lag, oldest clean recovery point needed, independent retained evidence, replay controls and reconciliation]
 - **Privacy or security failure modes:** [ ]
 - **Access and break-glass controls:** [ ]
+
+- **AI workload evidence, when applicable:** [Streaming deadline and completion, quality coverage, durable batch progress, checkpoint restore, qualified fallback and owner]
 
 ## 7. Operations and human work
 

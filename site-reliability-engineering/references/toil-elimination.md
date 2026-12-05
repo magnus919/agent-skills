@@ -192,6 +192,10 @@ Is the task toil? (scores 18+ on rubric)
 
 ---
 
+### Stage automation by operator evidence
+
+For a recurring but hard-to-diagnose operation, start with a read-only evidence collector or a tool that prepares an operator review. Measure time saved, review effort, failed or abandoned attempts, and recovery effort against the manual baseline. Exercise interruption and handback before broadening scope. For example, a certificate renewal helper can first inventory expirations and produce reviewed renewal proposals. Compare operator effort and missed deadlines during a scoped pilot before adding execution. Apply the skill’s authorization and operational closure requirements whenever the automation can change production.
+
 ## 5. Categories of Automation
 
 Toil reduction automation falls into four tiers. Each tier represents increasing leverage and decreasing operational burden.

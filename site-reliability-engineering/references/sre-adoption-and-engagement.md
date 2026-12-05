@@ -18,6 +18,12 @@ Do not begin by renaming an operations team. Establish the problem and the small
 
 An SRE title without engineering authority, time for automation, or a way to change the service creates a rebranded operations queue. The intervention must have a path from operational evidence to engineering change.
 
+## Decide what reliability work earns investment
+
+Compare the smallest credible interventions against the current baseline. Record affected journeys and users, direct impact, opportunity cost of recurring incidents, responder toil and delayed delivery, and the engineering or platform capacity each intervention consumes. Use ranges for uncertain amounts and name unmeasured effects. Decide who can fund or stop the work and what evidence at the next review would cause a different choice.
+
+**Example.** In a three-person team using a managed payments provider, the service owner owns checkout outcomes, product chooses acceptable degradation, on-call owns local containment, and a named owner opens the support escalation. The team cannot repair the upstream service directly. It can measure payment completion by provider and region, set a queue or degraded checkout policy, and test whether retries and fallback remain safe. Start with a bounded engagement to establish those controls. Exit when the service team can demonstrate the escalation and containment paths and can review the resulting user impact on its own.
+
 ## Engagement lifecycle
 
 Treat reliability work as a lifecycle rather than an indefinite support commitment.
@@ -83,6 +89,14 @@ Assess maturity by observable capability, not team size or title. A useful progr
 
 A maturity claim needs evidence: current SLO reports, alert quality, incident learning, closed repairs, toil trend, recovery exercises, or review outputs.
 
+### Make scorecards support a decision
+
+For each indicator, record its purpose, scope, evidence source, owner, freshness, and the decision it can change. Pair leading signals such as adoption of a tested rollback path with outcomes such as user-impact duration and responder burden. Use current denominator and comparable exposure to interpret movement. If the score rises while impact or workload worsens, inspect the scoring proxy and ask which teams or requests it missed before raising a maturity claim. A short production review should end with an action, owner, evidence checkpoint, or an explicit choice to keep observing.
+
+### Set a platform and service interface
+
+Name the service owner for the user journey and pager, and the platform owner for the shared capability and its failure modes. Identify which platform path enforces a tested reliability control. Agree how teams request exceptions, how risk is bounded and observed under an exception, who approves it, when it expires, and what restores the normal path. Route implementation to [platform engineering](../../platform-engineering/SKILL.md).
+
 ## Change-management sequence
 
 For organizational adoption:
@@ -120,6 +134,10 @@ Log repairs as normal engineering work with owners, priority, due dates, and ver
 - Scaling a pilot by copying its ceremonies without copying its evidence and ownership.
 - Measuring incident counts alone, which rewards under-reporting and ignores impact.
 - Making a permanent support team from an engagement that has no exit criteria.
+
+## Review production decisions
+
+In the recurring production review, inspect unresolved actions, incidents and consumed budget, alert usefulness, and responder toil. Cite the operational record and name the decision, responsible owner, follow-up date and evidence needed to close the action. For example, a brief customer impact review may defer expansion for one cohort, assign an owner to correct its telemetry, and specify the fresh journey evidence required to resume. The [appendix D preview](https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/app04.html) illustrates how a production meeting connects incidents, alerting, toil, and budget decisions.
 
 ## Agent procedure
 

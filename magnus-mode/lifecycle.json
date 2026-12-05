@@ -221,6 +221,7 @@
         "hugo-theme",
         "kubernetes",
         "mobile-development",
+        "mosquitto",
         "platform-engineering",
         "postgres",
         "react",
@@ -246,7 +247,7 @@
         "camera-hacking",
         "esp32-development",
         "fpga-development",
-        "meshcore-packet-capture"
+        "meshcore"
       ]
     },
     {
@@ -392,6 +393,7 @@
         "crowdsec",
         "grafana",
         "litellm",
+        "mosquitto",
         "remote-systems-administration",
         "resilience-and-recovery",
         "restic",

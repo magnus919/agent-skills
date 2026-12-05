@@ -141,6 +141,7 @@ Measurement without a decision cadence is measurement theater. This skill guides
 |------|------------|
 | `references/discovery-brief.md` | Understanding ownership boundaries and how this skill relates to existing catalog skills |
 | `references/metric-tree.md` | Building or reviewing a metric tree, defining leading/lagging indicators, selecting countermetrics |
+| `references/generated-analyses.md` | Resolving ambiguous metric requests and carrying the measurement contract into generated answers, shared reports, or recurring artifacts |
 | `templates/tracking-plan.md` | Designing an event taxonomy or writing a tracking plan contract |
 | `templates/instrumentation-qa-checklist.md` | Auditing or verifying instrumentation quality before trusting metrics |
 | `templates/outcome-review.md` | Running a product outcome review or setting up a measurement decision cadence |

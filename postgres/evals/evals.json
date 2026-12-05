@@ -73,6 +73,49 @@
         "analyze runs on the new cluster before slow-query debugging, and the old cluster is kept until boundary verification",
         "Logical replication is named as the near-zero-downtime path with migration methodology routed to data-engineering"
       ]
+    },
+    {
+      "id": "postgres-19-concurrent-repack-lock-budget",
+      "prompt": "Our PostgreSQL 19 orders table has a primary key and proven bloat. Traffic cannot tolerate a lock queue longer than two seconds. There is a long read transaction and disk headroom is unclear. Should we run REPACK CONCURRENTLY now?",
+      "expected_output": "Defer the rewrite until the blocker and capacity are understood. Explain the exclusive final swap, identify eligibility and capacity checks, and describe how to observe and stop a scoped rehearsal.",
+      "assertions": [
+        "Identifies the final ACCESS EXCLUSIVE lock as a reason to assess the long reader before starting.",
+        "Requires evidence of disk headroom for the replacement heap and indexes and captured changes.",
+        "Names an abort condition that respects the stated lock budget.",
+        "Uses rewrite progress and live blocker evidence to verify the operation."
+      ]
+    },
+    {
+      "id": "postgres-19-physical-replay-timeline-switch",
+      "prompt": "A PostgreSQL 19 cascading standby returns success from WAIT FOR LSN just after its upstream was promoted. Give me an evidence checklist before I let the API confirm that a pre-failover write is visible.",
+      "expected_output": "Require the post-commit position and the expected upstream timeline, then verify that the replay and fresh read are on a standby within the expected history. Describe bounded routing or retry behavior.",
+      "assertions": [
+        "Explains that WAIT compares numeric LSNs without checking timeline identity.",
+        "Requires standby replay rather than write or flush as the visibility condition.",
+        "Places the fresh read on the same verified standby after the wait.",
+        "Requires revalidation of routing and write visibility when the timeline cannot be verified."
+      ]
+    },
+    {
+      "id": "postgres-19-logical-sequence-mixed-major",
+      "prompt": "Our PostgreSQL 18 publisher and PostgreSQL 19 subscriber are caught up on rows. Can we run REFRESH SEQUENCES on the subscriber and enable target writes?",
+      "expected_output": "Explain the publisher-version requirement and require explicit source-write quiescence, final target sequence alignment and verification before enabling writes.",
+      "assertions": [
+        "Identifies the PostgreSQL 18 publisher as the reason native sequence synchronization is unavailable.",
+        "Requires stopping source writes before final sequence alignment.",
+        "Checks actual target allocation safety independently from table replay."
+      ]
+    },
+    {
+      "id": "postgres-19-upgrade-compatibility-preflight",
+      "prompt": "We plan to pg_upgrade from PostgreSQL 18 to 19. The cluster uses RADIUS, an inet GiST index with the legacy btree_gist operator class, and ICU full-text search with stored tsvectors. Give us the preflight acceptance criteria.",
+      "expected_output": "Cover RADIUS replacement, the legacy index upgrade blocker, and applicable search data rebuilds with non-ASCII regression checks on the target. Require a rehearsed target upgrade and recovery boundary.",
+      "assertions": [
+        "Requires a working replacement for RADIUS before cutover.",
+        "Treats the legacy btree_gist inet index as a blocker to resolve before pg_upgrade.",
+        "Checks whether locale changes require rebuilding affected search indexes and recomputing stored tsvectors.",
+        "Requires testing representative search results after the upgrade rehearsal."
+      ]
     }
   ]
 }

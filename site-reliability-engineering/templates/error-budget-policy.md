@@ -115,6 +115,10 @@ The error budget is divided into four color-coded zones. Each zone triggers spec
 
 ---
 
+### Customer impact and measurement gaps
+
+Record which customer or cohort budgets can govern an affected rollout, and which cohort signals are diagnostic. Define in advance who reviews concentrated failures or unavailable evidence, who can pause exposure, and what evidence clears the hold. Apply the fleet policy as well. A healthy fleet budget does not override a breached customer guardrail. Unobserved outcomes do not count toward verified healthy operation. Use customer-boundary checks to establish protection before expanding exposure.
+
 ## 5. Release Gating Rules
 
 | Release Type | Green | Yellow | Red | Exhausted |

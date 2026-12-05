@@ -29,6 +29,17 @@ Synthesized from *The Site Reliability Workbook*, “Implementing SLOs,” “SL
 - Is the target tight enough to protect users but loose enough to permit justified change?
 - What happens when the team cannot operate within the target and toil constraints?
 
+## When averages hide customer impact
+
+1. Choose populations that can experience a distinct failure or need a distinct response: a contracted tenant, region, client version, or access path. Keep the fleet measure and compare cohorts on the same decision window. Document overlaps so cohort counts are not added twice.
+2. For each protected journey, define one eligible attempt, including client timeouts and retries as appropriate. Use stable attempt identifiers to deduplicate. Reconcile expected attempts with observed good, observed bad, and unknown outcomes where an independent count exists. If the expected population cannot be counted, record the blind spot and avoid claiming exact coverage.
+3. Report the counts with the rate. Zero eligible attempts means no rate. Sparse data may warrant a longer review window or targeted synthetic check. Corroborated customer impact can warrant immediate action even below the alert's minimum sample size. For a release, define which cohorts must show usable evidence before expansion.
+4. Choose the decision in advance. Use a formal per-customer SLO when there is a commitment or a distinct operating policy. Use a scoped diagnostic or release guardrail where the purpose is detection. Document who can pause the affected rollout, who investigates missing data, and the evidence needed to resume.
+
+**Worked example.** A tenant has 100 independently counted checkout starts, 70 observed completions and 10 observed failures. The other 20 outcomes are unknown. The supported success range is 70%–90% if those counts represent distinct eligible attempts. A healthy fleet average does not clear the tenant. Pause expansion to that population while the service owner reproduces checkout from the affected client and checks why completions are unobserved.
+
+For Google Cloud’s use of cohorts during release monitoring, see [Google Cloud’s approach to change](https://docs.cloud.google.com/docs/cloud-approach-to-change). The counting and decision procedure above is catalog guidance.
+
 ## What to record
 
 Every approved SLO should link to a declaration containing:

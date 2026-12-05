@@ -88,3 +88,25 @@ subquery the same authenticated scope, maximum hop/call and spend budgets, and
 an evidence sufficiency or abstention rule. The model may propose retrieval
 but policy controls the eligible data and all write actions. Record which
 branch contributed each citation and compare to the fixed baseline by category.
+
+## PostgreSQL 19 locale regression for lexical and hybrid retrieval
+
+Before upgrading, inventory the database locale provider, text-search
+configuration, `pg_trgm` indexes and stored `tsvector` values for each
+retrieval path. PostgreSQL 19 uses the database locale provider for
+character classification during full-text search and trigram parsing. For an
+affected `pg_upgrade` path, rebuild those search indexes and recompute
+stored vectors before judging retrieval quality.
+
+Freeze a query set with non-ASCII names, case and accent variations, common
+language terms, and exact identifiers. Test tokenization and candidate IDs
+in the PostgreSQL lexical branch, then test merged ranks and expected
+citations. A stable aggregate score can hide a language-specific regression.
+Keep an out-of-scope document with an exact match in the fixture and verify
+that authorization prevents it from entering either branch and the fused
+results. Compare ranked results, access decisions, and index validity
+separately. Record locale, configuration, rebuild steps, and results in the
+upgrade evidence. The lexical behavior is exercised in the
+[catalog qualification fixture](../../tests/postgres/qualify_assurance.py).
+
+Source [PostgreSQL 19 migration notes](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-MIGRATION).

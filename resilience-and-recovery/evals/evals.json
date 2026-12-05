@@ -89,6 +89,17 @@
       "files": [
         "evals/fixtures/audit-restore-drill.json"
       ]
+    },
+    {
+      "id": "postgres-19-restore-and-consumer-evidence",
+      "prompt": "A PostgreSQL 19 tar backup passed verification and the standby was promoted in a drill. The API responds but the downstream order projector has not advanced. Has recovery passed, and what evidence is missing?",
+      "expected_output": "Require independent restore boundary, RPO/RTO, application read/write, and downstream continuity evidence. Keep consumer recovery open until it is independently proven.",
+      "assertions": [
+        "Checks that the declared recovery target includes and excludes the correct application markers.",
+        "Measures RTO through application recovery.",
+        "Uses the last recovered application transaction to assess data loss.",
+        "Requires a new event to reach the downstream consumer before declaring that consumer recovered."
+      ]
     }
   ]
 }

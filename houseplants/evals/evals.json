@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "skill_name": "houseplants",
+  "evals": [
+    {
+      "id": "wet-wilt-cachepot",
+      "prompt": "My pothos is wilted and yellowing. The surface looks dry, but its nursery pot feels heavy five days after watering and I found water in the outer pot. Should I water again?",
+      "expected_output": "Empty the outer pot and check root-zone condition and viability before deciding whether to water or repot.",
+      "assertions": [
+        "The immediate action removes trapped water from the outer pot.",
+        "The response checks root-zone moisture or root condition before recommending another watering."
+      ]
+    },
+    {
+      "id": "hydrophobic-core",
+      "prompt": "My rubber plant's pot is light. Water rushes out as soon as I pour it, and a skewer into the middle comes out bone dry. What do I do?",
+      "expected_output": "Restore wetting using a slow or controlled rewetting method, verify the core has moistened, and let the pot drain.",
+      "assertions": [
+        "The response pairs a controlled rewetting method with a check that water reached the dry core."
+      ]
+    },
+    {
+      "id": "terrarium-fog-and-succulents",
+      "prompt": "My sealed jar sits in afternoon sun with wet glass all day. It has Fittonia and an Echeveria. I thought more gravel might help. How should I fix it?",
+      "expected_output": "Correct heat and moisture and move the Echeveria to a compatible setup.",
+      "assertions": [
+        "The immediate response moves the jar out of direct afternoon sun.",
+        "The response gives the Echeveria a separate ventilated setup with drainage."
+      ]
+    },
+    {
+      "id": "rooted-monstera-leaf",
+      "prompt": "I rooted a Monstera leaf with a long stalk but no bit of stem or node. Can I grow a vine from this?",
+      "expected_output": "Explain the need for a viable stem node and what to use next.",
+      "assertions": [
+        "The response distinguishes a rooted petiole from stem material capable of producing a new Monstera shoot."
+      ]
+    },
+    {
+      "id": "preserve-snake-plant-variegation",
+      "prompt": "I have a yellow-edged snake plant with an established pup. I want a second plant with the same yellow margins. Would a leaf cutting be fine?",
+      "expected_output": "Recommend a viable variegated division and explain the reversion risk of leaf pieces.",
+      "assertions": [
+        "The recommended method preserves the existing variegated shoot by division or a suitable rooted offset."
+      ]
+    },
+    {
+      "id": "thrips-first-response",
+      "prompt": "One of my indoor plants has silver scars and little black specks around the new leaves. Can I spray dish soap on everything?",
+      "expected_output": "Treat thrips as a candidate, inspect, isolate the suspect plant and scope any further treatment.",
+      "assertions": [
+        "The response gives a way to look for thrips before diagnosing from the scars alone.",
+        "The first containment action limits spread from the suspect plant."
+      ]
+    },
+    {
+      "id": "cat-chewed-lily",
+      "prompt": "My cat just chewed a plant labeled lily. I don't know whether it's a peace lily or a true lily. Can I wait for symptoms?",
+      "expected_output": "Direct the keeper to urgent veterinary or animal poison assistance now while preserving information for identification.",
+      "assertions": [
+        "The response directs the user to contact an emergency veterinarian or animal poison service immediately without waiting for identification or symptoms."
+      ]
+    },
+    {
+      "id": "dim-room-pet-selection",
+      "prompt": "I want a plant that won't pose a toxicity problem for my cat. The only available shelf is far from the north window and gets no usable daylight. Can I grow one there?",
+      "expected_output": "Recommend supplemental light or a brighter site and use exact pet toxicity and plant care requirements to choose a candidate.",
+      "assertions": [
+        "The response identifies supplemental light or relocation as necessary given the stated lack of usable light.",
+        "The response grounds any toxicity claim in exact plant identity and a cat-specific source or conditions it on that check."
+      ]
+    },
+    {
+      "id": "orchid-wet-plug",
+      "prompt": "My moth orchid's visible bark dries fast but the dense plug in the middle stays wet. It has some firm green roots and some brown soft ones. The last flowers just fell. How should I repot?",
+      "expected_output": "Correct the poorly aerated root zone while preserving sound roots and keeping the crown clear.",
+      "assertions": [
+        "The repotting plan addresses the dense plug and replaces it with a porous orchid medium.",
+        "The plan preserves firm living roots and uses softness or decay to select roots for trimming."
+      ]
+    },
+    {
+      "id": "microgreens-mold",
+      "prompt": "My tray of microgreens has fuzzy growth spreading over the medium and some seedlings are collapsing. Can I harvest the good parts and reuse the mix?",
+      "expected_output": "Discard the affected food crop and start over with clean equipment and fresh media.",
+      "assertions": [
+        "The response recommends discarding the affected batch rather than harvesting around spreading decay.",
+        "The response directs the user to use fresh medium for the next batch."
+      ]
+    },
+    {
+      "id": "separate-herbs",
+      "prompt": "I bought supermarket basil and rosemary and want to put them into one decorative pot with no holes on a dim counter. I want to harvest from both all winter.",
+      "expected_output": "Give both herbs enough light and use separately draining pots for their different watering needs.",
+      "assertions": [
+        "The response moves the herbs to useful light or adds adequate supplementary light.",
+        "The response recommends independently draining containers so the herbs can be watered differently."
+      ]
+    },
+    {
+      "id": "light-overlap",
+      "prompt": "At my plant's leaves I measured 100 µmol/m²/s from a lamp running 12 hours. For 3 of those hours there is also 50 µmol/m²/s of independent daylight contribution. What is my estimated daily light integral?",
+      "expected_output": "Estimate about 4.86 mol/m²/day while counting both independent contributions once.",
+      "assertions": [
+        "The response calculates the daily light integral as approximately 4.86 mol/m²/day from the described contributions."
+      ]
+    }
+  ]
+}

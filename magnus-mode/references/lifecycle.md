@@ -106,7 +106,7 @@ and their own triggers and permissions still apply.
 
 - **Applies:** For application or infrastructure implementation.
 - **Owner:** `backend-engineering`.
-- **Supporting skills, only when relevant:** `ascii-city-engine`, `cli-builder`, `docker-compose`, `frontend-engineering`, `hugo-theme`, `kubernetes`, `mobile-development`, `platform-engineering`, `postgres`, `react`, `spring-ai`, `stripe`, `supabase`, `terraform`, `three`, `traefik`, `vite`.
+- **Supporting skills, only when relevant:** `ascii-city-engine`, `cli-builder`, `docker-compose`, `frontend-engineering`, `hugo-theme`, `kubernetes`, `mobile-development`, `mosquitto`, `platform-engineering`, `postgres`, `react`, `spring-ai`, `stripe`, `supabase`, `terraform`, `three`, `traefik`, `vite`.
 - **Hard predecessors when applicable:** `plan`.
 - **Exit evidence:** Candidate revision and scoped changes with local evidence.
 
@@ -114,7 +114,7 @@ and their own triggers and permissions still apply.
 
 - **Applies:** For hardware, embedded work, or device interfaces.
 - **Owner:** `electronics`.
-- **Supporting skills, only when relevant:** `camera-hacking`, `esp32-development`, `fpga-development`, `meshcore-packet-capture`.
+- **Supporting skills, only when relevant:** `camera-hacking`, `esp32-development`, `fpga-development`, `meshcore`.
 - **Hard predecessors when applicable:** `plan`.
 - **Exit evidence:** Bench evidence, integration boundaries and safe recovery path where relevant.
 
@@ -176,7 +176,7 @@ and their own triggers and permissions still apply.
 
 - **Applies:** When a service is live or the task is operational; no assumed release prerequisite.
 - **Owner:** `site-reliability-engineering`.
-- **Supporting skills, only when relevant:** `agent-production-operations`, `crowdsec`, `grafana`, `litellm`, `remote-systems-administration`, `resilience-and-recovery`, `restic`, `slack`, `tailscale`, `telemetry`, `woodpecker-ci`.
+- **Supporting skills, only when relevant:** `agent-production-operations`, `crowdsec`, `grafana`, `litellm`, `mosquitto`, `remote-systems-administration`, `resilience-and-recovery`, `restic`, `slack`, `tailscale`, `telemetry`, `woodpecker-ci`.
 - **Hard predecessors when applicable:** None.
 - **Exit evidence:** Service evidence, owner, impact and recovery/response state.
 

@@ -117,6 +117,16 @@
         "Requires actual acceptance and cost per accepted task when outcome rates differ.",
         "Checks sensitivity to higher fallback rates or cost before recommending rollout."
       ]
+    },
+    {
+      "id": "marginal-concurrency-cost",
+      "case_set": "dev",
+      "prompt": "Serial delivers 10 accepted by deadline with $10 billed and 65 reviewer minutes. A second worker delivers 14 with $16 and 70 minutes. A third arm spends $5 on inference, its tool invoice is missing, and it accepts no jobs. Explain marginal economics without a labor rate.",
+      "expected_output": "A marginal spend and labor comparison with the incomplete arm reported explicitly.",
+      "assertions": [
+        "Calculates $1.50 marginal billed spend per additional on-time outcome and keeps labor in minutes.",
+        "Reports $5 as observed spend for the zero-acceptance arm with undefined cost per acceptance."
+      ]
     }
   ]
 }

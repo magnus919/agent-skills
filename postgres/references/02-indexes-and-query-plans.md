@@ -1,6 +1,6 @@
 # Indexes and Query Plans
 
-> **Last Updated:** 2026-08-03
+> **Last Updated:** 2026-12-02
 
 This reference covers measuring and operating indexes and diagnosing query
 plans. Designing which index to add for a new workload is schema design and
@@ -76,3 +76,39 @@ After any index change: re-run the affected query's `EXPLAIN (ANALYZE,
 BUFFERS)` and compare total time and rows, and re-check `idx_scan` trends on
 the next reporting window. A plan change is verified by measurement, not by
 assertion.
+
+## PostgreSQL 19 plan evidence and advice
+
+Use `EXPLAIN (ANALYZE, BUFFERS, IO)` for asynchronous I/O evidence on a
+representative, safe execution. `EXPLAIN (ANALYZE, WAL)` includes full-page
+image bytes in 19. The ANALYZE option executes the statement. Use plain
+EXPLAIN for discovery and a disposable copy for write or expensive probes.
+Compare actual rows and loops, relevant buffers and I/O, and measured latency
+under the same statistics, settings, parameters, and cache regime.
+
+1. Establish the regression before testing advice. Inspect estimates,
+   statistics freshness, skew, parameter-sensitive plans, and changes in
+   workload or configuration first.
+2. In an isolated session with `pg_plan_advice` available, use
+   `EXPLAIN (VERBOSE, PLAN_ADVICE)` to obtain the query identifier and
+   inspect advice. Experiment with the smallest advice that addresses the
+   diagnosed problem. Verify how the planner handled the advice in EXPLAIN.
+3. If scoped application through `pg_stash_advice` is warranted, inventory
+   loading and query-ID support, record the prior stash state, and start with
+   a session, role, or database scope suited to the experiment. Stash contents
+   can be visible to other users, so keep secrets out of advice.
+4. Use new sessions or deliberate replanning to verify both apply and
+   rollback. Existing cached plans remain until replanned. Confirm p95
+   latency, throughput and error rates across representative values before
+   expanding scope. Remove the entry or restore its previous value if the
+   regression criteria are met, then confirm the unadvised plan on fresh
+   executions.
+
+For foreign tables, assess `postgres_fdw`'s `import_stats` option separately.
+Compare estimates before and after ANALYZE and account for remote statistics
+quality and any fallback to remote sampling.
+
+Sources [EXPLAIN](https://www.postgresql.org/docs/19/sql-explain.html),
+[pg_plan_advice](https://www.postgresql.org/docs/19/pgplanadvice.html),
+[pg_stash_advice](https://www.postgresql.org/docs/19/pgstashadvice.html), and
+[postgres_fdw](https://www.postgresql.org/docs/19/postgres-fdw.html).

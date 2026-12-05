@@ -351,6 +351,10 @@ Design, build, diagnose, and evolve agent harnesses across instructions, tools, 
 
 An expert-level skill for building **production search and NLP pipelines** with Haystack. Pipelines are validated DAGs with typed components and explicit connections.
 
+### [houseplants](houseplants/SKILL.md)
+
+Choose indoor plants for your space, establish a care routine, diagnose problems, propagate healthy stock, and build terrariums. Includes guides for indoor herbs and specialist plants, reusable care templates, and calculators for light, potting mix, and observed dry-down.
+
 ### [hugo-theme](hugo-theme/SKILL.md)
 
 Build, customize, and debug advanced Hugo CMS themes. Covers template architecture, asset pipeline (Hugo Pipes, Tailwind CSS, PostCSS, images), shortcodes and render hooks, page bundles and content adapters, Hugo Modules, performance optimization, SEO/structured data, design/UX/accessibility, custom output formats, and CI/CD. Ships 7 reference files covering each topic area.
@@ -439,9 +443,9 @@ Plan purposeful meetings, relationship-sensitive one-on-ones and invitees; estab
 
 Create maintainable diagrams that render reliably in the documentation surfaces where readers actually encounter them.
 
-### [meshcore-packet-capture](meshcore-packet-capture/SKILL.md)
+### [meshcore](meshcore/SKILL.md)
 
-Operate MeshCore Companion radio packet capture over BLE, serial, or TCP. Covers MQTT publishing, TOML and environment configuration, token authentication, Docker, systemd, launchd, NixOS, and evidence-first troubleshooting.
+Set up and troubleshoot MeshCore networks, select firmware by role and release, develop sensor nodes, and integrate on-air or host protocols. Covers Companion packet capture, MQTT publishing, and CoreScope. Existing users can follow the [skill migration guide](meshcore/references/skill-migration.md).
 
 ### [migration-engineering](migration-engineering/SKILL.md)
 
@@ -454,6 +458,10 @@ Machine learning engineering methodology — model training, fine-tuning (LoRA/Q
 ### [mobile-development](mobile-development/SKILL.md)
 
 Build, test, sign, and ship mobile apps across iOS, Android, Flutter, and React Native as ONE family skill with per-framework references: project scaffolding, builds and code signing, device and emulator testing, store submission (App Store/TestFlight and Google Play), app lifecycle and backgrounding, offline and sync, and mobile-specific testing. Ships 4 framework references (ios, android, flutter, react-native) and 6 evals. Routes web UI work to frontend-engineering and server-side work to backend-engineering.
+
+### [mosquitto](mosquitto/SKILL.md)
+
+Deploy, secure, tune, and troubleshoot Eclipse Mosquitto brokers. Covers TLS, ACLs, Dynamic Security, MQTT delivery, persistence and recovery, and bridges. Includes configuration templates and a local diagnostic probe.
 
 ### [multi-agent-coordination](multi-agent-coordination/SKILL.md)
 

@@ -5,6 +5,12 @@ messages, classify replies, or tune an acquisition experiment. It turns an ICP a
 idea into a bounded learning loop. It does **not** authorize contact, operate a campaign,
 interpret law, or treat tool access as permission.
 
+For account selection, re-engagement, lookalikes, qualification, or seller handoff,
+use [agent-assisted sales decisions](agent-assisted-sales-decisions.md) and the
+[sales decision record](../templates/agent-assisted-sales-decision.md). They carry
+account evidence, reviewer disposition, and candidate playbook changes into this
+experiment.
+
 ## 1. Write the experiment contract
 
 Do not start from a website URL and silently infer permission to contact people. Record the
@@ -89,7 +95,10 @@ selected -> contacted -> delivered -> replied -> positive reply -> accepted meet
 
 For every step retain its denominator, time window, cohort, source, exclusions, and definition.
 Also record negative replies, opt-outs, complaints, exclusions discovered after selection,
-qualitative objections, and data or classification errors.
+qualitative objections, and data or classification errors. Report reach and yield together.
+For a seller handoff, measure acceptance, rework, and seller time. Compare qualified
+opportunities per eligible assigned account when the experiment has a comparable
+control and sufficient outcome follow-up.
 
 Delivery, reply rate, a vendor-defined "hot lead," meeting count, and cost per lead are proxy
 signals. They are not interchangeable with qualified pipeline or retained economics. Use the

@@ -45,6 +45,15 @@ For each data category, trace through every stage. A lifecycle that ends at "pri
 
 ## Deletion cascade
 
+For correction signals, record the separate purposes and owners for workflow
+telemetry, any optional raw spans, offline eval extracts, per-user preferences,
+and training derivatives. Carry the authorized scope and provenance through each
+transfer. Record how withdrawal or a narrowed purpose stops future processing,
+which copies require delete, relabel or quarantine, how each is verified, and
+who owns unresolved retention or model-remediation decisions. Record only the
+necessary evidence of completion. See the
+[worked governance decision](../../ai-governance/references/privacy-and-data-governance.md#decide-how-corrections-can-be-reused).
+
 | Trigger event | Data categories affected | Cascade order | SLA per store | Verification method |
 |---|---|---|---|---|
 | Account closure | | | | |

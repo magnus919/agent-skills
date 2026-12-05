@@ -1,0 +1,14 @@
+# MeshCore activation probes
+
+These prompts review routing. They are not output-quality evals or a record of model activation results.
+
+| Prompt | Expected routing |
+|---|---|
+| I have a Heltec V3 and an Android phone. Which MeshCore firmware should I install first? | MeshCore, first setup |
+| Why did 2-byte MeshCore paths stop crossing a v1.13 Repeater? | MeshCore, routing and releases |
+| Which firmware added Repeater telemetry subscriptions? | MeshCore, role release lookup |
+| I want to build the battery telemetry example for a Heltec V3. | MeshCore, Sensor development |
+| My meshcore-packet-capture feed works but CoreScope Live has stopped moving. | MeshCore, capture and CoreScope operations |
+| How should I configure a Meshtastic MQTT uplink? | MeshCore activation is out of scope |
+| How do I bias an ADC input on an arbitrary ESP32 board? | Electronics or ESP32, without MeshCore-specific routing |
+| How do I add a user to a broker that serves my unrelated app? | Broker operations outside MeshCore |

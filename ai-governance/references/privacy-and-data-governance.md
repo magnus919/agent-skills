@@ -259,6 +259,28 @@ and outcome records are sufficient.
 For a fillable review of posture, egress, memory, rights, and evidence, use
 [agentic-governance-review.md](../templates/agentic-governance-review.md).
 
+## Decide how corrections can be reused
+
+Record the permitted purpose, accountable owner, minimum fields, permitted
+recipients, tenant boundary and retention before collecting or transferring a
+correction. Each use has its own authorization check and trace.
+
+| Purpose | Example owner and decision |
+| --- | --- |
+| Telemetry | Product analytics may count a tenant-scoped revision and eventual disposition using opaque IDs and no draft text. |
+| Offline evaluation | An eval data steward may curate a minimized excerpt with a source pointer and independent adjudication under an explicit evaluation use decision. |
+| Personalization | The workflow owner may apply a confirmed preference to the authorized user's context, with a reset path and no cross-user propagation unless separately authorized. |
+| Training | A dataset owner records the approved data terms and access boundary, lineage to the model run and the handling of withdrawal or deletion. Keep this reuse on hold until the relevant permission and operating procedure are verified. |
+
+If a team only holds telemetry authorization, approve the count use and hold
+the raw correction export and training request. If the evaluation permission
+is later withdrawn, stop using that excerpt for evaluation and verify deletion
+or other required handling in the authorized derivative stores. The
+[privacy lifecycle record](../../privacy-engineering/templates/data-lifecycle-record.md)
+owns the concrete data flow and verification evidence. Use the
+[editable-output events](../../product-analytics-and-measurement/references/editable-output-events.md)
+example for the source signal.
+
 ## Privacy-Enhancing Techniques
 
 Privacy-enhancing techniques (PETs) are the technical tools that let organizations extract value
