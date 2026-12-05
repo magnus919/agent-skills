@@ -124,6 +124,8 @@ one of those names, the added result column receives a `geocode_` prefix.
 | `directory` | Directory entries | `scripts/raleigh directory --search "parks"` |
 | `alerts` | Public alerts | `scripts/raleigh alerts` |
 | `rss` | RSS feed | `scripts/raleigh rss --limit 10` |
+| `civic` | Public alert updates, status notices, event series, City units, and grouped services | `scripts/raleigh civic status-alerts --limit 5` |
+
 
 ### Police incidents
 
