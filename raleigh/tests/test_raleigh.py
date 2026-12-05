@@ -1329,13 +1329,14 @@ class MeetingsTests(unittest.TestCase):
         from urllib.error import HTTPError
 
         url = "https://pub-raleighnc.escribemeetings.com/FileStream.ashx?DocumentId=123"
+        page = "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=public"
         with tempfile.TemporaryDirectory() as tmp:
             path = pathlib.Path(tmp) / "minutes.pdf"
             path.write_bytes(b"existing document")
             challenge = HTTPError(url, 403, "Forbidden", {"cf-mitigated": "challenge"}, None)
             with patch("raleighlib.meetings.core.raw_request", side_effect=challenge):
-                with self.assertRaisesRegex(meetings.CompatibilityError, "document link in a browser"):
-                    meetings.download_document(url, str(path), force=True)
+                with self.assertRaisesRegex(meetings.CompatibilityError, "Meeting.aspx"):
+                    meetings.download_document(url, str(path), force=True, meeting_url=page)
             self.assertEqual(path.read_bytes(), b"existing document")
 
     def test_download_document_rejects_non_allowlisted_host(self):

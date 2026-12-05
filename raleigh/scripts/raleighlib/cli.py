@@ -1180,7 +1180,9 @@ def cmd_meetings_download_agenda(args: argparse.Namespace) -> int:
     if not url:
         print("No agenda available.", file=sys.stderr)
         return 1
-    meetings.download_document(url, args.output, force=args.force)
+    meetings.download_document(
+        url, args.output, force=args.force, meeting_url=detail.get("url"),
+    )
     if not args.json:
         print(f"Downloaded agenda to {args.output}")
     return 0
@@ -1192,7 +1194,9 @@ def cmd_meetings_download_minutes(args: argparse.Namespace) -> int:
     if not url:
         print("No minutes available.", file=sys.stderr)
         return 1
-    meetings.download_document(url, args.output, force=args.force)
+    meetings.download_document(
+        url, args.output, force=args.force, meeting_url=detail.get("url"),
+    )
     if not args.json:
         print(f"Downloaded minutes to {args.output}")
     return 0

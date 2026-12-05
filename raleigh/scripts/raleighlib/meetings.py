@@ -453,7 +453,9 @@ def meeting_detail(meeting_id: str) -> dict[str, Any]:
     }
 
 
-def download_document(url: str, dest: str, force: bool = False) -> str:
+def download_document(
+    url: str, dest: str, force: bool = False, *, meeting_url: str | None = None
+) -> str:
     """Download a meeting document to a local path."""
     if not core.is_allowed_host(url):
         raise core.SecurityError(f"URL host is not allowlisted: {url}")
@@ -463,7 +465,7 @@ def download_document(url: str, dest: str, force: bool = False) -> str:
         if error.code == 403 and error.headers and error.headers.get("cf-mitigated") == "challenge":
             raise CompatibilityError(
                 "eSCRIBE challenged the document download. Open the public meeting page "
-                f"or its document link in a browser: {url}"
+                f"or its document link in a browser: {meeting_url or url}"
             ) from error
         raise
     core.safe_write(Path(dest), data, force=force)
