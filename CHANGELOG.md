@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.11.0](https://github.com/magnus919/agent-skills/compare/v0.10.0...v0.11.0) (2026-12-05)
+
+
+### Features
+
+* **agent-council:** document and trial blind proposal comparison ([#922](https://github.com/magnus919/agent-skills/issues/922)) ([5989cd4](https://github.com/magnus919/agent-skills/commit/5989cd467766b19107225ae3960c05c62b344cb7))
+* exercise agent identity continuity during offboarding ([#921](https://github.com/magnus919/agent-skills/issues/921)) ([5ec49cf](https://github.com/magnus919/agent-skills/commit/5ec49cf4cf1305b0464d1799bf16d5f4ce3556fe))
+* **multi-agent-coordination:** preserve exact handoff constraints ([#919](https://github.com/magnus919/agent-skills/issues/919)) ([9580c44](https://github.com/magnus919/agent-skills/commit/9580c44558eda9223e9a92d0f08e4c7da996901b))
+* **skills:** teach cross-platform UI verification and design ([#924](https://github.com/magnus919/agent-skills/issues/924)) ([12a6708](https://github.com/magnus919/agent-skills/commit/12a670830f9dc15ab44a61e8b721b9a0752f24e8))
+* test the value of multi-agent communication ([#893](https://github.com/magnus919/agent-skills/issues/893)) ([a907601](https://github.com/magnus919/agent-skills/commit/a9076015817680c027c20e876a2da198c80f37b2))
+
+
+### Bug Fixes
+
+* **magnus-mode:** constrain project evidence intake ([#950](https://github.com/magnus919/agent-skills/issues/950)) ([6dc5faf](https://github.com/magnus919/agent-skills/commit/6dc5faf3aa0103ac008a812dca0b9eee07f42501))
+* preserve namespaces across EPUB writes ([#897](https://github.com/magnus919/agent-skills/issues/897)) ([85e5e25](https://github.com/magnus919/agent-skills/commit/85e5e25352d5694639155715521c1f6e24e5eac7)), closes [#895](https://github.com/magnus919/agent-skills/issues/895)
+* **skills:** bound credentials and external evidence ([#914](https://github.com/magnus919/agent-skills/issues/914)) ([e810e4f](https://github.com/magnus919/agent-skills/commit/e810e4f34195dbec3af54ab3b35188f8ce18d9bd))
+
 ## [0.10.0](https://github.com/magnus919/agent-skills/compare/v0.9.0...v0.10.0) (2026-11-27)
 
 
