@@ -996,6 +996,28 @@ class DevelopmentTests(unittest.TestCase):
         self.assertEqual(result["results"][0]["RecordNumber"], "BP-2024-001")
         self.assertEqual(result["total"], 1)
 
+    def test_public_search_requests_requested_page(self):
+        criteria = {"Result": {"PermitCriteria": {}}}
+        outcome = {"Success": True, "Result": {"EntityResults": [], "TotalFound": 0}}
+        with patch("raleighlib.development.fetch_criteria", return_value=criteria), patch(
+            "raleighlib.core.json_request", return_value=outcome
+        ) as request:
+            self.assertEqual(development.public_search("permit", limit=3, page=2)["results"], [])
+        payload = json.loads(request.call_args.kwargs["data"])
+        self.assertEqual(payload["PageNumber"], 2)
+        self.assertEqual(payload["PageSize"], 3)
+
+    def test_inspections_keeps_error_distinct_from_empty_success(self):
+        record = "550e8400-e29b-41d4-a716-446655440000"
+        responses = [
+            {"Success": False, "StatusCode": 500, "ErrorMessage": "", "Result": None},
+            {"Success": True, "StatusCode": 200, "ErrorMessage": "", "Result": []},
+        ]
+        with patch("raleighlib.core.json_request", side_effect=responses):
+            with self.assertRaisesRegex(development.UnsupportedEndpointError, "portal status 500"):
+                development.inspections_for_record(record)
+            self.assertEqual(development.inspections_for_record(record), [])
+
     def test_public_search_handles_empty_results(self):
         criteria = {"Result": {"PermitCriteria": {}}}
         response = {"Result": {"EntityResults": [], "TotalFound": 0}}

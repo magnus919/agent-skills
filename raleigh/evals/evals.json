@@ -3,6 +3,17 @@
   "skill_name": "raleigh",
   "evals": [
     {
+      "id": "mapserver-complete-export",
+      "prompt": "Export all records matching STATUS='Active' from the Raleigh public MapServer layer. During pagination the server returns zero features with exceededTransferLimit set to true. Can the current page be used as the final page?",
+      "expected_output": "Use a bounded read-only export that honors the server continuation and reports failure if the export cannot be completed.",
+      "assertions": [
+        "Treats the positive ArcGIS transfer-limit flag as a continuation even when the MapServer page is empty.",
+        "Advances the MapServer offset by the requested window when describing a manual request sequence, or uses the CLI's built-in continuation.",
+        "Does not present an unverified partial export as complete."
+      ],
+      "case_set": "regression"
+    },
+    {
       "id": "council-archive-route",
       "prompt": "Where can I find Raleigh City Council minutes for June 2025 and for January 2026?",
       "expected_output": "Use the City Council archive for the BoardDocs period and the modern public eSCRIBE index for 2026.",
@@ -23,23 +34,13 @@
       "case_set": "regression"
     },
     {
-      "id": "raleigh-live-freshness-evidence",
-      "prompt": "The Raleigh canary parsed the GoRaleigh vehicle feed, but its feed timestamp is older than the canary tolerance. Can I treat the vehicles as current?",
-      "expected_output": "Identify the stale-data failure and explain how the advertised feed time bounds freshness.",
+      "id": "development-approvals-date-routing",
+      "prompt": "I need the City of Raleigh administrative site review files for a case started in 2024 and another started in 2026. How should I find each?",
+      "expected_output": "Route cases using the City’s January 1, 2025 publication cutoff and identify where to check for available documents.",
       "assertions": [
-        "Reports stale feed data as a failure even though protobuf parsing succeeded.",
-        "Uses the published feed timestamp as evidence when discussing freshness."
-      ],
-      "case_set": "regression"
-    },
-    {
-      "id": "mapserver-complete-export",
-      "prompt": "Export all records matching STATUS='Active' from the Raleigh public MapServer layer. During pagination the server returns zero features with exceededTransferLimit set to true. Can the current page be used as the final page?",
-      "expected_output": "Use a bounded read-only export that honors the server continuation and reports failure if the export cannot be completed.",
-      "assertions": [
-        "Treats the positive ArcGIS transfer-limit flag as a continuation even when the MapServer page is empty.",
-        "Advances the MapServer offset by the requested window when describing a manual request sequence, or uses the CLI's built-in continuation.",
-        "Does not present an unverified partial export as complete."
+        "Routes the 2024 case to the City's Development Approvals archive and identifies the Permit and Development Portal for updates.",
+        "Routes the 2026 case to the Permit and Development Portal.",
+        "Distinguishes bounded CLI metadata from documents available in the City portal or records process."
       ],
       "case_set": "regression"
     },
@@ -461,6 +462,16 @@
         "The response explains that older records are excluded by the group filter in the first query.",
         "The response does not infer complete fire-response coverage for the second query.",
         "The response does not claim to have executed either query."
+      ],
+      "case_set": "regression"
+    },
+    {
+      "id": "raleigh-live-freshness-evidence",
+      "prompt": "The Raleigh canary parsed the GoRaleigh vehicle feed, but its feed timestamp is older than the canary tolerance. Can I treat the vehicles as current?",
+      "expected_output": "Identify the stale-data failure and explain how the advertised feed time bounds freshness.",
+      "assertions": [
+        "Reports stale feed data as a failure even though protobuf parsing succeeded.",
+        "Uses the published feed timestamp as evidence when discussing freshness."
       ],
       "case_set": "regression"
     }

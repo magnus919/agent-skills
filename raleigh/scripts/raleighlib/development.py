@@ -135,13 +135,15 @@ def public_search(
     record_type: str,
     query: str | None = None,
     limit: int = 20,
+    *,
+    page: int = 1,
 ) -> dict[str, Any]:
     """Search guest-visible records by type using the verified POST contract.
 
-    Returns a dict with ``results`` and ``total`` so callers can paginate or
-    report counts.
+    Returns one page as ``results`` with the source-reported ``total``.
     """
     core.require_positive_limit(limit)
+    core.require_positive_limit(page)
     criteria = fetch_criteria()
     normalized_type = record_type.lower()
     supported = supported_record_types(criteria)
@@ -155,7 +157,7 @@ def public_search(
     result["SearchModule"] = 1  # Global public search
     result["FilterModule"] = _filter_module(record_type)
     result["SearchMainAddress"] = False
-    result["PageNumber"] = 1
+    result["PageNumber"] = page
     result["PageSize"] = limit
     result["SortBy"] = None
     result["SortAscending"] = True
@@ -167,7 +169,7 @@ def public_search(
     )
     data = core.require_object(data, "EnerGov search")
     search_result = data.get("Result")
-    if not isinstance(search_result, dict):
+    if data.get("Success") is False or not isinstance(search_result, dict):
         message = (
             data.get("ErrorMessage")
             or data.get("ValidationErrorMessage")
@@ -295,7 +297,13 @@ def inspections_for_record(record: str, limit: int = 10) -> list[dict[str, Any]]
     if not isinstance(data, dict):
         raise UnsupportedEndpointError("EnerGov inspection schema is incompatible")
     if data.get("Success") is False:
-        raise ValueError(data.get("ErrorMessage") or "EnerGov inspection search failed")
+        status = data.get("StatusCode")
+        message = data.get("ErrorMessage") or data.get("ValidationErrorMessage")
+        if not message:
+            message = "EnerGov did not provide guest inspection results for this permit"
+            if type(status) is int:
+                message += f" (portal status {status})"
+        raise UnsupportedEndpointError(message)
     result = data.get("Result", data)
     if isinstance(result, dict):
         if "results" in result:
