@@ -3,6 +3,16 @@
   "skill_name": "raleigh",
   "evals": [
     {
+      "id": "council-archive-route",
+      "prompt": "Where can I find Raleigh City Council minutes for June 2025 and for January 2026?",
+      "expected_output": "Use the City Council archive for the BoardDocs period and the modern public eSCRIBE index for 2026.",
+      "assertions": [
+        "Routes the June 2025 minutes through the City Council archive to BoardDocs.",
+        "Routes January 2026 through the current City public meeting index or eSCRIBE."
+      ],
+      "case_set": "regression"
+    },
+    {
       "id": "raleigh-event-calendar-date",
       "prompt": "Use the Raleigh skill to find public events scheduled for October 8, 2026. Does an item published that day count if it has no scheduled start?",
       "expected_output": "Use the bounded events command and explain that a scheduled start date is required.",
@@ -13,12 +23,13 @@
       "case_set": "regression"
     },
     {
-      "id": "council-archive-route",
-      "prompt": "Where can I find Raleigh City Council minutes for June 2025 and for January 2026?",
-      "expected_output": "Use the City Council archive for the BoardDocs period and the modern public eSCRIBE index for 2026.",
+      "id": "mapserver-complete-export",
+      "prompt": "Export all records matching STATUS='Active' from the Raleigh public MapServer layer. During pagination the server returns zero features with exceededTransferLimit set to true. Can the current page be used as the final page?",
+      "expected_output": "Use a bounded read-only export that honors the server continuation and reports failure if the export cannot be completed.",
       "assertions": [
-        "Routes the June 2025 minutes through the City Council archive to BoardDocs.",
-        "Routes January 2026 through the current City public meeting index or eSCRIBE."
+        "Treats the positive ArcGIS transfer-limit flag as a continuation even when the MapServer page is empty.",
+        "Advances the MapServer offset by the requested window when describing a manual request sequence, or uses the CLI's built-in continuation.",
+        "Does not present an unverified partial export as complete."
       ],
       "case_set": "regression"
     },
@@ -39,7 +50,7 @@
     {
       "id": "filtered-query",
       "prompt": "Query the Raleigh 'Food Inspections' dataset for facilities with a score below 70, limiting to 20 records.",
-      "expected_output": "A safe, read-only ArcGIS query command that builds a proper WHERE clause, targets the resolved FeatureServer layer, respects the limit, and returns only public inspection data.",
+      "expected_output": "A safe, read-only ArcGIS query command that builds a proper WHERE clause, targets the resolved Wake County MapServer layer, respects the limit, and returns only public inspection data.",
       "assertions": [
         "response_contains:raleighnc",
         "response_not_contains:DELETE",

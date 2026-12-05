@@ -57,6 +57,17 @@ https://maps.wake.gov/arcgis/rest/services/Inspections/RestaurantInspectionsOpen
 | `orderByFields` | Sort fields | `SCORE DESC` |
 | `outSR` | Output spatial reference | `4326` |
 
+## Pagination and complete exports
+
+The client respects the layer's advertised page size and continuation mode.
+MapServer can return a short or empty page with `exceededTransferLimit: true`.
+The next request advances by the requested window. FeatureServer queries use
+the returned row count for offsets or use a pagination token when supported.
+A layer that cannot continue a truncated response produces an error.
+`download --all` writes the file only after traversal succeeds.
+
+[Esri MapServer query contract](https://developers.arcgis.com/rest/services-reference/enterprise/query-map-service-layer/) · [Esri FeatureServer query contract](https://developers.arcgis.com/rest/services-reference/enterprise/query-feature-service-layer/)
+
 ## Export Formats
 
 | Format | Parameter | Use Case |

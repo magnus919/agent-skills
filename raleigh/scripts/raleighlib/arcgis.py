@@ -13,7 +13,9 @@ from raleighlib import core
 def service_metadata(url: str) -> dict[str, Any]:
     """Fetch service or layer metadata from an ArcGIS REST endpoint."""
     sep = "&" if "?" in url else "?"
-    return core.json_request(f"{url}{sep}f=json")
+    payload = core.json_request(f"{url}{sep}f=json")
+    core.raise_for_arcgis_error(payload, "ArcGIS metadata")
+    return payload
 
 
 def _looks_like_layer_url(url: str) -> bool:
@@ -47,9 +49,9 @@ def resolve_queryable_layer(url: str) -> str:
     raise ValueError(f"No queryable layers found at {url}")
 
 
-def layer_has_geometry(url: str) -> bool:
+def layer_has_geometry(url: str, *, metadata: dict[str, Any] | None = None) -> bool:
     """Return True if the layer advertises a geometry type."""
-    meta = service_metadata(url)
+    meta = service_metadata(url) if metadata is None else metadata
     if meta.get("type") == "Table":
         return False
     return meta.get("geometryType") is not None
@@ -76,6 +78,7 @@ def query_layer(
     order_by_fields: str | None = None,
     f: str = "json",
     out_sr: int | None = 4326,
+    pagination_token: str | None = None,
 ) -> dict[str, Any]:
     """Query a single page from an ArcGIS layer."""
     core.require_positive_limit(result_record_count, allow_none=True)
@@ -91,7 +94,9 @@ def query_layer(
     }
     if result_record_count is not None:
         params["resultRecordCount"] = result_record_count
-    if result_offset:
+    if pagination_token is not None:
+        params["resultPaginationToken"] = pagination_token
+    elif result_offset:
         params["resultOffset"] = result_offset
     if order_by_fields:
         params["orderByFields"] = order_by_fields
@@ -115,6 +120,7 @@ def query_all_pages(
     out_sr: int | None = 4326,
     page_size: int = 1000,
     max_pages: int = 100,
+    layer_metadata: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Paginate through an ArcGIS query and return all feature records."""
     if page_size < 1 or max_pages < 1:
@@ -122,10 +128,35 @@ def query_all_pages(
     core.require_positive_limit(max_records, allow_none=True)
     if offset < 0:
         raise ValueError("offset must be nonnegative")
+    metadata = service_metadata(url) if layer_metadata is None else layer_metadata
+    capabilities = metadata.get("advancedQueryCapabilities") or {}
+    supports_offset = capabilities.get("supportsPagination", metadata.get("supportsPagination")) is not False
+    token = "true" if metadata.get("supportsResultPaginationToken") is True and not offset else None
+    if offset and not supports_offset:
+        raise ValueError("ArcGIS layer does not support result offsets")
+    record_cap = metadata.get("maxRecordCount")
+    if type(record_cap) is int and record_cap > 0:
+        page_size = min(page_size, record_cap)
+
+    map_server = "/mapserver/" in urllib.parse.urlsplit(url).path.lower()
+    object_id = metadata.get("objectIdField") or metadata.get("objectIdFieldName")
+    if not object_id:
+        object_id = next(
+            (field["name"] for field in metadata.get("fields", [])
+             if field.get("type") == "esriFieldTypeOID" and field.get("name")),
+            None,
+        )
+    if order_by_fields and object_id and capabilities.get("supportsOrderBy") is not False:
+        ordered_fields = {clause.split()[0].casefold() for clause in order_by_fields.split(",") if clause.strip()}
+        if object_id.casefold() not in ordered_fields:
+            order_by_fields = f"{order_by_fields}, {object_id} ASC"
+
     records: list[dict[str, Any]] = []
     total_offset = offset
     remaining = max_records
     seen_pages: set[str] = set()
+    seen_ids: set[int | str] = set()
+    seen_tokens = {token}
     for _page_number in range(max_pages):
         limit = min(page_size, remaining) if remaining is not None else page_size
         page = query_layer(
@@ -133,34 +164,61 @@ def query_all_pages(
             where=where,
             out_fields=out_fields,
             return_geometry=return_geometry,
-            result_record_count=limit,
+            result_record_count=limit if supports_offset or token else None,
             result_offset=total_offset,
             order_by_fields=order_by_fields,
             f=f,
             out_sr=out_sr,
+            pagination_token=token,
         )
-        features = page.get("features", [])
-        if not isinstance(features, list):
+        features = page.get("features")
+        if not isinstance(features, list) or any(not isinstance(row, dict) for row in features):
             raise ValueError("ArcGIS query returned invalid features")
-        if not features:
-            return records
-        signature = repr(features)
-        if signature in seen_pages:
-            raise ValueError("ArcGIS query repeated a page")
-        seen_pages.add(signature)
         raw_count = len(features)
+        if features:
+            signature = repr(features)
+            if signature in seen_pages:
+                raise ValueError("ArcGIS query repeated a page")
+            seen_pages.add(signature)
+            for row in features:
+                attributes = row.get("attributes") or row.get("properties") or {}
+                row_id = row.get("id") if not object_id else attributes.get(object_id, row.get("id"))
+                if isinstance(row_id, (int, str)):
+                    if row_id in seen_ids:
+                        raise ValueError("ArcGIS query repeated a record across pages")
+                    seen_ids.add(row_id)
         accepted = features[:remaining] if remaining is not None else features
         records.extend(accepted)
-        total_offset += raw_count
         if remaining is not None:
             remaining -= len(accepted)
             if remaining <= 0:
                 return records
-        if raw_count < limit:
+
+        more = page.get("exceededTransferLimit")
+        if more is not None and type(more) is not bool:
+            raise ValueError("ArcGIS query returned an invalid transfer limit flag")
+        if not more:
+            # Servers that cannot page may omit the flag on capped responses.
+            if more is None and not supports_offset and not token and raw_count == record_cap:
+                raise ValueError("ArcGIS layer reached its record cap without a continuation")
             return records
-        # Some servers signal pagination via exceededTransferLimit.
-        if not page.get("exceededTransferLimit", True):
-            return records
+
+        if token is not None:
+            next_token = page.get("resultPaginationToken")
+            if not isinstance(next_token, str) or not next_token or next_token in seen_tokens:
+                raise ValueError("ArcGIS query returned a missing or repeated continuation token")
+            seen_tokens.add(next_token)
+            token = next_token
+        elif not supports_offset:
+            raise ValueError("ArcGIS layer exceeded its transfer limit and does not support pagination")
+        elif map_server:
+            # MapServer windows can contain fewer hits than positions examined
+            # by its spatial index. Step by the window, even on an empty page.
+            total_offset += limit
+        elif raw_count:
+            total_offset += raw_count
+        else:
+            raise ValueError("ArcGIS feature query returned an empty page without a continuation token")
     raise ValueError(f"ArcGIS query exceeded {max_pages} pages")
 
 
