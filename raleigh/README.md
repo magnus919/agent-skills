@@ -1,6 +1,6 @@
 # Raleigh Open Data — City of Raleigh Public Data
 
-Query, search, and download public datasets and civic information for the City of Raleigh. Discover live ArcGIS Hub datasets, query FeatureServer and MapServer layers, export imagery, geocode addresses, read transit feeds, search public development and fire records, browse RaleighNC.gov content, and extract public meetings.
+Query, search, and download public datasets and civic information for the City of Raleigh. Discover live ArcGIS Hub datasets and City GIS directory services, query explicitly selected FeatureServer and MapServer layers, export imagery, geocode addresses, read transit feeds, search public development and fire records, browse RaleighNC.gov content, and extract public meetings.
 
 ## Why Install This Skill
 
