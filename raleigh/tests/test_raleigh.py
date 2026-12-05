@@ -308,6 +308,59 @@ class HubTests(unittest.TestCase):
         mock_write.assert_not_called()
 
 
+class CityGISTests(unittest.TestCase):
+    def test_directory_exposes_supported_services_and_restricted_folders(self):
+        from raleighlib import city_gis
+
+        with patch("raleighlib.core.json_request", side_effect=[
+            {"folders": ["Parks"], "services": [
+                {"name": "BaseMap", "type": "MapServer"},
+                {"name": "Print", "type": "GPServer"},
+            ]},
+            {"error": {"code": 499, "message": "Token Required"}},
+        ]):
+            root = city_gis.list_services()
+            restricted = city_gis.list_services("Stormwater")
+        self.assertEqual(root["folders"], ["Parks"])
+        self.assertEqual([service["id"] for service in root["services"]], ["BaseMap/MapServer"])
+        self.assertEqual(restricted["status"], "restricted")
+        self.assertEqual(restricted["services"], [])
+
+    def test_directory_rejects_untrusted_service_names_before_request(self):
+        from raleighlib import city_gis
+
+        with patch("raleighlib.core.json_request") as request:
+            for name in ("https://www.example.com/MapServer", "../MapServer", "Parks/%2f/MapServer"):
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    city_gis.list_layers(name)
+            with self.assertRaises(ValueError):
+                city_gis.list_services("Parks?token=example")
+        request.assert_not_called()
+
+    def test_layer_selection_uses_requested_id_and_rejects_groups(self):
+        from raleighlib import city_gis
+
+        metadata = {
+            "layers": [
+                {"id": 0, "name": "Group", "subLayerIds": [2]},
+                {"id": 2, "name": "Districts", "subLayerIds": None},
+            ],
+            "tables": [{"id": 4, "name": "District names"}],
+        }
+        with patch("raleighlib.arcgis.service_metadata", return_value=metadata):
+            detail = city_gis.list_layers("Planning/Boundaries/MapServer")
+            layer = city_gis.select_layer("Planning/Boundaries/MapServer", 2)
+            table = city_gis.select_layer("Planning/Boundaries/MapServer", 4)
+            with self.assertRaisesRegex(ValueError, "group"):
+                city_gis.select_layer("Planning/Boundaries/MapServer", 0)
+            with self.assertRaisesRegex(ValueError, "not found"):
+                city_gis.select_layer("Planning/Boundaries/MapServer", 3)
+        self.assertEqual([item["type"] for item in detail["layers"]], ["group", "layer", "table"])
+        self.assertEqual(layer["url"], "https://maps.raleighnc.gov/arcgis/rest/services/Planning/Boundaries/MapServer/2")
+        self.assertEqual(table["id"], "Planning/Boundaries/MapServer/4")
+        self.assertEqual(table["owner"], "City of Raleigh")
+
+
 class ArcGISTests(unittest.TestCase):
     def test_query_layer_builds_url(self):
         url = "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/DogParkLocations_Existing_PUBLIC/FeatureServer/0"
@@ -1769,6 +1822,22 @@ class CharacterizationTests(unittest.TestCase):
                 self.assertEqual(code, 1)
                 self.assertIn("repeated", error)
                 self.assertEqual(destination.read_bytes(), original)
+
+    def test_city_gis_query_uses_explicit_table_and_omits_geometry(self):
+        rows = [{"attributes": {"OID": 1}}]
+        root = {"layers": [{"id": 0, "name": "Property"}], "tables": [{"id": 2, "name": "Index"}]}
+        with patch("raleighlib.arcgis.service_metadata", side_effect=[root, {"type": "Table"}]), patch(
+            "raleighlib.arcgis.query_layer", return_value={"features": rows}
+        ) as query, patch("raleighlib.cli._ensure_catalog") as catalog:
+            code, output, err = self.run_cli([
+                "query", "Property/Property/MapServer", "--city-service", "--layer", "2",
+                "--limit", "1", "--json",
+            ])
+        self.assertEqual(code, 0, err)
+        self.assertIsNone(json.loads(output)["features"][0]["geometry"])
+        self.assertTrue(query.call_args.args[0].endswith("/MapServer/2"))
+        self.assertFalse(query.call_args.kwargs["return_geometry"])
+        catalog.assert_not_called()
 
     def test_civic_collection_maps_public_names_to_allowlisted_bundles(self):
         with patch("raleighlib.civic.fetch_jsonapi", return_value=[]) as fetch:
