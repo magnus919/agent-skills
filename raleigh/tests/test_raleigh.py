@@ -1182,6 +1182,24 @@ class CivicTests(unittest.TestCase):
 
 
 class MeetingsTests(unittest.TestCase):
+    def test_list_upcoming_accepts_empty_page_with_calendar_script(self):
+        listing = (
+            pathlib.Path(__file__).parent / "fixtures" / "escribe-upcoming-empty.html"
+        ).read_bytes()
+        with patch("raleighlib.meetings.core.raw_request", return_value=listing):
+            self.assertEqual(meetings.list_upcoming(), [])
+
+    def test_list_upcoming_requires_rendered_empty_state(self):
+        listing = b"""
+        <html><title>eSCRIBE Published Meetings</title><body>
+        <!-- No upcoming meetings -->
+        <script>const emptyMessage = "No upcoming meetings";</script>
+        </body></html>
+        """
+        with patch("raleighlib.meetings.core.raw_request", return_value=listing):
+            with self.assertRaisesRegex(meetings.CompatibilityError, "recognized empty state"):
+                meetings.list_upcoming()
+
     def test_list_upcoming_parses_html(self):
         html = (pathlib.Path(__file__).parent / "fixtures" / "escribe-listing.html").read_bytes()
         with patch("raleighlib.meetings.core.raw_request", return_value=html):

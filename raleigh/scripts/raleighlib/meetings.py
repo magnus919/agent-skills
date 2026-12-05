@@ -43,6 +43,10 @@ def _fetch_html(url: str) -> str:
 _MEETING_LINK_RE = re.compile(
     r"Meeting\.aspx\?Id=([0-9a-fA-F-]+)&lang=English"
 )
+_LISTING_SCRIPT_OR_COMMENT_RE = re.compile(
+    r"<script\b[^>]*>.*?</script\s*>|<!--.*?-->",
+    re.IGNORECASE | re.DOTALL,
+)
 _ARIA_LABEL_RE = re.compile(r"""aria-label=(?:"([^"]*)"|'([^']*)')""")
 _FULL_DATE_RE = re.compile(
     r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),"
@@ -284,7 +288,8 @@ def list_upcoming(
 ) -> list[dict[str, Any]]:
     """List upcoming meetings, optionally limited to the first N."""
     core.require_positive_limit(limit, allow_none=True)
-    html_text = _fetch_html(MEETING_VIEW)
+    # The calendar script includes meeting URL templates even on empty listings.
+    html_text = _LISTING_SCRIPT_OR_COMMENT_RE.sub("\n", _fetch_html(MEETING_VIEW))
     rows = _extract_meeting_rows(html_text)
     if not rows:
         page_is_escribe = "eSCRIBE Published Meetings" in html_text
