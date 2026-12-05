@@ -2,7 +2,7 @@
 name: raleigh
 description: >-
   Query, search, and download public datasets and civic information for the City
-  of Raleigh. Use for live ArcGIS Hub catalog discovery, ArcGIS FeatureServer
+  of Raleigh. Use for live ArcGIS Hub and City GIS directory discovery, ArcGIS FeatureServer
   and MapServer queries, ImageServer imagery exports, official Raleigh
   geocoding, GoRaleigh transit feeds, guest-public development records, public
   RaleighNC.gov content, eSCRIBE public meetings, Raleigh fire reports and
@@ -54,6 +54,11 @@ scripts/raleigh download "Raleigh Dog Parks" -f csv -o dog_parks.csv
 | `download` | Export to CSV, GeoJSON, or JSON | `scripts/raleigh download "Parcels" -f geojson -o parcels.geojson` |
 | `categories` | List categories from the catalog | `scripts/raleigh categories` |
 | `catalog-check` | Validate cached endpoints | `scripts/raleigh catalog-check --sample 10` |
+| `gis services` | List City GIS folders and services | `scripts/raleigh gis services --folder Parks` |
+| `gis layers` | List City GIS layer and table IDs | `scripts/raleigh gis layers Parks/Greenway/MapServer` |
+
+Pass `--city-service --layer ID` to `info`, `query`, or `download` to
+select an exact layer or table. See `references/dataset-catalog.md`.
 
 ### Imagery
 
