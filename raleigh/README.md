@@ -37,6 +37,7 @@ When your agent loads this skill, it becomes a **Raleigh civic data specialist**
 Run the CLI from the skill directory:
 
 ```bash
+# Wake County inspection records discoverable through Raleigh Open Data
 scripts/raleigh search "food inspection"
 scripts/raleigh info "Food Inspections" --json
 scripts/raleigh query "Food Inspections" --where "SCORE < 70"
@@ -48,9 +49,14 @@ scripts/raleigh incidents active --agency raleigh-fire
 scripts/raleigh fire protection --address "222 W Hargett St"
 scripts/raleigh police reports --year 2025 --quarter 4
 scripts/raleigh fire stats --year 2026
-scripts/raleigh fire reports --date 2026-07-24
+# Replace YYYY-MM-DD with a date in the rolling fire report window.
+scripts/raleigh fire reports --date YYYY-MM-DD
 scripts/raleigh fire reports --year 2025 --quarter 1
 ```
+
+For collection days, districts, public records, or official reports, use
+the [public source guide](references/public-sources.md) to find the City or
+Wake County source that owns the information.
 
 ## Triggers
 
