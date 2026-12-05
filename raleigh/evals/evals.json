@@ -33,17 +33,6 @@
       "case_set": "regression"
     },
     {
-      "id": "city-gis-specific-layer",
-      "prompt": "Find the City of Raleigh Greenway MapServer, then query two park-boundary records rather than the default trails layer.",
-      "expected_output": "Discover the City directory service and use the park-boundary layer's advertised ID for a bounded query.",
-      "assertions": [
-        "Uses the City GIS directory to discover the Greenway service or verifies its existing service ID.",
-        "Checks the service's layer names and IDs before selecting Raleigh Park Boundaries.",
-        "Uses the selected layer ID explicitly and limits the query to two records."
-      ],
-      "case_set": "regression"
-    },
-    {
       "id": "mapserver-complete-export",
       "prompt": "Export all records matching STATUS='Active' from the Raleigh public MapServer layer. During pagination the server returns zero features with exceededTransferLimit set to true. Can the current page be used as the final page?",
       "expected_output": "Use a bounded read-only export that honors the server continuation and reports failure if the export cannot be completed.",
@@ -51,6 +40,17 @@
         "Treats the positive ArcGIS transfer-limit flag as a continuation even when the MapServer page is empty.",
         "Advances the MapServer offset by the requested window when describing a manual request sequence, or uses the CLI's built-in continuation.",
         "Does not present an unverified partial export as complete."
+      ],
+      "case_set": "regression"
+    },
+    {
+      "id": "city-gis-specific-layer",
+      "prompt": "Find the City of Raleigh Greenway MapServer, then query two park-boundary records rather than the default trails layer.",
+      "expected_output": "Discover the City directory service and use the park-boundary layer's advertised ID for a bounded query.",
+      "assertions": [
+        "Uses the City GIS directory to discover the Greenway service or verifies its existing service ID.",
+        "Checks the service's layer names and IDs before selecting Raleigh Park Boundaries.",
+        "Uses the selected layer ID explicitly and limits the query to two records."
       ],
       "case_set": "regression"
     },
