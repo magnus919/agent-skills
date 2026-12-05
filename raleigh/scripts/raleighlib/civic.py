@@ -134,9 +134,12 @@ def list_resource_types() -> list[str]:
 def _canonical_url(item: dict[str, Any]) -> str | None:
     """Return the canonical public page URL for a JSON:API item."""
     attrs = item.get("attributes", {})
-    path_alias = attrs.get("path", {}).get("alias")
+    path_alias = (attrs.get("path") or {}).get("alias")
     if path_alias:
         return f"https://raleighnc.gov{path_alias}"
+    node_id = attrs.get("drupal_internal__nid")
+    if item.get("type") == "node--service_core" and type(node_id) is int and node_id > 0:
+        return f"https://raleighnc.gov/core-service/{node_id}/services"
     links = item.get("links", {})
     return _extract_href(links.get("canonical")) or _extract_href(links.get("self"))
 
@@ -179,11 +182,11 @@ def _matches_date_range(
     if not date_from and not date_to:
         return True
     attrs = record.get("attributes", {})
-    value = attrs.get(date_field) if date_field else None
+    value = attrs.get(date_field) if date_field else attrs.get("created")
+    if value is None and date_field == "field_date":
+        value = attrs.get("field_event_date")
     if isinstance(value, dict):
         value = value.get("value")
-    if not value and "created" in attrs:
-        value = attrs["created"]
     if not value:
         return False
     value_str = str(value).strip()
@@ -313,7 +316,7 @@ def fetch_events(
         search=search,
         date_from=date_from,
         date_to=date_to,
-        date_field="field_event_date",
+        date_field="field_date",
         relationship=relationship,
     )
 

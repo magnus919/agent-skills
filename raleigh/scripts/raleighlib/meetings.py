@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import urllib.error
 import urllib.parse
 from collections.abc import Iterator
 from datetime import date, datetime
@@ -456,6 +457,14 @@ def download_document(url: str, dest: str, force: bool = False) -> str:
     """Download a meeting document to a local path."""
     if not core.is_allowed_host(url):
         raise core.SecurityError(f"URL host is not allowlisted: {url}")
-    data = core.raw_request(url)
+    try:
+        data = core.raw_request(url)
+    except urllib.error.HTTPError as error:
+        if error.code == 403 and error.headers and error.headers.get("cf-mitigated") == "challenge":
+            raise CompatibilityError(
+                "eSCRIBE challenged the document download. Open the public meeting page "
+                f"or its document link in a browser: {url}"
+            ) from error
+        raise
     core.safe_write(Path(dest), data, force=force)
     return str(dest)
