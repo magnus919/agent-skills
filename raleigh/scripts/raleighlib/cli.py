@@ -629,7 +629,8 @@ def _query_dataset(
         raise cli_error("Dataset has no queryable URL.")
     resolved = arcgis.resolve_queryable_layer(url)
     item["resolved_url"] = resolved
-    has_geometry = arcgis.layer_has_geometry(resolved)
+    metadata = arcgis.service_metadata(resolved)
+    has_geometry = arcgis.layer_has_geometry(resolved, metadata=metadata)
     item["has_geometry"] = has_geometry
     return_geometry = not args.no_geometry and has_geometry
     records = arcgis.query_all_pages(
@@ -640,6 +641,7 @@ def _query_dataset(
         max_records=max_records,
         offset=offset,
         order_by_fields=getattr(args, "order_by", None),
+        layer_metadata=metadata,
     )
     return records, item
 
