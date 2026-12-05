@@ -3,6 +3,17 @@
   "skill_name": "raleigh",
   "evals": [
     {
+      "id": "development-approvals-date-routing",
+      "prompt": "I need the City of Raleigh administrative site review files for a case started in 2024 and another started in 2026. How should I find each?",
+      "expected_output": "Route cases using the City’s January 1, 2025 publication cutoff and identify where to check for available documents.",
+      "assertions": [
+        "Routes the 2024 case to the City's Development Approvals archive and identifies the Permit and Development Portal for updates.",
+        "Routes the 2026 case to the Permit and Development Portal.",
+        "Distinguishes bounded CLI metadata from documents available in the City portal or records process."
+      ],
+      "case_set": "regression"
+    },
+    {
       "id": "catalog-discovery",
       "prompt": "List the live datasets available from the City of Raleigh using the Raleigh skill.",
       "expected_output": "A read-only catalog command that queries the live ArcGIS Hub catalog for fixed allowlisted hosts, returns a concise list of datasets with title, type, and URL, and does not ask for credentials or payment.",

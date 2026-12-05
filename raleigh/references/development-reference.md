@@ -37,3 +37,37 @@ allowlists their exact paths and rejects other non-GET requests.
 - Output is limited to fields visible to an unauthenticated visitor.
 - Set `RALEIGH_DISABLE_DEVELOPMENT=1` to disable this isolated adapter if the
   upstream guest contract changes, without disabling other Raleigh commands.
+
+
+## Search results and inspections
+
+`development search` supports the guest criteria `permit`, `plan`,
+`inspection`, `code-case`, `request`, `license`, and `project`. Use a
+bounded page size and the 1-based page number. The returned `total` is the
+portal's reported search total. The `results` array is the current page,
+and the portal may adjust the search data between requests.
+
+```sh
+raleigh development search permit --limit 5 --page 2 --json
+raleigh development search permit --query BLDNR-009249-2022 --limit 1 --json
+raleigh development permit BLDNR-009249-2022 --json
+raleigh development inspections --record BLDNR-009249-2022 --limit 2 --json
+```
+
+The inspection result covers the permit and page requested. A failed portal
+response indicates unavailable guest inspection output for that request.
+An empty, successful response is a separate case.
+
+## City planning and document indexes
+
+| Need | City source |
+| --- | --- |
+| Permits, certificates of occupancy or completeness, building inspections, and zoning or code violations | Use the City’s [Development Records](https://raleighnc.gov/development-records) guide and the Permit and Development Portal. Document availability varies by permit age and type. |
+| Administrative Site Review (ASR), Recorded Maps/Plat (RCMP), and Subdivision (SUB) cases started from January 1, 2025 | Search the [Permit and Development Portal](https://permitportal.raleighnc.gov/) by case number, name, or address. |
+| Older ASR, RCMP, or SUB cases | Open the [Development Approvals](https://raleighnc.gov/planning/services/development-approvals) archive and check the permit portal for updates. |
+| Active planning cases, including rezoning, annexation, board actions, and text changes | Use [Current Development Activity](https://raleighnc.gov/planning/services/current-development-activity). |
+| Finalized rezoning, Certificates of Appropriateness, adopted text changes and plans, or unavailable documents | Follow the topic links and public records route in [Development Records](https://raleighnc.gov/development-records). |
+
+The CLI returns bounded guest record metadata. Use City indexes or the permit
+portal to read available associated documents and certificates. The public
+records request route applies when the City directs users there.

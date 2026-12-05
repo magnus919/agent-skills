@@ -106,6 +106,9 @@ one of those names, the added result column receives a `geocode_` prefix.
 | `development inspections` | Inspections for a record | `scripts/raleigh development inspections --record BP-2024-001` |
 | `development code-cases` | Code cases | `scripts/raleigh development code-cases --query "nuisance"` |
 | `development licenses` | Licenses | `scripts/raleigh development licenses --query "coffee"` |
+Use `--limit` and `--page` for bounded guest searches. For archive cases and
+certificate documents, use City sources in `references/development-reference.md`.
+
 
 ### Civic content
 
