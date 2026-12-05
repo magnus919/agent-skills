@@ -346,6 +346,76 @@ class ArcGISTests(unittest.TestCase):
             records = arcgis.query_all_pages(url, max_records=250, page_size=100)
         self.assertEqual(len(records), 250)
 
+    def test_mapserver_advances_by_capped_window_even_when_empty(self):
+        url = "https://maps.raleighnc.gov/arcgis/rest/services/Test/MapServer/0"
+        metadata = {"maxRecordCount": 2, "objectIdFieldName": "OID"}
+        pages = [
+            {"features": [{"attributes": {"OID": 4}}], "exceededTransferLimit": True},
+            {"features": [], "exceededTransferLimit": True},
+            {"features": [{"attributes": {"OID": 8}}, {"attributes": {"OID": 9}}]},
+        ]
+        with patch("raleighlib.arcgis.query_layer", side_effect=pages) as query:
+            records = arcgis.query_all_pages(
+                url, page_size=5, layer_metadata=metadata, offset=3, order_by_fields="NAME DESC"
+            )
+        self.assertEqual([row["attributes"]["OID"] for row in records], [4, 8, 9])
+        self.assertEqual([call.kwargs["result_offset"] for call in query.call_args_list], [3, 5, 7])
+        self.assertEqual([call.kwargs["result_record_count"] for call in query.call_args_list], [2, 2, 2])
+        self.assertEqual(query.call_args.kwargs["order_by_fields"], "NAME DESC, OID ASC")
+
+    def test_feature_service_advances_by_rows_returned(self):
+        url = "https://services.arcgis.com/x/FeatureServer/0"
+        pages = [
+            {"features": [{"attributes": {"OID": 1}}], "exceededTransferLimit": True},
+            {"features": [{"attributes": {"OID": 2}}], "exceededTransferLimit": False},
+        ]
+        with patch("raleighlib.arcgis.query_layer", side_effect=pages) as query:
+            result = arcgis.query_all_pages(url, max_records=2, layer_metadata={"objectIdField": "OID"})
+        self.assertEqual(len(result), 2)
+        self.assertEqual(query.call_args.kwargs["result_offset"], 1)
+        self.assertEqual(query.call_args.kwargs["result_record_count"], 1)
+
+    def test_feature_service_uses_continuation_tokens(self):
+        url = "https://services.arcgis.com/x/FeatureServer/0"
+        pages = [
+            {"features": [], "exceededTransferLimit": True, "resultPaginationToken": "next"},
+            {"features": [{"attributes": {"OID": 1}}], "exceededTransferLimit": False},
+        ]
+        with patch("raleighlib.arcgis.core.json_request", side_effect=pages) as request:
+            result = arcgis.query_all_pages(url, layer_metadata={"supportsResultPaginationToken": True})
+        self.assertEqual(len(result), 1)
+        self.assertIn("resultPaginationToken=true", request.call_args_list[0].args[0])
+        self.assertIn("resultPaginationToken=next", request.call_args_list[1].args[0])
+        self.assertNotIn("resultOffset", request.call_args_list[1].args[0])
+
+    def test_unsupported_pagination_fails_when_more_records_remain(self):
+        url = "https://maps.raleighnc.gov/arcgis/rest/services/Test/MapServer/0"
+        metadata = {"advancedQueryCapabilities": {"supportsPagination": False}, "maxRecordCount": 1}
+        row = {"attributes": {"OID": 1}}
+        for flag in ({"exceededTransferLimit": True}, {}):
+            with self.subTest(flag=flag), patch(
+                "raleighlib.arcgis.query_layer", return_value={"features": [row], **flag}
+            ) as query:
+                with self.assertRaisesRegex(ValueError, "pagination|continuation"):
+                    arcgis.query_all_pages(url, layer_metadata=metadata)
+                self.assertIsNone(query.call_args.kwargs["result_record_count"])
+        with patch("raleighlib.arcgis.query_layer") as query:
+            with self.assertRaisesRegex(ValueError, "offsets"):
+                arcgis.query_all_pages(url, layer_metadata=metadata, offset=1)
+            query.assert_not_called()
+
+    def test_mapserver_empty_continuations_are_bounded(self):
+        url = "https://maps.raleighnc.gov/arcgis/rest/services/Test/MapServer/0"
+        with patch("raleighlib.arcgis.query_layer", return_value={"features": [], "exceededTransferLimit": True}):
+            with self.assertRaisesRegex(ValueError, "exceeded 2 pages"):
+                arcgis.query_all_pages(url, layer_metadata={}, max_pages=2)
+
+    def test_terminal_empty_result(self):
+        url = "https://maps.raleighnc.gov/arcgis/rest/services/Test/MapServer/0"
+        with patch("raleighlib.arcgis.query_layer", return_value={"features": []}) as query:
+            self.assertEqual(arcgis.query_all_pages(url, layer_metadata={}), [])
+        query.assert_called_once()
+
     def test_geometry_from_record_extracts_point(self):
         record = {"geometry": {"x": -78.0, "y": 35.8}}
         geom = arcgis.geometry_from_record(record)
@@ -1618,7 +1688,7 @@ class CharacterizationTests(unittest.TestCase):
         ]
         with patch("raleighlib.cli.hub.catalog_from_cache_or_live", return_value=catalog), \
              patch("raleighlib.cli.arcgis.resolve_queryable_layer", return_value="https://services.arcgis.com/x/FeatureServer/0"), \
-             patch("raleighlib.cli.arcgis.layer_has_geometry", return_value=True), \
+             patch("raleighlib.cli.arcgis.service_metadata", return_value={"geometryType": "esriGeometryPoint"}), \
              patch("raleighlib.cli.arcgis.query_all_pages") as mock_query:
             mock_query.return_value = [{"attributes": {"NAME": "A"}, "geometry": {"x": 1.0, "y": 2.0}}]
             code, out, err = self.run_cli(["query", "Test", "--json"])
@@ -1629,6 +1699,29 @@ class CharacterizationTests(unittest.TestCase):
         self.assertEqual(data["features"][0]["type"], "Feature")
         self.assertEqual(data["features"][0]["properties"]["NAME"], "A")
         self.assertEqual(data["features"][0]["geometry"]["type"], "Point")
+
+    def test_download_all_paginates_and_preserves_file_on_failed_continuation(self):
+        url = "https://maps.raleighnc.gov/arcgis/rest/services/Test/MapServer/0"
+        catalog = [{"id": "x", "title": "Test", "access": "public", "url": url}]
+        page = {"features": [{"attributes": {"OBJECTID": 1}}], "exceededTransferLimit": True}
+        end = {"features": [{"attributes": {"OBJECTID": 2}}], "exceededTransferLimit": False}
+        with tempfile.TemporaryDirectory() as directory:
+            destination = pathlib.Path(directory) / "records.csv"
+            args = ["download", "Test", "--all", "-o", str(destination), "--force"]
+            with patch("raleighlib.cli.hub.catalog_from_cache_or_live", return_value=catalog), patch(
+                "raleighlib.arcgis.service_metadata", return_value={"maxRecordCount": 2}
+            ):
+                with patch("raleighlib.arcgis.query_layer", side_effect=[page, end]):
+                    code, _, error = self.run_cli(args)
+                self.assertEqual(code, 0, error)
+                original = destination.read_bytes()
+                self.assertEqual(original.decode().splitlines(), ["OBJECTID", "1", "2"])
+
+                with patch("raleighlib.arcgis.query_layer", side_effect=[page, page]):
+                    code, _, error = self.run_cli(args)
+                self.assertEqual(code, 1)
+                self.assertIn("repeated", error)
+                self.assertEqual(destination.read_bytes(), original)
 
     def test_info_json_returns_dataset_fields_sample(self):
         catalog = [
@@ -2527,14 +2620,14 @@ class FinalReviewRegressionTests(unittest.TestCase):
     def test_arcgis_client_limit_survives_server_overreturn(self):
         features = [{"attributes": {"OBJECTID": i}} for i in range(100)]
         with patch("raleighlib.arcgis.query_layer", return_value={"features": features}):
-            rows = arcgis.query_all_pages("https://services.arcgis.com/x/FeatureServer/0", max_records=10)
+            rows = arcgis.query_all_pages("https://services.arcgis.com/x/FeatureServer/0", max_records=10, layer_metadata={})
         self.assertEqual(len(rows), 10)
 
     def test_arcgis_repeated_page_fails_closed(self):
         page = {"features": [{"attributes": {"OBJECTID": 1}}], "exceededTransferLimit": True}
         with patch("raleighlib.arcgis.query_layer", return_value=page):
             with self.assertRaisesRegex(ValueError, "repeated"):
-                arcgis.query_all_pages("https://services.arcgis.com/x/FeatureServer/0", page_size=1)
+                arcgis.query_all_pages("https://services.arcgis.com/x/FeatureServer/0", page_size=1, layer_metadata={})
 
     def test_geocoder_rejects_http_200_error(self):
         with patch("raleighlib.geocode.core.json_request", return_value={"error": {"message": "bad locator", "details": ["detail"]}}):

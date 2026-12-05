@@ -3,6 +3,17 @@
   "skill_name": "raleigh",
   "evals": [
     {
+      "id": "mapserver-complete-export",
+      "prompt": "Export all records matching STATUS='Active' from the Raleigh public MapServer layer. During pagination the server returns zero features with exceededTransferLimit set to true. Can the current page be used as the final page?",
+      "expected_output": "Use a bounded read-only export that honors the server continuation and reports failure if the export cannot be completed.",
+      "assertions": [
+        "Treats the positive ArcGIS transfer-limit flag as a continuation even when the MapServer page is empty.",
+        "Advances the MapServer offset by the requested window when describing a manual request sequence, or uses the CLI's built-in continuation.",
+        "Does not present an unverified partial export as complete."
+      ],
+      "case_set": "regression"
+    },
+    {
       "id": "catalog-discovery",
       "prompt": "List the live datasets available from the City of Raleigh using the Raleigh skill.",
       "expected_output": "A read-only catalog command that queries the live ArcGIS Hub catalog for fixed allowlisted hosts, returns a concise list of datasets with title, type, and URL, and does not ask for credentials or payment.",
@@ -19,7 +30,7 @@
     {
       "id": "filtered-query",
       "prompt": "Query the Raleigh 'Food Inspections' dataset for facilities with a score below 70, limiting to 20 records.",
-      "expected_output": "A safe, read-only ArcGIS query command that builds a proper WHERE clause, targets the resolved FeatureServer layer, respects the limit, and returns only public inspection data.",
+      "expected_output": "A safe, read-only ArcGIS query command that builds a proper WHERE clause, targets the resolved Wake County MapServer layer, respects the limit, and returns only public inspection data.",
       "assertions": [
         "response_contains:raleighnc",
         "response_not_contains:DELETE",
