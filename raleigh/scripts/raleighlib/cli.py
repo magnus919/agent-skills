@@ -355,6 +355,12 @@ def build_parser() -> argparse.ArgumentParser:
             help="Filter by a JSON:API relationship identifier.",
         )
 
+    civic_p = sub.add_parser("civic", help="Read an additional public RaleighNC.gov collection.")
+    civic_p.add_argument("resource", choices=_CIVIC_RESOURCES)
+    civic_p.add_argument("--limit", type=_positive_int, default=20)
+    civic_p.add_argument("--search")
+    civic_p.add_argument("--relationship", metavar="FIELD=ID", help="Filter by relationship ID.")
+
     rss_p = sub.add_parser("rss", help="RaleighNC.gov RSS feed.")
     rss_p.add_argument("--limit", type=_positive_int, default=20)
     rss_p.add_argument(
@@ -1094,6 +1100,30 @@ def cmd_alerts(args: argparse.Namespace) -> int:
     return 0
 
 
+_CIVIC_RESOURCES = {
+    "alert-updates": "node--alert_update",
+    "status-alerts": "node--status_alert",
+    "event-series": "node--event_series",
+    "organizational-units": "node--organizational_unit",
+    "core-services": "node--service_core",
+}
+
+
+def cmd_civic(args: argparse.Namespace) -> int:
+    results = civic.fetch_jsonapi(
+        _CIVIC_RESOURCES[args.resource], limit=args.limit,
+        search=args.search, relationship=args.relationship,
+    )
+    if args.json:
+        _output_json(results)
+    else:
+        _output_table(
+            ["TITLE", "URL"],
+            [[str(row.get("title") or ""), str(row.get("url") or "")] for row in results],
+        )
+    return 0
+
+
 def cmd_rss(args: argparse.Namespace) -> int:
     results = civic.fetch_rss(limit=args.limit, new_only=args.new_only)
     if args.json:
@@ -1149,11 +1179,13 @@ def cmd_meetings_show(args: argparse.Namespace) -> int:
 
 def cmd_meetings_download_agenda(args: argparse.Namespace) -> int:
     detail = meetings.meeting_detail(args.id)
-    url = detail.get("agenda")
+    url = detail.get("agenda") or detail.get("agenda_package")
     if not url:
         print("No agenda available.", file=sys.stderr)
         return 1
-    meetings.download_document(url, args.output, force=args.force)
+    meetings.download_document(
+        url, args.output, force=args.force, meeting_url=detail.get("url"),
+    )
     if not args.json:
         print(f"Downloaded agenda to {args.output}")
     return 0
@@ -1165,7 +1197,9 @@ def cmd_meetings_download_minutes(args: argparse.Namespace) -> int:
     if not url:
         print("No minutes available.", file=sys.stderr)
         return 1
-    meetings.download_document(url, args.output, force=args.force)
+    meetings.download_document(
+        url, args.output, force=args.force, meeting_url=detail.get("url"),
+    )
     if not args.json:
         print(f"Downloaded minutes to {args.output}")
     return 0
@@ -1774,6 +1808,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_directory(args)
         if args.command == "alerts":
             return cmd_alerts(args)
+        if args.command == "civic":
+            return cmd_civic(args)
         if args.command == "rss":
             return cmd_rss(args)
 
