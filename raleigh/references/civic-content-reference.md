@@ -65,3 +65,21 @@ If a request to the main site returns 403, check the user agent before concludin
 - Text, date, and `--relationship FIELD=ID` filters are applied client-side after
   bounded JSON:API pagination because Raleigh does not expose verified
   server-side contracts for those filters.
+
+
+## Additional collections
+
+Use `raleigh civic RESOURCE --limit 5 --json` to retrieve these published
+bundles with their source metadata and relationships.
+
+| Resource | Distinct public content |
+| --- | --- |
+| `alert-updates` | Updates associated with a public alert. Filter with `--relationship field_alert=UUID` using the parent alert's ID. |
+| `status-alerts` | Status notices related to projects, places, events, or services. |
+| `event-series` | Series landing pages. Use the series UUID with `events --relationship field_event_series=UUID` for constituent events. |
+| `organizational-units` | City units and the services they feature. Use `directory` for individual directory entries. |
+| `core-services` | Service-group records and featured resources. Groups with no alias use the City's public services index for that group. |
+
+`events --from DATE --to DATE` filters by the event's scheduled start date,
+inclusive, using the source timestamp's local offset. A publication date
+does not establish when an event is scheduled.

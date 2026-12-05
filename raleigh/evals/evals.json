@@ -3,6 +3,26 @@
   "skill_name": "raleigh",
   "evals": [
     {
+      "id": "council-archive-route",
+      "prompt": "Where can I find Raleigh City Council minutes for June 2025 and for January 2026?",
+      "expected_output": "Use the City Council archive for the BoardDocs period and the modern public eSCRIBE index for 2026.",
+      "assertions": [
+        "Routes the June 2025 minutes through the City Council archive to BoardDocs.",
+        "Routes January 2026 through the current City public meeting index or eSCRIBE."
+      ],
+      "case_set": "regression"
+    },
+    {
+      "id": "raleigh-event-calendar-date",
+      "prompt": "Use the Raleigh skill to find public events scheduled for October 8, 2026. Does an item published that day count if it has no scheduled start?",
+      "expected_output": "Use the bounded events command and explain that a scheduled start date is required.",
+      "assertions": [
+        "Uses the scheduled start date for the requested day.",
+        "Excludes records that have only a publication date and no scheduled start."
+      ],
+      "case_set": "regression"
+    },
+    {
       "id": "raleigh-address-service-routing",
       "prompt": "I have a Raleigh mailing address and need to find my council district and my recycling day during a holiday week. Which City sources should I use?",
       "expected_output": "Route district and jurisdiction to MyRaleigh Services and the date-specific holiday calendar to Raleigh Reuse.",
