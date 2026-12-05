@@ -1413,6 +1413,20 @@ class MeetingsTests(unittest.TestCase):
             with self.assertRaisesRegex(meetings.CompatibilityError, "no title, date"):
                 meetings.meeting_detail("550e8400-e29b-41d4-a716-446655440000")
 
+    def test_document_challenge_preserves_existing_file_and_reports_public_route(self):
+        from urllib.error import HTTPError
+
+        url = "https://pub-raleighnc.escribemeetings.com/FileStream.ashx?DocumentId=123"
+        page = "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=public"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "minutes.pdf"
+            path.write_bytes(b"existing document")
+            challenge = HTTPError(url, 403, "Forbidden", {"cf-mitigated": "challenge"}, None)
+            with patch("raleighlib.meetings.core.raw_request", side_effect=challenge):
+                with self.assertRaisesRegex(meetings.CompatibilityError, "Meeting.aspx"):
+                    meetings.download_document(url, str(path), force=True, meeting_url=page)
+            self.assertEqual(path.read_bytes(), b"existing document")
+
     def test_download_document_rejects_non_allowlisted_host(self):
         with self.assertRaises(core.SecurityError):
             meetings.download_document("https://evil.example.com/doc.pdf", "/tmp/doc.pdf")
@@ -1691,6 +1705,21 @@ class CharacterizationTests(unittest.TestCase):
                 return exc.code, stdout.getvalue(), stderr.getvalue()
         return result, stdout.getvalue(), stderr.getvalue()
 
+    def test_event_date_uses_scheduled_start_and_skips_undated_records(self):
+        response = {"data": [
+            {"id": "current", "attributes": {"status": True, "title": "Scheduled", "field_date": {
+                "value": "2026-10-08T23:00:00-04:00", "end_value": "2026-10-09T00:15:00-04:00"
+            }, "created": "2026-09-01T12:00:00Z"}},
+            {"id": "undated", "attributes": {"status": True, "title": "Undated",
+                "created": "2026-10-08T12:00:00Z"}},
+        ]}
+        with patch("raleighlib.civic._discover_resource_paths", return_value={}), patch(
+            "raleighlib.civic.core.json_request", return_value=response
+        ):
+            code, output, err = self.run_cli(["events", "--from", "2026-10-08", "--to", "2026-10-08", "--json"])
+        self.assertEqual(code, 0, err)
+        self.assertEqual([item["id"] for item in json.loads(output)], ["current"])
+
     def test_query_json_returns_feature_collection(self):
         catalog = [
             {
@@ -1740,6 +1769,18 @@ class CharacterizationTests(unittest.TestCase):
                 self.assertEqual(code, 1)
                 self.assertIn("repeated", error)
                 self.assertEqual(destination.read_bytes(), original)
+
+    def test_civic_collection_maps_public_names_to_allowlisted_bundles(self):
+        with patch("raleighlib.civic.fetch_jsonapi", return_value=[]) as fetch:
+            code, output, err = self.run_cli([
+                "civic", "alert-updates", "--relationship", "field_alert=public-id",
+                "--limit", "1", "--json",
+            ])
+        self.assertEqual(code, 0, err)
+        self.assertEqual(json.loads(output), [])
+        fetch.assert_called_once_with(
+            "node--alert_update", limit=1, search=None, relationship="field_alert=public-id",
+        )
 
     def test_info_json_returns_dataset_fields_sample(self):
         catalog = [
