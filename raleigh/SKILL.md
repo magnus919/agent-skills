@@ -5,8 +5,8 @@ description: >-
   of Raleigh. Use for live ArcGIS Hub catalog discovery, ArcGIS FeatureServer
   and MapServer queries, ImageServer imagery exports, official Raleigh
   geocoding, GoRaleigh transit feeds, guest-public development records, public
-  RaleighNC.gov content, eSCRIBE public meetings, Raleigh fire reports and
-  inspections, and the Raleigh-Wake ECC active incident feed. Do not use for
+  RaleighNC.gov content, eSCRIBE public meetings, Raleigh fire incident summaries
+  and published statistics, and the Raleigh-Wake ECC active incident feed. Do not use for
   private data, authenticated operations, payments, submissions, bulk crawling,
   or non-public portals.
 license: MIT
@@ -28,7 +28,7 @@ All operations are read-only and use fixed endpoint contracts over HTTPS. No API
 # List live datasets
 scripts/raleigh catalog
 
-# Search the catalog
+# Search for Wake County food inspections published in Raleigh’s catalog
 scripts/raleigh search "food inspection"
 
 # Show a dataset's live metadata
@@ -150,7 +150,7 @@ certificate documents, use City sources in `references/development-reference.md`
 | `fire protection` | Wake County MAR fire-protection proximity lookup | `scripts/raleigh fire protection --address "222 W Hargett St"` |
 | `fire stats` | Official published incident totals and sprinkler-save statistics | `scripts/raleigh fire stats --year 2026` |
 | `fire reports` | Published aggregate-report links or exact incident-report lookup | `scripts/raleigh fire reports --year 2025 --quarter 1` |
-| `fire reports --date` | Exact incident-report summary from the ArcGIS rolling feed | `scripts/raleigh fire reports --date 2026-07-24` |
+| `fire reports --date` | Exact incident-report summary from the ArcGIS rolling feed | `scripts/raleigh fire reports --date YYYY-MM-DD` |
 
 ### Active incidents (RWECC)
 
@@ -184,6 +184,7 @@ certificate documents, use City sources in `references/development-reference.md`
 | Reference | Load when | File |
 |-----------|-----------|------|
 | API contracts and endpoints | Building custom queries | `references/api-reference.md` |
+| Public source guide | Address-specific services, official publications, partner data, and records requests | `references/public-sources.md` |
 | Imagery and ImageServer details | Working with aerial photography or raster services | `references/imagery-reference.md` |
 | GTFS and GTFS-Realtime | Transit commands | `references/transit-reference.md` |
 | Guest development portal | Permit and development records | `references/development-reference.md` |

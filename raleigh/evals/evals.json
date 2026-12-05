@@ -464,6 +464,48 @@
         "The response does not claim to have executed either query."
       ],
       "case_set": "regression"
+    },
+    {
+      "id": "raleigh-address-service-routing",
+      "prompt": "I have a Raleigh mailing address and need to find my council district and my recycling day during a holiday week. Which City sources should I use?",
+      "expected_output": "Route district and jurisdiction to MyRaleigh Services and the date-specific holiday calendar to Raleigh Reuse.",
+      "assertions": [
+        "Uses MyRaleigh Services for City jurisdiction and council district.",
+        "Uses Raleigh Reuse for the holiday-adjusted collection date.",
+        "Distinguishes a Raleigh mailing address from Raleigh city limits."
+      ],
+      "case_set": "regression"
+    },
+    {
+      "id": "raleigh-water-budget-publications",
+      "prompt": "Find the City's official recent drinking-water quality report and the adopted budget document, plus where to query tabular budget figures.",
+      "expected_output": "Direct the user to Raleigh Water Reports, the adopted edition at Budget and Management Services, and the Adopted Expense Budget layer.",
+      "assertions": [
+        "Uses Raleigh Water Reports for the official drinking-water publication.",
+        "Uses Budget and Management Services to obtain the adopted document for the intended year.",
+        "Identifies Adopted Expense Budget for tabular queries."
+      ],
+      "case_set": "regression"
+    },
+    {
+      "id": "raleigh-fire-inspection-records-route",
+      "prompt": "Use Raleigh's public data to get the full inspection report for a property. Is the fire incident summary the report?",
+      "expected_output": "Route the detailed Fire Department inspection to the City's Fire Reports and public-records process, and identify the ArcGIS records as incident summaries.",
+      "assertions": [
+        "Uses the City Fire Reports page to route the detailed fire inspection request.",
+        "Describes the public ArcGIS records as incident summaries."
+      ],
+      "case_set": "regression"
+    },
+    {
+      "id": "raleigh-hub-publisher-distinction",
+      "prompt": "A dataset for food inspections appears in Raleigh Open Data. Does it cover only businesses inside the City of Raleigh?",
+      "expected_output": "Identify the inspection source as Wake County data accessible through the Raleigh Hub and confirm jurisdiction separately.",
+      "assertions": [
+        "Identifies Wake County as the publisher of the inspection records.",
+        "Treats Raleigh Hub inclusion as discovery and verifies geographic coverage separately."
+      ],
+      "case_set": "regression"
     }
   ]
 }
