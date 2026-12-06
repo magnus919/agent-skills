@@ -49,6 +49,27 @@ An invoice feature has authorized implementation and staging grants, passing dev
 
 Record technical readiness only to the extent supported by the checks. Hold the affected acceptance decision while the product owner resolves visibility intent. Assign reviewer capacity or reduce the release batch; do not treat absence as approval. If the owner changes the acceptance basis, revise it through the authorized path and renew affected evidence. Continue unrelated work only within still-valid boundaries. Production remains unauthorized until its own conditions and grant are satisfied, even if the revised staging checks pass.
 
+## Worked decision: scheduled reminder dispatch
+
+The [dry run](../../verification-methodology/references/evidence-standards.md#worked-example-a-scheduled-reminder-dry-run)
+passed with synthetic recipients. The operator can still revise or discard
+the queued draft. Once handed off to the live delivery provider, recipients
+may read or forward it. Reverting the job cannot undo that exposure.
+
+The campaign owner is responsible for dispatch. Give them the current
+candidate and policy revisions, approved audience snapshot, message revision,
+send window, recipient count, dry-run evidence and residual risk. The executor
+checks its effective grant against these at dispatch. If the live audience
+changes after approval, hold that send and return the changed scope to the
+campaign owner for disposition. Continue preview or evidence collection
+within its existing grant. A standing grant can cover a routine class if its
+approved scope and current prerequisites still cover the actual send.
+
+The runtime owner enforces the hold at the live adapter and can pause pending
+work. If a provider submission might already have occurred, reconcile the
+provider receipt and affected audience before retrying. Containment can stop
+future sends and support remediation for delivered messages.
+
 ## Implementation handoffs and completion
 
 Governance owns decision rights, acceptable evidence and risk acceptance. Route execution details to:

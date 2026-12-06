@@ -109,6 +109,32 @@ arrives. An independent settings-only observation can carry forward if its
 candidate, contract and runtime dependencies are shown unaffected. Required
 checks still follow their current-head policy.
 
+### Worked example: a scheduled reminder dry run
+
+The accepted policy sends one renewal reminder per eligible account. In
+fixture F1, accounts R1 and R2 qualify. R3 opted out. R1 appears twice in the
+input. Have the policy owner or an independent reviewer derive the expected
+destination roster and count from the policy and fixture. Keep the source
+identities synthetic. The implementation can run the same published checks,
+and the reviewer can rerun them from the evidence packet.
+
+Start the candidate through its usual scheduled entry point with a fixed
+clock and a test profile whose delivery adapter writes to an isolated sink.
+Confirm the candidate identity, policy revision and effective destination
+before triggering the run. Retain the fixture and schedule identity, run
+receipt, rendered reminder and sink records. Use the rendered artifact to
+check visible content. Read the sink independently for recipient identity,
+message count and content. A green scheduler status establishes job
+completion. It leaves these result claims open.
+
+If the correct preview is accompanied by sink records for R1, R2 and R3,
+fail the recipient criterion and report the unexpected delivery. If sink
+records are unavailable, hold the effect criterion. A clean run supports a
+test-environment verdict for its exercised cases. It leaves production
+delivery unverified. Carry the candidate and evidence packet into the
+[dispatch decision](../../ai-governance/references/agentic-engineering-governance.md#worked-decision-scheduled-reminder-dispatch)
+and the [regression follow-up](../../harness-engineering/references/lesson-to-pr.md#worked-example-a-recurring-recipient-error).
+
 Inspired by Lauren Tan's pstack [Create a verification skill](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/create-verification-skill/SKILL.md)
 and [Maintain a verification skill](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/maintain-verification-skill/SKILL.md).
 [Rob Shocks' walkthrough](https://youtu.be/lUhXa8GiXns?t=375) illustrates the

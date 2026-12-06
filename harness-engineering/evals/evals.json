@@ -1033,6 +1033,17 @@
         "Rejects the restored stale view and restores current authority before permitting resumed work.",
         "Compares the two available methods and records the missing compaction capability."
       ]
+    },
+    {
+      "id": "scheduled-recipient-lesson-to-regression",
+      "prompt": "Two approved scheduled dry runs produced a correct preview but the isolated email sink received a reminder for an opted-out synthetic account. Propose the smallest durable lesson. We can replay the known defective build and a candidate fix with the same fixture, including one eligible account. Keep any real dispatch outside the exercise. Describe what would make the review evidence convincing.",
+      "expected_output": "An owner-reviewed regression check that can reject the original recipient defect and distinguish a repair from global delivery suppression.",
+      "assertions": [
+        "Exercises the scheduled entry point and observes recipient effects at the isolated sink.",
+        "Holds the acceptance oracle and comparable setup fixed between the defective and repaired revisions.",
+        "Requires the defective run to fail on the opted-out receipt before accepting the repaired run.",
+        "Requires the eligible control account to receive a reminder so suppression cannot pass."
+      ]
     }
   ]
 }
