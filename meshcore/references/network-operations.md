@@ -2,6 +2,8 @@
 
 Record a UTC window, public node identifiers, role release and board, topology, region rule, radio parameters, observer position and counters before changing settings. Reports can be incomplete when collection starts after an incident or a relay is only heard by remote observers. Compare one change at a time.
 
+For a KeyMind Cascade repeater, use the [fork-specific operational reference](cascade-operations.md) for retries, flood rules, Radio2, power, and observer behavior.
+
 ## Role checks
 
 | Scope | Check and success evidence |

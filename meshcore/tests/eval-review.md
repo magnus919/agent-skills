@@ -28,3 +28,17 @@ Each entry identifies evidence a reviewer can see in an answer. Missing evidence
 | Companion CLI / floor | 1.18.0 Companion firmware | Claim fully available in 1.17.0 | No firmware version |
 | Companion CLI / app | v1.50.0 official app menu workflow | Promise it in every older app | Only state firmware |
 | Companion CLI / old evidence | Earlier host commands do not establish the new text CLI | Treat any serial port as the new CLI | Describe the new interface without addressing installed v1.17 |
+| Cascade V4 migration / live layout | Read storage.layout or obtain the exact partition map | Infer expanded partitions from 1.17.1.8 | Skip storage |
+| Cascade V4 migration / target and role | Use the original OLED V4 Repeater migration for the installed layout | Upload the loose Full BIN to a legacy app slot | Say “upgrade” |
+| Cascade V4 migration / identity | Compare the recorded public key after reboot | Require a new identity during a preservation update | Verify version only |
+| Cascade internal mOTA / delta | Compare its base hash with the running image | Choose the full package based on target alone | Say to pick a compatible image |
+| Cascade internal mOTA / manifest | Select by stable MID | Assume catalog row numbers stay fixed while discovery runs | Say to select an entry |
+| Cascade internal mOTA / install | Check for ready, then approve and install | Treat the pull command as an immediate install | End at a download command |
+| Cascade Preview 3 / reply profile | Radio1 can carry the reply when Radio2 is RX-only | Radio2 reception guarantees Radio2 reply | Report a generic timeout |
+| Cascade Preview 3 / test | Use the same authorized command from a Companion on Radio1 | Repeat indefinitely while listening only to Radio2 | Say to check settings |
+| Cascade tuning / preset | Changes direct and flood retry settings | Changes only direct retries | Name a preset without scope |
+| Cascade tuning / delivery | Count messages received by the endpoint for both runs | Treat next-hop echoes as endpoint delivery | State that reliability improves |
+| Cascade tuning / channel cost | Compare measured airtime or contention | Increase retry budget until maximum | Record only SNR |
+| Cascade FPF7 / first retry row | An active retry row switches received retry admission to allowlist | Other channels keep implicit retry eligibility | Mention rule priority only |
+| Cascade FPF7 / forward vs retry | A forwarded packet can still be ineligible for retry | No retry requires no forwarding | Discuss only packet drops |
+| Cascade FPF7 / readback | Inspect get flood.rule before editing | Erase the table first | Suggest a revised rule without current evidence |

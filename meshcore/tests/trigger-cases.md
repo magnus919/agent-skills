@@ -9,6 +9,9 @@ These prompts review routing. They are not output-quality evals or a record of m
 | Which firmware added Repeater telemetry subscriptions? | MeshCore, role release lookup |
 | I want to build the battery telemetry example for a Heltec V3. | MeshCore, Sensor development |
 | My meshcore-packet-capture feed works but CoreScope Live has stopped moving. | MeshCore, capture and CoreScope operations |
+| Which KeyMind Cascade image should I put on this RAK4631 repeater before enabling LoRa OTA? | MeshCore, Cascade install and updates |
+| Why does my Cascade repeater miss commands when Radio2 is receive-only? | MeshCore, Cascade operations and release-specific reply rules |
+| Which Cascade download was the Heltec V4 OLED RX Quiet preview? | MeshCore, Cascade releases |
 | How should I configure a Meshtastic MQTT uplink? | MeshCore activation is out of scope |
 | How do I bias an ADC input on an arbitrary ESP32 board? | Electronics or ESP32, without MeshCore-specific routing |
 | How do I add a user to a broker that serves my unrelated app? | Broker operations outside MeshCore |

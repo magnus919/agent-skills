@@ -858,7 +858,7 @@
         "./meshcore"
       ],
       "strict": false,
-      "description": "Set up, operate, troubleshoot, and develop for MeshCore LoRa networks. Covers Companion, Repeater, Room Server and sensor firmware, on-air and host protocols, release compatibility, meshcore-packet-capture, MQTT observers, and CoreScope. Do not use for Meshtastic, generic LoRa or electronics work, or unrelated MQTT administration."
+      "description": "Set up, operate, troubleshoot, and develop for MeshCore LoRa networks. Covers Companion, Repeater, Room Server and sensor firmware, on-air and host protocols, release compatibility, KeyMind Cascade repeater firmware and LoRa OTA, meshcore-packet-capture, MQTT observers, and CoreScope. Do not use for Meshtastic, generic LoRa or electronics work, or unrelated MQTT administration."
     },
     {
       "name": "migration-engineering",

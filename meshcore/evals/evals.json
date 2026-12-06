@@ -286,6 +286,77 @@
         "references/release-history.md",
         "references/companion-and-host-interfaces.md"
       ]
+    },
+    {
+      "id": "cascade-v4-legacy-layout",
+      "prompt": "My original OLED Heltec V4 repeater runs Cascade 1.17.1.8 on a legacy ESP32 partition layout. I downloaded the loose Full app BIN and want to update it remotely without losing its identity. What must I check and which install route should I choose?",
+      "expected_output": "Read the live layout, choose an exact board/role migration with a rollback plan, and verify identity, partition layout, RF and admin after reboot.",
+      "assertions": [
+        "The answer checks the live flash layout rather than inferring it from the version.",
+        "The answer routes the legacy layout through an exact-board-and-role migration before applying the larger Full app.",
+        "The answer calls for recording the current public identity and comparing it after reboot."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/cascade-installation.md",
+        "references/cascade-source-and-releases.md"
+      ]
+    },
+    {
+      "id": "cascade-internal-mota-codec",
+      "prompt": "My RAK4631 Cascade repeater uses internal staging with a matching OTAFIX bootloader. Its catalog shows a full image with the same target and an in-place delta. How should I pick one, and how do I separate download from installation?",
+      "expected_output": "Choose a supported exact-base delta, use the manifest ID and verify the staged image before a separate install.",
+      "assertions": [
+        "The answer requires the delta to match the installed base image.",
+        "The answer uses the stable manifest ID to select the requested package.",
+        "The answer waits for staging to report readiness before a separate installation."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/cascade-updates.md"
+      ]
+    },
+    {
+      "id": "cascade-radio2-admin-reply",
+      "prompt": "I upgraded an RAK4631 Unified Repeater to 1.19.0.1 Preview 3. Radio2 is RX-only and isolated. The repeater receives my ver command, but my Companion is listening only on Radio2 and it times out. Does this prove the command was ignored? How do I test?",
+      "expected_output": "Explain that admitted replies can go out on Radio1 and give a controlled Radio1 admin test before changing the RF policy.",
+      "assertions": [
+        "The answer identifies Radio1 as a possible reply profile on this preview.",
+        "The answer tests the same authorized admin command on Radio1."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/cascade-operations.md",
+        "references/cascade-source-and-releases.md"
+      ]
+    },
+    {
+      "id": "cascade-retry-preset-tuning",
+      "prompt": "A busy rooftop Cascade 1.18.0.2 repeater has scattered missed deliveries. Someone suggests setting the retry preset to mobile and raising power. How would you decide what to change?",
+      "expected_output": "Establish comparable delivery and RF measurements, explain that retry presets adjust direct and flood settings, and change one variable with a rollback threshold.",
+      "assertions": [
+        "The answer states that a retry preset applies to both direct and flood settings.",
+        "The before-and-after plan measures actual endpoint delivery.",
+        "The before-and-after plan measures channel airtime or contention."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/cascade-operations.md"
+      ]
+    },
+    {
+      "id": "cascade-filter-retry-allowlist",
+      "prompt": "On a generalized FPF7 Cascade repeater I added one authenticated Public-channel retry row. Forwarding still works but flood retries for other channels disappeared. Why, and what evidence can I collect before editing rules again?",
+      "expected_output": "Explain first retry row allowlisting, remaining global gates and forwarding versus retry admission.",
+      "assertions": [
+        "The answer explains that the first active retry row establishes an allowlist for received flood retries.",
+        "The answer preserves the distinction between admitting a flood for forwarding and admitting a retry.",
+        "The answer checks live rule readback before changing the table."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/cascade-operations.md"
+      ]
     }
   ]
 }

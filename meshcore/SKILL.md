@@ -3,7 +3,8 @@ name: meshcore
 description: >-
   Set up, operate, troubleshoot, and develop for MeshCore LoRa networks. Covers
   Companion, Repeater, Room Server and sensor firmware, on-air and host protocols,
-  release compatibility, meshcore-packet-capture, MQTT observers, and CoreScope.
+  release compatibility, KeyMind Cascade repeater firmware and LoRa OTA,
+  meshcore-packet-capture, MQTT observers, and CoreScope.
   Do not use for Meshtastic, generic LoRa or electronics work, or unrelated MQTT administration.
 license: MIT
 compatibility: Documentation requires no runtime. Identifying and testing radio behavior requires the relevant MeshCore hardware and firmware. Capture, firmware builds, and monitoring need the tools specified in their references.
@@ -25,6 +26,10 @@ Start with the task and identify the relevant firmware role, exact version/build
 | Develop a client, integrate a serial/BLE/Wi-Fi device, use KISS or parse stats | `references/companion-and-host-interfaces.md` |
 | Build or extend a telemetry/alarm node | `references/sensor-node-development.md` |
 | Find which firmware version added a feature, fixed a bug, or changed defaults | `references/release-history.md` |
+| Install, migrate, or recover a KeyMind Cascade repeater | `references/cascade-installation.md` |
+| Configure or tune Cascade retry, filtering, Radio2, power or observer behavior | `references/cascade-operations.md` |
+| Stage or recover a Cascade LoRa OTA update | `references/cascade-updates.md` |
+| Trace a Cascade release, asset tag or repeater code path | `references/cascade-source-and-releases.md`, with `references/cascade-release-inventory.md` for tag lookup |
 | Use the `meshcore-packet-capture` CLI, BLE/serial/TCP, MQTT, LetsMesh, or service installs | `references/capture-workflow.md`, then `references/configuration.md` or `references/deployment-and-troubleshooting.md` |
 | Install CoreScope and connect a broker | `references/corescope-deployment.md` |
 | Interpret CoreScope views, node and observer health, routes, signal and channels | `references/corescope-monitoring.md` |
@@ -38,6 +43,7 @@ To migrate an existing installation of the former catalog entry, use `references
 - A **Companion** is the radio endpoint for a client. Identify whether the selected build offers BLE, USB, TCP over Wi-Fi or Ethernet, or multiple interfaces. A **Repeater** forwards traffic according to its firmware and policy. A **Room Server** hosts its own room and access controls. A **Sensor** serves the telemetry supported by its board, firmware and receiver. Treat hardware and roles as separate attributes.
 - Identify the protocol surface before decoding. On-air MeshCore bytes, Companion protocol messages, KISS modem records and MQTT observations have different envelopes and semantics.
 - Preserve version boundaries. For a feature or fix, report the first verified published role tag, hardware/build or client constraints and the evidence. When a feature needs both endpoints or a repeater path, check the full chain.
+- For Cascade, verify the artifact's source and capabilities against the running hardware, role, flash layout and bootloader. Read back live RF and settings before tuning. Use `assets/cascade-repeater-change-record.md` for commissioning, rollout and rollback evidence.
 - The Python capture publisher connects to **Companion** firmware. Route repeater or Room Server RF logging through a compatible observer gateway such as `meshcoretomqtt` and the exact build's logging support. CoreScope consumes compatible MQTT and does not depend on one specific upstream gateway.
 
 ## Done when

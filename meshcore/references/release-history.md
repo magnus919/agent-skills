@@ -1,5 +1,7 @@
 # MeshCore firmware releases and compatibility
 
+For Mike Carper's fork, see [KeyMind Cascade releases and source](cascade-source-and-releases.md).
+
 Source cut 2026-12-04. The [release inventory](firmware-release-index.md) lists every stable published release found in the official GitHub repository, its date and tag commit. All three v1.19.0 firmware tags resolve to `a2921870ce519bc05db29e1a8aa6d717ba19624c`. Features can still be compiled per role, board and transport at a shared commit. Keep firmware role/tag separate from the client and SDK version, packet-capture publisher version and CoreScope version.
 
 ## Answer a version-sensitive question
