@@ -1,5 +1,7 @@
 # Source index
 
+For the KeyMind Cascade fork, use the [pinned Cascade source audit and release history](cascade-source-and-releases.md).
+
 For MeshCore firmware, role releases and protocol research, use the [firmware audit](firmware-source-audit.md) and [release history](release-history.md). The inventory below concerns the separately versioned Python publisher.
 
 This skill was built from the public repository [agessaman/meshcore-packet-capture](https://github.com/agessaman/meshcore-packet-capture), inspected at commit `c011f4e` on 2026-08-09. The checkout reported release `v2.2.0`, published 2026-07-30. Upstream is the source of truth when this skill conflicts with a newer release.
