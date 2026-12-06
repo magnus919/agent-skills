@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '17 10 * * *'
   workflow_dispatch:
+    inputs:
+      extended:
+        description: Include lower-cadence checks of heavier public operations
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -22,10 +27,14 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install the supported realtime parser
+        run: python3 -m pip install 'protobuf>=6.31.1,<7'
+
       - name: Run live canary
         env:
           CANARY_REPORT_PATH: canary-report.json
-          RALEIGH_TIMEOUT: '45'
+          RALEIGH_TIMEOUT: '25'
+          RALEIGH_CANARY_EXTENDED: ${{ inputs.extended && 'true' || 'false' }}
         run: python3 raleigh/scripts/canary.py
 
       - name: Upload canary report

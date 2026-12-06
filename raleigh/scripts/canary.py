@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Live endpoint and schema canary for the Raleigh civic-data CLI.
 
-Runs a full catalog check against the ArcGIS Hub and probes every fixed
-non-Hub adapter endpoint shipped by the CLI.  Validates source-specific
+Runs a full ArcGIS Hub metadata check and bounded representative
+operations against the Raleigh public adapters.  Validates source-specific
 minimum schemas, classifies failures, retries bounded transient errors,
 and writes a machine-readable JSON report.
 
@@ -42,6 +42,7 @@ from raleighlib import development
 from raleighlib import civic
 from raleighlib import meetings
 from raleighlib import police
+from raleighlib import contract_checks
 
 MAX_RETRIES = 2
 RETRY_DELAY_SECONDS = 5
@@ -55,10 +56,18 @@ FAILURE_CLASSES = (
     "empty_but_valid",
     "restricted_folder",
     "waf_challenge",
+    "stale_data",
+    "endpoint_unavailable",
 )
 
 
 def _classify_exception(exc: Exception) -> str:
+    if isinstance(exc, contract_checks.StaleDataError):
+        return "stale_data"
+    if isinstance(exc, contract_checks.ShapeError):
+        return "schema_drift"
+    if isinstance(exc.__cause__, (urllib.error.URLError, OSError)):
+        return _classify_exception(exc.__cause__)
     if isinstance(exc, urllib.error.HTTPError):
         if (
             exc.code == 403
@@ -68,8 +77,8 @@ def _classify_exception(exc: Exception) -> str:
             return "waf_challenge"
         if exc.code in (401, 403):
             return "auth_regression"
-        if exc.code >= 500:
-            return "transport_outage"
+        if exc.code in (404, 405, 410):
+            return "endpoint_unavailable"
         return "transport_outage"
     if isinstance(exc, (urllib.error.URLError, OSError, TimeoutError)):
         return "transport_outage"
@@ -231,40 +240,14 @@ def probe_transit_gtfs() -> list[dict[str, Any]]:
         return results
 
     try:
-        feed = transit._parse_gtfs_zip(data)
+        feed = transit.parse_gtfs_zip(data)
+        contract_checks.check_static_service_window(feed)
     except Exception as exc:
         results.append({
             "source": "transit", "target": "static-gtfs", "status": "fail",
-            "failure_class": "parser_failure", "error": str(exc), "attempt": 1,
+            "failure_class": _classify_exception(exc), "error": str(exc), "attempt": 1,
         })
         return results
-
-    missing_tables = [t for t in transit.REQUIRED_GTFS_FIELDS if t not in feed]
-    if missing_tables:
-        results.append({
-            "source": "transit", "target": "static-gtfs", "status": "fail",
-            "failure_class": "schema_drift",
-            "error": f"missing required tables: {missing_tables}", "attempt": 1,
-        })
-        return results
-
-    for table, required_fields in transit.REQUIRED_GTFS_FIELDS.items():
-        rows = feed.get(table, [])
-        if not rows:
-            results.append({
-                "source": "transit", "target": f"static-gtfs/{table}", "status": "pass",
-                "failure_class": "empty_but_valid", "error": f"table {table} is empty", "attempt": 1,
-            })
-            continue
-        header = set(rows[0].keys())
-        missing = required_fields - header
-        if missing:
-            results.append({
-                "source": "transit", "target": f"static-gtfs/{table}", "status": "fail",
-                "failure_class": "schema_drift",
-                "error": f"missing fields in {table}: {sorted(missing)}", "attempt": 1,
-            })
-            return results
 
     results.append({
         "source": "transit", "target": "static-gtfs", "status": "pass",
@@ -314,26 +297,17 @@ def probe_civic_jsonapi() -> list[dict[str, Any]]:
 
 
 def probe_civic_rss() -> list[dict[str, Any]]:
-    results: list[dict[str, Any]] = []
-    data, err = _probe_with_retry(core.raw_request, civic.RSS_FEED)
-    if err:
-        failure = _waf_failure("civic", "rss-feed", err)
-        if failure:
-            return [failure]
-        results.append({"source": "civic", "target": "rss-feed", "status": "fail", **err})
-        return results
-
-    text = data.decode("utf-8", errors="replace")
-    if "<rss" not in text and "<feed" not in text:
-        results.append({
-            "source": "civic", "target": "rss-feed", "status": "fail",
-            "failure_class": "parser_failure",
-            "error": "response does not look like RSS/Atom XML", "attempt": 1,
-        })
-        return results
-
-    results.append({"source": "civic", "target": "rss-feed", "status": "pass"})
-    return results
+    rows, error = _probe_with_retry(civic.fetch_rss, limit=1)
+    result = {
+        "source": "civic", "target": "rss-feed", "provider": "City of Raleigh",
+        "interface": "RSS", "expected": "Parsed feed includes a title and URL",
+    }
+    if error:
+        return [{**result, **error, "status": "fail"}]
+    if not rows or not rows[0].get("title") or not rows[0].get("url"):
+        return [{**result, "status": "fail", "failure_class": "schema_drift",
+                 "error": "Parsed RSS feed omitted its title or URL"}]
+    return [{**result, "status": "pass", "count": len(rows)}]
 
 
 def probe_meetings() -> list[dict[str, Any]]:
@@ -497,7 +471,35 @@ ALL_PROBES = [
 ]
 
 
-def run_canary() -> dict[str, Any]:
+def _probe_contract(check: contract_checks.Check) -> list[dict[str, Any]]:
+    result, error = _probe_with_retry(check.observe)
+    report = {
+        "source": "contract",
+        "target": check.target,
+        "provider": check.provider,
+        "interface": check.interface,
+        "expected": check.expected,
+    }
+    if error:
+        failure = error["failure_class"]
+        message = error["error"] if failure in {"stale_data", "waf_challenge"} else check.expected
+        return [{**report, **error, "error": message, "status": "fail"}]
+    if any(value is False for value in result.values()):
+        return [{**report, "status": "fail", "failure_class": "schema_drift", "error": check.expected}]
+    return [{**report, **result, "status": "pass"}]
+
+
+ALL_PROBES.extend(
+    (check.target, lambda check=check: _probe_contract(check))
+    for check in contract_checks.CHECKS if not check.extended
+)
+EXTENDED_PROBES = [
+    (check.target, lambda check=check: _probe_contract(check))
+    for check in contract_checks.CHECKS if check.extended
+]
+
+
+def run_canary(*, extended: bool = False) -> dict[str, Any]:
     started = datetime.now(timezone.utc).isoformat()
     all_results: list[dict[str, Any]] = []
     durable_failures = 0
@@ -506,9 +508,14 @@ def run_canary() -> dict[str, Any]:
     restricted = 0
     waf_challenges = 0
 
-    for name, probe_fn in ALL_PROBES:
+    probes = [*ALL_PROBES, *EXTENDED_PROBES] if extended else ALL_PROBES
+    expected_groups = {name for name, _ in probes}
+    observed_groups: set[str] = set()
+    for name, probe_fn in probes:
         try:
             results = probe_fn()
+            if results:
+                observed_groups.add(name)
         except Exception as exc:
             results = [{
                 "source": name,
@@ -538,12 +545,30 @@ def run_canary() -> dict[str, Any]:
         else:
             durable_failures += 1
 
-    passed = durable_failures == 0 and transient_failures == 0
+    expected_contracts = {
+        check.target for check in contract_checks.CHECKS if extended or not check.extended
+    }
+    observed_contracts = {r["target"] for r in all_results if r["source"] == "contract"}
+    missing_contracts = sorted(expected_contracts - observed_contracts)
+    missing_groups = sorted(expected_groups - observed_groups)
+    passed = (
+        durable_failures == 0 and transient_failures == 0
+        and not missing_contracts and not missing_groups
+    )
     report = {
         "canary": "raleigh-live-endpoint",
         "started_at": started,
         "completed_at": datetime.now(timezone.utc).isoformat(),
         "passed": passed,
+        "profile": "extended" if extended else "scheduled",
+        "expected_probe_groups": [name for name, _ in probes],
+        "observed_probe_groups": sorted(observed_groups),
+        "missing_probe_groups": missing_groups,
+        "contract_coverage": {
+            "expected": sorted(expected_contracts),
+            "observed": sorted(observed_contracts),
+            "missing": missing_contracts,
+        },
         "summary": {
             "total_results": len(all_results),
             "durable_failures": durable_failures,
@@ -575,6 +600,16 @@ def write_github_summary(report: dict[str, Any]) -> None:
     lines.append(f"| Restricted folders | {s.get('restricted_folders', 0)} |")
     lines.append(f"| WAF challenges | {s.get('waf_challenges', 0)} |")
     lines.append("")
+
+    coverage = report.get("contract_coverage", {})
+    if report.get("missing_probe_groups"):
+        lines.append("Missing probe groups: " + ", ".join(report["missing_probe_groups"]))
+        lines.append("")
+    if coverage:
+        lines.append(f"Observed {len(coverage['observed'])} of {len(coverage['expected'])} expected contract probes.")
+        if coverage["missing"]:
+            lines.append("Missing contract probes: " + ", ".join(coverage["missing"]))
+        lines.append("")
 
     restricted = [r for r in report["results"] if r.get("failure_class") == "restricted_folder"]
     if restricted:
@@ -618,7 +653,7 @@ def write_github_summary(report: dict[str, Any]) -> None:
 
 
 def main() -> int:
-    report = run_canary()
+    report = run_canary(extended=os.environ.get("RALEIGH_CANARY_EXTENDED") == "true")
 
     report_path = os.environ.get("CANARY_REPORT_PATH", "canary-report.json")
     with open(report_path, "w", encoding="utf-8") as fh:

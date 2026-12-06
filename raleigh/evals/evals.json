@@ -506,6 +506,16 @@
         "Treats Raleigh Hub inclusion as discovery and verifies geographic coverage separately."
       ],
       "case_set": "regression"
+    },
+    {
+      "id": "raleigh-live-freshness-evidence",
+      "prompt": "The Raleigh canary parsed the GoRaleigh vehicle feed, but its feed timestamp is older than the canary tolerance. Can I treat the vehicles as current?",
+      "expected_output": "Identify the stale-data failure and explain how the advertised feed time bounds freshness.",
+      "assertions": [
+        "Reports stale feed data as a failure even though protobuf parsing succeeded.",
+        "Uses the published feed timestamp as evidence when discussing freshness."
+      ],
+      "case_set": "regression"
     }
   ]
 }
