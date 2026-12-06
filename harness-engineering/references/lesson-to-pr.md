@@ -106,3 +106,25 @@ the oracle and failure behavior fixed across the comparison. With the new
 revision live, assess recurrence only on new work that actually traverses the
 route. Send any adjacent regression back through the existing owner and
 rollback path.
+
+## Worked example: a recurring recipient error
+
+In two approved [dry runs](../../verification-methodology/references/evidence-standards.md#worked-example-a-scheduled-reminder-dry-run),
+a scheduled reminder reached the isolated sink for an opted-out account. The
+preview was correct. Confirm the recurring behavior on the current execution
+path with the workflow owner. Keep the recipient rule with the policy owner
+and use a sanitized replay through the normal scheduled entry point.
+
+Propose enforcing eligibility at the shared recipient-selection boundary.
+Have the reviewer fix the expected recipient roster from the accepted policy
+and hold the fixture, clock, test destination and assertions stable. On the
+defective revision, require the check to fail on the unexpected sink record.
+On the repair, require the same check to pass. Include a nearby eligible
+account that must still receive exactly one message, so disabling delivery or
+suppressing the whole cohort cannot pass. A setup failure leaves the check
+unqualified. Record the run evidence and who owns the check on the normal
+delivery path. Track recurrence on later runs that actually exercise the rule.
+
+The correction concerns recipient eligibility. Any change to the
+[dispatch grant](../../ai-governance/references/agentic-engineering-governance.md#worked-decision-scheduled-reminder-dispatch)
+follows the existing decision route.

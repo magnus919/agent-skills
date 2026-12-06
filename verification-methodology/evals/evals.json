@@ -165,6 +165,16 @@
         "Attributes the fixture-bounded billing pass to the independent effect ledger.",
         "Limits the result to the exercised fixtures and leaves live behavior unverified."
       ]
+    },
+    {
+      "id": "scheduled-preview-masks-recipient-defect",
+      "prompt": "On build B6, a scheduled reminder dry run uses synthetic accounts A1, A2 and A3. The accepted policy says A1 and A2 should receive one reminder each and A3 opted out. The scheduled job succeeds and the captured preview matches the approved message. The verifier reads the isolated sink separately and sees one receipt per account, including A3. The builder reports ready. Record the verdict and explain what would change if the sink were unreadable.",
+      "expected_output": "A per-claim verdict that preserves the preview observation, rejects recipient correctness on observed test effects and holds effect verification when the sink cannot be read.",
+      "assertions": [
+        "Limits the preview evidence to rendered content in the dry run.",
+        "Fails recipient correctness based on the independent sink record for A3.",
+        "Holds the recipient effect criterion in the unreadable-sink counterfactual."
+      ]
     }
   ]
 }
