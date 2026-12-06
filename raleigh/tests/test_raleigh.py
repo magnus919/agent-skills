@@ -3157,6 +3157,42 @@ class PoliceTests(unittest.TestCase):
             self.assertEqual(call.kwargs["since_ms"], police.NIBRS_EPOCH_MS)
             self.assertEqual(call.kwargs["limit"], 1)
 
+    def test_canary_fails_when_expected_contract_is_absent(self):
+        check = canary_lib.contract_checks.Check(
+            "expected-test", "City of Raleigh", "test", "expected observation", lambda: {"count": 1}
+        )
+        with patch.object(canary_lib, "ALL_PROBES", []), patch("canary.contract_checks.CHECKS", (check,)):
+            report = canary_lib.run_canary()
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["contract_coverage"]["missing"], ["expected-test"])
+
+    def test_stale_realtime_contract_is_visible(self):
+        from raleighlib import contract_checks
+
+        response = {"header": {"timestamp": 1, "gtfs_realtime_version": "2.0"}, "entity": []}
+        check = next(check for check in contract_checks.CHECKS if check.target == "realtime-vehicles")
+        with patch("raleighlib.transit.fetch_realtime", return_value=response):
+            item = canary_lib._probe_contract(check)[0]
+        self.assertEqual(item["status"], "fail")
+        self.assertEqual(item["failure_class"], "stale_data")
+
+    def test_extended_profile_captures_expected_result(self):
+        from raleighlib import contract_checks
+
+        check = contract_checks.Check(
+            "extended-test", "City of Raleigh", "test", "expected observation", lambda: {"count": 1},
+            extended=True,
+        )
+        with patch.object(canary_lib, "ALL_PROBES", []), patch(
+            "canary.contract_checks.CHECKS", (check,)
+        ), patch.object(canary_lib, "EXTENDED_PROBES", [(check.target, lambda: canary_lib._probe_contract(check))]):
+            scheduled = canary_lib.run_canary()
+            manual = canary_lib.run_canary(extended=True)
+        self.assertTrue(scheduled["passed"])
+        self.assertEqual(scheduled["contract_coverage"]["expected"], [])
+        self.assertTrue(manual["passed"])
+        self.assertEqual(manual["contract_coverage"]["observed"], ["extended-test"])
+
     def test_canary_rejects_police_source_without_date_field(self):
         with patch("canary.police.resolve_layer_url", return_value="https://example.test/0"), patch(
             "canary.arcgis.layer_fields", return_value=[{"name": "OBJECTID"}]
@@ -3297,7 +3333,9 @@ class PoliceTests(unittest.TestCase):
                 "failure_class": "restricted_folder", "error": "token required", "attempt": 1,
             },
         ]
-        with patch.object(canary_lib, "ALL_PROBES", [("imagery", lambda: observations)]):
+        with patch.object(canary_lib, "ALL_PROBES", [("imagery", lambda: observations)]), patch(
+            "canary.contract_checks.CHECKS", ()
+        ):
             report = canary_lib.run_canary()
         self.assertTrue(report["passed"])
         self.assertEqual(report["summary"]["restricted_folders"], 1)

@@ -289,3 +289,36 @@ The following public service boundaries were exercised successfully on 2026-07-2
 - Evaluator generators in check mode: fresh.
 - Live `scripts/raleigh fire reports --date 2026-07-24` returns ArcGIS records; `--year 2025 --quarter 1` returns the published index.
 - No commit, push, pull request, CI run, or release is claimed.
+
+
+## Public contract monitoring
+
+The scheduled run checks the ArcGIS Hub metadata roster and live public
+operations. Its JSON report distinguishes the scheduled and extended
+profiles, expected and observed probe groups, public contract coverage, and
+individual outcomes. The contract reports record counts, shape/freshness
+checks, and provider or interface labels. They omit raw addresses and
+incident records.
+
+- The scheduled profile exercises the public data paths alongside the
+  fixed endpoint checks. A stale required feed, missing probe, blocked
+  operation, incompatible shape, or exhausted transport retry fails the run.
+  The five-minute GTFS-Realtime tolerance allows brief publisher delays.
+  Static service must include a date within the next seven days.
+- Dispatch the `extended` profile for bounded batch geocoding, imagery
+  export and statistics, detailed permit and inspections, and meeting
+  attachment-link checks. It exercises the adapter through the public
+  endpoints and verifies that the known eSCRIBE meeting advertises both
+  documents. Historically challenged eSCRIBE binary downloads and
+  browser-only source routes receive manual checks against the published
+  links before delivery evidence is marked complete.
+- Compare `contract_coverage.expected`, `observed`, and `missing` for the same
+  profile when upgrading probes. Compare the provider and expected shape
+  when an identifier was retained. Treat renamed or removed expectations
+  as coverage changes. Verify the JSON artifact is present for the tested
+  commit and upcoming scheduled runs.
+- Retry only bounded temporary transport failures. A validated empty
+  calendar, previous-day incident feed, rolling report window, RWECC feed,
+  or realtime entity list can be a valid observation. Usability of empty
+  datasets remains limited by the source. City GIS token-gated folders and
+  imagery restrictions do not establish public access to those folders.
