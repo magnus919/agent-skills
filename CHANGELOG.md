@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.11.0](https://github.com/magnus919/agent-skills/compare/v0.10.0...v0.11.0) (2026-12-06)
+
+
+### Features
+
+* **agent-council:** document and trial blind proposal comparison ([#922](https://github.com/magnus919/agent-skills/issues/922)) ([5989cd4](https://github.com/magnus919/agent-skills/commit/5989cd467766b19107225ae3960c05c62b344cb7))
+* exercise agent identity continuity during offboarding ([#921](https://github.com/magnus919/agent-skills/issues/921)) ([5ec49cf](https://github.com/magnus919/agent-skills/commit/5ec49cf4cf1305b0464d1799bf16d5f4ce3556fe))
+* **multi-agent-coordination:** preserve exact handoff constraints ([#919](https://github.com/magnus919/agent-skills/issues/919)) ([9580c44](https://github.com/magnus919/agent-skills/commit/9580c44558eda9223e9a92d0f08e4c7da996901b))
+* **raleigh:** discover City GIS services and select layers ([#960](https://github.com/magnus919/agent-skills/issues/960)) ([b573705](https://github.com/magnus919/agent-skills/commit/b573705db5d472695b57c11bc37f6054eeb0a8e7))
+* **raleigh:** expose civic collections and correct event dates ([#962](https://github.com/magnus919/agent-skills/issues/962)) ([9a14d27](https://github.com/magnus919/agent-skills/commit/9a14d27fbf693c2d6806a9bf3598e2d882081c70))
+* **skills:** teach cross-platform UI verification and design ([#924](https://github.com/magnus919/agent-skills/issues/924)) ([12a6708](https://github.com/magnus919/agent-skills/commit/12a670830f9dc15ab44a61e8b721b9a0752f24e8))
+* test the value of multi-agent communication ([#893](https://github.com/magnus919/agent-skills/issues/893)) ([a907601](https://github.com/magnus919/agent-skills/commit/a9076015817680c027c20e876a2da198c80f37b2))
+
+
+### Bug Fixes
+
+* **magnus-mode:** constrain project evidence intake ([#950](https://github.com/magnus919/agent-skills/issues/950)) ([6dc5faf](https://github.com/magnus919/agent-skills/commit/6dc5faf3aa0103ac008a812dca0b9eee07f42501))
+* preserve namespaces across EPUB writes ([#897](https://github.com/magnus919/agent-skills/issues/897)) ([85e5e25](https://github.com/magnus919/agent-skills/commit/85e5e25352d5694639155715521c1f6e24e5eac7)), closes [#895](https://github.com/magnus919/agent-skills/issues/895)
+* **raleigh:** honor ArcGIS query continuations ([#959](https://github.com/magnus919/agent-skills/issues/959)) ([d23bcd0](https://github.com/magnus919/agent-skills/commit/d23bcd060635b89a2123c785de611a695eacbe3d))
+* **raleigh:** qualify guest development records and paging ([#961](https://github.com/magnus919/agent-skills/issues/961)) ([c0ff4cc](https://github.com/magnus919/agent-skills/commit/c0ff4ccfcf5229f278d8d5e5f15950c9645228a8))
+* **raleigh:** recognize empty eSCRIBE listings with calendar scripts ([#925](https://github.com/magnus919/agent-skills/issues/925)) ([c0ef562](https://github.com/magnus919/agent-skills/commit/c0ef5626b8c09837205316d026e1bd5c28bbd029))
+* **skills:** bound credentials and external evidence ([#914](https://github.com/magnus919/agent-skills/issues/914)) ([e810e4f](https://github.com/magnus919/agent-skills/commit/e810e4f34195dbec3af54ab3b35188f8ce18d9bd))
+
 ## [0.10.0](https://github.com/magnus919/agent-skills/compare/v0.9.0...v0.10.0) (2026-11-27)
 
 
