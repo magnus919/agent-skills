@@ -357,6 +357,38 @@
         "SKILL.md",
         "references/cascade-operations.md"
       ]
+    },
+    {
+      "id": "cascade-scope-existing-rule-composition",
+      "prompt": "Before I open an upstream feature request, help me configure a Cascade 1.19.0.1 Repeater at d63a64a0 with generalized flood rules. RDU and another region are both flood-allowed, but only authenticated #bot text and data arriving under RDU should be repeated. Public and the ham channel still need their existing unscoped behavior. An FPF rate cap for #bot must keep applying. Can I do this with the current firmware?",
+      "expected_output": "Provide the older single-region stop and catch-all drop pair, putting the existing rate cap above it. Explain the real remaining ordering constraint, leave unrelated channel policy alone, and propose a readback and downstream pass/drop check before filing an issue.",
+      "assertions": [
+        "The answer gives an authenticated #bot stop rule that matches in=region:RDU before rewriting.",
+        "The answer places a #bot catch-all drop below the allowed-region stop.",
+        "The answer places the existing matching FPF rate rule above the stop so it still applies.",
+        "The answer keeps the current unscoped Public and ham-channel policy.",
+        "The answer tests #bot arriving with another flood-allowed scope before concluding the device needs a firmware change."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/cascade-incoming-scope-policy.md"
+      ]
+    },
+    {
+      "id": "cascade-scope-negated-region-list",
+      "prompt": "On a bench Cascade Repeater built from 5518bdb8 with the generalized rule engine, let authenticated #bot floods through only if received under RDU or DRU. The approved regions exist and are flood-allowed. The node has other lower-order matching FPF rules I cannot move. An older live node is on d63a64a0. Give me the policy and the version caveat.",
+      "expected_output": "Use a negated incoming region-list drop on the supported source revision, preserve independent rules on the allowed traffic, and distinguish the older parser's capability.",
+      "assertions": [
+        "The answer uses a channel-specific drop with in=!region:RDU,DRU or an equivalent compact command for the new build.",
+        "The answer explains that a matching earlier stop can mask the drop.",
+        "The answer explains that the new drop leaves lower-order FPF rules available for matching allowed-region packets.",
+        "The answer limits the new syntax to builds that include the feature rather than prescribing it on d63a64a0."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/cascade-incoming-scope-policy.md",
+        "references/cascade-source-and-releases.md"
+      ]
     }
   ]
 }

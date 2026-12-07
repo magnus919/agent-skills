@@ -1,6 +1,6 @@
 # KeyMind Cascade repeater installation and recovery
 
-KeyMind Cascade is Mike Carper's MeshCore fork, published as USA Cascade. Identify it by the complete firmware string and release page. Mainline MeshCore, Cascade stable, device previews and the moving `keymindCascade` branch have different support contracts. The maintainer's current consolidated release was **1.18.0.2** on the 2026-12-05 review. Start with that release's picker for a new site. Check [Cascade releases and source](cascade-source-and-releases.md) when investigating a specific fix. [Maintainer release notes](https://mikecarper.github.io/MeshCore/releases/1.18.0.2/) · [Firmware picker](https://mikecarper.github.io/MeshCore/firmware_picker/)
+KeyMind Cascade is Mike Carper's MeshCore fork, published as USA Cascade. Identify it by the complete firmware string and release page. Mainline MeshCore, Cascade stable, device previews and the moving `keymindCascade` branch have different support contracts. On 2026-12-07 the maintainer lists **1.19.0.1** as the consolidated stable release. Start with the picker for a new site. Check [Cascade releases and source](cascade-source-and-releases.md) when investigating a specific fix. [Maintainer release notes](https://mikecarper.github.io/MeshCore/releases/1.19.0.1/) · [Firmware picker](https://mikecarper.github.io/MeshCore/firmware_picker/)
 
 ## Inventory before selecting a file
 

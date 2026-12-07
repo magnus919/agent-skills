@@ -42,3 +42,12 @@ Each entry identifies evidence a reviewer can see in an answer. Missing evidence
 | Cascade FPF7 / first retry row | An active retry row switches received retry admission to allowlist | Other channels keep implicit retry eligibility | Mention rule priority only |
 | Cascade FPF7 / forward vs retry | A forwarded packet can still be ineligible for retry | No retry requires no forwarding | Discuss only packet drops |
 | Cascade FPF7 / readback | Inspect get flood.rule before editing | Erase the table first | Suggest a revised rule without current evidence |
+| Cascade older scope policy / exception | Authenticated `#bot in=region:RDU stop` | Rewrite every `#bot` flood to RDU | Say “allow RDU” without an incoming predicate |
+| Cascade older scope policy / fallback | Lower-priority channel-specific drop | Drop first or drop all channels | Provide only the exception |
+| Cascade older scope policy / retained cap | Place the existing matching rate cap above the stop | Put the cap below the stop and claim it still runs | Discuss only global hop limits |
+| Cascade older scope policy / other channels | Keep wildcard and other channel policies while filtering `#bot` | Deny all unscoped floods | Describe only RDU outcomes |
+| Cascade older scope policy / test | Send a `#bot` message from a second allowed region and check downstream | Check only `#bot` under RDU and infer all other scopes are blocked | Recommend a feature request without a policy test |
+| Cascade new scope policy / exclude | Channel drop with `in=!region:RDU,DRU` | Drop the allowed list with a positive match | List region names without a drop matcher |
+| Cascade new scope policy / earlier stop | Check for a higher-order stop that can mask the drop | Claim every deny runs regardless of order | Omit order |
+| Cascade new scope policy / other rules | Let in-list packets reach later rules | Stop all later rules for in-list packets | Describe only excluded traffic |
+| Cascade new scope policy / firmware | Confirm feature in `5518bdb8` and use older composition on `d63a64a0` | Assume both builds support negation | Give syntax without the version boundary |
