@@ -28,6 +28,7 @@ Start with the task and identify the relevant firmware role, exact version/build
 | Find which firmware version added a feature, fixed a bug, or changed defaults | `references/release-history.md` |
 | Install, migrate, or recover a KeyMind Cascade repeater | `references/cascade-installation.md` |
 | Configure or tune Cascade retry, filtering, Radio2, power or observer behavior | `references/cascade-operations.md` |
+| Restrict a Cascade channel to particular incoming scopes or diagnose rule precedence | `references/cascade-incoming-scope-policy.md` |
 | Stage or recover a Cascade LoRa OTA update | `references/cascade-updates.md` |
 | Trace a Cascade release, asset tag or repeater code path | `references/cascade-source-and-releases.md`, with `references/cascade-release-inventory.md` for tag lookup |
 | Use the `meshcore-packet-capture` CLI, BLE/serial/TCP, MQTT, LetsMesh, or service installs | `references/capture-workflow.md`, then `references/configuration.md` or `references/deployment-and-troubleshooting.md` |
@@ -44,6 +45,7 @@ To migrate an existing installation of the former catalog entry, use `references
 - Identify the protocol surface before decoding. On-air MeshCore bytes, Companion protocol messages, KISS modem records and MQTT observations have different envelopes and semantics.
 - Preserve version boundaries. For a feature or fix, report the first verified published role tag, hardware/build or client constraints and the evidence. When a feature needs both endpoints or a repeater path, check the full chain.
 - For Cascade, verify the artifact's source and capabilities against the running hardware, role, flash layout and bootloader. Read back live RF and settings before tuning. Use `assets/cascade-repeater-change-record.md` for commissioning, rollout and rollback evidence.
+- Before calling a Cascade behavior unsupported or recommending an upstream issue, check the installed revision and compiled controls, then trace how existing rules and settings compose. Separate a missing convenience command from an outcome the firmware cannot express.
 - The Python capture publisher connects to **Companion** firmware. Route repeater or Room Server RF logging through a compatible observer gateway such as `meshcoretomqtt` and the exact build's logging support. CoreScope consumes compatible MQTT and does not depend on one specific upstream gateway.
 
 ## Done when
