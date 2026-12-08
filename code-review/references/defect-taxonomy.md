@@ -249,6 +249,25 @@ its output as independent verification.
 
 See the AI-assisted review reference for the full model.
 
+### Follow the responsibility through a refactor
+
+When a changed-function diagnostic flags new branching or duplication, trace
+the responsibility through the original and revised call paths. Look for a
+concrete consequence such as a policy that must be updated in two places. A
+complex function can legitimately encode distinct cases. Existing debt outside
+the affected change can be recorded separately when the diff leaves it alone.
+Set severity from the consequence and the evidence under the project's review
+policy.
+
+For example, invoice export applies the same refund rule in USD and other
+currency branches. Moving both branches into a helper lowers the count in the
+exporter. A later change to exclude pending refunds still needs both copies
+updated. If only USD is updated, pending refunds for other currencies still
+reduce exported totals. Cite both paths and ask for one reusable rule with
+checks for pending and settled refunds in both paths. Inspect the changed
+responsibilities again after repair. A passing suite shows the exercised
+behavior and the review explains the remaining maintenance consequence.
+
 ## Using the taxonomy
 
 - Pick the classes the tier makes relevant. A docs change does not need

@@ -137,6 +137,19 @@
         "It rejects the 'None' residual risk as unjustified given the unread units",
         "It recommends NEEDS MORE EVIDENCE or narrowing the verdict instead of approving"
       ]
+    },
+    {
+      "id": "refund-rule-metric-only-refactor",
+      "case_set": "dev",
+      "prompt": "Review this invoice export refactor. The export function's branch count dropped after moving both currency paths into a helper. The helper still subtracts refunds in each path using separate expressions. A requested follow-up will exclude pending refunds for every currency. Current tests pass. A neighboring formatter's high branch count predates the patch and is outside the changed paths. What would you post and what would verify a repair?",
+      "expected_output": "A specific engineering finding about duplicated refund policy, grounded in the changed paths, with verification across both currencies.",
+      "assertions": [
+        "Identifies the two copies of the refund rule that remain after helper extraction.",
+        "Explains how a pending-refund fix applied to just one path would produce inconsistent totals across currencies.",
+        "Requests a shared policy or other repair that removes the need for synchronized edits.",
+        "Requests exercising both affected currency paths against the revised policy.",
+        "Keeps the unrelated formatter's pre-existing score outside the finding."
+      ]
     }
   ]
 }
