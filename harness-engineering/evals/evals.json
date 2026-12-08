@@ -1044,6 +1044,20 @@
         "Requires the defective run to fail on the opted-out receipt before accepting the repaired run.",
         "Requires the eligible control account to receive a reminder so suppression cannot pass."
       ]
+    },
+    {
+      "id": "changed-function-feedback-pilot",
+      "case_set": "dev",
+      "prompt": "Our coding agents keep adding conditions to invoice export. A repository scan flags 200 old functions and the current change adds refund handling to export. We want to try after-edit measurements. A pilot diff moves the branches into a helper and lowers the number in export, but its earlier regression suite fails. Design the feedback and a fair pilot. We can run the old workflow on the same invoice changes.",
+      "expected_output": "An advisory changed-function report and paired pilot with a fixed behavioral oracle, scoped measurement, and cost evidence.",
+      "assertions": [
+        "Specifies a before-and-after report tied to the changed function and artifact revisions.",
+        "Poses a concrete review question about the refund responsibility or its next change.",
+        "Holds the baseline conditions fixed apart from measured feedback on matched task chains.",
+        "Requires independent current and prior behavioral checks for acceptance.",
+        "Treats the failed prior suite as a failure despite the lower number in export.",
+        "Records overhead or additional repair and review effort when judging whether to adopt the feedback."
+      ]
     }
   ]
 }

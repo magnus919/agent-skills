@@ -71,6 +71,45 @@ Periodically remove stale instructions, contradictory sources, unused context,
 and duplicated state after checking which behavior depends on them. Preserve
 rollback evidence. Harness maintenance should reduce burden as well as add control.
 
+## Give agents advisory feedback on changed code
+
+Try this when successive changes repeatedly concentrate branching in the same
+functions or duplicate a domain rule. Use the project's existing analyzer when
+it can attribute findings to touched functions. After a meaningful edit or at
+the checkpoint before review, report the candidate and comparison revisions,
+file and function, before and after measurement, and the responsibility the
+change appears to affect. Include enough context for the maker to inspect the
+change, with a focused question about what will happen on the next edit. Report
+new functions as new and identify moved code when possible. Use repository-wide
+or neighboring findings as context for the diff. Pin analyzer settings across
+both revisions.
+
+Example: invoice `export` gained two refund branches, one for USD and one for
+other currencies. The report asks where a future refund-status rule would need
+to change. If the maker extracts both branches into a helper, the count in
+`export` falls while two copies of the rule survive. Route the consequence to
+[engineering review](../../code-review/references/defect-taxonomy.md#13-ai-generated-change-specifics).
+Keep legitimate branching where it expresses real requirements. Ask the maker
+to fix or explain a finding without spending the repair budget on unrelated debt.
+
+Use the [harness experiment](../templates/experiment.md) and a
+[sequential coding comparison](../../agent-evals-and-observability/references/sequential-coding-example.md).
+Keep the starting revision, model, tools, reminder instructions, acceptance
+checks, and budget fixed. Add the measured report to one arm on the same cadence
+on which the baseline receives its reminder. Record tool time, feedback size,
+false positives, reviewer and repair effort, cumulative correctness, and
+reviewed maintainability. Keep behavioral acceptance outside the maker's control.
+Treat complexity and duplication signals as advisory. A lower metric can coexist
+with unchanged coupling or failed behavior. A real pilot should predefine the
+correctness margin and decision criteria. Defer wider adoption when evidence is
+inconclusive or check overhead outweighs the improvement.
+
+The [Metrics-in-the-Loop study](https://arxiv.org/html/2611.23817v1) motivates
+testing changed-function feedback. Its structural improvements were observed in
+specific experiments and it did not establish a correctness gain. See the
+[offline replay](https://github.com/magnus919/agent-skills/blob/main/docs/research/dex-horthy-software-factory/validation.md)
+for the invoice controls and their evidence limits.
+
 ## Optional bounded propose → probe → compose
 
 Use this recipe when recorded failures justify searching among small executable
