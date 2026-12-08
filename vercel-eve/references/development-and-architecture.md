@@ -42,3 +42,29 @@ Connections keep provider configuration and credentials outside prompts and gene
 Vercel Agent Runs supplies a managed session and turn view. For portability, configure `agent/instrumentation.ts` to export AI SDK OpenTelemetry spans to the organization’s chosen backend.
 
 Trace capture can include message input, model output, tool arguments, and tool results. Use `recordInputs` and `recordOutputs` deliberately. Sensitive-data minimization is a configuration and policy decision, not an observability afterthought.
+
+## Verify sandbox startup and resumed policy
+
+Use fresh, unprewarmed sessions with the same configuration to observe a plain
+text reply, a typed app-side tool call, and code executed with
+`ctx.getSandbox()`. Record sandbox creation and connection events, and confirm
+the no-sandbox cases have no such event. Attribute latency to the actual
+provider and configuration. Prewarming, attachments, or file-backed work can
+change when a sandbox starts.
+
+On the Vercel backend, `open()` supplies options when a sandbox is created.
+Reopening retains its original environment, mounts and network policy. To
+qualify a policy revision, record each sandbox identity and observe the
+effective policy after resuming an existing session and starting a fresh one.
+For a cutover that must remove access immediately, explicitly stop or retire
+affected sandboxes and verify the replacement policy before admitting work.
+A local backend can test creation timing. Use a disposable Vercel deployment
+to collect evidence for Vercel-specific policy behavior.
+
+Prefer app-side connection methods for authenticated requests. When code in a
+Vercel Sandbox needs a supported authenticated network operation, broker the
+credential at the sandbox firewall and qualify the allowed destination and
+minimum grant. Include an unrelated destination as a denied control, and check
+captured output for synthetic secret values. Authored tools still own what they
+return to the model. See the tagged [sandbox lifecycle](https://github.com/vercel/eve/blob/5908b422eda62a99daf7daec667a02184b9976b6/docs/sandbox/vercel.mdx)
+and [security model](https://github.com/vercel/eve/blob/5908b422eda62a99daf7daec667a02184b9976b6/docs/concepts/security-model.md).
