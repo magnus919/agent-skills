@@ -34,6 +34,7 @@ Security is not a checklist — it's a posture. This methodology covers systemat
 | `references/threat-modeling.md` | Evaluating a system's attack surface — STRIDE per component, trust boundaries, data flow analysis |
 | `references/vulnerability-classification.md` | Assessing a finding — CVSS scoring, CWE mapping, severity triage, exploitability assessment |
 | `references/security-architecture-dependency-audit.md` | Reviewing authentication (OAuth 2.0, OIDC, SAML, mTLS), authorization (RBAC/ABAC/ReBAC), session management, secrets management, and dependency/supply chain security (SBOM, CVE matching, license analysis, SLSA framework) |
+| [Agent permission audit](references/agent-permission-audit.md) | Reviewing whether a built agent and its tools or MCP servers enforce granted authority through to a business action |
 
 ## Core Principles
 
