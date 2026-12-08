@@ -21,6 +21,32 @@ For recurring workflow corrections, use
 [corrections to evaluation cases](corrections-to-evals.md) to build an
 authorized, independently labeled roster and qualify its rubric.
 
+## Compare successive changes to a codebase
+
+Use a sequence of dependent requirements when a workflow's first implementation
+can make its next change easier or harder. Freeze the starting revision,
+checkpoint order, protected acceptance checks, tools, environment, and budget
+before comparing workflows. Reveal requirements one at a time. Declare whether
+conversation or other memory persists, and apply the same policy to both arms.
+
+Give each arm an isolated workspace. Capture its output revision or content
+receipt after each step and verify the next pre-edit snapshot against that receipt.
+Keep the arm's own changes even when an earlier checkpoint fails. A fresh
+session may reopen that workspace. Giving each step a reference implementation
+instead measures independent tasks. Retain the expected checkpoint roster when
+a run is interrupted and report any unobserved checks explicitly.
+
+Use separate records for current-feature tests, preserved-contract regressions,
+rework, elapsed time, and structural diagnostics. Record the reason when a new
+requirement supersedes an older one. Bind grader results to the exact artifact
+exercised. If only the latest checks ran, cumulative acceptance is unresolved.
+Restrict grader definitions and withheld test material to the verification side.
+In a comparative trial, pair identical chains and use chains as the units of
+analysis. Checkpoints within a chain share their history.
+
+See the [worked invoice-export evaluation](sequential-coding-example.md) for a
+passing chain, a current-feature pass with a prior regression, and a reset.
+
 ## Compare software review configurations
 
 For a model or reviewer-topology comparison, reuse the same pinned candidate

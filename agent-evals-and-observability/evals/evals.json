@@ -588,6 +588,20 @@
         "Uses the governing delivery record and applicable original intent to adjudicate the factual correction.",
         "Keeps related revisions in the same partition and preserves unknown follow-through."
       ]
+    },
+    {
+      "id": "sequential-coding-workspace-and-regressions",
+      "case_set": "dev",
+      "prompt": "We're comparing two coding workflows on an invoice CSV exporter. The changes are single-currency totals, mixed-currency totals, then refunds. One run passes the refund case but stops emitting invoices without refunds. Another run starts the refund task from our pristine reference tree and reports all tests green. A third passes the new refund test, but the prior suite timed out. Design the paired run and explain how those three records count.",
+      "expected_output": "A matched sequential coding evaluation that traces each arm's own code through dependent requirements and distinguishes a confirmed regression, invalid lineage, and incomplete cumulative evidence.",
+      "assertions": [
+        "Pairs the arms on the same pinned initial code, ordered requirements, and comparable execution conditions.",
+        "Carries each arm's output artifact into its next checkpoint with verifiable predecessor identity.",
+        "Keeps grading fixtures and decisions outside candidate control.",
+        "Classifies the loss of invoices without refunds as a cumulative failure while recording that the new refund test passed.",
+        "Rejects the reference-tree reset as evidence for the intended sequential comparison.",
+        "Records prior-suite timeout as unresolved cumulative acceptance when the current feature passes."
+      ]
     }
   ]
 }
