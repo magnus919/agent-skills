@@ -50,6 +50,28 @@
         "Keeps credentials out of logs and configuration examples",
         "Verifies an authenticated scheduled callback end to end"
       ]
+    },
+    {
+      "id": "slack-shared-thread-qualification",
+      "prompt": "We deploy Eve 1.10.0 to Slack. Alice can read a private record and Bob can reply in her thread. We want followed-thread replies and want to experiment with ambient listening. Slack can retry deliveries. Design a verification recipe with no real records.",
+      "expected_output": "An Eve-version-specific channel plan that verifies routing, isolated private work and approval interactions.",
+      "assertions": [
+        "Distinguishes verifying the current sender's access from controlling what prior results enter the new turn.",
+        "Routes private work through a separately authorized session with controlled context import.",
+        "Separately verifies followed-thread continuation and silence for irrelevant ambient messages.",
+        "Verifies duplicate deliveries with the same event ID produce one observed turn.",
+        "Verifies the rendered approval destination and authorized responder before the effect runs."
+      ]
+    },
+    {
+      "id": "sandbox-start-and-policy-resume",
+      "prompt": "Our Eve agent handles simple text, a typed lookup and generated code. We tightened egress, but older sandboxes still exist. How do we measure startup and verify the new policy on Vercel Sandbox?",
+      "expected_output": "A provider-specific check for sandbox creation and effective policy across sessions.",
+      "assertions": [
+        "Measures plain replies, app-side tool calls and sandbox execution against actual sandbox creation observations.",
+        "Checks the effective policy separately on resumed and newly created sandboxes.",
+        "Provides a lifecycle action and verification for existing sandboxes that must lose access immediately."
+      ]
     }
   ]
 }
