@@ -29,6 +29,8 @@ Start with the task and identify the relevant firmware role, exact version/build
 | Find which firmware version added a feature, fixed a bug, or changed defaults | `references/release-history.md` |
 | Choose an openHop host/radio, install, migrate identity, or recover persistent state | `references/openhop-installation.md` |
 | Flash, provision, or recover openHop Modem firmware | `references/openhop-modem-firmware.md` |
+| Configure openHop policies, regions, RF Fabric, airtime or CAD | `references/openhop-operations.md` |
+| Diagnose openHop startup, missed relays, modem transport, telemetry or observer publication | `references/openhop-troubleshooting.md` |
 | Match an openHop board asset, host release, or Core dependency | `references/openhop-source-and-releases.md` |
 | Install, migrate, or recover a KeyMind Cascade repeater | `references/cascade-installation.md` |
 | Configure or tune Cascade retry, filtering, Radio2, power or observer behavior | `references/cascade-operations.md` |

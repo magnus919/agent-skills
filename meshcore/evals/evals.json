@@ -449,6 +449,68 @@
         "SKILL.md",
         "references/openhop-installation.md"
       ]
+    },
+    {
+      "id": "openhop-three-radio-bridge",
+      "prompt": "My openHop host runs Repeater 1.1.5 with Core 1.1.4 and physical radios listed as A, B, C. In bridge mode, will a packet arriving on A repeat on B and C? Can I use Repeat on ingress with these three?",
+      "expected_output": "Explain single egress and the two-radio limit. Verify actual egress on the intended deployment.",
+      "assertions": [
+        "The answer maps relay ingress A to only B for the supplied member order.",
+        "The answer says Repeat on ingress requires exactly two radios."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/openhop-operations.md"
+      ]
+    },
+    {
+      "id": "openhop-policy-log-terminal",
+      "prompt": "Repeater 1.1.5 policy enforcement is on with default Allow. A broad Log Only rule sits above a narrow Drop rule, and traffic matching both is still forwarded. Why?",
+      "expected_output": "Explain first matching rule semantics and propose testing a narrowly ordered change.",
+      "assertions": [
+        "The answer explains that the matching Log Only rule is terminal and prevents evaluation of the later Drop."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/openhop-operations.md"
+      ]
+    },
+    {
+      "id": "openhop-cad-known-signal",
+      "prompt": "On openHop 1.1.5 my new SX1262 completed CAD calibration at night with no detected packets in the quiet baseline. Is that enough to save? What result should I compare before touching live LBT?",
+      "expected_output": "Use a second authorized compatible transmitter to qualify the candidate and keep a rollback baseline.",
+      "assertions": [
+        "The answer requires an additional known-signal pass with matching LoRa parameters before treating the result as validated."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/openhop-operations.md"
+      ]
+    },
+    {
+      "id": "openhop-tcp-http-boundary",
+      "prompt": "The openHop Modem sensor returns fresh data but Repeater logs a failed connection on the modem radio. What should I check before changing the MeshCore frequency?",
+      "expected_output": "Test packet transport and token separately from the modem HTTP service.",
+      "assertions": [
+        "The answer treats successful HTTP polling as insufficient evidence of a working binary TCP modem handshake."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/openhop-troubleshooting.md"
+      ]
+    },
+    {
+      "id": "openhop-neighbor-broker-boundary",
+      "prompt": "openHop Repeater 1.1.5 sends packets and status to a broker, but no neighbors payload. The dashboard reports a scope sweep was scheduled. What do I verify?",
+      "expected_output": "Check global cycle configuration, per-broker opt-in and actual scope discovery and broker receipt.",
+      "assertions": [
+        "The answer checks the per-broker neighbors opt-in independently of packet and status publication.",
+        "The answer requires evidence beyond the sweep scheduling response to confirm broker publication."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/openhop-troubleshooting.md"
+      ]
     }
   ]
 }

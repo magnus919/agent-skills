@@ -16,6 +16,9 @@ These prompts review routing. They are not output-quality evals or a record of m
 | Can I flash a Heltec V4 with openHop to run a solar repeater by itself? | MeshCore, openHop host role and modem installation |
 | My openHop RAK4631 Ethernet modem offers Bluetooth DFU. Which ZIP is for the phone? | MeshCore, openHop modem firmware and release assets |
 | How do I move an openHop Repeater to a new Proxmox host while keeping the same key? | MeshCore, openHop deployment and recovery |
+| Can three openHop radios repeat every packet onto both other sectors? | MeshCore, openHop RF Fabric egress selection |
+| Why is my openHop radio forwarding a region I thought I denied, even with a Drop rule? | MeshCore, openHop region/policy and forwarding diagnostics |
+| How do I tune openHop CAD without missing real packets? | MeshCore, openHop measured RF tuning |
 | How should I configure a Meshtastic MQTT uplink? | MeshCore activation is out of scope |
 | How do I bias an ADC input on an arbitrary ESP32 board? | Electronics or ESP32, without MeshCore-specific routing |
 | How do I add a user to a broker that serves my unrelated app? | Broker operations outside MeshCore |

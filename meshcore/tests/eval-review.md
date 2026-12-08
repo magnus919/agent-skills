@@ -61,3 +61,15 @@ Each entry identifies evidence a reviewer can see in an answer. Missing evidence
 | openhop-ethernet-dfu | Supply the inner firmware.zip to the BLE DFU app | Upload firmware.ota or the outer board package | Explains entering DFU without naming the input |
 | openhop-restore-identity | Preserve the actual policy file alongside the export | Says Full Backup captures the policy file | Discusses external identities without policy |
 | openhop-silent-commissioning | Use no_tx; monitor can still emit companion/tenant traffic | Treats monitor as a TX lockout | Suggests watching the dashboard without naming the mode |
+
+## openHop operations cases
+
+| Assertion case | Satisfies | Contradicts | Omits evidence |
+|---|---|---|---|
+| openhop-three-radio-bridge, egress | A relays to B only with A/B/C in this order | A relays to B and C | Mentions bridge without naming A’s egress |
+| openhop-three-radio-bridge, ingress fan-out | Repeat on ingress needs exactly two radios | Enable Repeat on ingress with all three | Discusses only originated adverts |
+| openhop-policy-log-terminal | Initial matching Log Only ends evaluation before Drop | Both matching rules run in sequence | Recommends validating YAML without explaining precedence |
+| openhop-cad-known-signal | Test during known matching LoRa traffic before taking the candidate as qualified | Save based on quiet-only results | Advises collecting more samples without specifying a known signal |
+| openhop-tcp-http-boundary | Sensor success verifies HTTP; confirm binary handshake separately | HTTP stats prove radio connection | Checks frequency only |
+| openhop-neighbor-broker-boundary, opt-in | Inspect the broker’s own neighbors setting | Packet/status publication automatically enables neighbors | Discusses global sweep interval only |
+| openhop-neighbor-broker-boundary, publication | Observe completion and receipt on the expected broker topic | Treat HTTP scheduling success as broker receipt | Describes manual trigger only |
