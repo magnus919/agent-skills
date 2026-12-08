@@ -389,6 +389,66 @@
         "references/cascade-incoming-scope-policy.md",
         "references/cascade-source-and-releases.md"
       ]
+    },
+    {
+      "id": "openhop-standalone-role",
+      "prompt": "I have a Heltec V4 on solar with no Linux host. Will flashing openHop Modem replace my standalone MeshCore repeater?",
+      "expected_output": "Explain the host/modem split and route the standalone deployment to role-specific firmware.",
+      "assertions": [
+        "The answer says the openHop-modem image requires a separate running host for MeshCore forwarding."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/openhop-installation.md"
+      ]
+    },
+    {
+      "id": "openhop-p4-app-update",
+      "prompt": "My ESP32-P4 Nano reports SDK revision 302. The openHop flasher rejects the app-only update because the installed partition table does not match. Which environment and what next?",
+      "expected_output": "Select the v3 environment and stop the app-only write. Qualify a backed-up complete recovery flash via the matching package when appropriate.",
+      "assertions": [
+        "The answer stops the app-only write when installed layout verification fails."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/openhop-modem-firmware.md"
+      ]
+    },
+    {
+      "id": "openhop-ethernet-dfu",
+      "prompt": "My RAK4631 WisMesh Ethernet Gateway’s modem release has an outer board bundle, firmware.ota and an inner firmware.zip. The UI offers Enter Bluetooth DFU. What should I do and how do I recover if it drops off LAN?",
+      "expected_output": "Use board-matched inner DFU ZIP with a compatible BLE DFU app and preserve a local USB DFU route.",
+      "assertions": [
+        "The answer selects the inner firmware.zip as the BLE DFU input."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/openhop-modem-firmware.md"
+      ]
+    },
+    {
+      "id": "openhop-restore-identity",
+      "prompt": "I downloaded Full Backup from the openHop dashboard and want to restore on a new container without losing policy or the existing RF identity. What else do I need?",
+      "expected_output": "Collect persistent state, external key files and policy, preserve permissions and verify the restored public key offline.",
+      "assertions": [
+        "The answer requires a separate copy of the policy file when the dashboard full export is the only backup."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/openhop-installation.md"
+      ]
+    },
+    {
+      "id": "openhop-silent-commissioning",
+      "prompt": "I configured openHop monitor while benching a room and companion on the same Repeater. Can I count on zero TX and how do I verify the migration?",
+      "expected_output": "Use no_tx for a silent stage and prove approved RF behavior separately after restoring the intended mode.",
+      "assertions": [
+        "The answer distinguishes no_tx from monitor for a requirement of zero radio transmissions."
+      ],
+      "files": [
+        "SKILL.md",
+        "references/openhop-installation.md"
+      ]
     }
   ]
 }

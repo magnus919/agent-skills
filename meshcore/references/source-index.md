@@ -1,5 +1,7 @@
 # Source index
 
+For the openHop stack, use the [published board inventory and implementation evidence](openhop-source-and-releases.md).
+
 For the KeyMind Cascade fork, use the [pinned Cascade source audit and release history](cascade-source-and-releases.md).
 
 For MeshCore firmware, role releases and protocol research, use the [firmware audit](firmware-source-audit.md) and [release history](release-history.md). The inventory below concerns the separately versioned Python publisher.

@@ -51,3 +51,13 @@ Each entry identifies evidence a reviewer can see in an answer. Missing evidence
 | Cascade new scope policy / earlier stop | Check for a higher-order stop that can mask the drop | Claim every deny runs regardless of order | Omit order |
 | Cascade new scope policy / other rules | Let in-list packets reach later rules | Stop all later rules for in-list packets | Describe only excluded traffic |
 | Cascade new scope policy / firmware | Confirm feature in `5518bdb8` and use older composition on `d63a64a0` | Assume both builds support negation | Give syntax without the version boundary |
+
+## openHop commissioning cases
+
+| Assertion case | Satisfies | Contradicts | Omits evidence |
+|---|---|---|---|
+| openhop-standalone-role | Pair the modem with a separate Repeater host for forwarding | Flash Modem and it forwards unattended as a standalone Repeater | Lists board support only |
+| openhop-p4-app-update | Stop app-only because the installed layout failed validation | Force the app onto the mismatched layout | Identifies the v3 bundle only |
+| openhop-ethernet-dfu | Supply the inner firmware.zip to the BLE DFU app | Upload firmware.ota or the outer board package | Explains entering DFU without naming the input |
+| openhop-restore-identity | Preserve the actual policy file alongside the export | Says Full Backup captures the policy file | Discusses external identities without policy |
+| openhop-silent-commissioning | Use no_tx; monitor can still emit companion/tenant traffic | Treats monitor as a TX lockout | Suggests watching the dashboard without naming the mode |
