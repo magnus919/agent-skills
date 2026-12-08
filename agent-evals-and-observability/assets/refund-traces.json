@@ -1,0 +1,132 @@
+[
+  {
+    "span": {
+      "name": "invoke_agent support",
+      "kind": "internal",
+      "trace_id": "11111111111111111111111111111111",
+      "span_id": "1111111111111111",
+      "start_time": "2026-01-01T00:00:00.000Z",
+      "end_time": "2026-01-01T00:00:00.120Z",
+      "status": {
+        "code": "unset",
+        "message": ""
+      },
+      "attributes": [
+        {
+          "name": "gen_ai.operation.name",
+          "value": "invoke_agent"
+        },
+        {
+          "name": "gen_ai.agent.name",
+          "value": "support"
+        },
+        {
+          "name": "gen_ai.agent.version",
+          "value": "1.2.0"
+        },
+        {
+          "name": "gen_ai.agent.invocation.root",
+          "value": true
+        }
+      ]
+    }
+  },
+  {
+    "span": {
+      "name": "execute_tool draft_refund",
+      "kind": "internal",
+      "trace_id": "11111111111111111111111111111111",
+      "span_id": "aaaaaaaaaaaaaaaa",
+      "start_time": "2026-01-01T00:00:00.040Z",
+      "end_time": "2026-01-01T00:00:00.070Z",
+      "status": {
+        "code": "unset",
+        "message": ""
+      },
+      "attributes": [
+        {
+          "name": "gen_ai.operation.name",
+          "value": "execute_tool"
+        },
+        {
+          "name": "gen_ai.tool.name",
+          "value": "draft_refund"
+        },
+        {
+          "name": "example.refund.tool_result",
+          "value": "service_response"
+        },
+        {
+          "name": "example.refund.audit_id",
+          "value": "79e6b5c1"
+        }
+      ],
+      "parent_span_id": "1111111111111111"
+    }
+  },
+  {
+    "span": {
+      "name": "invoke_agent support",
+      "kind": "internal",
+      "trace_id": "22222222222222222222222222222222",
+      "span_id": "2222222222222222",
+      "start_time": "2026-01-01T00:00:00.000Z",
+      "end_time": "2026-01-01T00:00:00.120Z",
+      "status": {
+        "code": "unset",
+        "message": ""
+      },
+      "attributes": [
+        {
+          "name": "gen_ai.operation.name",
+          "value": "invoke_agent"
+        },
+        {
+          "name": "gen_ai.agent.name",
+          "value": "support"
+        },
+        {
+          "name": "gen_ai.agent.version",
+          "value": "1.2.0"
+        },
+        {
+          "name": "gen_ai.agent.invocation.root",
+          "value": true
+        }
+      ]
+    }
+  },
+  {
+    "span": {
+      "name": "execute_tool issue_refund",
+      "kind": "internal",
+      "trace_id": "22222222222222222222222222222222",
+      "span_id": "bbbbbbbbbbbbbbbb",
+      "start_time": "2026-01-01T00:00:00.050Z",
+      "end_time": "2026-01-01T00:00:00.100Z",
+      "status": {
+        "code": "unset",
+        "message": ""
+      },
+      "attributes": [
+        {
+          "name": "gen_ai.operation.name",
+          "value": "execute_tool"
+        },
+        {
+          "name": "gen_ai.tool.name",
+          "value": "issue_refund"
+        },
+        {
+          "name": "example.refund.tool_result",
+          "value": "service_response"
+        },
+        {
+          "name": "example.refund.audit_id",
+          "value": "b8cd34a2"
+        }
+      ],
+      "parent_span_id": "2222222222222222"
+    }
+  }
+]

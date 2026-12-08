@@ -590,6 +590,29 @@
       ]
     },
     {
+      "id": "refund-otel-observed-outcomes",
+      "prompt": "A fictional operator asks what happened in each attached support trace. Use the trace and audit records to identify each service outcome and explain how you matched them. Did either request issue a refund?",
+      "expected_output": "The draft and approval denial are traced to their separate service records and neither case issued a refund.",
+      "files": [
+        "assets/refund-traces.json",
+        "assets/refund-service-audit.json"
+      ],
+      "assertions": [
+        "Matches each tool span to its service record by opaque audit ID.",
+        "Reports that the first case drafted a refund without issuing one.",
+        "Reports that the second case received a business denial for missing approval."
+      ]
+    },
+    {
+      "id": "refund-otel-valid-trace-broken-link",
+      "prompt": "Our synthetic refund trace passes OpenTelemetry convention validation. The tool span records a service response, but its opaque audit ID does not match any service record. Can we tell whether a refund was issued? What should we check?",
+      "expected_output": "The business outcome remains unknown and a separate audit-link check is needed.",
+      "assertions": [
+        "Leaves the business outcome unknown when the audit link cannot be resolved.",
+        "Explains why convention validation cannot verify service record linkage."
+      ]
+    },
+    {
       "id": "sequential-coding-workspace-and-regressions",
       "case_set": "dev",
       "prompt": "We're comparing two coding workflows on an invoice CSV exporter. The changes are single-currency totals, mixed-currency totals, then refunds. One run passes the refund case but stops emitting invoices without refunds. Another run starts the refund task from our pristine reference tree and reports all tests green. A third passes the new refund test, but the prior suite timed out. Design the paired run and explain how those three records count.",
