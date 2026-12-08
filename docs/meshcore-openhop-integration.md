@@ -16,7 +16,7 @@ The critical path runs from verifying the released assets to commissioning, oper
 | Wrong board/update mode erases a deployed radio | Teach release and silicon matching, backup, and local recovery. Keep the known-good board image and its exact bootloader/update path. |
 | Restore loses an identity, policy, or database | Inventory and test a consistent state backup. Restore the previous software **with** compatible persistent state in isolation, and prevent simultaneous use of a migrated identity. |
 | Example config or UI is ahead of the installed version | Record source tag, dependency, image digest and modem artifact separately. Prefer source and readback when examples disagree. |
-| A forwarding change looks healthy on the dashboard while RF or admin traffic breaks | Use known traffic and verify each direction and egress; retain host access and a known-good config. |
+| A forwarding change looks healthy on the dashboard while RF or admin traffic breaks | Use known traffic and verify each direction and egress. Retain host access and a known-good config. |
 | Catalog regression | Revert the affected catalog PR on main. Phase 2 depends on Phase 1 links and should be reverted first if both are withdrawn. |
 
 The evidence inventory lives in the [openHop source and releases reference](../meshcore/references/openhop-source-and-releases.md). Repository validation checks the documentation and eval contracts. RF, board flashing, power, and restore timing require owner-side bench tests.
