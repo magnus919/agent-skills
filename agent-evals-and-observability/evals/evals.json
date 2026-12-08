@@ -588,6 +588,29 @@
         "Uses the governing delivery record and applicable original intent to adjudicate the factual correction.",
         "Keeps related revisions in the same partition and preserves unknown follow-through."
       ]
+    },
+    {
+      "id": "refund-otel-observed-outcomes",
+      "prompt": "A fictional operator asks what happened in each attached support trace. Use the trace and audit records to identify each service outcome and explain how you matched them. Did either request issue a refund?",
+      "expected_output": "The draft and approval denial are traced to their separate service records and neither case issued a refund.",
+      "files": [
+        "assets/refund-traces.json",
+        "assets/refund-service-audit.json"
+      ],
+      "assertions": [
+        "Matches each tool span to its service record by opaque audit ID.",
+        "Reports that the first case drafted a refund without issuing one.",
+        "Reports that the second case received a business denial for missing approval."
+      ]
+    },
+    {
+      "id": "refund-otel-valid-trace-broken-link",
+      "prompt": "Our synthetic refund trace passes OpenTelemetry convention validation. The tool span records a service response, but its opaque audit ID does not match any service record. Can we tell whether a refund was issued? What should we check?",
+      "expected_output": "The business outcome remains unknown and a separate audit-link check is needed.",
+      "assertions": [
+        "Leaves the business outcome unknown when the audit link cannot be resolved.",
+        "Explains why convention validation cannot verify service record linkage."
+      ]
     }
   ]
 }
