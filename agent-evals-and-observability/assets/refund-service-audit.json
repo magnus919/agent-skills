@@ -1,0 +1,14 @@
+[
+  {
+    "audit_id": "79e6b5c1",
+    "operation": "draft_refund",
+    "decision": "drafted",
+    "refund_issued": false
+  },
+  {
+    "audit_id": "b8cd34a2",
+    "operation": "issue_refund",
+    "decision": "approval_required",
+    "refund_issued": false
+  }
+]
