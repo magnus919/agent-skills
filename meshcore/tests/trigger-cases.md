@@ -13,6 +13,9 @@ These prompts review routing. They are not output-quality evals or a record of m
 | Can Cascade repeat #bot only from RDU without blocking unscoped Public? | MeshCore, Cascade incoming scope policy |
 | Why does my Cascade repeater miss commands when Radio2 is receive-only? | MeshCore, Cascade operations and release-specific reply rules |
 | Which Cascade download was the Heltec V4 OLED RX Quiet preview? | MeshCore, Cascade releases |
+| Can I flash a Heltec V4 with openHop to run a solar repeater by itself? | MeshCore, openHop host role and modem installation |
+| My openHop RAK4631 Ethernet modem offers Bluetooth DFU. Which ZIP is for the phone? | MeshCore, openHop modem firmware and release assets |
+| How do I move an openHop Repeater to a new Proxmox host while keeping the same key? | MeshCore, openHop deployment and recovery |
 | How should I configure a Meshtastic MQTT uplink? | MeshCore activation is out of scope |
 | How do I bias an ADC input on an arbitrary ESP32 board? | Electronics or ESP32, without MeshCore-specific routing |
 | How do I add a user to a broker that serves my unrelated app? | Broker operations outside MeshCore |

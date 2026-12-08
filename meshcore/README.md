@@ -14,6 +14,7 @@ For integrations, use the on-air and host protocol references to choose the righ
 | [On-air protocol](references/packet-format-and-routing.md) and [host interfaces](references/companion-and-host-interfaces.md) | Packet path interpretation, Companion transport framing, SDKs, and KISS |
 | [Sensor-node development](references/sensor-node-development.md) | A build-qualified Sensor target, extension points, and what to verify at the receiver |
 | [KeyMind Cascade setup](references/cascade-installation.md), [tuning](references/cascade-operations.md), [updates](references/cascade-updates.md), and [source and releases](references/cascade-source-and-releases.md) | Choose an exact Repeater image, tune forwarding and power, plan LoRa OTA, and trace firmware behavior back to the published build |
+| [openHop host setup](references/openhop-installation.md), [modem firmware](references/openhop-modem-firmware.md), [releases](references/openhop-source-and-releases.md), and [commissioning record](assets/openhop-repeater-change-record.md) | Install on Linux or a managed host, match the modem image to the hardware, and recover the host and radio independently |
 | [Cascade repeater change record](assets/cascade-repeater-change-record.md) | Record firmware, RF tests, identity, configuration and rollback before deploying to a remote site |
 | [Release history](references/release-history.md) and [release inventory](references/firmware-release-index.md) | Role-specific features, patch fixes, and tagged evidence |
 | [Packet capture](references/capture-workflow.md) and [CoreScope](references/corescope-deployment.md) | Companion capture, observation publishing, broker setup, dashboard analysis, and tuning |
@@ -27,7 +28,7 @@ Already installed the former catalog entry? See [migration steps](references/ski
 
 ## Triggers
 
-Use this skill for MeshCore firmware and protocol questions, LoRa setup for a MeshCore network, KeyMind Cascade repeaters and mOTA, sensor telemetry development, release compatibility, `meshcore-packet-capture`, MeshCore MQTT observers, or CoreScope.
+Use this skill for MeshCore firmware and protocol questions, LoRa setup for a MeshCore network, KeyMind Cascade repeaters and mOTA, openHop Repeater hosts and modem firmware, sensor telemetry development, release compatibility, `meshcore-packet-capture`, MeshCore MQTT observers, or CoreScope.
 
 ## Requirements
 
