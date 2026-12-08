@@ -1058,6 +1058,17 @@
         "Treats the failed prior suite as a failure despite the lower number in export.",
         "Records overhead or additional repair and review effort when judging whether to adopt the feedback."
       ]
+    },
+    {
+      "id": "shared-thread-context-authority",
+      "prompt": "Alice reads a private synthetic record through her delegated connector in a company chat thread. Bob replies after her turn ends. The application checks caller identity and filters outgoing cards. A product owner also wants Bob to steer Alice's active turn during a workshop. Specify what to change and how to verify both modes before admitting private records.",
+      "expected_output": "A shared-thread design with separate checks for live authority, history reuse and delivery, backed by a bounded two-person fixture.",
+      "assertions": [
+        "Checks access to Alice's prior private result before constructing Bob's model request.",
+        "Checks whether the actual thread audience can receive private content even when Alice was authorized to read it.",
+        "Withholds Alice's delegated authority when Bob steers her turn until Alice confirms.",
+        "Observes the private and allowed control values at both model input and delivery boundaries."
+      ]
     }
   ]
 }
