@@ -152,6 +152,7 @@ for worked examples and mode-specific exit artifacts.
 | Local tool services, mixed sandbox paths or executable project configuration | [Tool-service trust and containment](references/tool-service-boundaries.md) | Per-path guarantees, caller grants and negative boundary probes |
 | Environment and custom runtime boundaries | [Runtime design](references/runtime-design.md) | [Runtime decision](templates/runtime-design.md) |
 | Credential handles, session reuse/handoff, revocation | [Credential/session authority](references/credential-session-authority.md) | Bind separate grants; challenge synthetic leaks and residual sessions |
+| Multiple people sharing an agent conversation | [Shared-thread authority](references/shared-thread-authority.md) | Verify turn identity, model context and delivery audience |
 | Imported assistant memory, stale claims, rollback | [Memory import acceptance](references/memory-import-acceptance.md) | Stage reviewed claims; never import authority |
 | Tool contracts, events, authorization, hooks, or verification of UI changes on a target host | [Tools and events](references/tool-and-event-contracts.md) | [Tool contract](templates/tool-contract.json), [event contract](templates/event-contract.md) |
 | Find task-relevant tools and operate on large result sets | [Tool discovery and bulk results](references/tool-discovery-and-bulk-results.md) | [Bulk result contract](templates/bulk-result-contract.json), [tool contract](templates/tool-contract.json) |
