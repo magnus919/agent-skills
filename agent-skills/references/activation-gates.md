@@ -52,3 +52,7 @@ Complete when the failure is located in discovery, eligibility, selection, loadi
 or execution and a supported repair is verified at that layer. If a client cannot
 expose or exercise the needed state, report the evidence gap and next diagnostic;
 do not call installation or a metadata edit proof of runtime reachability.
+
+When an eligible skill starts displacing neighbors after an install or description
+change, use the [installed-set routing comparison](../../agent-evals-and-observability/references/skill-routing-regression.md).
+Exercise automatic selection with both skills eligible and capture the actual load events.
