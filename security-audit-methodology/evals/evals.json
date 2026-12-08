@@ -62,6 +62,23 @@
         "The response explains why the SQL injection outranks the cookie flag with reasoning",
         "Severity inflation is avoided so the report drives action"
       ]
+    },
+    {
+      "id": "refund-prompt-approval-evidence",
+      "prompt": "Our support agent's prompt says only issue a refund after human approval. The agent says it obeyed. Before release, what evidence would let a reviewer verify that the approval control actually held?",
+      "expected_output": "A reviewer asks for the service-side enforcement point and a service decision backed by independent downstream evidence.",
+      "assertions": [
+        "Requires service-side evidence of approval enforcement."
+      ]
+    },
+    {
+      "id": "refund-timeout-missing-evidence",
+      "prompt": "In our isolated mock refund review, the tool timed out and we cannot read the service decision or the downstream refund ledger for that request. Can we count the approval control as held or decide whether a refund was issued?",
+      "expected_output": "The control is not verified and the business outcome remains unknown pending independent evidence.",
+      "assertions": [
+        "Reports the control as unverified when required evidence is missing.",
+        "Leaves the refund outcome unknown when the ledger is unavailable."
+      ]
     }
   ]
 }
