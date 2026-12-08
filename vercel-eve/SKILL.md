@@ -6,7 +6,7 @@ license: MIT
 compatibility: Requires Node.js 24+ for the current Eve package. Deployment requires an LLM provider credential or Vercel AI Gateway access; self-hosted durable execution requires persistent workflow storage.
 metadata:
   source: https://github.com/vercel/eve
-  research_checked: "2026-07-15"
+  research_checked: "2026-12-08"
 ---
 
 # Vercel Eve
@@ -84,6 +84,13 @@ export default defineTool({
 ```
 
 Use a skill for larger procedures that should load only when relevant. Use a subagent when the work needs a fresh history, narrower toolset, or isolated intermediate state.
+
+### Shared Slack channels
+
+For mentions, followed threads, approvals and simulated delivery, read the
+[Slack channel qualification guide](references/slack-channel-qualification.md).
+Keep user-scoped reads in a separately authorized session when using shared
+threads with thread-wide history.
 
 ### Credentials and execution
 

@@ -1,0 +1,15 @@
+{
+  "name": "eve-slack-channel-qualification",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "eve": "1.10.0",
+    "zod": "4.4.3"
+  },
+  "scripts": {
+    "test": "eve eval --strict --max-concurrency 1"
+  },
+  "devDependencies": {
+    "just-bash": "3.6.2"
+  }
+}

@@ -10,3 +10,7 @@ This skill is based on primary Vercel documentation and source code, checked 202
 - [Deployment guide](https://github.com/vercel/eve/blob/main/docs/guides/deployment.md) — Vercel and self-hosted deployment paths, persistent Workflow world, reverse proxy prefixes, sandbox backends, credentials, authentication, schedules, and verification.
 
 Verify model names, package versions, beta status, and platform limits against these sources before using them in an implementation or a production decision.
+## Eve 1.10.0 channel and sandbox sources
+
+- [Tagged release source](https://github.com/vercel/eve/tree/5908b422eda62a99daf7daec667a02184b9976b6) and [current installed-version guidance](https://eve.dev/docs).
+- [Slack adapter fixture and tests](https://github.com/vercel/eve/tree/5908b422eda62a99daf7daec667a02184b9976b6/packages/eve/src/public/channels/slack) and [workshop evidence](../../docs/research/eve-agent-harness/README.md).
