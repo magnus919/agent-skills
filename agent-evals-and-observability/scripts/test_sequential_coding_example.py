@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 STARTER = "# Invoice export workspace\n"
 SINGLE_CURRENCY = """\
@@ -77,7 +78,8 @@ def checkpoint(
     candidate.write_text(source, encoding="utf-8")
     output_receipt = receipt(candidate)
     latest = verify(candidate, range(step, step + 1))
-    cumulative = latest and (verify(candidate, range(step)) if run_prior or step == 0 else None)
+    prior = verify(candidate, range(step)) if run_prior or step == 0 else None
+    cumulative = latest and prior
     if receipt(candidate) != output_receipt:
         raise ValueError("Candidate changed while grading")
     return output_receipt, latest, cumulative
@@ -126,6 +128,15 @@ class SequentialCodingExampleTest(unittest.TestCase):
             self.candidate, self.through_mixed_currency(), REFUNDS, 2, run_prior=False
         )
         self.assertEqual((latest, cumulative), (True, None))
+
+    def test_checks_preserved_contracts_even_when_latest_case_fails(self) -> None:
+        parent = self.through_mixed_currency()
+        with patch(f"{__name__}.verify", wraps=verify) as observed:
+            _, latest, cumulative = checkpoint(self.candidate, parent, MIXED_CURRENCY, 2)
+        self.assertEqual((latest, cumulative), (False, False))
+        self.assertEqual(
+            [call.args[1] for call in observed.call_args_list], [range(2, 3), range(2)]
+        )
 
 
 if __name__ == "__main__":

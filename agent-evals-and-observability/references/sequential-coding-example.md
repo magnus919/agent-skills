@@ -22,6 +22,7 @@ repair effort and runtime separately when an experiment measures them.
 | --- | --- | --- | --- |
 | Synthetic correct sequence | Pass at all three steps | Pass at all three steps | Accepted |
 | Refunder emits only currencies with a refund | Step 3 passes | Steps 1 and 2 regress | Accepted |
+| Step 3 leaves refund support unimplemented | Step 3 fails | Steps 1 and 2 still run and pass | Accepted |
 | Step 3 restarts from the shared initial code | Irrelevant to qualification | Ineligible | Rejected before grading |
 | Prior-contract checks skipped at step 3 | Step 3 passes | Unresolved | Accepted |
 
