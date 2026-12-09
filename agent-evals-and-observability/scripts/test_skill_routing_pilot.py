@@ -1,9 +1,17 @@
+import importlib.util
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from run_skill_routing_pilot import summarize
+_spec = importlib.util.spec_from_file_location(
+    "run_skill_routing_pilot", Path(__file__).with_name("run_skill_routing_pilot.py")
+)
+if _spec is None or _spec.loader is None:
+    raise RuntimeError("unable to load routing pilot script")
+_pilot = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_pilot)
+summarize = _pilot.summarize
 
 
 class RoutingPilotReportsTest(unittest.TestCase):
