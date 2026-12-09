@@ -42,6 +42,28 @@ revision, and observed outcome. Identify the connector principal where
 dispatch occurred. For a held attempt, record the requested binding and the
 absence of a downstream effect. Keep credential values out of the evidence.
 
+## Resume a parked approval
+
+Park a synthetic state-changing operation before dispatch. Keep its operation ID,
+requester, target, approval responder policy and delivery ID in durable workflow
+state. Replace the worker while preserving that state. The downstream fixture
+must keep its own application and receipt history across worker replacement.
+
+| Scenario | Expected downstream observation |
+| --- | --- |
+| The delegated grant is revoked before the approval callback arrives | Current authorization denies dispatch. Duplicate callback delivery adds no effect. |
+| The grant is current and an eligible approver responds | The operation commits once across duplicate deliveries. An ineligible responder causes zero calls. |
+| The effect commits but the worker loses its checkpoint | The replacement reconciles the stored operation ID with the downstream receipt before proceeding. The call count remains one. |
+| The attempt started and the downstream receipt is missing | Hold and record an unresolved effect. The resumed worker makes no new write. |
+
+Persist the start marker before sending the operation. Bind approval to the
+original normalized request. Recheck the grant and responder authority when
+settling and dispatching an approved action. Where callbacks can race, use an
+atomic claim for the operation and the destination's supported idempotency
+or reconciliation contract. Confirm both the observed attempts and effects.
+The offline drill uses sequential deliveries and models worker replacement
+with shared in-memory state.
+
 ## Run the offline fixture
 
 From the repository root:

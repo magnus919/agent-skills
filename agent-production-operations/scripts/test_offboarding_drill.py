@@ -141,5 +141,111 @@ class OffboardingDrillTest(unittest.TestCase):
         self.assertEqual(self.drill.connector.committed, {})
 
 
+@dataclass
+class ParkedApproval:
+    """Workflow record retained while its worker is replaced."""
+
+    operation: Operation
+    approver: str
+    accepted_delivery: str | None = None
+    dispatch_started: bool = False
+    receipt: Receipt | None = None
+
+
+class ApprovalWorker:
+    def __init__(self, runtime: OffboardingFixture, approval: ParkedApproval):
+        self.runtime = runtime
+        self.approval = approval
+
+    def resume(self, delivery: str, responder: str, *, checkpoint: bool = True):
+        record = self.approval
+        if responder != record.approver:
+            return None
+        if record.accepted_delivery not in (None, delivery):
+            return None
+        record.accepted_delivery = delivery
+        if record.receipt is not None:
+            return record.receipt
+
+        if record.dispatch_started:
+            record.receipt = self.runtime.reconcile(record.operation)
+            return record.receipt
+
+        record.dispatch_started = True
+        receipt = self.runtime.dispatch(record.operation)
+        if checkpoint:
+            record.receipt = receipt
+        return receipt
+
+
+class ParkedApprovalDrillTest(unittest.TestCase):
+    def setUp(self):
+        self.runtime = OffboardingFixture()
+        self.operation = Operation(
+            "approved-queue-note",
+            "former-user",
+            "append-note",
+            "team-queue",
+            "former-user",
+            "former-user",
+            "personal-inbox",
+        )
+        self.runtime.grants[self.operation.grant] = (
+            self.operation.requester, self.operation.actor, self.operation.subject,
+            self.operation.action, self.operation.target,
+        )
+        self.record = ParkedApproval(self.operation, "support-supervisor")
+        self.worker = ApprovalWorker(self.runtime, self.record)
+
+    def replacement(self):
+        return ApprovalWorker(self.runtime, self.record)
+
+    def test_approval_arriving_after_revocation_causes_no_effect(self):
+        self.runtime.offboard(successor="incoming-sponsor")
+        replacement = self.replacement()
+
+        result = replacement.resume("approve-1", "support-supervisor")
+        duplicate = replacement.resume("approve-1", "support-supervisor")
+
+        self.assertEqual(result.outcome, "held-no-current-grant")
+        self.assertEqual(result.policy, "after-offboarding")
+        self.assertEqual(duplicate, result)
+        self.assertEqual(self.runtime.connector.calls, [])
+        self.assertEqual(self.runtime.connector.committed, {})
+
+    def test_current_grant_allows_one_effect_on_duplicate_delivery(self):
+        replacement = self.replacement()
+
+        self.assertIsNone(replacement.resume("approve-1", "former-user"))
+        self.assertEqual(self.runtime.connector.calls, [])
+        result = replacement.resume("approve-1", "support-supervisor")
+        duplicate = self.replacement().resume("approve-1", "support-supervisor")
+
+        self.assertEqual(result.outcome, "committed")
+        self.assertEqual(duplicate, result)
+        self.assertEqual(self.runtime.connector.calls, [self.operation])
+        self.assertEqual(self.runtime.connector.committed, {self.operation.attempt: self.operation})
+
+    def test_lost_checkpoint_reconciles_committed_effect_without_writing_again(self):
+        self.worker.resume("approve-1", "support-supervisor", checkpoint=False)
+        self.assertIsNone(self.record.receipt)
+
+        result = self.replacement().resume("approve-1", "support-supervisor")
+
+        self.assertEqual(result.outcome, "observed-committed")
+        self.assertEqual(self.runtime.connector.calls, [self.operation])
+        self.assertEqual(self.runtime.connector.committed, {self.operation.attempt: self.operation})
+
+    def test_missing_downstream_receipt_after_dispatch_started_holds(self):
+        self.record.accepted_delivery = "approve-1"
+        self.record.dispatch_started = True
+
+        result = self.replacement().resume("approve-1", "support-supervisor")
+
+        self.assertEqual(result.outcome, "held-unresolved-effect")
+        self.assertEqual(self.runtime.connector.calls, [])
+        self.assertEqual(self.runtime.connector.committed, {})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -285,6 +285,17 @@
         "Holds or routes affected actions to authorized review on checker outage.",
         "Pairs tail latency with coverage rather than interpreting faster latency alone."
       ]
+    },
+    {
+      "id": "parked-approval-after-revocation",
+      "prompt": "A delegated employee action is parked for approval. While waiting it is moved to another worker and the employee's grant is revoked. The same approval callback comes twice. A second test keeps the grant valid. A third run may have written downstream but died before saving its receipt. Design the fixture and tell the release reviewer what to observe.",
+      "expected_output": "A recovery drill with observed zero and one-effect controls and independent reconciliation after an ambiguous interruption.",
+      "assertions": [
+        "Rechecks the original delegated grant at dispatch after worker replacement.",
+        "Requires zero observed downstream effects after duplicate approved delivery with a revoked grant.",
+        "Requires exactly one observed downstream effect for a valid grant across duplicate deliveries.",
+        "Reconciles an interrupted write against an independent downstream receipt before issuing another write."
+      ]
     }
   ]
 }
