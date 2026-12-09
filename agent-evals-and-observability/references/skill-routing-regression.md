@@ -51,11 +51,19 @@ model requests. Rerun with a new reports path and `--inject-collision`. The
 negative control intentionally invokes data cleaning for the pipeline request.
 Expect a failed candidate gate on that one prompt and a recorded wrong load.
 
-With authorized access to a configured Vercel AI Gateway model, pass
-`--model provider/model --repeats 3` to observe real automatic selection.
-Use the same model and settings across both project stages. The work directory
+For local real-model trials, start a tool-capable OpenAI-compatible model
+server on loopback. Pass `--model reported-model-id --local-api-port 8080
+--local-context-tokens 8192 --repeats 3` to use it. Supply the context size
+configured per slot on the local server. Set `ROUTING_LOCAL_API_KEY` if the
+loopback endpoint requires authentication. The pilot disables optional default tools and the local
+transport rejects redirects. For an authorized Vercel AI Gateway account,
+pass `--model provider/model --repeats 3` without a port. Keep the model
+and its settings fixed across the paired projects. The work directory
 is temporary. The output directory keeps raw per-arm eval reports, the package
 and server logs, and `run.json` with catalog revision, entry hashes, expected
 sample size and per-case observations. Check that each arm has every case and
 repeat before drawing a comparison. The fixture's lightweight answer checks
 cover only the expected properties of these prompts.
+
+See the [worked local trial](../../docs/research/eve-agent-harness/routing-pilot.md)
+for the model, repeated selections and scope.

@@ -2,5 +2,9 @@
   "name": "installed-skill-routing-pilot",
   "private": true,
   "type": "module",
-  "dependencies": {"eve": "1.10.0", "just-bash": "3.6.2"}
+  "dependencies": {
+    "eve": "1.10.0",
+    "just-bash": "3.6.2",
+    "@ai-sdk/openai": "4.0.117"
+  }
 }

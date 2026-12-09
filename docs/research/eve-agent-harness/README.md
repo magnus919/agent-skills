@@ -18,3 +18,6 @@ Optional per-speaker keying was an open proposal on December 8, 2026.
 The catalog's offline example uses invented records and verifies the teaching
 model. Production Slack and Teams behavior requires separate runtime evidence.
 [Eve issue #7190](https://github.com/vercel/eve/issues/7190)
+
+The [routing pilot evidence](routing-pilot.md) records the loopback model,
+installed sets and per-prompt outcomes.

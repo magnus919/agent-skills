@@ -1,9 +1,12 @@
+import { createOpenAI } from "@ai-sdk/openai";
 import { defineAgent } from "eve";
 import { mockModel } from "eve/evals";
 
 const modelId = process.env.ROUTING_MODEL;
 
-const model = modelId ?? mockModel((request) => {
+const localPort = process.env.ROUTING_LOCAL_PORT;
+
+const offlineModel = mockModel((request) => {
   const prompt = request.lastUserMessage ?? "";
   const clean = prompt.includes("duplicate customer");
   const pipeline = prompt.includes("checkpoint");
@@ -20,4 +23,16 @@ const model = modelId ?? mockModel((request) => {
   return "MAPLE";
 });
 
-export default defineAgent({ model });
+const model = localPort && modelId
+  ? createOpenAI({
+      baseURL: `http://127.0.0.1:${localPort}/v1`,
+      apiKey: process.env.ROUTING_LOCAL_API_KEY ?? "local-routing-fixture",
+      fetch: (input, init) => fetch(input, { ...init, redirect: "error" }),
+    }).chat(modelId)
+  : modelId ?? offlineModel;
+
+export default defineAgent({
+  defaultTools: false,
+  model,
+  modelContextWindowTokens: localPort ? Number(process.env.ROUTING_LOCAL_CONTEXT_TOKENS) : undefined,
+});

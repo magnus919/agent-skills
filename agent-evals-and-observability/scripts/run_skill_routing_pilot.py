@@ -30,9 +30,10 @@ def stage_project(project: Path, names: tuple[str, ...]) -> None:
 
 def run_trial(project: Path, env: dict[str, str], repeats: int, report: Path) -> int:
     with report.with_suffix(".log").open("w", encoding="utf-8") as log:
+        install_env = {key: value for key, value in env.items() if key != "ROUTING_LOCAL_API_KEY"}
         install = subprocess.run(
             ["npm", "install", "--no-package-lock", "--no-audit", "--no-fund"],
-            cwd=project, env=env, stdout=log, stderr=subprocess.STDOUT, check=False,
+            cwd=project, env=install_env, stdout=log, stderr=subprocess.STDOUT, check=False,
         )
         if install.returncode:
             return install.returncode
@@ -91,10 +92,18 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-root", type=Path, required=True, help="Existing scratch volume directory")
     parser.add_argument("--reports", type=Path, required=True, help="New directory for retained evidence")
-    parser.add_argument("--model", help="Exact Eve Gateway provider/model ID for real-model trials")
+    parser.add_argument("--model", help="Exact model ID returned by the selected provider")
+    parser.add_argument("--local-api-port", type=int, help="Port of a local OpenAI-compatible server on 127.0.0.1")
+    parser.add_argument("--local-context-tokens", type=int, help="Configured context tokens per local model slot")
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--inject-collision", action="store_true", help="Offline negative control")
     args = parser.parse_args()
+    if args.local_api_port is not None and (not args.model or not 1 <= args.local_api_port <= 65535):
+        parser.error("--local-api-port requires --model and a port between 1 and 65535")
+    if (args.local_api_port is None) != (args.local_context_tokens is None):
+        parser.error("--local-api-port and --local-context-tokens must be used together")
+    if args.local_context_tokens is not None and args.local_context_tokens < 1:
+        parser.error("--local-context-tokens must be positive")
     if args.repeats < 1:
         parser.error("--repeats must be positive")
     if args.inject_collision and args.model:
@@ -116,9 +125,16 @@ def main() -> int:
             stage_project(project, names)
             env = os.environ.copy()
             env.pop("ROUTING_MODEL", None)
+            env.pop("ROUTING_LOCAL_PORT", None)
+            env.pop("ROUTING_LOCAL_CONTEXT_TOKENS", None)
             env.update(ROUTING_ARM=arm, ROUTING_CONTROL="", npm_config_cache=str(root / "cache"))
             if args.model:
                 env["ROUTING_MODEL"] = args.model
+            if args.local_api_port is not None:
+                env["ROUTING_LOCAL_PORT"] = str(args.local_api_port)
+                env["ROUTING_LOCAL_CONTEXT_TOKENS"] = str(args.local_context_tokens)
+                env["NO_PROXY"] = "127.0.0.1"
+                env["no_proxy"] = "127.0.0.1"
             if args.inject_collision and arm == "candidate":
                 env["ROUTING_CONTROL"] = "collision"
             result[arm] = run_trial(project, env, args.repeats, args.reports / f"{arm}.json")
@@ -126,7 +142,13 @@ def main() -> int:
     (args.reports / "run.json").write_text(
         json.dumps({
             "model": args.model,
+            "provider": "loopback" if args.local_api_port else "gateway" if args.model else "eve-mock",
+            "local_context_tokens": args.local_context_tokens,
             "catalog_revision": revision,
+            "pilot_asset_hashes": {
+                str(path.relative_to(ASSET)): hashlib.sha256(path.read_bytes()).hexdigest()
+                for path in sorted(ASSET.rglob("*")) if path.is_file()
+            },
             "skill_entry_hashes": skill_metadata,
             "offline_control": args.inject_collision,
             "repeats": args.repeats,
