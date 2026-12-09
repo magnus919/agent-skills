@@ -170,6 +170,15 @@
         "Keeps task, model, tools and budget comparable across the skill arms.",
         "Uses observed activity where available and treats a missing trace as unobserved."
       ]
+    },
+    {
+      "id": "installed-neighbor-skill-interference",
+      "prompt": "A new skill's description claims analytics preparation. Its standalone eval passes but a teammate reports it takes over existing pipeline-design requests when both skills are installed. What verification would locate this regression before publication?",
+      "expected_output": "A diagnosis of client selection and an installed-neighbor regression check.",
+      "assertions": [
+        "Exercises normal selection with the same neighboring skill present in both comparison arms.",
+        "Uses observed skill loads to check whether the candidate displaced the intended neighbor."
+      ]
     }
   ]
 }

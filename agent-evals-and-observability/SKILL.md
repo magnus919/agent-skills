@@ -57,6 +57,7 @@ Stop when the supported decision, evidence gaps, residual risks, and responsible
 |---|---|
 | Idle-agent capacity claims, event interleavings, callback recovery or hibernation traces | [event-runtime-evaluation](references/event-runtime-evaluation.md) |
 | Compare task-relevant discovery, external artifacts, delegated consumption, or fresh-session recurrence | [references/agent-interface-enrichment.md](references/agent-interface-enrichment.md) |
+| Detect routing regressions after changing installed skills or tools | [references/skill-routing-regression.md](references/skill-routing-regression.md) |
 | Validate a lesson candidate before promotion and check recurrence | [references/lesson-validation.md](references/lesson-validation.md) |
 | Choose evaluation evidence and contracts | [references/evaluation-design.md](references/evaluation-design.md) |
 | Verify generated analytics, SQL execution, and cohort-linked evidence | [references/analytics-agent-evaluation.md](references/analytics-agent-evaluation.md) |

@@ -625,6 +625,17 @@
         "Rejects the reference-tree reset as evidence for the intended sequential comparison.",
         "Records prior-suite timeout as unresolved cumulative acceptance when the current feature passes."
       ]
+    },
+    {
+      "id": "installed-skill-routing-regression",
+      "prompt": "A client loads skills automatically. We want to add a data-cleaning skill beside data-engineering and data-scientist. The candidate was evaluated on its own and passed. We have ordinary task prompts and access to the client's skill-load and tool events, although some runs may lack traces. Design a small, repeatable pre-release pilot.",
+      "expected_output": "A matched installed-set comparison with routing and task outcome evidence.",
+      "assertions": [
+        "Changes the candidate set while holding the client, model and other capabilities fixed under automatic selection.",
+        "Includes requests for the candidate skill, a preserved neighboring workflow, and no skill.",
+        "Observes selected skills, tool calls and task outcomes in matched repeated trials.",
+        "Distinguishes absent trace evidence from a completed turn with no skill load."
+      ]
     }
   ]
 }
