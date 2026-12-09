@@ -14,6 +14,7 @@ The hard part is deployment. This skill keeps the distinction clear between “t
 |---|---|
 | `SKILL.md` | Development, deployment, security, and verification workflow |
 | `references/development-and-architecture.md` | Agent-directory model, tools, skills, subagents, connections, sandboxing, and observability |
+| `references/slack-channel-qualification.md` | Tests Slack routing, approvals, and shared-thread privacy. |
 | `references/deployment-and-self-hosting.md` | Vercel versus Node hosting, persistent workflow state, reverse proxy, model, auth, scheduling, and validation requirements |
 | `references/source-index.md` | Official documentation and repository sources |
 | `evals/evals.json` | Representative skill-quality scenarios |
