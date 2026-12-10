@@ -80,6 +80,9 @@ Load only what the current step needs:
 
 ## When not to use
 
+- **The need is team-level Agile coaching, delivery cadence selection, or
+  retrospectives** → [agile](../agile/SKILL.md).
+
 - **The problem itself isn't validated yet** → `product-discovery`. Shaping narrows
   validated problems; it does not investigate whether the problem is real.
 - **The question is strategic** (positioning, market entry, portfolio weight across

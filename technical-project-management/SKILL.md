@@ -117,6 +117,9 @@ Run `python3 -m unittest discover -s scripts -p 'test_*.py'` for its tests.
 
 ## When not to use
 
+- Team-level Scrum practice, Agile coaching, and retrospective facilitation:
+  use [agile](../agile/SKILL.md).
+
 - A coding fix or architecture design: use the applicable engineering skill.
 - Validating needs or choosing product investments: use
   [product-discovery](../product-discovery/SKILL.md) or

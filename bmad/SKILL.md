@@ -175,6 +175,9 @@ non-convergent repair.
 
 ## When not to use
 
+- **A human delivery team needs Scrum events, Agile coaching, or retrospectives** →
+  [agile](../agile/SKILL.md).
+
 - **The problem itself is unvalidated** → `product-discovery`. BMad compresses intent;
   it does not establish whether the problem is real.
 - **No decision yet on how much the work is worth** → `product-shaping` first (appetite,
