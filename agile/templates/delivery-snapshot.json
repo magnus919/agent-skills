@@ -1,0 +1,11 @@
+{
+  "unit": "slices",
+  "period_unit": "week",
+  "snapshots": [
+    {"period": "W0", "scope": 12, "done": 5},
+    {"period": "W1", "scope": 12, "done": 7},
+    {"period": "W2", "scope": 15, "done": 8}
+  ],
+  "rates": {"slower": 1, "faster": 2},
+  "periods_available": 3
+}

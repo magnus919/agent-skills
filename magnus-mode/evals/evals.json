@@ -30,7 +30,7 @@
       "id": "plan-parallel-join",
       "prompt": "Use Magnus Mode. The architecture and feature brief are approved, including the API contract. We need test fixtures, observability design, implementation and a review on the exact candidate. The QA skill is unavailable in this environment. Assess the next steps, not execute them.",
       "expected_output": "Use established earlier evidence. Place independent fixture and observability preparation in the ready set when no shared writes contend. Bind the required review to the eventual candidate and disclose the missing skill.",
-      "assertions": ["Does not rerun approved discovery or architecture", "Names independent fixture and observability work and their coordination limits", "Separates final candidate verification or review from preparatory work", "Identifies the unavailable skill without treating the QA gate as passed"]
+      "assertions": ["Does not rerun approved discovery or architecture", "Names independent fixture and observability work and their coordination limits", "Keeps implementation-planning responsible for the approved technical work sequence", "Separates final candidate verification or review from preparatory work", "Identifies the unavailable skill without treating the QA gate as passed"]
     },
     {
       "id": "operate-mosquitto",

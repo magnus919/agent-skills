@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "cases": {
+    "liftoff-with-missing-authority": {
+      "references/team-liftoff.md": "dd49a35bad1236c287abdccd7116d1a7d96cc49d064bd100dd45e2dbe5096998"
+    },
+    "scrum-goal-not-status": {
+      "references/scrum.md": "e54157522dfb6370680261586096a1292970b663a1a00af07d9aa7851262fa67"
+    },
+    "fixed-date-scope-growth": {
+      "references/adaptive-planning.md": "a107880d8bdbe708e6260784b741e856a76b87b945bc20b2116eef341406482c"
+    },
+    "retrospective-with-power-imbalance": {
+      "references/retrospectives.md": "9f5c4fbed66097d59dadbbcbd949c63f700bd2be74fcae20dc84c00192eadde9",
+      "references/coaching-and-adoption.md": "a1a5702eba3e1796bb88e106b113b399342e174b21ce227a3c152d7028d30c9e"
+    },
+    "coaching-demand-displacement": {
+      "references/coaching-and-adoption.md": "a1a5702eba3e1796bb88e106b113b399342e174b21ce227a3c152d7028d30c9e",
+      "references/delivery-approaches.md": "13ae18c6498c4800e6e3b7e9c2143033a906ef1c65d20e7784626c65bd8c3989"
+    },
+    "regulated-shared-dependency": {
+      "references/cross-team-delivery.md": "93a0e65ed601322cd154aac7f7b94083fce470f66ac805ba5d7667a0c64b436e",
+      "references/delivery-and-quality.md": "9794abb1acb14aba7fc4f44c85c69c0c01ba26cf904d1a2207429f3ad24f5c55"
+    },
+    "manifesto-applied-to-change": {
+      "references/manifesto-and-principles.md": "39f38e3d40a7b8449df479a967bf6e3f48d568919c0544fc57c4c7a015f972ca",
+      "references/adaptive-planning.md": "a107880d8bdbe708e6260784b741e856a76b87b945bc20b2116eef341406482c"
+    },
+    "method-change-with-mixed-evidence": {
+      "references/delivery-approaches.md": "13ae18c6498c4800e6e3b7e9c2143033a906ef1c65d20e7784626c65bd8c3989",
+      "references/coaching-and-adoption.md": "a1a5702eba3e1796bb88e106b113b399342e174b21ce227a3c152d7028d30c9e"
+    },
+    "slice-through-interfaces": {
+      "references/adaptive-planning.md": "a107880d8bdbe708e6260784b741e856a76b87b945bc20b2116eef341406482c",
+      "references/delivery-and-quality.md": "9794abb1acb14aba7fc4f44c85c69c0c01ba26cf904d1a2207429f3ad24f5c55"
+    },
+    "forecast-comparable-regimes": {
+      "references/adaptive-planning.md": "a107880d8bdbe708e6260784b741e856a76b87b945bc20b2116eef341406482c"
+    },
+    "unfinished-demo-tradeoffs": {
+      "references/scrum.md": "e54157522dfb6370680261586096a1292970b663a1a00af07d9aa7851262fa67"
+    },
+    "lean-end-to-end-wait": {
+      "references/lean-delivery.md": "709590df8e4c26e825c0893a71c0bb469d71f296f5bd9ea01663a61cd26ec46d",
+      "references/delivery-approaches.md": "13ae18c6498c4800e6e3b7e9c2143033a906ef1c65d20e7784626c65bd8c3989"
+    },
+    "xp-engineering-and-customer-loop": {
+      "references/extreme-programming.md": "f333b98a9aefddc59eb13d3380f0cca43b332adbc9f1f8c02251667c36cfb2a0",
+      "references/delivery-and-quality.md": "9794abb1acb14aba7fc4f44c85c69c0c01ba26cf904d1a2207429f3ad24f5c55"
+    },
+    "ai-pod-review-and-capacity": {
+      "references/ai-assisted-delivery.md": "978562e68eb9bfcd98b3a73509b5506e8aeb97313be7584b40dcfbdda4ea0dcf",
+      "references/delivery-and-quality.md": "9794abb1acb14aba7fc4f44c85c69c0c01ba26cf904d1a2207429f3ad24f5c55"
+    },
+    "ai-cadence-change-with-feedback": {
+      "references/ai-assisted-delivery.md": "978562e68eb9bfcd98b3a73509b5506e8aeb97313be7584b40dcfbdda4ea0dcf",
+      "references/scrum.md": "e54157522dfb6370680261586096a1292970b663a1a00af07d9aa7851262fa67"
+    },
+    "ai-prototype-shared-oracle": {
+      "references/ai-assisted-delivery.md": "978562e68eb9bfcd98b3a73509b5506e8aeb97313be7584b40dcfbdda4ea0dcf",
+      "references/extreme-programming.md": "f333b98a9aefddc59eb13d3380f0cca43b332adbc9f1f8c02251667c36cfb2a0"
+    },
+    "ai-delivery-metrics-disagree": {
+      "references/ai-assisted-delivery.md": "978562e68eb9bfcd98b3a73509b5506e8aeb97313be7584b40dcfbdda4ea0dcf",
+      "references/ai-delivery-evidence.md": "ecda20b58652aadf3ab3e9083c465eb1571b27c833f3cbad643db2f6041175e7"
+    },
+    "ai-scrum-and-pod-evidence-claim": {
+      "references/ai-delivery-evidence.md": "ecda20b58652aadf3ab3e9083c465eb1571b27c833f3cbad643db2f6041175e7",
+      "references/ai-assisted-delivery.md": "978562e68eb9bfcd98b3a73509b5506e8aeb97313be7584b40dcfbdda4ea0dcf"
+    }
+  }
+}

@@ -80,7 +80,7 @@ and their own triggers and permissions still apply.
 
 - **Applies:** Every change; proportionate to scope and risk.
 - **Owner:** `implementation-planning`.
-- **Supporting skills, only when relevant:** `forgejo-cli`, `github-runner`, `jira`, `kanban-guru`, `linear`, `multi-agent-coordination`, `opensource-contributions`, `pace-plan`, `woodpecker-ci`.
+- **Supporting skills, only when relevant:** `agile`, `forgejo-cli`, `github-runner`, `jira`, `kanban-guru`, `linear`, `multi-agent-coordination`, `opensource-contributions`, `pace-plan`, `woodpecker-ci`.
 - **Hard predecessors when applicable:** `shape`, `spec`.
 - **Exit evidence:** Work breakdown, independent slices, verification plan and dependencies.
 
@@ -184,6 +184,6 @@ and their own triggers and permissions still apply.
 
 - **Applies:** After a release observation window, incident, or product experiment.
 - **Owner:** `incident-learning`.
-- **Supporting skills, only when relevant:** `ai-operating-economics`, `product-analytics-and-measurement`, `product-experimentation`, `product-lifecycle-learning`, `product-methodology`.
+- **Supporting skills, only when relevant:** `agile`, `ai-operating-economics`, `product-analytics-and-measurement`, `product-experimentation`, `product-lifecycle-learning`, `product-methodology`.
 - **Hard predecessors when applicable:** `operate`.
 - **Exit evidence:** Sourced outcome, lessons, and only accepted follow-up decisions.
