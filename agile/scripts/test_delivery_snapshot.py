@@ -1,14 +1,19 @@
+import importlib.util
 import json
-from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from pathlib import Path
 
-from delivery_snapshot import summarize
 
-
-ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = Path(__file__).with_name("delivery_snapshot.py")
+ROOT = SCRIPT.resolve().parents[1]
+spec = importlib.util.spec_from_file_location("agile_delivery_snapshot", SCRIPT)
+assert spec is not None and spec.loader is not None
+delivery_snapshot = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(delivery_snapshot)
+summarize = delivery_snapshot.summarize
 
 
 class DeliverySnapshotTest(unittest.TestCase):
@@ -17,7 +22,7 @@ class DeliverySnapshotTest(unittest.TestCase):
 
     def test_cli_keeps_added_scope_separate_from_completion(self):
         result = subprocess.run(
-            [sys.executable, str(ROOT / "scripts" / "delivery_snapshot.py"),
+            [sys.executable, str(SCRIPT),
              str(ROOT / "templates" / "delivery-snapshot.json")],
             check=True, capture_output=True, text=True,
         )
@@ -63,7 +68,7 @@ class DeliverySnapshotTest(unittest.TestCase):
             bad_input = Path(directory) / "duplicate-key.json"
             bad_input.write_text('{"unit": "items", "unit": "hours"}', encoding="utf-8")
             result = subprocess.run(
-                [sys.executable, str(ROOT / "scripts" / "delivery_snapshot.py"), str(bad_input)],
+                [sys.executable, str(SCRIPT), str(bad_input)],
                 capture_output=True, text=True,
             )
         self.assertEqual(result.returncode, 2)
