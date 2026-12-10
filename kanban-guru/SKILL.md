@@ -125,6 +125,9 @@ If you're new to Kanban or need a refresher, here's the compressed model:
 
 ## When not to use
 
+For Agile team chartering, Scrum coaching, or retrospectives that address broader
+delivery behavior, use [agile](../agile/SKILL.md).
+
 For ongoing project commitments, vendor handoffs, scope-change decisions, schedule
 recovery, or project closure, route to
 [technical-project-management](../technical-project-management/SKILL.md).

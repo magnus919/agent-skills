@@ -158,6 +158,14 @@
         "Links one authoritative decision with owner, revision and state from the shared planning index.",
         "Releases independent work and holds the D-12-dependent slice until the decision is resolved."
       ]
+    },
+    {
+      "id": "route-team-agile-practice",
+      "prompt": "Our workstream is already funded and governed. We need someone to design a team retrospective after four iterations of carryover. Where should this work go?",
+      "expected_output": "A handoff to the cross-method Agile skill for team practice.",
+      "assertions": [
+        "The response routes team-level retrospective facilitation to the agile skill."
+      ]
     }
   ]
 }

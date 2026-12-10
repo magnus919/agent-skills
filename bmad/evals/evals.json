@@ -178,6 +178,14 @@
         "Binds acceptance to the integrated candidate and contract identity.",
         "Names an accountable owner for unresolved acceptance or promotion decisions."
       ]
+    },
+    {
+      "id": "route-team-agile-practice",
+      "prompt": "Our engineering teams want help with Sprint Reviews and team retrospectives. We have no agent execution workflow to design. Where should this work go?",
+      "expected_output": "A handoff to the cross-method Agile skill for team practice.",
+      "assertions": [
+        "The response routes human Sprint Review and retrospective guidance to the agile skill."
+      ]
     }
   ]
 }

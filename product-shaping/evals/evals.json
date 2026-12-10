@@ -86,6 +86,14 @@
       ],
       "files": ["SKILL.md"],
       "case_set": "regression"
+    },
+    {
+      "id": "route-team-agile-practice",
+      "prompt": "Our team wants to improve its regular feedback and retrospective cadence across the whole service. We are not proposing a specific bet. Which skill should help?",
+      "expected_output": "A handoff to the cross-method Agile skill for team practice.",
+      "assertions": [
+        "The response routes team-level Agile feedback and retrospectives to the agile skill."
+      ]
     }
   ]
 }

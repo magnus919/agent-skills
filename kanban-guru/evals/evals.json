@@ -61,6 +61,14 @@
         "Keeps detailed flow diagnosis within kanban-guru if needed.",
         "Does not prescribe board changes without evidence of a flow problem."
       ]
+    },
+    {
+      "id": "route-team-agile-practice",
+      "prompt": "An engineer wants help with a product team's Scrum Retrospective. There is no request to change the board or service policy. Where should the task go?",
+      "expected_output": "A handoff to the cross-method Agile skill for team practice.",
+      "assertions": [
+        "The response routes the Scrum Retrospective facilitation to the agile skill."
+      ]
     }
   ]
 }
