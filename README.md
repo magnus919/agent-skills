@@ -19,6 +19,7 @@ To install only what a job needs, use the [selective-install examples](#install-
 | What you want to do | Start with | Boundary |
 |---|---|---|
 | Take an issue through implementation and a verified PR | [neckbeard](neckbeard/SKILL.md) | Coordinates the software delivery lifecycle; specialists retain their methods |
+| Launch or coach an Agile team, improve Scrum, or replan a release | [agile](agile/SKILL.md) | Covers team delivery and feedback across methods |
 | Plan implementation of an approved spec | [implementation-planning](implementation-planning/SKILL.md) | Plans dependencies and verification; does not approve the requirement or implement it |
 | Coordinate a team across agent harnesses | [multi-agent-coordination](multi-agent-coordination/SKILL.md) | Cross-agent ownership, context, communication and integration; runtime mechanics keep their owner |
 | Fix an unreliable agent or build its runtime | [harness-engineering](harness-engineering/SKILL.md) | Instructions, tools, state, recovery and bounded loops; production operation has a separate owner |
@@ -90,6 +91,10 @@ Operate an evaluated agent with tools and authority in production through a runt
 ### [agent-skills](agent-skills/SKILL.md)
 
 Reference for the Agent Skills open format itself — directory structure, frontmatter schema, naming conventions, and progressive disclosure model. Use this meta-skill when creating or reviewing any other skill in this repository.
+
+### [agile](agile/SKILL.md)
+
+Plan, coach, and improve Agile software delivery. Apply the Agile Manifesto, choose among Scrum, Lean, Kanban, Shape Up, and Extreme Programming practices, launch teams, design AI-assisted product pods, facilitate reviews and retrospectives, forecast releases, and coordinate across teams. Includes practical templates and a tested delivery snapshot calculator.
 
 ### [ai-governance](ai-governance/SKILL.md)
 

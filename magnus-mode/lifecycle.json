@@ -163,6 +163,7 @@
       ],
       "owner": "implementation-planning",
       "support": [
+        "agile",
         "forgejo-cli",
         "github-runner",
         "jira",
@@ -413,6 +414,7 @@
       ],
       "owner": "incident-learning",
       "support": [
+        "agile",
         "ai-operating-economics",
         "product-analytics-and-measurement",
         "product-experimentation",

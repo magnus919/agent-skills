@@ -23,6 +23,10 @@
     "scope": "route",
     "description_sha256": "8d8e4dcb8bd73573d82b9a0896b22e23894c8418aa8b8c6aefb9e2edf46b2f4e"
   },
+  "agile": {
+    "scope": "route",
+    "description_sha256": "cfb42770594d832f94b066ca57b959e26b0d1adda6719b771526e37a4d64699e"
+  },
   "ai-governance": {
     "scope": "route",
     "description_sha256": "f4a8f937133720aec04f86b1e7a08d7a5077bdc05b6fa2cd49b40dce0991148b"

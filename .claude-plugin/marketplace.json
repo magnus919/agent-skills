@@ -60,6 +60,15 @@
       "description": "Use this skill when creating, reviewing, or editing Agent Skills-format skills, or when implementing skill discovery and loading in an agent client. It covers directory structure, SKILL.md metadata, progressive disclosure, evals, and repository conventions. Do not use this skill for general software work that does not involve the Agent Skills format or lifecycle."
     },
     {
+      "name": "agile",
+      "source": "./",
+      "skills": [
+        "./agile"
+      ],
+      "strict": false,
+      "description": "Guide Agile software delivery, coaching, team adoption, and recovery. Apply the Agile Manifesto and principles to charter teams, choose Scrum or another delivery approach such as Lean, Kanban, Shape Up, or Extreme Programming, slice and order work, plan iterations and releases, forecast with evidence, facilitate reviews and retrospectives, and improve engineering feedback loops. Use for Agile transformations, stuck teams, and cross-team delivery friction, AI-assisted delivery, and human-led product pods. Do not use for dedicated Kanban system design, Shape Up pitches, BMad agent workflows, or project governance alone."
+    },
+    {
       "name": "ai-governance",
       "source": "./",
       "skills": [

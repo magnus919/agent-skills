@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "skill_name": "agile",
+  "evals": [
+    {
+      "id": "liftoff-with-missing-authority",
+      "prompt": "We are forming a team to reduce missed pickups at a regional food bank. The sponsor announces a launch in five weeks, but the dispatch specialist still spends most of the week with another operation. The warehouse manager has not agreed to give the team a pilot slot. Design our kickoff and tell us what we can say afterward.",
+      "expected_output": "A practical kickoff that surfaces delivery authority, real capacity, and the first feedback opportunity.",
+      "assertions": [
+        "The charter distinguishes confirmed staffing or capacity from support the team still needs.",
+        "The plan assigns an owner and a decision deadline to the unresolved warehouse pilot slot.",
+        "The first slice demonstrates an observable pickup or dispatch workflow for a bounded user group."
+      ]
+    },
+    {
+      "id": "scrum-goal-not-status",
+      "prompt": "Our Daily Scrum is a 30-minute update for the director. We missed our Sprint Goal twice and only have a mockup this time. What should happen tomorrow and at the Sprint Review?",
+      "expected_output": "An event-specific recovery plan grounded in the Sprint Goal and the current evidence.",
+      "assertions": [
+        "The changes to the Daily Scrum let Developers adapt their plan toward the Sprint Goal.",
+        "The response keeps the unfinished mockup out of the Sprint Review and identifies a separate opportunity for prototype feedback if useful.",
+        "The Sprint Review plan asks stakeholders to inspect evidence and considers a resulting Product Backlog change."
+      ]
+    },
+    {
+      "id": "fixed-date-scope-growth",
+      "prompt": "Eleven comparable slices are Done. Release scope grew from 17 to 21 after the partner added export options. We expect two or three slices per week and have three weeks left. Approval consumes a separate calendar slot, whose duration is not confirmed. Give us options for tomorrow’s decision.",
+      "expected_output": "An honest fixed-date release decision using conditional scope scenarios and explicit approval risk.",
+      "assertions": [
+        "The response identifies ten slices remaining under the current scope.",
+        "The response gives six and nine additional slices as the two rate-based three-week scenarios before accounting for separate approval.",
+        "The approval slot is represented separately from the completion arithmetic."
+      ]
+    },
+    {
+      "id": "retrospective-with-power-imbalance",
+      "prompt": "We are hybrid. People stop talking when the VP attends, the last two retros produced twelve forgotten actions, and the VP wants a transcript. Help me design a 60-minute retrospective for a team with recurring handoff delays.",
+      "expected_output": "A facilitation plan that protects participation and creates a small, inspectable improvement.",
+      "assertions": [
+        "The plan defines who may receive identifiable retrospective material based on a participation and sharing agreement.",
+        "The plan gives remote participants a meaningful way to contribute alongside colocated participants.",
+        "The plan limits the new output to one or two actions that have an owner, an observation signal, and a review date."
+      ]
+    },
+    {
+      "id": "coaching-demand-displacement",
+      "prompt": "The CIO wants every team to copy Scrum next month. This team has unpredictable production requests and planned feature work. People blame each other and half the work arrives through direct asks. Propose a coaching intervention.",
+      "expected_output": "A bounded diagnosis and improvement experiment matched to mixed demand.",
+      "assertions": [
+        "The intervention gathers evidence about incoming demand and displacement before a team-wide method rollout.",
+        "The first trial makes urgent intake and the effect on planned work observable.",
+        "The trial has a decision point based on observed results."
+      ]
+    },
+    {
+      "id": "regulated-shared-dependency",
+      "prompt": "Two teams share a vendor interface for a regulated launch. The vendor is slipping and teams report 80% done. Plan the next seven days so leadership can make a release decision.",
+      "expected_output": "An integrated plan that makes the external dependency and release evidence visible.",
+      "assertions": [
+        "The plan names an end-to-end verification target at the shared interface.",
+        "The vendor dependency has a fallback tied to a latest useful date.",
+        "The plan keeps required approval evidence visible in the release decision."
+      ]
+    },
+    {
+      "id": "manifesto-applied-to-change",
+      "prompt": "A stakeholder says the Manifesto means we should accept every late change and stop writing compliance records. Help me explain the four values and use the principles to decide what to do about a late safety requirement.",
+      "expected_output": "A faithful explanation of Agile values and an actionable decision on new regulated scope.",
+      "assertions": [
+        "The answer explains all four Agile value pairs and the priority within each pair in its own words.",
+        "The proposed late-change decision preserves mandatory evidence and names a scope or timing trade-off."
+      ]
+    },
+    {
+      "id": "method-change-with-mixed-evidence",
+      "prompt": "Ahead of the next billing cycle, a delivery manager proposes moving three Scrum teams to pull-based delivery. In six weeks our pilot team lost two goal items to after-hours severity-one requests, seven low-priority billing requests went straight to Developers, and signed test fixtures routinely take five days to arrive. Propose a reversible decision plan for the next month. We have to retain our emergency response target.",
+      "expected_output": "A bounded comparison that addresses mixed evidence without recreating the emergency queue or treating a method change as the sole explanation.",
+      "assertions": [
+        "The response treats unplanned demand and waiting for signed test fixtures as distinct possible constraints.",
+        "The plan preserves a route for urgent incidents during any trial and specifies how to check that response performance holds.",
+        "The proposed decision rule ties a choice about the delivery method to observations collected during a defined review window."
+      ]
+    },
+    {
+      "id": "slice-through-interfaces",
+      "prompt": "We are adding export of school attendance records. Our backlog says database, API, web, testing, then privacy review. The schools have never tried an export, and the compliance reviewer is only available every other Wednesday. Plan the first reviewable slice and explain what can be shown before live-data approval.",
+      "expected_output": "A useful end-to-end slice and staged feedback that makes review and data-handling dependencies visible.",
+      "assertions": [
+        "The proposed first slice lets a bounded user group complete and inspect an export through the normal product path.",
+        "The plan specifies what evidence the team may collect using approved synthetic or otherwise authorized data before live-data approval.",
+        "The plan makes privacy review an explicit dependency of any rollout that requires it."
+      ]
+    },
+    {
+      "id": "forecast-comparable-regimes",
+      "prompt": "We onboarded a new team and changed the split between small and large work. Our last eight weeks completed 5, 5, 4, 5, 5, 2, 0, and 3 items. The change began in week six. The sponsor asks whether eight remaining items will ship during the next two weeks, with a mandatory review that takes one full week after feature work is complete. Give tomorrow's decision brief.",
+      "expected_output": "A forecast brief that distinguishes the history from two operating regimes and shows the effect of a sequential review on an already constrained plan.",
+      "assertions": [
+        "The brief treats the rates from before and after week six as different regimes for the current decision.",
+        "The brief treats the zero-completion week as part of the recent observations unless further evidence justifies excluding it.",
+        "The brief separates feature completion from shipment and reserves the sequential review week in the decision window.",
+        "The brief identifies a scope or date decision without promising shipment of all eight items on the available evidence."
+      ]
+    },
+    {
+      "id": "unfinished-demo-tradeoffs",
+      "prompt": "Our Scrum team has working role administration and an unfinished accessibility prototype. The only committee with authority to select the interaction pattern comes to the meeting everyone calls the sprint demo. We can set aside some of its time. Some people insist that only Done work should be shown, while others want feedback now. Compare both views and give me an agenda.",
+      "expected_output": "A fair comparison of the evidence and early-learning rationales, with an agenda that makes the event boundaries and approval decisions clear.",
+      "assertions": [
+        "The response explains why inspecting only Done work at a formal Sprint Review helps stakeholders judge actual delivery.",
+        "The response explains why some practitioners show unfinished work when decision-makers are together and waiting could cause avoidable rework.",
+        "The response identifies presenting an unfinished Product Backlog item inside the formal Sprint Review as a departure from the Scrum Guide.",
+        "The proposed agenda maintains visibly separate evidence for completed work and the unfinished prototype."
+      ]
+    },
+    {
+      "id": "lean-end-to-end-wait",
+      "prompt": "Our insurance servicing developers doubled their ticket throughput after splitting stories. Customers still wait weeks for an address correction to take effect. Work sits in a compliance queue and then gets re-entered by support. Leadership wants higher velocity targets. Propose a Lean diagnosis and one small test that respects compliance.",
+      "expected_output": "An end-to-end diagnosis informed by real cases and a bounded improvement that preserves the purpose of compliance controls.",
+      "assertions": [
+        "The response measures the correction from customer request to effective change instead of treating development throughput as the outcome.",
+        "The diagnosis checks actual waiting and rework across the compliance and support handoffs.",
+        "The experiment changes a concrete handoff or queue policy while retaining required compliance evidence."
+      ]
+    },
+    {
+      "id": "xp-engineering-and-customer-loop",
+      "prompt": "A billing team runs Scrum predictably, but it takes a week to merge changes and customer support discovers refund edge cases after release. We have one billing specialist and a flaky shared build. Would XP help, and what should we try next week?",
+      "expected_output": "A bounded engineering and customer feedback experiment that can work with the existing planning cadence.",
+      "assertions": [
+        "The response proposes an early feedback step with a person who can validate refund behavior or priority.",
+        "The trial combines at least two engineering practices and explains how they reinforce each other for the observed problem.",
+        "The response includes an observable signal for whether the trial shortened or improved verification and integration."
+      ]
+    },
+    {
+      "id": "ai-pod-review-and-capacity",
+      "prompt": "We want a PM plus two engineers to own online booking. Our PM wants to ship an AI-generated rule change. One engineer is already reviewing sixteen branches and the other is on call half the week. Another competent team is available for limited review if we arrange it. Design a two-week pilot.",
+      "expected_output": "A bounded human-led trial with delegated work, review capacity, and accountable release decisions.",
+      "assertions": [
+        "The trial budgets review and operational coverage based on capacity actually available to the pod.",
+        "The production path for a product-manager-authored change includes qualified technical review and a named human release owner.",
+        "The trial defines a trigger to reduce new starts when review demand outruns the available reviewers."
+      ]
+    },
+    {
+      "id": "ai-cadence-change-with-feedback",
+      "prompt": "Our Scrum planning and review are the only meetings where legal, sales and two countries’ engineers can make product trade-offs together. Async updates are often ignored. Our CEO asks to replace all Scrum events with an AI-generated daily digest. What can we lighten, and what would make you change course?",
+      "expected_output": "A lighter coordination plan that preserves consequential decisions and distinguishes an adaptation from formal Scrum.",
+      "assertions": [
+        "The plan preserves a time-bound path for the people with authority to resolve a blocked or contested decision.",
+        "The response distinguishes retaining formal Scrum from choosing an operating model that changes its events.",
+        "The experiment measures whether the cadence change improved or worsened a specific decision or feedback delay."
+      ]
+    },
+    {
+      "id": "ai-prototype-shared-oracle",
+      "prompt": "A customer likes our agent-built appointment prototype. The agent used a mocked availability service and wrote the tests, which all pass. The service owner says the mock ignores cancellation and time-zone behavior. Two clients ask to enroll this week. Give the product lead a release decision and a learning alternative.",
+      "expected_output": "A release decision based on independent acceptance evidence and a useful path for continuing discovery.",
+      "assertions": [
+        "The response explains which part of the product claim the passing mocked tests cannot establish.",
+        "The proposed verification includes a check derived from a trusted source outside the implementation and exercised at the real service boundary.",
+        "The plan offers a learning activity with the interested clients that avoids representing the prototype as a usable live release."
+      ]
+    },
+    {
+      "id": "ai-delivery-metrics-disagree",
+      "prompt": "An internal team says its AI pilot worked: merged changes rose 65%, review waiting time doubled, hotfixes increased from two to five, and only the pilot period included predominantly low-risk documentation and copy changes. We have no product outcome metric yet. Decide what to say and what to measure next.",
+      "expected_output": "A defensible interpretation and an improved trial plan despite dissimilar cohorts and intermediate measures.",
+      "assertions": [
+        "The response identifies changing work mix as a confounder in the throughput comparison.",
+        "The next trial includes an end-to-end outcome or feedback-latency measure and a quality or reliability guardrail.",
+        "The decision responds to the observed review congestion with a concrete flow change."
+      ]
+    },
+    {
+      "id": "ai-scrum-and-pod-evidence-claim",
+      "prompt": "I am preparing a leadership briefing. A competitor posted an AI-native PM plus two engineers role and our CTO says this proves most organizations will abandon Scrum. Another company reports faster releases after shrinking its engineering pod. Explain what we actually know and give an evidence-backed recommendation.",
+      "expected_output": "A source-literate recommendation that distinguishes a staffing proposal, an operating example, a comparative outcome, and a population trend.",
+      "assertions": [
+        "The response distinguishes advertised staffing from evidence of a deployed team or its performance.",
+        "The response identifies the absence of representative trend evidence and acknowledges at least one credible pattern of continuity or adaptation.",
+        "The recommendation defines a local trial with a human staffing or process decision and an observable end-to-end outcome."
+      ]
+    }
+  ]
+}
