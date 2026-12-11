@@ -10,6 +10,7 @@ model card, code, license, revision, and target-data evaluation before adoption.
 | Candidate | What is established publicly | Operational posture |
 |---|---|---|
 | TypeSafe Jev | Managed Choice/Score/Noul API; experimental images on 1.13/1.14, Box on 1.14, and opt-in long context; [current aliases and feature gates](jev.md) | Hosted only; no public weight download |
+| Gemini Decision 1 | Managed multimodal Noul/Choice/Score API documented on Google and OpenRouter as of 2026-12-11 | Compare the exact routes and adapters before selection with [Gemini Decisions guidance](gemini-decisions.md) |
 | Convai Innovations Laya | Open Apache-2.0 family; Python runtime; English, multilingual, and specialist checkpoints; router | Self-host Python; community ONNX/Node adapter also exists |
 | Laya typed-decisions | Laya specialist checkpoint for four documented workflows | Explicit opt-in specialist; not a general silent default |
 | Contrastive-LM CLM-v0.1-8B | Open Apache-2.0 head over frozen Qwen3-8B; Choice/Score/Noul wire API plus candidate ranking | Self-host Qwen3-8B pooling encoder and CLM head; see [CLM guidance](clm.md) |
@@ -38,7 +39,7 @@ Start with the cheapest deterministic rule or existing workflow that can meet th
 
 | Need or constraint | Candidate to investigate first | Decision boundary |
 |---|---|---|
-| Managed typed API with no model-hosting capacity | Jev | Keep provider egress, cost, and availability in the contract; no self-hosted Jev weights |
+| Managed typed API with no model-hosting capacity | Jev or Gemini Decision 1 | Qualify schema, modalities, data handling, cost, and availability on the intended route |
 | Private typed Choice/Score/Noul service with smaller or multilingual checkpoint choices | Laya family | Select the exact checkpoint and validate language, option budget, calibration, and runtime |
 | Closed candidate ranking, repeated action pool, or best-of-N verifier with 8B encoder capacity | CLM | Candidate-set probabilities are relative; published verifier wins require task fine-tuning and do not transfer automatically |
 | Local English label classification without a probability-distribution requirement | GLiNER2.5-Decide | Its labels are not Jev-shaped Choice/Score/Noul probabilities; use an explicit adapter |

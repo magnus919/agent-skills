@@ -2,7 +2,7 @@
 name: system-one
 description: >-
   Design, integrate, evaluate, self-host, and troubleshoot typed System One
-  decision models including TypeSafe Jev, Convai Innovations Laya, CLM, and experimental Strands Decider. Use for
+  decision models including TypeSafe Jev, Gemini Decision 1, Convai Innovations Laya, CLM, and experimental Strands Decider. Use for
   Choice/Score/Noul judgments and experimental Jev image/Box queries inside deterministic software, app-control loops,
   routing, ranking, guardrails, calibration, semantic code linting and
   post-edit feedback, DevOps decision support, confidence-based escalation, or
@@ -69,6 +69,7 @@ tracked corpus unless publication is explicitly requested.
 |---|---|
 | Design questions, choose candidates, or extract values from source text | `references/question-design.md`; for broader application compositions, `references/use-case-patterns.md` |
 | Jev release/alias selection, experimental images/Box, long context, or hosted API/SDK integration | `references/jev.md`; run `scripts/decision_demo.py` offline first |
+| Gemini Decision 1, Gemini Decisions API, or its OpenRouter adapter | `references/gemini-decisions.md` |
 | CLM typed decisions, candidate ranking, Qwen3 encoder, fine-tuning, or private serving | `references/clm.md` |
 | Laya checkpoints, routing, language, CPU/GPU/MPS | `references/laya.md` |
 | Fine-tune the English Laya checkpoint on labeled typed decisions | `references/laya-fine-tuning.md` |
@@ -78,6 +79,7 @@ tracked corpus unless publication is explicitly requested.
 | Rank shortlists with Score versus pairwise Choice, comparison graphs, Bradley–Terry, or ranking experiment readouts | `references/pairwise-ranking.md`; eval challenges in `references/ranking-eval-review.md` |
 | Narration-to-media matching through captions or metadata; catalog answer/component selection | `references/use-case-patterns.md` |
 | Browser/desktop/voice control, agent routing, ranking, guardrails, deadlines | `references/use-case-patterns.md` |
+| Qualify a pre-execution tool-call gate for intent alignment | `references/tool-call-gate-evaluation.md` and `templates/action-control-contract.md` |
 | Semantic code-lint rule design, local post-edit checks, graph scans, or feedback evaluation | `references/semantic-lint-feedback.md`; fill `templates/semantic-lint-rule.md` and `templates/feedback-evaluation.md` before a pilot |
 | First System One pilot or worked evaluation of a decision, QA runner, or semantic CI gate | `references/worked-decision-pilot.md` |
 | Learn from the 1,305-build field survey; identify implementation patterns and anti-patterns | `references/field-patterns-and-antipatterns.md` |

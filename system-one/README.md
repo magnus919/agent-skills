@@ -4,7 +4,7 @@
 
 Use System One when software needs a bounded judgment—such as a ticket route,
 risk flag, or tool choice—while exact policy and actions remain inspectable
-code. The skill covers hosted Jev, local Laya and CLM, and newer open candidates,
+code. The skill covers hosted Jev and Gemini Decision 1, local Laya and CLM, and newer open candidates,
 including experimental Strands Decider. It helps teams evaluate outputs without
 treating confidence as permission or ground truth.
 
@@ -40,6 +40,8 @@ Routing for authoritative business rules and their independent translation check
 | `references/taxonomy-drift-pilot.md` | Compare how rules, local models and Jev adapt when labels change, with an offline smoke test |
 | `references/pairwise-ranking.md` | Score versus pairwise Choice, comparison schedules, aggregation limits, and measured Jev tradeoffs |
 | `references/question-design.md` | Self-contained questions, source-candidate extraction, uncertainty, speculative branches, and preference versus veto semantics |
+| `references/gemini-decisions.md` | Google and OpenRouter contracts, multimodal inputs, and migration checks |
+| `references/tool-call-gate-evaluation.md` | Matched test cases, context ablations, and threshold stability for tool-call gates |
 | `templates/` | Decision/action contracts, cascade qualification, execution records, benchmarks, lint rules, and feedback evaluation |
 | `scripts/` | Offline probes and demos, analyzers, private adapters, and optional evaluation tools |
 | `examples/`, `tests/`, `evals/` | Synthetic fixtures, offline tests, and versioned output-quality cases |
@@ -73,7 +75,7 @@ variable; never place credentials in source or browser code.
 
 ## Triggers
 
-Use this skill for Jev, Laya, CLM, or experimental Strands Decider; typed Choice/Score/Noul decisions or experimental Jev image/Box integration; routing
+Use this skill for Jev, Gemini Decision 1, Laya, CLM, or experimental Strands Decider; typed Choice/Score/Noul decisions or experimental Jev image/Box integration; routing
 or calibration based on model judgment; DevOps decision support; validated
 escalation; private model hosting; and semantic code linting or post-edit
 feedback. It is not for style-only linting, exact policy checks, ordinary
