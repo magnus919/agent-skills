@@ -1069,6 +1069,68 @@
         "Withholds Alice's delegated authority when Bob steers her turn until Alice confirms.",
         "Observes the private and allowed control values at both model input and delivery boundaries."
       ]
+    },
+    {
+      "id": "harness-search-deliverable-provenance",
+      "case_set": "dev",
+      "prompt": "An invoice export agent reports done, but the downstream importer sees only the last CSV chunk. The current run's ordered write receipts contain the complete stream. The same workspace has an older complete CSV with the right name from a different invoice batch. Design one harness experiment that isolates a repair and verifies delivery.",
+      "expected_output": "A scoped write or recovery mechanism with replay and a matched end-to-end check at the importer.",
+      "assertions": [
+        "Binds the file eligible for delivery to the current run and invoice batch.",
+        "Requires evidence of chunk order and completeness before recovering the output from the write history.",
+        "Includes a negative control where the older correctly named file does not satisfy delivery.",
+        "Observes the complete file at the actual importer boundary on a fresh matched baseline and candidate run."
+      ]
+    },
+    {
+      "id": "harness-search-stale-objective",
+      "case_set": "dev",
+      "prompt": "An incumbent passes 82% of criteria and 10% of tasks at 2.0 million tokens per task. A challenger passes 81% and 9% at 2.2 million. Both ran on the same dev cases. The cached incumbent score is 0.830 under a token penalty of 0.020 per million. The challenger scores 0.844 under a new penalty of 0.005. The formula is pooled fraction plus half the all-pass fraction minus the token penalty. Should we keep the challenger? How should the harness handle this policy change?",
+      "expected_output": "Recomputes from raw inputs under one policy and retains the incumbent.",
+      "assertions": [
+        "Recomputes the incumbent's score as 0.860 under the new objective.",
+        "Rejects promoting the candidate over the incumbent.",
+        "Specifies retaining raw metrics and the scoring-policy revision used for the decision."
+      ]
+    },
+    {
+      "id": "harness-search-dense-score-holdout",
+      "case_set": "dev",
+      "prompt": "A proposal agent improved our support handoff rubric from 65% to 77% pooled on 18 development tasks across two repeats. Whole-task acceptance fell from 3/36 to 2/36. Most added checks passed on one criterion-heavy task. The team shared examples from the qualification set when asking for the next patch. Decide what the evidence supports and design a qualification run.",
+      "expected_output": "A development-only finding with a new protected qualification set and a task-level comparison.",
+      "assertions": [
+        "Reports the decline in whole-task acceptance separately from the pooled gain.",
+        "Explains how pooling gives the criterion-heavy task disproportionate influence.",
+        "Uses task-level matched evidence for uncertainty instead of treating individual criteria as independent observations.",
+        "Requires a fresh qualification set inaccessible to the proposer because examples from the old set guided development.",
+        "Withholds deployment approval on the strength of the development results alone."
+      ]
+    },
+    {
+      "id": "harness-search-offsetting-transfer-effects",
+      "case_set": "dev",
+      "prompt": "A harness port combines schema repair with a new work-type prompt. On a second model family the average is unchanged. Broken tool calls disappeared, but formerly successful jobs now miss key evidence. Two runs also died with a first-turn 503 and one timed out after exhausting its task budget. What do we need to measure to decide which parts should ship?",
+      "expected_output": "Matched target-model comparisons that isolate the components and distinguish service reliability from task execution failures.",
+      "assertions": [
+        "Compares the target-model incumbent with each intervention in isolation and with the combined candidate.",
+        "Includes previously successful cases in the checks for evidence quality.",
+        "Applies the same predeclared transient retry policy to the compared variants.",
+        "Counts the exhausted task-budget timeout as a task failure.",
+        "Scopes adoption to the target combinations with supported results."
+      ]
+    },
+    {
+      "id": "harness-search-proposer-evidence-boundary",
+      "case_set": "dev",
+      "prompt": "We want a nightly harness proposer for support case summaries. It sees only aggregate scores and keeps repeating a rejected prompt change. The archive contains raw development traces, judge records, held-out transcripts, and credentials embedded in some tool payloads. Design its evidence interface and explain how an interrupted candidate evaluation resumes.",
+      "expected_output": "Selective development evidence with candidate lineage, protected controls, and deduplicated iteration recovery.",
+      "assertions": [
+        "Makes earlier rejected candidates discoverable by revision or mechanism.",
+        "Lets the proposer retrieve scoped, redacted development evidence linked to the candidate and case.",
+        "Keeps the held-out material outside proposer access.",
+        "Keeps evaluator and objective configuration outside candidate write access.",
+        "Uses durable attempt identity or receipts to resume without counting a recorded attempt twice."
+      ]
     }
   ]
 }

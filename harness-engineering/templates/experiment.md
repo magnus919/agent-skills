@@ -15,6 +15,9 @@
 
 - Search caps (candidates, iterations, rollouts, retries, time, total cost):
 - Candidate ID, exact patch/revision, parent/constituent IDs and scope:
+- Search metric, objective revision and units, raw inputs for both sides, repeat variance and margin:
+- Whole-task acceptance rule, task denominators and disposition of infrastructure failures:
+- Read-only development trace references and held-out access boundary:
 - Untouched baseline revision and matched comparison evidence:
 - Composition retest, held-out/repeat results, rejected/inconclusive history:
 - Total optimization requests/tokens/compute/cost/time (editor, baseline and candidate probes, composer, reflection, evaluation, retries and failures):

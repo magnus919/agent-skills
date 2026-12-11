@@ -14,6 +14,8 @@ and an end-to-end user journey when that is the requested outcome. Do not force
 full browser testing for a documentation edit. Run failure/recovery probes for
 stateful or side-effecting changes.
 
+Record the required checks in the [acceptance contract](../templates/acceptance-contract.md).
+
 A check must observe its claim. `echo`, a test-name substring, unit-test presence,
 zero tests collected, and exit zero from a stub are not behavioral evidence. Use
 checks that fail on a plausible near miss and distinguish missing evidence. Keep
@@ -115,6 +117,9 @@ for the invoice controls and their evidence limits.
 Use this recipe when recorded failures justify searching among small executable
 scaffolding changes with a frozen model. It is optional, not a requirement to run
 an optimizer or spend model budget for every harness edit.
+
+For delivery failures, trace-informed proposal, changing score formulas, or
+model transfer, use [harness search](harness-search.md) with this bounded loop.
 
 1. **Bound and preserve.** Set candidate, iteration, rollout, retry, time and total
    cost caps before starting. Pin an untouched baseline and the comparable-run
