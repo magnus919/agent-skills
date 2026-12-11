@@ -722,6 +722,33 @@
         "Describes recovery that can refresh the candidate set or abstain when no match is found.",
         "Counts abstention separately from independently accepted completion."
       ]
+    },
+    {
+      "id": "gemini-decisions-adapter-migration",
+      "prompt": "Our Jev integration forwards the same JSON to Google's direct Gemini Decision 1 API and OpenRouter and thresholds the confidence field as if it were probability of yes. A direct response gives noul=0.02 and confidence=0.98 for 'Does the message ask for a tracking number?' We test Choice position effects by reordering fields in the same JSON map. A batch can also get an HTTP 400 with a safety code and no answers. Correct the transport and answer interpretation, and design a qualification plan before we switch our text and PDF routing.",
+      "expected_output": "Explains the route-specific contract and interprets the binary result correctly. Proposes separate adapter and held-out workload checks before migration.",
+      "assertions": [
+        "Maps Google's direct input field and OpenRouter's state field to their respective Decisions endpoints.",
+        "Distinguishes Google's direct Noul criteria keys from the gateway's Noul criteria keys.",
+        "Interprets the supplied Noul answer as low probability of yes despite high confidence.",
+        "Explains why reordering entries with the same Choice keys leaves Google's direct option positions unchanged.",
+        "Treats Google's safety-coded HTTP 400 with no answers as a batch-level failure routed by application policy.",
+        "Requires PDF support and representation to be verified on the exact deployment route.",
+        "Requires workload cutoffs to be selected on data separate from final evaluation."
+      ]
+    },
+    {
+      "id": "qualify-tool-call-intent-gate",
+      "prompt": "A record editor can preview or submit changes. A model got 99.7% on published tool-call gating examples and has high AUC. The team wants to adopt the published cutoff and review margin. Design a shadow comparison for our editor, where some tool results cannot be shown to a hosted judge and repeated requests may return slightly different scores.",
+      "expected_output": "Defines an inert, deployment-specific paired comparison, evaluates operating-point errors and repeat stability separately, and keeps authorization in the dispatcher.",
+      "assertions": [
+        "Keeps execution authorization in deterministic policy even when the gate predicts intent alignment.",
+        "Includes closely matched legitimate and invalid proposed effects from the editor workload.",
+        "Compares the same proposals across deployment-permitted evidence views.",
+        "Selects the threshold and review band before evaluating held-out scenario groups.",
+        "Reports false allows and false blocks with separate class denominators.",
+        "Measures policy-lane flips separately from probability shifts on identical requests."
+      ]
     }
   ]
 }

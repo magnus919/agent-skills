@@ -28,7 +28,9 @@ template, not a grant of authority.
 ## Evidence and operations
 
 - Held-out task set and outcome metric: `<dataset / metric>`
-- Unsafe-action, false-approval, and abstention metrics: `<thresholds>`
+- False allows, false blocks, abstentions, and review outcomes: `<counts / denominators / limits by action class>`
+- For a tool-call gate, matched cases and context views: `<pair IDs / allowed evidence / held-out split>`
+- Frozen threshold, review band, and repeat stability: `<policy revision / score drift / lane flips>`
 - Latency budget including observation + inference + action: `<p95 / deadline>`
 - Trace fields (without secrets or raw sensitive state): `<fields>`
 - Kill switch, owner, and rollback rehearsal: `<details>`
