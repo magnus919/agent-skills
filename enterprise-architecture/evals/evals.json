@@ -110,6 +110,17 @@
         "Verifies affected callers after the rename.",
         "Preserves the historical count absent a restatement decision."
       ]
+    },
+    {
+      "id": "capability-meaning-handoff",
+      "prompt": "Finance counts accounts active at close. Support uses active to mean eligible to resume today. The board wants one capability owner. What work should be handed off and what can we decide now?",
+      "expected_output": "Separate alignment of meaning from ownership of the capability.",
+      "assertions": [
+        "Routes disputed activity semantics to ontology-engineering with a separating example.",
+        "Requests scoped definitions or a reviewed crosswalk.",
+        "Retains the organizational ownership decision in enterprise architecture.",
+        "Allows both definitions to remain valid for distinct purposes."
+      ]
     }
   ]
 }
