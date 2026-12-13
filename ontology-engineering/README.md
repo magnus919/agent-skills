@@ -37,4 +37,4 @@ You should see four joined rows and `"ok": true`. Substitute `fixtures/duplicate
 
 ## Requirements
 
-Reading the guide requires no software. The local checks use Python 3.10 or later. The optional dispatch demo uses RDFLib 7.6.0. Additional semantic tests use pySHACL, Owlready2 and Java. No service account is required.
+Reading the guide requires no software. The local checks use Python 3.10 or later. The optional dispatch demo uses RDFLib 7.6.0. Additional semantic tests use pySHACL, Owlready2 and Java. The optional Python dependencies are pinned in [requirements.txt](requirements.txt). No service account is required.

@@ -1,6 +1,6 @@
 """Check purpose-specific question evidence and links."""
 
-from common import cli, fields, index, load, names, require, string
+from ontology_io import cli, fields, index, load, names, require, string
 
 
 def check(suite):

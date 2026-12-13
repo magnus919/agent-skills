@@ -1,6 +1,6 @@
 """Exercise the bundled dispatch example on asserted triples only."""
 
-from common import ROOT, cli, read, require
+from ontology_io import ROOT, cli, read, require
 
 
 def run(case):

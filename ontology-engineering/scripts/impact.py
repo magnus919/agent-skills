@@ -2,7 +2,7 @@
 
 from collections import deque
 
-from common import cli, load, names, require, string
+from ontology_io import cli, load, names, require, string
 
 
 def impact(dependencies, changed):

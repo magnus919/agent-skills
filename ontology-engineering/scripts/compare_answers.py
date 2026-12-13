@@ -2,7 +2,7 @@
 
 import json
 
-from common import cli, fields, index, items, load, require, string
+from ontology_io import cli, fields, index, items, load, require, string
 
 
 def normalize(value, mode):

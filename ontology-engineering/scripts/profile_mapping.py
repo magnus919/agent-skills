@@ -4,7 +4,7 @@ import csv
 import io
 from collections import Counter
 
-from common import cli, load, names, read, require, string
+from ontology_io import cli, load, names, read, require, string
 
 
 def profile(path, keys, nulls):
