@@ -48,7 +48,7 @@ and their own triggers and permissions still apply.
 
 - **Applies:** Material changes to behavior, interfaces, data, or cross-team ownership.
 - **Owner:** `software-architecture`.
-- **Supporting skills, only when relevant:** `adr-authoring`, `api-design-and-evolution`, `data-architect`, `digital-twin`, `enterprise-architecture`, `multi-tenant-saas-architecture`, `operational-design`, `programming-principles`, `promise-theory`.
+- **Supporting skills, only when relevant:** `adr-authoring`, `api-design-and-evolution`, `data-architect`, `digital-twin`, `enterprise-architecture`, `multi-tenant-saas-architecture`, `ontology-engineering`, `operational-design`, `programming-principles`, `promise-theory`.
 - **Hard predecessors when applicable:** `shape`, `current-state`.
 - **Exit evidence:** Agreed boundaries, trade-offs and relevant design decisions.
 
@@ -122,7 +122,7 @@ and their own triggers and permissions still apply.
 
 - **Applies:** For data or AI work, with appropriate data and authority boundaries.
 - **Owner:** `harness-engineering`.
-- **Supporting skills, only when relevant:** `agent-skills`, `autogen`, `crewai`, `data-engineering`, `dspy`, `flaresolverr`, `flaresolverr-cli`, `haystack`, `langchain`, `langgraph`, `litellm`, `llama-cpp`, `llamaindex`, `ml-engineering`, `pydanticai`, `rag-design`, `raleigh`, `system-one`, `tabpfn`, `training-data-annotation`, `unsloth`, `vllm`, `workflow-architect`.
+- **Supporting skills, only when relevant:** `agent-skills`, `autogen`, `crewai`, `data-engineering`, `dspy`, `flaresolverr`, `flaresolverr-cli`, `haystack`, `langchain`, `langgraph`, `litellm`, `llama-cpp`, `llamaindex`, `ml-engineering`, `ontology-engineering`, `pydanticai`, `rag-design`, `raleigh`, `system-one`, `tabpfn`, `training-data-annotation`, `unsloth`, `vllm`, `workflow-architect`.
 - **Hard predecessors when applicable:** `plan`.
 - **Exit evidence:** Versioned pipeline or agent changes, inputs, evaluation baseline and local checks.
 

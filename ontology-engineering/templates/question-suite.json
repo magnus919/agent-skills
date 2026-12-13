@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "terms": [
+    "assignment",
+    "provider"
+  ],
+  "mappings": [
+    "M-H1"
+  ],
+  "tests": [
+    "handover"
+  ],
+  "questions": [
+    {
+      "id": "CQ-S1",
+      "owner": "dispatch",
+      "purpose": "scoping",
+      "question": "Who covers the asset?",
+      "terms": [
+        "assignment"
+      ],
+      "capability": "date-specific lookup",
+      "supersedes": null
+    },
+    {
+      "id": "CQ-R1",
+      "owner": "dispatch",
+      "purpose": "relationship",
+      "question": "Can we drop the assignment?",
+      "terms": [
+        "assignment",
+        "provider"
+      ],
+      "witness": "One contract covers two pumps through different providers.",
+      "decision": "Keep the pairing",
+      "reviewer": "example reviewer",
+      "supersedes": null
+    },
+    {
+      "id": "CQ-H1",
+      "owner": "dispatch",
+      "purpose": "validating",
+      "question": "Who covers pump P on 2026-01-01?",
+      "terms": [
+        "assignment",
+        "provider"
+      ],
+      "parent": "CQ-S1",
+      "mapping": "M-H1",
+      "exemption": null,
+      "test": "handover",
+      "expectation": "South alone in the bounded example",
+      "split": "development",
+      "supersedes": null
+    }
+  ]
+}

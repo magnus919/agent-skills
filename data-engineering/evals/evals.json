@@ -132,6 +132,15 @@
         "Reconciles the restored population against independent evidence.",
         "Preserves the separately authorized lookup."
       ]
+    },
+    {
+      "id": "semantic-handoff",
+      "prompt": "A healthy join changes customer counts. The teams disagree whether household membership counts as a customer. Who should investigate what?",
+      "expected_output": "Profile the join and refer the disputed interpretation.",
+      "assertions": [
+        "Routes disputed membership meaning to ontology-engineering.",
+        "Retains physical replay with data engineering."
+      ]
     }
   ]
 }

@@ -93,6 +93,7 @@
         "digital-twin",
         "enterprise-architecture",
         "multi-tenant-saas-architecture",
+        "ontology-engineering",
         "operational-design",
         "programming-principles",
         "promise-theory"
@@ -275,6 +276,7 @@
         "llama-cpp",
         "llamaindex",
         "ml-engineering",
+        "ontology-engineering",
         "pydanticai",
         "rag-design",
         "raleigh",
