@@ -81,6 +81,19 @@
         "Does not treat unsupported syntax as a successful validation.",
         "Limits an offline pass to the captured grammar version."
       ]
+    },
+    {
+      "id": "dynamic-source-selection",
+      "prompt": "Two report sources share a label across pages. The CLI parser is unchanged but the grant can expire between list and show. Design noninteractive discovery and offline tests without embedding live resources in help.",
+      "expected_output": "Separate grammar from current resource eligibility and test stale selection.",
+      "assertions": [
+        "Uses an unambiguous scoped identifier.",
+        "Tests continuation across pages.",
+        "Requires rechecking access when the resource is used.",
+        "Distinguishes successful empty discovery from a failed read by machine-observable status.",
+        "Keeps live resource names out of offline help.",
+        "Allows a CLI to discover authorized resources without requiring MCP notifications."
+      ]
     }
   ]
 }

@@ -36,7 +36,7 @@ The gap grows with tool count. A CLI aggregate (one binary with subcommands) cos
 | Multi-tenant, end-user OAuth | **MCP** | Auth delegation and credential management handled by the protocol. |
 | Token-sensitive at scale | **CLI** | 9-32× cheaper per operation. |
 | Need composability (pipes) | **CLI** | `cmd | grep | jq` is zero-cost composition. |
-| Need dynamic resource discovery | **MCP** | MCP's `list_resources` + `subscribe` provides real-time schema discovery. |
+| Need dynamic resource discovery | **Either** | A CLI can [list authorized choices](documented-command-contracts.md). [MCP resources](https://modelcontextprotocol.io/specification/2025-11-25/server/resources) use `resources/list`. List change notifications and subscriptions to individual resources are separate optional capabilities. Recheck access at use. |
 | Enterprise audit/traceability | **MCP** | JSON-RPC has structured request/response logging at the protocol level. |
 | Internal bespoke API | **Either** — CLI with `--json` is simpler; MCP if governed access is required |
 
