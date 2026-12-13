@@ -21,3 +21,18 @@ Avoid metrics that can improve while architecture intent worsens. Review tails, 
 ## Evolution slices
 
 Prefer increments that preserve a selectable path, create evidence, and keep recovery legible. State what becomes irreversible, what must coexist, and what observation closes the slice. This is architecture sequencing, not migration execution.
+
+## Where should changing source bindings live?
+
+Two clients need today's account status and last month's approved ledger respectively. Preserve both meanings. Move only repeated discovery work behind a shared boundary. First trace a real source change to count edits and stale consumers.
+
+| Candidate | When it earns its cost | Failure rehearsal |
+|---|---|---|
+| Shared view or client library | Stable contract with a few connected consumers | Rename the source while an old client runs. Measure redeployments and wrong-but-successful reads |
+| Published versioned directory | Disconnected clients can tolerate bounded staleness | Deliver a partial release. Require a coherent snapshot and reject expired grants even if cached data is readable |
+| Live resolver | Many independent consumers need rapid binding changes | Interrupt the resolver. Measure added tail latency, correlated failures and recovery. Stop dependent work without a permitted fallback |
+| Graph-backed resolution | Variable-depth paths or impact queries dominate | Remove a required edge, introduce a cycle, then rebuild the index. Bound traversal and return incomplete evidence explicitly |
+
+A resolver can use relational tables. To isolate representation, hold reviewed definitions, authorized sources and freshness constant while comparing direct lookup and typed traversal. To isolate storage, keep the same logical relationships and vary the engine. Include direct queries where one view suffices.
+
+Record maximum tolerable staleness and recovery time per decision. Test a revoked caller against a warm cache, a rollout spanning two versions and rollback to a compatible release under **current** permissions. Require zero unauthorized results and independently correct outcomes. For an offline consumer unable to verify a required live grant, suspend that decision. Prefer the existing view if it meets these constraints and an alternative adds no measured value. See [operating costs](../../ai-operating-economics/references/routing-break-even.md).
