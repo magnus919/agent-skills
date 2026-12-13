@@ -1131,6 +1131,17 @@
         "Keeps evaluator and objective configuration outside candidate write access.",
         "Uses durable attempt identity or receipts to resume without counting a recorded attempt twice."
       ]
+    },
+    {
+      "id": "resource-choice-failures",
+      "prompt": "Support asked for 41. Run one omitted the eligible lookup from the shortlist. Run two returned 49 with status 200. Run three lost permission after enumeration. Diagnose each and isolate whether descriptions help beyond an ID list.",
+      "expected_output": "Locate three different failures and propose a controlled comparison.",
+      "assertions": [
+        "Locates the first failure in discovery.",
+        "Rejects 49 as the requested entity.",
+        "Requires access revalidation at execution.",
+        "Includes an authorized ID-only comparison arm."
+      ]
     }
   ]
 }
