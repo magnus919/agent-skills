@@ -8,3 +8,4 @@ scripts/test_validate_case_checklist.py
 eval_runner/tests/
 docs/experiments/agent-ui/test_synthetic_matrix.py
 docs/experiments/agent-ui/test_live_fixture.py
+scripts/droid-nous/test_review.py
