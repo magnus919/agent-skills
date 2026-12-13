@@ -1,10 +1,10 @@
 """Run two isolated Droid reviews with an explicit Nous model."""
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 MODEL_ID = "custom:nous-review"
 MODEL = "openai/gpt-6.2-sol"
@@ -43,20 +43,20 @@ def run_droid(binary, prompt, key):
         command = [str(binary), "exec", "--model", MODEL_ID,
                    "--disable-builtin-skills",
                    "--output-format", "json"]
-        catalog = subprocess.run(command + ["--list-tools"], cwd=home, env=env,
+        catalog = subprocess.run([*command, "--list-tools"], cwd=home, env=env,
                                  capture_output=True, text=True, check=True, timeout=30)
         available = json.loads(catalog.stdout)
         blocked = sorted({item["llmId"] for item in available} - {"TodoWrite"})
         if not blocked:
             raise ValueError("unexpected empty Droid tool inventory")
         command += ["--remove-tools", ",".join(blocked)]
-        catalog = subprocess.run(command + ["--list-tools"], cwd=home, env=env,
+        catalog = subprocess.run([*command, "--list-tools"], cwd=home, env=env,
                                  capture_output=True, text=True, check=True, timeout=30)
         tools = json.loads(catalog.stdout)
         allowed = {tool["llmId"] for tool in tools if tool.get("currentlyAllowed")}
         if not allowed <= {"TodoWrite", "ToolSearch"}:
             raise ValueError(f"unexpected Droid tool permissions: {sorted(allowed)}")
-        result = subprocess.run(command + ["--file", str(source)], cwd=home, env=env,
+        result = subprocess.run([*command, "--file", str(source)], cwd=home, env=env,
                                 capture_output=True, text=True, check=True, timeout=200)
         response = json.loads(result.stdout)
         if response.get("subtype") != "success" or response.get("is_error"):

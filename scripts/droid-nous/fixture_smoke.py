@@ -1,10 +1,10 @@
 """Exercise the pinned CLI against loopback with a fake credential."""
-from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
-from pathlib import Path
 import subprocess
 import sys
 import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 
 import review
 
