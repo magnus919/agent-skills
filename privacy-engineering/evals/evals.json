@@ -90,6 +90,17 @@
         "Traces and verifies the withdrawn evaluation scope through the raw span and labeled derivative.",
         "Checks retry or replay and records the backup disposition separately."
       ]
+    },
+    {
+      "id": "inferable-association",
+      "prompt": "A restricted program link was removed. Search counts differ by membership, a cached lesson still suggests it, and a prior export is offline. Can we attest removal?",
+      "expected_output": "Test derived disclosures and track missing evidence by destination.",
+      "assertions": [
+        "Tests inference from result counts.",
+        "Challenges cached advice under the new access state.",
+        "Leaves the offline export unverified.",
+        "Distinguishes revocation from verified deletion."
+      ]
     }
   ]
 }

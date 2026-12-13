@@ -119,6 +119,8 @@ Agents load skills in three stages:
 2. **Instructions** (< 5000 tokens recommended): Full `SKILL.md` loaded when activated
 3. **Resources** (as needed): Files in `scripts/`, `references/`, `assets/` loaded on demand
 
+For a skill that depends on changing local resources, [test portability across installations](references/portable-bindings.md).
+
 ## Supporting Directories
 
 ### `scripts/`

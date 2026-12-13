@@ -176,3 +176,15 @@ Finish a ranking pilot with a frozen contract, evidence readout, complete
 failure accounting, and explicit use/no-use/inconclusive decision. Stop on a
 registered budget, identity, contract or provider failure; do not turn missing
 judgments into confident wins or rerun failures until the result looks favorable.
+
+## When only the chosen route has an outcome
+
+A historical decision trace is not automatically a labeled preference pair. Ten requests sent to A with eight successes are compatible with B succeeding zero or ten times. Even if a model can compare the descriptions, those observations do not identify which route would solve the requests better.
+
+1. Use deterministic policy to remove ineligible candidates before scoring. Preserve the eligible set and decision revision within the approved evidence boundary. If none remain, abstain. Never add an unauthorized comparator for coverage.
+2. Distinguish model preference, predicted success and observed task outcome. Record which alternatives were exposed, selected and actually executed. Missing labels are unknown. Never code an untried candidate as a loss or tie.
+3. In a resettable fixture run both permitted alternatives on the same representative cases. Grade against independent task outcomes. Challenge swapped presentation order and a context where the better route reverses. Preserve equal results as ties and distinguish failed measurements from both routes failing the task.
+4. If only logs are available, establish the logging policy and support for each proposed action in each relevant context. A zero selection probability cannot be corrected by weighting. Report unsupported strata and withhold comparative claims there. Use the existing approved default or escalate under the application contract.
+5. Compare the frozen policy with the fixed eligible baseline on new cases. Report coverage, abstentions, errors and cost per resolved task by stratum. Recheck authority at use regardless of preference strength.
+
+[Li et al.](https://arxiv.org/abs/1003.5956) analyze replay with randomized logging. [BoundaryRouter](https://arxiv.org/pdf/2605.07180) illustrates running alternatives on shared seed cases. Neither establishes the ordering for an unobserved pair in your workload.

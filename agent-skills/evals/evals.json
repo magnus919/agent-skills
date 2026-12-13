@@ -179,6 +179,17 @@
         "Exercises normal selection with the same neighboring skill present in both comparison arms.",
         "Uses observed skill loads to check whether the candidate displaced the intended neighbor."
       ]
+    },
+    {
+      "id": "portable-source-bindings",
+      "prompt": "Our reconciliation skill hard-codes a service used at site A. Site B exposes a reviewed query under different names and lacks live lookup. How do we ship one skill and test it offline?",
+      "expected_output": "Preserve one decision method while resolving bindings and limitations locally.",
+      "assertions": [
+        "Keeps mutable resource names outside the shared procedure.",
+        "Verifies equivalent business results across both sites.",
+        "Leaves the unavailable live lookup unresolved.",
+        "Limits offline claims to evidence the snapshot supports."
+      ]
     }
   ]
 }

@@ -296,6 +296,18 @@
         "Requires exactly one observed downstream effect for a valid grant across duplicate deliveries.",
         "Reconciles an interrupted write against an independent downstream receipt before issuing another write."
       ]
+    },
+    {
+      "id": "withdraw-cached-preference",
+      "prompt": "R17 used a stale view. S9 copied its preference and acknowledged invalidation but has an old queued job and a revoked grant. A separate support lookup is healthy. Can we close?",
+      "expected_output": "Contain affected work and demand behavioral recovery evidence.",
+      "assertions": [
+        "Links the derived summary to the originating run.",
+        "Tests a delayed copy after invalidation.",
+        "Requires current denial on the revoked path.",
+        "Keeps recovery unresolved without consumer readback.",
+        "Preserves the independent support route."
+      ]
     }
   ]
 }

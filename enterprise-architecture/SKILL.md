@@ -59,6 +59,12 @@ assumption, decision, or open question and have a source or named owner.
 
 ## Ownership Boundaries
 
+- When the same capability label hides conflicting membership or identity rules,
+  give [ontology-engineering](../ontology-engineering/SKILL.md) the decision,
+  competing scopes and a case that separates them. Request scoped definitions
+  or a reviewed crosswalk. Use them to map owners and handoffs here. A changed
+  owner or endpoint alone needs no semantic redesign. If the specialist is
+  unavailable, retain both meanings and record the question for the domain owner.
 - System boundaries, runtime behavior, architecture characteristics, and solution
   tradeoffs belong to `software-architecture`.
 - API contracts and API portfolio mechanics belong to `api-design-and-evolution`.

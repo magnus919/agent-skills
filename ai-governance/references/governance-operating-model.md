@@ -262,3 +262,17 @@ Chief AI Officer role, governance councils, maturity, and third-party risk is dr
 mission research note research-org-board-governance.md. All prose is an original paraphrase
 and synthesis of the ideas in these sources; idea-level attribution is consolidated in
 `source-index.md`.
+
+## Decision rights when several agents share a source directory
+
+A sales agent recommends a faster provider after successful lookups. Support wants the same rule. Before a shared change, ask whose decision a failure would affect. Separate these approvals even when a small team assigns several roles to one person.
+
+| Decision | Accountable role | Required evidence and stop condition |
+|---|---|---|
+| Define the population | Domain steward | Signed definition, time basis and counterexamples. Escalate competing meanings |
+| Bind a source | Data product owner | Published revision, applicable purpose and reconciliation. Reject an unverified successor |
+| Allow a read | Access policy owner | Current caller, resource, purpose and policy evaluation at execution. A directory entry grants no authority |
+| Propose a preference | Evaluation owner | Eligible alternatives, matched cases, uncertainty and failures by consumer. Keep untried alternatives unresolved |
+| Promote or withdraw | Accountable workflow owner | Independent review, affected recipients, limits, expiry and rollback. Stop promotion after an access regression |
+
+Record each decision with its scope, revision, evidence reference, approver and next review trigger. For example, approval to use a snapshot for sales reporting cannot extend to support's live lookup. First exclude out-of-purpose sources even when their measured success is higher. If access is withdrawn, enforce denial immediately, then have the publication owner retract stale recommendations. Require recipient readback before closing the correction. Route retention exceptions to the privacy owner.

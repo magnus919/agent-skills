@@ -198,6 +198,7 @@ Privacy engineering for analytics telemetry requires:
 
 | Path | Loaded when |
 |---|---|
+| [Derived associations](references/derived-associations.md) | Check inference and propagation after revoking a relationship |
 | [references/discovery-brief.md](references/discovery-brief.md) | Understanding ownership boundaries between legal, privacy, security, and data engineering |
 | [templates/data-lifecycle-record.md](templates/data-lifecycle-record.md) | Producing a full data-lifecycle record from collection through deletion |
 | [templates/privacy-acceptance-criteria.md](templates/privacy-acceptance-criteria.md) | Defining verifiable, testable privacy acceptance criteria with verification methods and pass/fail conditions |

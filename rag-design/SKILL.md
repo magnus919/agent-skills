@@ -54,6 +54,13 @@ have text and visual indexes, and a temporal query can run over relational rows.
 
 ## When not to use
 
+- For disputed entity identity or relationship meaning, give
+  [ontology-engineering](../ontology-engineering/SKILL.md) the competing readings
+  and a distinguishing case. A policy cited for context may not govern the
+  decision. Request an explicit relation test and a forbidden inference, then
+  evaluate retrieval, ranking and access here. With settled meaning, investigate
+  missing links and index freshness directly. If the specialist is unavailable,
+  report the ambiguity and withhold the unsupported inference.
 - Use [LlamaIndex](../llamaindex/SKILL.md), [Haystack](../haystack/SKILL.md),
   or [LangChain](../langchain/SKILL.md) for framework-specific implementation.
 - Use [harness engineering](../harness-engineering/SKILL.md) for runtime controls
