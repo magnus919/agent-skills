@@ -17,6 +17,8 @@ metadata:
 
 Data engineering is the operational backbone of data-driven systems. This methodology covers running, maintaining, and evolving data infrastructure — from relational databases and vector stores to graph databases, time-series stores, and the transformation pipelines that move data between them.
 
+When a working join changes the intended population or grain, send disputed bindings, source profiles and example rows to `ontology-engineering` for semantic review. Keep physical transformation, replay and publication here. Test the reviewed mapping against independent answers.
+
 When a model proposes data transformations, load [the AI boundary workflow](references/ai-transformation-boundaries.md)
 and use [the companion record](templates/ai-stage-contract.md).
 

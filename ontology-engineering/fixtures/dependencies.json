@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "requires": {
+    "M-H1": [
+      "assignment"
+    ],
+    "assignment": [],
+    "register": [],
+    "CQ-H1": [
+      "M-H1",
+      "register"
+    ],
+    "dashboard": [
+      "CQ-H1"
+    ]
+  }
+}

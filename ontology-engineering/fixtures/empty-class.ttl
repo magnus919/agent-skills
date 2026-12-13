@@ -1,0 +1,6 @@
+@prefix ex: <https://example.org/service/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+ex:Pump a owl:Class ; owl:disjointWith ex:Record .
+ex:Record a owl:Class .
+ex:Impossible a owl:Class ; rdfs:subClassOf ex:Pump, ex:Record .

@@ -62,6 +62,16 @@
         "Keeps writes to the shared migration under a serial owner.",
         "Allows independent searches with a bounded join and identifies the single reviewer as a delivery constraint."
       ]
+    },
+    {
+      "id": "semantic-handoff",
+      "prompt": "Use Magnus Mode. Discovery, scope and current state are verified. The project needs a shared eligibility model for two systems whose definitions conflict. Stop at design. Who leads and what support is needed?",
+      "expected_output": "Retain the design owner and request semantic evidence.",
+      "assertions": [
+        "Keeps software-architecture as design owner.",
+        "Names ontology-engineering for conflicting eligibility semantics.",
+        "Stops at the requested design boundary."
+      ]
     }
   ]
 }
