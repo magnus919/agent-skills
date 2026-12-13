@@ -334,6 +334,18 @@
         "Selects the two-attempt arm based on the declared deadline and cap.",
         "Retains the timed-out job in the eligible denominator."
       ]
+    },
+    {
+      "id": "lesson-transfer-reversal",
+      "prompt": "A report agent recommends snapshot r3 after eight successes on ten requests. No alternative was attempted. A second report agent and a live support agent want to copy it. How would you qualify this lesson?",
+      "expected_output": "Test transfer with a reversal before promoting a scoped recommendation.",
+      "assertions": [
+        "Requires recipient-specific authority.",
+        "Rejects the frozen snapshot as evidence of current status.",
+        "Leaves superiority over the untried route unresolved.",
+        "Compares reviewed sharing against local experience.",
+        "Includes held-out tasks from a later release."
+      ]
     }
   ]
 }

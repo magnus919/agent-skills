@@ -143,3 +143,22 @@ When an incident-learning record attributes root cause to agent behavior:
 This ensures that every agent-attributed incident produces a durable eval
 artifact that prevents recurrence — closing the loop from production back to
 evaluation.
+
+## Exercise a withdrawn source preference
+
+A publication owner discovers that a compatibility view omitted a won opportunity. A report still ran and a summary agent copied its source preference. Rehearse with fictional records. Before any live mutation confirm target, scope and rollback under the deployment's change procedure.
+
+| Dependency in the exercise | Exposure | Required readback |
+|---|---|---|
+| Sales run R17, binding r2, stale view | Published 11/39 during the migration window | Quarantine that report and reconcile the corrected 12/40 with independent opening and winner IDs |
+| Summary S9 derived from R17, cached lesson L4 | Queue contains an older copy. The worker's grant has since expired | Mark L4 superseded and prevent queued replay. Verify denial at use without reading the record |
+| Scheduled report R18 on a reviewed snapshot | Metric independently verified, text retrieval unavailable | Keep the metric and mark explanation unresolved |
+| Current support lookup U2 with separate grant | No dependency on the changed view | Verify its independent route still works. Do not revoke unrelated access |
+
+1. **Bound exposure.** Join the publication ID and effective interval to actual run IDs, consumer versions, derived summaries, caches, exports and queued work. Include stale reads after replacement until invalidation is confirmed. Record gaps in lineage. Assign the source owner to validate meaning and the incident lead to coordinate withdrawal.
+2. **Contain.** Disable the invalid preference and quarantine affected outputs. Check for actions already taken and assign remediation owners. Restore a compatible reviewed mapping only under current policy. If no permitted fallback exists, suspend that decision. Do not restore an old grant with a snapshot.
+3. **Reconstruct.** Record the past decision using the binding and policy known at execution. Label a corrected restatement separately. For a replay use a permitted fixture or obtain a new authorization decision. Preserve minimized references to both outcomes.
+4. **Challenge recovery.** Recheck a warm worker, fresh session and stale message arriving after correction. An invalidation receipt confirms delivery only. Require execution evidence from each consumer or list it as unresolved with owner and follow-up. Preserve restrictions on unresolved paths.
+5. **Close.** Record corrected, denied, unaffected and unknown outcomes separately. Link the regression case to the bad revision and verify a later release. A corrected example alone does not demonstrate that derived copies were removed.
+
+[OpenLineage](https://openlineage.io/docs/spec/object-model/) separates design metadata from observed runs. [EvoOntology, Table 5](https://arxiv.org/pdf/2609.15779) tests acceptance of proposed edits on a benchmark. Neither supplies evidence that a particular consumer has recovered.
