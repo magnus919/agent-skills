@@ -1,0 +1,41 @@
+mapping_id: null
+mapping_version: null
+domain: null
+business_concept_id: null
+business_definition: null
+property_or_relationship: null
+concept_owner: null
+applicable_purpose: null
+inputs:
+- technical_asset_id: null
+  physical_representation: null
+  source_owner: null
+  source_authority: null
+  entity_grain: null
+  identity_keys: []
+  sentinel_values: []
+joins:
+- keys: []
+  target: null
+  join_cardinality: null
+  unmatched: null
+  fanout: null
+transformation_rules: null
+condition: null
+formula: null
+units: null
+null_semantics: null
+temporal_semantics: null
+valid_from: null
+valid_until: null
+recorded_at: null
+published_at: null
+provenance: null
+confidence_basis: null
+review_status: null
+known_ambiguities: []
+validation_queries: []
+competency_questions: []
+supersedes: null
+replacement: null
+invalidation_conditions: []

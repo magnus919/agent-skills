@@ -1,0 +1,29 @@
+id: CQ-H1
+purpose: validating
+parent_requirement: CQ-S1
+evidence_mode: query-and-independent-review
+execution_status: completed
+expectation_assessment: pending-independent-review
+current_evidence: synthetic-only
+domain: maintenance
+consumer: dispatcher
+priority: critical
+question: Which providers have documented coverage for pump P on day D?
+interpretation: List all qualifying assignments. Do not choose a winner.
+terms: [asset, assignment, provider, start, end]
+relations: [coversAsset, namesProvider]
+evidence: signed assignment register at snapshot S1
+time_basis: calendar date in register, inclusive start and exclusive end
+answer_contract: compare provider bindings as a bag, report conflicts independently
+query: handover.rq
+positive: South starts on the handover date
+negative: North ends on that date
+ambiguous: two providers qualify, escalate
+missing: no end recorded, report separately
+revision: example-1
+owner: dispatch steward
+review: illustrative, unapproved
+split: development
+independent_oracle: pending domain review
+observed: South on 2026-01-01 in the synthetic case
+limits: no confirmation of dispatch authority

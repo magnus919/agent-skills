@@ -1,0 +1,41 @@
+mapping_id: M-H1
+mapping_version: "1"
+domain: maintenance
+business_concept_id: coverage-assignment
+business_definition: documented responsibility for an asset during an interval
+property_or_relationship: namesProvider
+concept_owner: service steward
+applicable_purpose: dispatch lookup
+inputs:
+  - technical_asset_id: register-v1
+    physical_representation: assignments.provider_id
+    source_owner: contracts office
+    source_authority: signed coverage only
+    entity_grain: one contract line per asset and period
+    identity_keys: [contract_id, line_id, revision]
+    sentinel_values: ["UNKNOWN"]
+joins:
+  - keys: [provider_id]
+    target: provider_directory
+    join_cardinality: many-to-one at effective date
+    unmatched: quarantine
+    fanout: block automatic selection
+transformation_rules: select latest accessible revision as of record cutoff
+condition: signed and effective on requested day
+formula: direct lookup
+units: calendar days
+null_semantics: missing end does not establish ongoing coverage
+temporal_semantics: start inclusive, end exclusive
+valid_from: "2026-01-01"
+valid_until: null
+recorded_at: "2025-12-20"
+published_at: null
+provenance: synthetic illustration
+confidence_basis: designed example only
+review_status: candidate
+known_ambiguities: [overlapping contracts]
+validation_queries: [key-uniqueness, overlap, orphan-check, handover]
+competency_questions: [CQ-H1]
+supersedes: null
+replacement: null
+invalidation_conditions: [policy-change, rekey, source-retirement, content-drift]

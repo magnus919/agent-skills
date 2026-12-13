@@ -419,6 +419,10 @@
     "scope": "unrelated",
     "description_sha256": "e50d26702e867c87e54c1377dfcc4790dce82f6a7aa0c3ff5417a878128f349f"
   },
+  "ontology-engineering": {
+    "scope": "route",
+    "description_sha256": "fe48730cbb44073bde9dd90febaff1871f8826111aa2b07ea8f429d4b9e37e35"
+  },
   "open-knowledge-format": {
     "scope": "route",
     "description_sha256": "3181342557857c304385b11ed70d3ce77bef57ea9bddae7bd28e08659142af6e"

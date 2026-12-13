@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "left": [
+    "provider"
+  ],
+  "right": [
+    "id"
+  ],
+  "cardinality": "n:1",
+  "sentinels": [
+    "UNKNOWN"
+  ]
+}

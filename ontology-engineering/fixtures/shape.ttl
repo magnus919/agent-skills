@@ -1,0 +1,9 @@
+@prefix ex: <https://example.org/service/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:AssignmentShape a sh:NodeShape ;
+ sh:targetSubjectsOf ex:asset ;
+ sh:property [ sh:path ex:asset ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path ex:provider ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path ex:start ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:lessThan ex:end ] ;
+ sh:property [ sh:path ex:end ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] .
