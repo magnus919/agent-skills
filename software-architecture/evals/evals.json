@@ -150,6 +150,17 @@
         "Locks, compare-and-set, versioning, serializable behavior, or another explicit control and failure path are evaluated",
         "The response preserves the architecture decision and API, backend, data-platform, and recovery handoffs"
       ]
+    },
+    {
+      "id": "binding-failure-rehearsal",
+      "prompt": "A shared view serves two teams well. A proposed graph resolver promises instant updates but some clients go offline and grants can be revoked. How should we decide?",
+      "expected_output": "Compare current and proposed designs against observed change and failure costs.",
+      "assertions": [
+        "Uses the existing view as a baseline.",
+        "Tests a revoked caller against a cache.",
+        "Examines correlated resolver outage.",
+        "Separates the benefit of additional knowledge from the choice of storage."
+      ]
     }
   ]
 }
