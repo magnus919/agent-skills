@@ -99,3 +99,24 @@ prerequisite failure, partial results, expiry, and resume.
 
 See [source notes](primary-sources.md#tool-discovery-and-large-results) for
 first-party references and checked date.
+
+## When the tool exists but the resource is wrong
+
+Resolve the task before presenting choices. A support lookup for opportunity 41 needs an authorized current record. A quarterly conversion report needs a reviewed snapshot and complete cohort. Selecting a familiar system by noun alone can silently change the population. Use the [source decision](../../data-architect/templates/source-choice.md) when several bindings appear suitable.
+
+1. Filter the capability directory by purpose, effective revision, caller and prerequisite state. Do this before exposing names or counts. Where a list is large, offer bounded authorized search with continuation. Keep stable opaque IDs alongside enough permitted context to disambiguate them.
+2. Compare the eligible set with the shortlist inside the trusted boundary. If the right tool never reached the agent, investigate discovery and truncation. If shown but ignored, inspect selection. With no eligible path, stop or request the missing prerequisite.
+3. Resolve the intended entity using permitted attributes. If two records still fit, ask for a distinguishing fact. Revalidate access, revision and identity at execution even after successful enumeration. On change discard stale choices and resolve again within the same scope.
+4. Check the returned entity and downstream outcome. Handle an invalid argument by refreshing the authorized choices. A valid ID for the wrong customer requires clarification or correction. A revoked grant ends that route. A completed empty response is evidence only for that query. A timeout leaves the result unknown. An unsupported operation needs a different approved capability or an explicit limitation.
+
+### Minimal decision traces
+
+Keep only scoped references in a restricted trace. Never include raw private payloads or hidden reasoning. Return only safe summaries.
+
+| Request | Discovery and choice | Execution and independent evidence |
+|---|---|---|
+| Support reads 41 | Policy p4, binding r3. Current lookup eligible. Snapshot excluded by freshness | Recheck p4 and r3. A response for 49 fails identity even with status 200 |
+| Sales compares quarters | Approved metric v1 at r3. Current lookup lacks history | Recheck the grant. Verify cohort membership and 12/40 then 8/40 on the frozen example |
+| Grant withdrawn after selection | Choice made at p4, use attempted at p5 | Denied before read. Invalidate stale choices. No broader fallback |
+
+Compare free text, a current authorized ID list, then the same list with semantic context. Hold tasks, scope, model and budgets constant. Record shortlist misses, invalid IDs, valid wrong IDs, correct outcomes, abstentions and cost separately. Include an empty eligible set. [The Semantic Training Gap, Table 2](https://arxiv.org/pdf/2605.11234) changed constraints and context together. The ID-only control tests whether descriptions add value.

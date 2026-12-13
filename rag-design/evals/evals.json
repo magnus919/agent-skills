@@ -113,6 +113,18 @@
         "Tests an exact-match unauthorized document against each retrieval branch.",
         "Compares the lexical candidate set and the fused ranking separately."
       ]
+    },
+    {
+      "id": "broken-policy-bridge",
+      "prompt": "A quarterly report is verified. The decision links to a missing policy revision. The current policy matches the complaint exactly and the old archive denies access. Can we explain the rejection? Design a retrieval comparison.",
+      "expected_output": "Preserve the verified result and identify the unsupported inference.",
+      "assertions": [
+        "Keeps the verified metric separate from the explanation.",
+        "Requires evidence of the applicable revision.",
+        "Respects archive denial.",
+        "Holds the corpus fixed across retrieval methods.",
+        "Distinguishes request coverage from precision."
+      ]
     }
   ]
 }
