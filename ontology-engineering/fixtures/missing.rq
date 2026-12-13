@@ -1,0 +1,5 @@
+PREFIX ex: <https://example.org/service/>
+SELECT ?provider WHERE {
+ ?a ex:asset ex:pump ; ex:provider ?provider .
+ FILTER NOT EXISTS { ?a ex:end ?e }
+}

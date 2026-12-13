@@ -1,0 +1,10 @@
+PREFIX ex: <https://example.org/service/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ex:a ex:asset ex:pump ; ex:provider ex:North ;
+     ex:start "2025-01-01"^^xsd:date ; ex:end "2026-01-01"^^xsd:date .
+ex:b ex:asset ex:pump ; ex:provider ex:South ;
+     ex:start "2026-01-01"^^xsd:date ; ex:end "2027-01-01"^^xsd:date .
+ex:c ex:asset ex:pump ; ex:provider ex:UnknownEnd ;
+     ex:start "2025-06-01"^^xsd:date .
+ex:d ex:asset ex:valve ; ex:provider ex:Other ;
+     ex:start "2026-01-01"^^xsd:date ; ex:end "2027-01-01"^^xsd:date .

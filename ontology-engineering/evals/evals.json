@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "skill_name": "ontology-engineering",
+  "evals": [
+    {
+      "id": "labels-only",
+      "prompt": "Our eight service categories have fixed codes. We need labels in Welsh and English plus aliases for search. Nobody infers eligibility. Should we buy a graph platform?",
+      "expected_output": "Adopt the simplest multilingual vocabulary with an escalation condition.",
+      "assertions": [
+        "Uses stable concept identifiers across translations.",
+        "Names a requirement that would warrant stronger modeling."
+      ]
+    },
+    {
+      "id": "question-first",
+      "prompt": "We need an equipment ontology. A contract covers two pumps with different providers. Can we store two unrelated lists of providers and assets? Help start the discovery meeting.",
+      "expected_output": "Elicit a decision and test whether a simpler relation loses the assignment.",
+      "assertions": [
+        "Asks which operational decision needs the answer.",
+        "Shows how joining the lists creates a false pairing."
+      ]
+    },
+    {
+      "id": "customer-split",
+      "prompt": "Finance counts invoiced parties and support counts entitled users including family. A payer may also be a user. Build a customer definition for a joint dashboard.",
+      "expected_output": "Preserve distinct roles and state the aggregation policy needed.",
+      "assertions": [
+        "Retains separate eligibility rules.",
+        "Shows overlap is possible."
+      ]
+    },
+    {
+      "id": "reused-serial",
+      "prompt": "A vendor reissued serial 701 after replacing a failed pump. Can both records use owl:sameAs? What evidence would settle this?",
+      "expected_output": "Keep records distinct pending identity evidence.",
+      "assertions": [
+        "Rejects identity based on the recycled serial alone.",
+        "Identifies distinguishing evidence."
+      ]
+    },
+    {
+      "id": "missing-provider",
+      "prompt": "Each assignment has some provider under an OWL restriction. A feed contains an assignment with no provider triple. Is it inconsistent? How do I reject incomplete submissions?",
+      "expected_output": "Separate existence in a model from required recorded values.",
+      "assertions": [
+        "Explains that a filler can be unnamed.",
+        "Proposes a targeted recorded-value check."
+      ]
+    },
+    {
+      "id": "empty-class",
+      "prompt": "Class C inherits disjoint Pump and Record. No instances of C are required. Diagnose this and predict what adding c of type C would do.",
+      "expected_output": "Distinguish class satisfiability from ontology consistency.",
+      "assertions": [
+        "Recognizes an empty C can coexist with a consistent theory.",
+        "Predicts inconsistency after adding c."
+      ]
+    },
+    {
+      "id": "skos-chain",
+      "prompt": "A local whole-apple concept has exactMatch to B, which has exactMatch to C covering all fruit. Review the chain and propose a safer bridge.",
+      "expected_output": "Expose unintended closure and review direction.",
+      "assertions": [
+        "Derives the A to C exact match by transitivity.",
+        "Uses a defensible direction or defers pending review."
+      ]
+    },
+    {
+      "id": "stale-view",
+      "prompt": "Our old sales view still runs after a move but returns 11 of 39 instead of 12 of 40. The proposed replacement is not published. Should we switch?",
+      "expected_output": "Hold cutover and investigate the changed population.",
+      "assertions": [
+        "Blocks promotion pending a verified published replacement.",
+        "Checks membership of both metric components."
+      ]
+    },
+    {
+      "id": "join-grain",
+      "prompt": "Joining sales to household membership doubled totals. One account can have several members. How can we retain sales by account?",
+      "expected_output": "Diagnose fanout and preserve the measurement grain.",
+      "assertions": [
+        "Checks match multiplicity per key.",
+        "Preserves one contribution per sale."
+      ]
+    },
+    {
+      "id": "content-drift",
+      "prompt": "Q3 wins moved from 8/40 to 7/40 after a data refresh. Mapping and schema are fixed. How would you distinguish this from a change to the metric definition and recover?",
+      "expected_output": "Isolate the changed input and require independent evidence before correction.",
+      "assertions": [
+        "Compares snapshots under the same rule.",
+        "Identifies a compatible restore point for a confirmed fault."
+      ]
+    },
+    {
+      "id": "four-clocks",
+      "prompt": "A policy became effective January 1, was recorded January 10 and published January 15. What could an agent have known on January 6, and what applies now to that date?",
+      "expected_output": "Separate historical availability and retrospective effect.",
+      "assertions": [
+        "Avoids assuming the later publication was accessible on January 6.",
+        "Makes retrospective application conditional on authority."
+      ]
+    },
+    {
+      "id": "alignment-split",
+      "prompt": "An old museum accession represents three catalogued objects. We now track separate loans. How should these identifiers align?",
+      "expected_output": "Preserve accession context and distinct object identity.",
+      "assertions": [
+        "Distinguishes record identity from each object.",
+        "Preserves individual loan subjects."
+      ]
+    },
+    {
+      "id": "generated-model",
+      "prompt": "An agent generated joins from column labels and passed its own examples. What should we require before approval?",
+      "expected_output": "Keep joins provisional pending independent evidence.",
+      "assertions": [
+        "Requests physical evidence of join fitness.",
+        "Reserves unseen questions with independent expectations."
+      ]
+    },
+    {
+      "id": "failed-repair",
+      "prompt": "A proposed repair fixes the three training questions but breaks billing on unseen accounts. Should we accept it? Give a recovery plan.",
+      "expected_output": "Hold the change and preserve a regression witness.",
+      "assertions": [
+        "Rejects promotion on this evidence.",
+        "Names a recoverable version combination."
+      ]
+    },
+    {
+      "id": "copied-evidence",
+      "prompt": "Three assistants cite the same memo and recommend the only provider ever tried. Has this established the best source?",
+      "expected_output": "Identify dependence and selective observation.",
+      "assertions": [
+        "Counts a single originating source.",
+        "Leaves untested alternatives unresolved."
+      ]
+    },
+    {
+      "id": "incremental-value",
+      "prompt": "An approved registry handles all our lookups. A vendor wants an ontology pilot. What experiment justifies the additional ongoing work?",
+      "expected_output": "Test incremental benefit against a matched simpler baseline.",
+      "assertions": [
+        "Matches curation across alternatives.",
+        "Specifies a cost-aware stop condition."
+      ]
+    },
+    {
+      "id": "imported-change",
+      "prompt": "A new import gives hasProvider domain Pump. Organizations using that property are now classified as pumps. Explain how to isolate and reverse the change.",
+      "expected_output": "Trace the new inference to its dependency.",
+      "assertions": [
+        "Explains domain typing of subjects.",
+        "Compares pinned import closures."
+      ]
+    },
+    {
+      "id": "empty-target",
+      "prompt": "Every record lacks rdf:type. A class-targeted SHACL run with inference off returns conformant despite missing end dates. How do we qualify it?",
+      "expected_output": "Detect an empty validation population and demonstrate detection.",
+      "assertions": [
+        "Verifies focus population against an independent roster.",
+        "Requires an intentionally bad targeted record."
+      ]
+    },
+    {
+      "id": "withdrawn-source",
+      "prompt": "A conclusion has two independently sufficient derivations. One source is withdrawn. Which conclusions and caches must change?",
+      "expected_output": "Trace affected consumers while checking surviving justifications.",
+      "assertions": [
+        "Reassesses remaining support before retracting the conclusion.",
+        "Reviews downstream cached answers."
+      ]
+    },
+    {
+      "id": "obsolete-term",
+      "prompt": "A public term splits into two successors next quarter. Existing clients must reconstruct last year's decisions. Plan the migration.",
+      "expected_output": "Retain historical meaning and map successors conditionally.",
+      "assertions": [
+        "Keeps the old identifier resolvable with history.",
+        "Avoids automatic one-to-one replacement."
+      ]
+    }
+  ]
+}

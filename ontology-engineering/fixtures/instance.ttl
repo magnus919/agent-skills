@@ -1,0 +1,2 @@
+@prefix ex: <https://example.org/service/> .
+ex:p a ex:Impossible .

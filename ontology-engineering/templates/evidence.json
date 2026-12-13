@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "baseline": {
+    "graph": "assignments-1",
+    "data": "S1",
+    "inference": "none",
+    "query": "inclusive"
+  },
+  "candidate": {
+    "graph": "assignments-1",
+    "data": "S1",
+    "inference": "none",
+    "query": "exclusive"
+  },
+  "cases": [
+    {
+      "id": "CQ-H1",
+      "mode": "bag",
+      "expected": [
+        {
+          "provider": {
+            "type": "iri",
+            "value": "https://example.org/service/South"
+          }
+        }
+      ]
+    }
+  ]
+}

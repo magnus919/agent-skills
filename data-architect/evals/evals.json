@@ -207,6 +207,15 @@
         "Requires the approved historical population for conversion.",
         "Holds the ambiguous report for resolution by the responsible publisher."
       ]
+    },
+    {
+      "id": "semantic-handoff",
+      "prompt": "Finance and support use incompatible definitions of account. Who resolves identity before we decide whether to share the data product?",
+      "expected_output": "Separate semantic adjudication from product architecture.",
+      "assertions": [
+        "Routes disputed identity examples to ontology-engineering.",
+        "Keeps the data product decision with data architecture."
+      ]
     }
   ]
 }

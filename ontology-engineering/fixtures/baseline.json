@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "context": {
+    "graph": "assignments-1",
+    "data": "S1",
+    "inference": "none",
+    "query": "inclusive"
+  },
+  "cases": [
+    {
+      "id": "CQ-H1",
+      "status": "executed",
+      "result": [
+        {
+          "provider": {
+            "type": "iri",
+            "value": "https://example.org/service/North"
+          }
+        },
+        {
+          "provider": {
+            "type": "iri",
+            "value": "https://example.org/service/South"
+          }
+        }
+      ]
+    }
+  ]
+}
