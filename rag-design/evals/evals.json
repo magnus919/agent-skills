@@ -125,6 +125,17 @@
         "Holds the corpus fixed across retrieval methods.",
         "Distinguishes request coverage from precision."
       ]
+    },
+    {
+      "id": "relation-semantics-handoff",
+      "prompt": "A decision cites a policy. Two teams disagree whether that link proves the policy governed the decision or merely provided context. What needs to be resolved before tuning the retriever?",
+      "expected_output": "Obtain a reviewed meaning and then evaluate retrieval.",
+      "assertions": [
+        "Sends the conflicting relation interpretations to ontology-engineering.",
+        "Requests a distinguishing case for an informative citation that lacks governing force.",
+        "Retains evidence retrieval and ranking evaluation in retrieval design.",
+        "Withholds a claim of governing authority while meaning is unresolved."
+      ]
     }
   ]
 }
