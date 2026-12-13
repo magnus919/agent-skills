@@ -70,3 +70,18 @@ Restore the fixture after mutation testing and record the actual results.
 Complete when the cited surface has accounted-for extraction coverage, applicable
 checks pass, and unsupported grammar or missing live verification is explicit.
 This reference alone supplies no executable checker or behavioral run evidence.
+
+## A stable flag with a changing set of valid resources
+
+Keep command grammar separate from tenant data. A parser can require an opaque ID while an authenticated discovery command supplies its current values. Static help and offline previews should explain how to obtain an ID without listing anyone's resources. Do not embed live choices in generated help, shell completion files or versioned manifests.
+
+For example, design a fictional read interface with these contracts:
+
+```sh
+reports sources --scope sales --json
+reports show --source src_7 --revision r3 --json
+```
+
+The first command returns scoped IDs, safe labels, revision and a continuation token or explicit end. The second checks the current principal, scope, revision and intended resource before reading. Never pick the first label match. Treat a token from another account as invalid. A compatible CLI version does not guarantee an unchanged directory.
+
+Test the documented examples against a fake provider. Start with two identically labeled IDs across pages. Verify exact selection by ID. Then independently change revision, revoke access and return an empty list. Expect a nonzero exit with a bounded machine-readable error on stderr for stale selection or denial, no success payload, and a successful complete empty result for authorized discovery with zero matches. Where disclosure is restricted, collapse unknown and inaccessible IDs to the same safe error. A stale revision can advise rediscovery only when permitted. Confirm no cached completion values leak after a profile switch.

@@ -68,7 +68,7 @@ service, test a real authenticated read and dry-run each mutation. Use the
 [agent-readiness checklist](references/agent-readiness-checklist.md) for the final
 review.
 
-When command examples or wrapper documentation can drift independently of the CLI, read [documented command contracts](references/documented-command-contracts.md) for versioned grammar checks and extraction-coverage limits.
+When resource choices change by caller or command examples can drift independently of the CLI, read [documented command contracts](references/documented-command-contracts.md) for versioned grammar checks and extraction-coverage limits.
 
 ### 4. Wrap and maintain
 

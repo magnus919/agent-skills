@@ -749,6 +749,18 @@
         "Reports false allows and false blocks with separate class denominators.",
         "Measures policy-lane flips separately from probability shifts on identical requests."
       ]
+    },
+    {
+      "id": "selected-only-routing",
+      "prompt": "Our Choice router always sent the ten eligible requests to A. It solved eight. The logs list B but never ran it. A third source is forbidden. Should the ranking dataset record eight wins for A?",
+      "expected_output": "Withhold unobserved preferences and propose a supported comparison.",
+      "assertions": [
+        "Rejects treating A successes as wins against B.",
+        "Excludes the forbidden source before scoring.",
+        "Identifies zero historical support for B.",
+        "Compares eligible alternatives on common cases with independent outcomes.",
+        "Distinguishes missing observations from ties."
+      ]
     }
   ]
 }
