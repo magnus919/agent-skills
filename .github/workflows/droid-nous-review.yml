@@ -72,7 +72,7 @@ jobs:
           NOUS_API_KEY: ${{ secrets.NOUS_API_KEY }}
         run: |
           set -euo pipefail
-          python3 scripts/droid-nous/review.py scripts/droid-nous/node_modules/@factory/cli-linux-x64/bin/droid \
+          python3 scripts/droid-nous/droid_nous_review.py scripts/droid-nous/node_modules/@factory/cli-linux-x64/bin/droid \
             "$RUNNER_TEMP/droid-nous-patch.json" "$RUNNER_TEMP/droid-nous-result.json"
           printf 'result=%s\n' "$(base64 -w0 "$RUNNER_TEMP/droid-nous-result.json")" >> "$GITHUB_OUTPUT"
 

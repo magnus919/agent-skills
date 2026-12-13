@@ -7,7 +7,7 @@ import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-import review
+import droid_nous_review as review
 
 requests: list[tuple[str, str | None, str | None]] = []
 reply = '{"findings":[{"path":"sample.py","summary":"Division by zero."}]}'

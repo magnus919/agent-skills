@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import review
+import droid_nous_review as review
 
 
 class ReviewTests(unittest.TestCase):
@@ -50,7 +50,7 @@ class ReviewTests(unittest.TestCase):
         ]
         with (
             patch.dict(os.environ, FACTORY_API_KEY="fake", GH_TOKEN="fake"),
-            patch("review.subprocess.run", side_effect=calls) as invoked,
+            patch("droid_nous_review.subprocess.run", side_effect=calls) as invoked,
         ):
             self.assertEqual(review.run_droid(Path("/droid"), "fixture", "fake"), "{}")
         for call in invoked.call_args_list:
@@ -63,7 +63,7 @@ class ReviewTests(unittest.TestCase):
             [], 0, '[{"llmId":"Execute","currentlyAllowed":true}]', ""
         )
         with (
-            patch("review.subprocess.run", return_value=result) as invoked,
+            patch("droid_nous_review.subprocess.run", return_value=result) as invoked,
             self.assertRaisesRegex(ValueError, "tool permissions"),
         ):
             review.run_droid(Path("/droid"), "fixture", "fake")
