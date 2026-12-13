@@ -127,6 +127,17 @@
         "Calculates $1.50 marginal billed spend per additional on-time outcome and keeps labor in minutes.",
         "Reports $5 as observed spend for the zero-acceptance arm with undefined cost per acceptance."
       ]
+    },
+    {
+      "id": "resolver-reversal",
+      "prompt": "At 12,000 accepted decisions the current view costs $13,800 plus $100 per change and $150 per affected team per change. A resolver costs $19,800 plus $200 and $25 respectively. Compare four changes for two teams with twelve for eight. How much added outage loss eliminates the high-use gain?",
+      "expected_output": "Compute both workloads and test the incident assumption.",
+      "assertions": [
+        "Finds the view cheaper by $5,400 at low reuse.",
+        "Finds resolver cost of $2.05 per accepted decision at high reuse.",
+        "Identifies $4,800 of extra annual loss as the high-use break-even amount.",
+        "Conditions adoption on equivalent service constraints."
+      ]
     }
   ]
 }

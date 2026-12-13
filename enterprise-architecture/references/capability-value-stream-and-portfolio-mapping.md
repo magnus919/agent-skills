@@ -46,3 +46,16 @@ customer commitments differ.
 Keep application architecture and API contract detail with their specialist owners.
 This view is for enterprise alignment and investment conversation, not low-level
 solution design.
+
+## A shared term with two accountable decisions
+
+In a customer onboarding review, start from the checkpoint where an operator needs evidence. Trace a successful case and a disputed one through people, systems and manual exceptions. Use approved examples or sanitized records. Ask who could change the decision, the definition and the physical interface independently.
+
+| Capability and outcome | Required evidence | Accountable decision and exception |
+|---|---|---|
+| Support locates an active customer to resume onboarding | Current account state for the permitted record, including suspension since the last close | Support operations owns resumption. Refer a conflicting state to the account steward before proceeding |
+| Finance reconciles active customers at close | Dated ledger population with qualifying activity under the approved period definition | Controller owns the signed count. Route late corrections through the restatement process |
+
+An account suspended today can belong in last month's count. Preserve both definitions with domain, time basis, source owner and permitted purpose. A request for “active customers” without the decision context needs clarification. Use the [source decision record](../../data-architect/templates/source-choice.md) for the selected interpretation.
+
+Rehearse an account endpoint rename. Inventory direct callers and copies of the old binding. Update the binding, then have support verify the same permitted cases. Confirm the signed ledger still reconciles. Neither owner should need to redefine activity. A changed interpretation or missing historical cutoff reopens the business decision. Compare affected teams and recurring effort before consolidating the services.
