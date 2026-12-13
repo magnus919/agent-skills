@@ -24,3 +24,24 @@ elevated-fallback scenarios before inferring budget savings.
 
 See [LangChain's Open SWE example](https://www.langchain.com/blog/how-to-build-a-model-router-in-the-harness)
 for why losing a prompt cache can change the economics of a mid-thread switch.
+
+## A shared source directory versus the view already in use
+
+Illustrative one-year comparison in dollars. Both designs must first satisfy the same freshness, access, accuracy and recovery bounds. Hold volume at 12,000 independently accepted decisions. Charge the full cost of failed attempts in the numerator. Exclude only costs identical in both paths from the incremental comparison.
+
+| Annual cost component | Existing shared view | New resolver |
+|---|---:|---:|
+| Common delivery cost | 12,000 | 12,000 |
+| Setup charged this year | 0 | 3,000 |
+| Operations and stewardship, including review and refresh | 1,200 | 3,600 |
+| Expected incident loss, including shared outage exposure | 600 | 1,200 |
+| Central work per change | 100 | 200 |
+| Additional work per affected team per change | 150 | 25 |
+
+Let C be annual changes and T the mean number of teams actually affected per change. Count shared changes once. Count local work only when teams repeat it. Exclude incident recovery already charged under expected loss. The view costs 13,800 + C × (100 + 150T). The resolver costs 19,800 + C × (200 + 25T). Savings require C × (125T − 100) > 6,000.
+
+- Two teams and four changes give 15,400 versus 20,800, about 1.28 versus 1.73 per accepted decision. Keep the view.
+- Eight teams and twelve changes give 29,400 versus 24,600, or 2.45 versus 2.05 each. A resolver merits a trial. With eight teams, seven changes are the first whole number yielding savings.
+- An additional 4,800 of correlated incident loss eliminates the second example's advantage. If a shared outage violates the recovery bound, cost parity is irrelevant.
+
+Replace estimates with change logs, engineering time at loaded rates, refresh bills, incident frequency times loss, and accepted outcomes by task class. Recalculate later years without repeating initial setup. If throughput or acceptance differs, include backlog and residual demand and recompute each denominator. Do not extrapolate from registered consumer count.

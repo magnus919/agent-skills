@@ -99,6 +99,17 @@
         "The enterprise-architecture skill does not answer the corporate strategy decision"
       ],
       "case_set": "regression"
+    },
+    {
+      "id": "active-at-close",
+      "prompt": "Support and finance both count active customers. Today a customer was suspended after qualifying last month. Support is renaming its endpoint. What must change?",
+      "expected_output": "Preserve both business decisions and isolate the technical change.",
+      "assertions": [
+        "Allows different membership across the two time bases.",
+        "Assigns ownership for each decision.",
+        "Verifies affected callers after the rename.",
+        "Preserves the historical count absent a restatement decision."
+      ]
     }
   ]
 }
