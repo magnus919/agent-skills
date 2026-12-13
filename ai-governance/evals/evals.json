@@ -362,6 +362,16 @@
         "Allows continued draft preparation within the existing grant.",
         "Identifies that reverting the job cannot undo messages already delivered."
       ]
+    },
+    {
+      "id": "shared-source-authority",
+      "prompt": "Sales wants to promote a 99% successful reporting source for support. The approved purpose excludes support. Who can approve what, and how do we withdraw a stale recommendation?",
+      "expected_output": "Separate candidate ranking from authority and verify withdrawal.",
+      "assertions": [
+        "Excludes the source from support under current purpose limits.",
+        "Distinguishes publication responsibility from access decisions.",
+        "Requires evidence from recipients before closing withdrawal."
+      ]
     }
   ]
 }
