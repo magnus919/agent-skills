@@ -2,9 +2,9 @@
 
 import argparse
 import json
-import math
 import stat
 import sys
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "fixtures"
@@ -32,8 +32,11 @@ def unique(pairs):
 
 
 def finite(token):
-    n = float(token)
-    require(math.isfinite(n), "nonfinite number")
+    try:
+        n = Decimal(token)
+    except InvalidOperation as exc:
+        raise ValueError("unsupported decimal") from exc
+    require(n.is_finite(), "nonfinite number")
     return n
 
 

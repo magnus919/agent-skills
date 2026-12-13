@@ -9,6 +9,7 @@ def impact(dependencies, changed):
     """Walk reverse dependency edges, including cycles, without inferring loss of support."""
     links = load(dependencies, "requires")["requires"]
     require(isinstance(links, dict) and 0 < len(links) <= 1000, "expected 1-1000 nodes")
+    require(all(len(k) <= 256 for k in links), "node ID exceeds 256 characters")
     reverse = {string(k): [] for k in links}
     require(changed in links, "unknown start")
     for target, parents in links.items():

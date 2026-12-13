@@ -1,14 +1,15 @@
 """Separate query execution, expectation checks and changes."""
 
 import json
+from decimal import Decimal
 
 from ontology_io import cli, fields, index, items, load, require, string
 
 
 def normalize(value, mode):
     if mode == "scalar":
-        require(type(value) in (int, bool, float, str), "expected a scalar")
-        return json.dumps(value)
+        require(type(value) in (int, bool, Decimal, str), "expected a scalar")
+        return type(value), value
     require(mode in ("set", "bag", "ordered"), "unsupported comparison mode")
     rows = []
     for row in items(value, True):

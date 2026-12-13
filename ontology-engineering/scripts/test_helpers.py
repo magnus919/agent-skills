@@ -170,6 +170,62 @@ class Helpers(unittest.TestCase):
         new["cases"][0]["result"] = True
         self.invoke("compare_answers", 1, baseline=old, candidate=new, oracle=oracle)
 
+    def test_scalar_precision(self):
+        def envelope(path, token):
+            data = sample(path)
+            if "expected" in data["cases"][0]:
+                data["cases"][0].update(mode="scalar", expected="TOKEN")
+            else:
+                data["cases"][0]["result"] = "TOKEN"
+            return json.dumps(data).replace('"TOKEN"', token).encode()
+
+        for token, code in [
+            ("9007199254740992.00", 0),
+            ("9007199254740993.0", 1),
+            ("9007199254740992", 1),
+            ("NaN", 2),
+            ("Infinity", 2),
+        ]:
+            result = self.invoke(
+                "compare_answers",
+                code,
+                baseline=envelope("fixtures/baseline.json", "9007199254740992.0"),
+                candidate=envelope("fixtures/candidate.json", token),
+                oracle=envelope("templates/evidence.json", "9007199254740992.0"),
+            )
+            if code == 1:
+                self.assertTrue(result["cases"]["CQ-H1"]["regression"])
+
+    def test_literal_identity(self):
+        old = sample("fixtures/baseline.json")
+        new = sample("fixtures/candidate.json")
+        oracle = sample("templates/evidence.json")
+        old["cases"][0]["result"] = oracle["cases"][0]["expected"] = [
+            {"name": {"type": "literal", "value": "bank", "lang": "en"}}
+        ]
+        for qualifier, code in [
+            ({"lang": "EN"}, 0),
+            ({"lang": "fr"}, 1),
+            ({"datatype": "http://www.w3.org/2001/XMLSchema#string"}, 1),
+        ]:
+            new["cases"][0]["result"] = [
+                {"name": {"type": "literal", "value": "bank", **qualifier}}
+            ]
+            self.invoke("compare_answers", code, baseline=old, candidate=new, oracle=oracle)
+
+    def test_assignment_projection(self):
+        # A consistent row count cannot catch a swapped provider code.
+        import csv
+
+        with (ROOT / "fixtures/assignments.csv").open(encoding="utf-8") as stream:
+            assignments = list(csv.DictReader(stream))
+        with (ROOT / "fixtures/providers.csv").open(encoding="utf-8") as stream:
+            providers = {row["id"]: row["label"] for row in csv.DictReader(stream)}
+        projected = [(row["assignment"], providers[row["provider"]]) for row in assignments]
+        self.assertEqual(
+            projected, [("a", "North"), ("b", "South"), ("c", "UnknownEnd"), ("d", "Other")]
+        )
+
     def test_fixed_example(self):
         self.invoke("run_example", 2, case="https://example.org/")
         try:

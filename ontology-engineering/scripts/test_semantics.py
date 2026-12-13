@@ -55,7 +55,7 @@ class LogicTests(unittest.TestCase):
                 g.parse(HERE / "instance.ttl")
             with tempfile.TemporaryDirectory() as folder:
                 file = Path(folder) / "case.nt"
-                g.serialize(destination=file, format="nt")
+                g.serialize(destination=file, format="nt", encoding="utf-8")
                 world = World()
                 self.addCleanup(world.close)
                 world.get_ontology(file.as_uri()).load(only_local=True, format="ntriples")

@@ -12,7 +12,8 @@ def profile(path, keys, nulls):
     try:
         header = names(next(reader, []))
         require(set(keys) <= set(header), "key absent from header")
-        positions = [header.index(k) for k in keys]
+        columns = {name: i for i, name in enumerate(header)}
+        positions = [columns[k] for k in keys]
         counts = Counter()
         missing = 0
         for row in reader:

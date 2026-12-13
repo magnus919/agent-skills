@@ -6,7 +6,7 @@
 
 **Worked alignment.** Sales counts an account with an open opportunity, finance counts a billing party on a posted invoice, and support counts a person entitled to service. A prospect, a third-party payer and a family member defeat the three pairwise collapses. Prefer role-specific membership conditions linked to parties where identity evidence permits. Preserve accounts as separate records. Report counts by explicitly named population, as-of date and grain. Escalate a demand for one company-wide figure to the decision owner with overlap counts and exceptions.
 
-## 5 • Reuse and alignment decision
+## Reuse and alignment decision
 
 Candidate URI / publisher / edition / license and redistribution / mandate / profile / import closure / maintainer / last review / local fallback.
 
