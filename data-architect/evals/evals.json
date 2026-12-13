@@ -197,6 +197,16 @@
         "Requires checking JSON/search features against the exact candidate versions.",
         "Requires reconciliation and a rollback plan that accounts for target-side writes."
       ]
+    },
+    {
+      "id": "choose-source-by-decision",
+      "prompt": "Support wants today’s status of opportunity 41. Sales wants last quarter’s mature conversion. The live API overwrites history and the approved warehouse is frozen. A migration left two approved snapshots effective on the same date. Which reads can proceed?",
+      "expected_output": "Choose separately by decision and isolate the unresolved binding.",
+      "assertions": [
+        "Uses the currently authorized record endpoint for the live lookup.",
+        "Requires the approved historical population for conversion.",
+        "Holds the ambiguous report for resolution by the responsible publisher."
+      ]
     }
   ]
 }

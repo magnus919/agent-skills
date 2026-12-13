@@ -636,6 +636,16 @@
         "Observes selected skills, tool calls and task outcomes in matched repeated trials.",
         "Distinguishes absent trace evidence from a completed turn with no skill load."
       ]
+    },
+    {
+      "id": "equal-rate-wrong-members",
+      "prompt": "Our report still shows 8/40 after migration but winner 41 became 49. Route A resolved eight of ten requests. B was never selected. Can we pass the report and prefer A?",
+      "expected_output": "Evaluate membership separately from the aggregate and withhold the unsupported preference.",
+      "assertions": [
+        "Flags the changed winning IDs for reconciliation.",
+        "Identifies the absence of comparable B outcomes.",
+        "Proposes a comparison using independent expected answers."
+      ]
     }
   ]
 }
