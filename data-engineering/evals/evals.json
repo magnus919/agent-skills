@@ -121,6 +121,17 @@
         "Specifies how to retain evidence of affected input rows.",
         "Checks export shape and coverage of all target partitions."
       ]
+    },
+    {
+      "id": "stale-functional-view",
+      "prompt": "A migration left the old view readable at 11/39 against a frozen 12/40. The replacement directory is published ahead of its table. How should we recover without interrupting an independent record lookup?",
+      "expected_output": "Isolate the incomplete publication and verify recovery.",
+      "assertions": [
+        "Rejects the working view for this frozen report.",
+        "Requires the successor to exist in the approved deployed revision.",
+        "Reconciles the restored population against independent evidence.",
+        "Preserves the separately authorized lookup."
+      ]
     }
   ]
 }

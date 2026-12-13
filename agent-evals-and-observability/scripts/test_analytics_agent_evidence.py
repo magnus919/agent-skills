@@ -107,3 +107,18 @@ class AnalyticsAgentEvidenceTest(unittest.TestCase):
         """
         self.assertEqual(self.db.execute(query, ("onboarding", 3)).fetchone(), (3,))
         self.assertEqual(self.db.execute(query, ("publish", 7)).fetchone(), (1,))
+
+    def test_unchanged_totals_can_hide_wrong_membership(self):
+        def evidence():
+            rows = self.db.execute(CURRENT_COHORT).fetchall()
+            return sorted(i for i, _ in rows), sorted(i for i, won in rows if won)
+
+        population = list(range(41, 81))
+        winners = list(range(41, 49))
+        self.assertEqual(evidence(), (population, winners))
+        self.db.execute("UPDATE opportunity SET won_at=NULL WHERE id=41")
+        self.db.execute("UPDATE opportunity SET won_at='2026-07-20' WHERE id=49")
+        actual, changed = evidence()
+        self.assertEqual(actual, population)
+        self.assertEqual(len(changed), len(winners))
+        self.assertEqual(set(changed) ^ set(winners), {41, 49})

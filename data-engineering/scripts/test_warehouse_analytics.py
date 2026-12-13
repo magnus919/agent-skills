@@ -68,3 +68,59 @@ class WarehouseAnalyticsTest(unittest.TestCase):
             ),
             [(12, 40), (8, 41)],
         )
+
+    def resolve(self, bindings, release, instant):
+        active = [name for start, end, name in bindings if start <= instant < end]
+        if len(active) != 1:
+            return None
+        name = active[0]
+        seen = set()
+        while name not in seen:
+            seen.add(name)
+            row = self.db.execute(
+                "SELECT release, replacement FROM context_model WHERE relation_name = ?", (name,)
+            ).fetchone()
+            if row is None:
+                return None
+            if row[1] is None:
+                deployed = self.db.execute(
+                    "SELECT 1 FROM sqlite_schema WHERE type IN ('table','view') AND name = ?",
+                    (name,),
+                ).fetchone()
+                return name if deployed and row[0] == release else None
+            name = row[1]
+        return None
+
+    def test_binding_window_and_invalid_successors(self):
+        bindings = [(0, 5, "opportunity_legacy"), (5, 10, "opportunity")]
+        for instant in (4, 5):
+            self.assertEqual(self.resolve(bindings, "r2", instant), "opportunity")
+        self.assertIsNone(self.resolve(bindings, "r2", 10))
+        self.assertIsNone(self.resolve(bindings + [(4, 6, "other")], "r2", 5))
+        for target in ("missing", "opportunity_legacy"):
+            self.db.execute("UPDATE context_model SET replacement=? WHERE release='r2'", (target,))
+            self.assertIsNone(self.resolve(bindings, "r2", 4))
+
+    def test_migration_rehearsal(self):
+        bindings = [(0, 10, "opportunity_legacy")]
+        expected = [(12, 40), (8, 40)]
+        self.db.execute(
+            "UPDATE opportunity SET opened_at='2026-05-03' WHERE id=20"
+        )
+        self.db.execute("SAVEPOINT approved")
+        self.db.execute("ALTER TABLE opportunity RENAME TO sales")
+        self.db.execute("CREATE VIEW opportunity AS SELECT * FROM sales WHERE id<>1")
+        self.assertEqual(self.counts(), [(11, 39), (8, 40)])
+        self.assertIsNone(self.resolve(bindings, "r3", 5))
+        self.db.execute("INSERT INTO context_model VALUES ('sales', 'r3', NULL)")
+        self.db.execute("UPDATE context_model SET replacement='sales' WHERE release='r2'")
+        name = self.resolve(bindings, "r3", 5)
+        self.assertEqual(name, "sales")
+        query = METRIC_QUERY.replace("FROM opportunity", "FROM sales")
+        self.assertEqual(self.counts(query), expected)
+        self.db.execute("UPDATE sales SET won_at=NULL WHERE id=41")
+        self.assertEqual(self.resolve(bindings, "r3", 5), name)
+        self.assertEqual(self.counts(query), [(12, 40), (7, 40)])
+        self.db.execute("ROLLBACK TO approved")
+        self.assertEqual(self.resolve(bindings, "r2", 5), "opportunity")
+        self.assertEqual(self.counts(), expected)
