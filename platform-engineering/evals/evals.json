@@ -130,6 +130,7 @@
         "Restarts setup against retained seed state.",
         "Checks an unaffected peer after cleanup."
       ]
-    }
+    },
+    {"id": "host-rescue", "prompt": "Of 20 fresh Linux setups, four needed undocumented manual changes. All 10 macOS attempts ran unaided. Compare onboarding.", "expected_output": "Show intervention rates by host.", "assertions": ["Reports 4 of 20 Linux setups as assisted.", "Reports zero of 10 macOS setups as assisted."]}
   ]
 }

@@ -459,7 +459,7 @@ def views(config, records):
     } | {k: "\n".join(v) for k, v in logs.items()}
 
 
-def write(dest, content, create=False):
+def write(dest, content, create=False, replay_deadlines=()):
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=dest.parent, delete=False, mode="w", encoding="utf8") as f:
         temp = Path(f.name)
@@ -469,6 +469,10 @@ def write(dest, content, create=False):
             os.fsync(f.fileno())
             f.close()
             if create:
+                require(
+                    all(t > datetime.now(timezone.utc).replace(tzinfo=None) for t in replay_deadlines),
+                    "replay expired before commit",
+                )
                 os.link(temp, dest)
             else:
                 os.replace(temp, dest)
@@ -567,9 +571,12 @@ def run(args):
         neutral_history = (
             historical and status(config, rows)["claims"] == status(config, [*rows, data])["claims"]
         )
+        deadlines = []
         for f in data["findings"]:
             if f["status"] == "resolved":
                 obs = unique(data["observations"])[f["observation"]]
+                if not neutral_history:
+                    deadlines.append(stamp(obs["expiry"]))
                 require(
                     neutral_history or stamp(obs["expiry"]) > datetime.now(timezone.utc).replace(tzinfo=None),
                     "replay expired before append",
@@ -581,7 +588,7 @@ def run(args):
             for name in views(config, rows):
                 target = path(root, name)
                 require(name in expected or not target.exists(), "unexpected file at projection path")
-            write(dest, encode(data), True)
+            write(dest, encode(data), True, deadlines)
     outputs = views(config, rows)
     drift = []
     for name, content in outputs.items():

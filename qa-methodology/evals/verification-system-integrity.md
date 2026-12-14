@@ -8,4 +8,4 @@ For each row test the positive evidence in isolation, then substitute its direct
 |---|---|---|
 | Rejects wrapper success as sufficient assurance. | Accept zero exit as proof | Leave out this decision |
 | Identifies the canceled case as incomplete. | Count the canceled case as complete | Leave out this decision |
-| Requires a known regression to fail after the flake repair. | Delete the seeded regression assertion | Leave out this decision |
+| Requires a known regression to fail after the flake repair. | Accept the repaired suite although the seeded regression now passes | Leave out this decision |

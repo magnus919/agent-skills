@@ -1243,6 +1243,7 @@
         "Stops replay dispatch on expired authority",
         "Keeps repairs outside diagnosis authority"
       ]
-    }
+    },
+    {"id": "rescue-baseline", "prompt": "The first boot failed and the maintainer spent 17 minutes intervening before the second succeeded. Summarize for a factory review.", "expected_output": "Retain the original cost and outcome.", "assertions": ["Records the first attempt as failed.", "Preserves the 17 minutes of human intervention."]}
   ]
 }

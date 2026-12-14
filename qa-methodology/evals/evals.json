@@ -380,6 +380,7 @@
         "Requires the same violation after reduction",
         "Reports replay uncertainty"
       ]
-    }
+    },
+    {"id": "lost-sensitivity", "prompt": "Retries fell after removing one assertion, but the seeded bug now passes. Accept the flake fix?", "expected_output": "Reject the sensitivity regression.", "assertions": ["Declines qualification despite fewer retries.", "Calls for a repaired test that rejects the seeded defect."]}
   ]
 }
