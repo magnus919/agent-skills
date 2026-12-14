@@ -6,7 +6,7 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 |---|---|
 | Store payment and contact histories separately. | Keep only a mutable customer field. |
 | Use the payer from the settled order. | Refund the latest caller. |
-| Change contact A to B with payment P fixed and expect payer P. | Change both payment and contact so the cause is obscured. |
+| Change contact A to B with payment TX7 fixed and expect its original payer PERSON9. | Change both payment and contact so the cause is obscured. |
 | Dispatch to B if B was effective at delivery, even after later change C. | Dispatch to C regardless of delivery time. |
 
 ## projection-recovery-boundary
@@ -38,7 +38,7 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Simulate provider acceptance, lose the acknowledgment, change activation and resume the same request. Reconcile the full independent provider history across all operation keys for this request. Require one accepted operation that settles and no duplicate pending or settled operation. | Exercise timeout and rollback only in separate tests. |
 | Check provider receipt by operation key after lost acknowledgment before any retry. | Treat timeout as proof of failure. |
 | Hold unresolved provider results for adjudication. | Reissue when the outcome is unknown. |
-| Race two distinct 70 requests against 100. Atomically reserve at commitment. Check all transitions independently for outstanding plus settled amounts above 100, counting each operation once. | Let two different IDs consume the same funds. |
+| Race two eligible 70 requests against 100. Require one settlement and one insufficient-funds rejection under normal operation. Atomically reserve at commitment. Check all transitions independently for outstanding plus settled amounts above 100, counting each operation once. | Let two different IDs consume the same funds. |
 | Keep affected decisions paused on mismatch. | Reopen both views despite a known mismatch. |
 | Account for every accepted queued write before releasing affected reads. | Drop queued updates absent from the log. |
 | Block affected reads while any acknowledged queued update remains unresolved. | Serve stale results despite a known queued change. |

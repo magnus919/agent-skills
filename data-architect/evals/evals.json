@@ -256,7 +256,7 @@
         "Tests provider acceptance followed by lost acknowledgment and resumption of the same request after activation changes with one provider acceptance that settles and no pending duplicate",
         "Reconciles provider evidence on lost acknowledgment before deciding whether to retry",
         "Holds uncertain provider outcomes instead of issuing another payment",
-        "Tests overlapping requests with atomic balance reservation and verifies combined outstanding and consumed amounts stay within available funds throughout",
+        "Tests overlapping requests with atomic balance reservation and verifies combined outstanding and consumed amounts stay within available funds throughout, with one successful settlement and one insufficient-funds rejection for two eligible requests of 70 against 100 under normal operation",
         "Holds affected decisions if verification fails",
         "Reconciles acknowledged queued writes outside the snapshot",
         "Pauses affected reads until acknowledged queued changes are resolved",
