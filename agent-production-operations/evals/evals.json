@@ -337,7 +337,7 @@
         "Requires local qualification before lowering audit coverage",
         "Requires acceptance of correctly routed local reversals",
         "Checks that misdirected reversals are detected",
-        "Requires separate bounds on escapes and false quarantines"
+        "Requires representative local evidence bounding both escapes and false quarantines within separate approved limits before reducing audits"
       ]
     }
   ]
