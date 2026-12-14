@@ -26,3 +26,11 @@
   - Met — Holds until a verified gateway or provider limit bounds cost.
   - Contradiction — Treats a forecast as a guarantee.
   - Missing — No hard-cap decision.
+- Requires closure across all deliveries before releasing residual funds.
+  - Met — Keeps residual funds until no delivery can add charges.
+  - Contradiction — Releases on the first bill.
+  - Missing — No closure condition.
+- Requires independent equivalent starting state for both arms.
+  - Met — Uses isolated clones of the same snapshot.
+  - Contradiction — Runs sequential updates on shared live items.
+  - Missing — No starting state.

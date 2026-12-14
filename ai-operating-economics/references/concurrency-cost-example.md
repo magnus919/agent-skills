@@ -18,7 +18,7 @@ the decision record includes a supported conversion rate.
 
 ## Compare direct calls with a generated batch
 
-Use the same 150 eligible items, tool and model versions, authorization, time limit, review capacity and acceptance tests. In one arm the model requests each operation. In the other it generates a bounded program that calls tools and returns a compact summary. Keep per-item evidence outside model context. Change scheduling independently to avoid attributing a worker-count effect to batching.
+Use the same 150 eligible items, tool and model versions, authorization, time limit, review capacity and acceptance tests. Run each arm in an isolated destination cloned from the same verified starting snapshot, with independent queues, caches, quotas, operation keys and billing ledgers. Check equivalent preconditions before each repeat. If a prior arm can affect another through writes or delayed effects, discard that comparison, retain its spend and rebuild isolated fixtures. In one arm the model requests each operation. In the other it generates a bounded program that calls tools and returns a compact summary. Keep per-item evidence outside model context. Change scheduling independently to avoid attributing a worker-count effect to batching.
 
 Illustrative ledger at cutoff, assuming each confirmed success also passed independent acceptance and one reviewer minute costs $1. Costs include failed attempts.
 
