@@ -4,7 +4,7 @@ Record supported runtime, resolved graph, minimal host access and first user-rel
 
 Interrupt setup both midway through seeding and just after seeding. Restart against retained state and run once more. Check for one expected seed set, a clean tracked tree and no manual repair. Delay a disposable service across the declared deadline, then restore it and verify a real request.
 
-Give two simultaneous workspaces distinct synthetic markers. While both are active verify each reads only its own marker. Tear down the first twice using only approved fixture cleanup. Require its resources to be gone and the peer to retain only its own marker. Report access gaps without expanding credentials. Compare time to first useful result and rescue rate by supported host class.
+Give two simultaneous workspaces distinct synthetic markers. While both are active verify each reads only its own marker. Try a cross-write in each direction and require denial plus independent readback of unchanged peer state. Tear down the first twice using only approved fixture cleanup. Require its resources to be gone and the peer to retain only its own marker. Report access gaps without expanding credentials. Compare time to first useful result and rescue rate by supported host class.
 
 ## Handoff
 

@@ -395,6 +395,11 @@ def compare(a, b):
     return {
         "rule_changed": a["rule"] != b["rule"] or a["policy"] != b["policy"],
         "scope_changed": scope(a) != scope(b),
+        "rationale_changes": {
+            i: [old[i]["rationale"], new[i]["rationale"]]
+            for i in sorted(old.keys() & new.keys())
+            if old[i]["rationale"] != new[i]["rationale"]
+        },
         "rationale_changed": any(old[i]["rationale"] != new[i]["rationale"] for i in old.keys() & new.keys()),
         "inputs_changed": changes("inputs"),
         "evidence_changed": sorted(k for k in first.keys() | second.keys() if first.get(k) != second.get(k)),
@@ -559,12 +564,14 @@ def run(args):
         validate(data, rows)
         current = latest(rows).get(data["claim"])
         historical = current is not None and stamp(data["observed"]) < stamp(current["observed"])
+        neutral_history = (
+            historical and status(config, rows)["claims"] == status(config, [*rows, data])["claims"]
+        )
         for f in data["findings"]:
             if f["status"] == "resolved":
                 obs = unique(data["observations"])[f["observation"]]
                 require(
-                    (historical and status(config, rows)["claims"] == status(config, [*rows, data])["claims"])
-                    or stamp(obs["expiry"]) > datetime.now(timezone.utc).replace(tzinfo=None),
+                    neutral_history or stamp(obs["expiry"]) > datetime.now(timezone.utc).replace(tzinfo=None),
                     "replay expired before append",
                 )
         dest = path(root, "assessments/" + filename(rows, data))
