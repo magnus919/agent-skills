@@ -68,3 +68,11 @@ Safe replay inspiration: [official fix validation documentation](https://docs.la
 The workflow requires no integration. Source retrieval was unavailable during
 this change; the preview-secret hazard is treated as a required design constraint,
 not a verified result of executing that service.
+
+## Test whether copying a popular fix helps
+
+Use C17’s accepted retry advice and ignored regression warning only for development. Sample rejected, ignored and adopted suggestions across comparable tasks. Preserve unknown outcomes. Adoption frequency may reflect convenience or reviewer pressure.
+
+Freeze a separate unseen roster with a genuine transient, a deterministic failure, a contradictory later instruction and a valid neighboring test that needs no retry. Hold model, budget, tools and independent grader fixed. Compare no inherited memory, raw notes and a reviewed conditional lesson in isolated runs. Record recurrences, valid work blocked, stale reuse after withdrawal, time to recover and unknown labels per arm.
+
+If the conditional lesson suppresses the deterministic failure or persists after withdrawal, withhold promotion even if it fixes more transients. Otherwise submit evidence and limitations to the owner for independent review. Keep any protected rule change on its own approval path.

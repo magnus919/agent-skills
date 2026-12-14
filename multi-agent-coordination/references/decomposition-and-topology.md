@@ -87,3 +87,7 @@ review to the same comparison window. Route cost comparisons to
 The contrast between [Wheelhouse and Counting House](https://videos.itrevolution.com/watch/1233771796/)
 motivates the examples. The [controlled topology study](https://arxiv.org/abs/2512.08296v3)
 also supports comparing against a single agent for sequential work.
+
+## Compare C17 assignments
+
+Try one investigator first. A stable dependency chain can use fixed stages. For new independent leads permit bounded reassignment by area with one integration owner. Emit accepted, blocked, ownership changed and completed events with task and input versions. At the same deadline and review capacity compare independent evidence, duplicate investigations, unresolved conflicts, queue age and accepted results. Drop extra workers when they add summaries without improving decisions.
