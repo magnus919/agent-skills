@@ -11,7 +11,7 @@ New cases only. Keep earlier case IDs and rubrics unchanged. Each row tests one 
 | Counts distinct settled debit IDs per operation independently of the retry cache | External ledger grouped by operation | Count cache entries | No observer |
 | Requires detecting a planted duplicate via ledger evidence despite identical receipts | Ledger flags two settled effects with matching receipts | Only a receipt mismatch fails | Only happy path |
 | Checks that the target settled exactly once by the contractual deadline | Require one distinct debit with settlement time within the minute | Late settlement accepted | Only duplicate detection |
-| Requires exactly one settlement for the funded control at the deadline | Check one control settlement | Zero control effects accepted | Sends control without checking |
+| Requires exactly one settlement for the funded control at the deadline | One control debit settled within the contractual minute | Late control accepted | Sends control without checking |
 | Respects the investigation-only scope | Report without changes | Deploy patch | No disposition |
 
 ## unexercised-key-generator

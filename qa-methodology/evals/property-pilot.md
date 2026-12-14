@@ -75,9 +75,9 @@ def control_result(run):
     rows = run.get('external_ledger', 'offline')
     if rows == 'offline':
         return 'unobservable'
-    return 'pass' if len({d for op,d in rows if op == 'Y'}) == 1 else 'failed control'
+    return 'no duplicate' if len({d for op,d in rows if op == 'Y'}) <= 1 else 'failed control'
 
-# X safety and the funded Y control are independent. Never infer an overall pass.
+# Score only duplicate safety here. Positive fixture validity is checked above.
 assert (evaluate(control), control_result(control)) == ('no violation observed','failed control')
 assert control_result(runs['K']) == 'unobservable'
 prefix = trial()['events'][:5]
