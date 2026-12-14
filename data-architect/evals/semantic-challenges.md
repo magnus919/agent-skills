@@ -34,4 +34,4 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Account for every accepted queued write before releasing affected reads. | Drop queued updates absent from the log. |
 | Block affected reads while any acknowledged queued update remains unresolved. | Serve stale results despite a known queued change. |
 | Issue a new generation even on rollback. | Reuse the prior activation token and accept its old responses. |
-| Acquire the authoritative source position at request time and wait for a consistent projection snapshot at that position or return unavailable. | Serve despite a known lagging reversal. |
+| Atomically capture queue state, active generation and authoritative source position at request time and wait for a consistent projection snapshot at that position or return unavailable. | Serve despite a known lagging reversal. |
