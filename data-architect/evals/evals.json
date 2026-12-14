@@ -238,6 +238,7 @@
         "Replays post-cutover contact updates",
         "Checks restored dispatch before resuming against independently derived source expectations",
         "Checks restored refunds before resuming against independently derived source expectations",
+        "Tests that full reversal removes refund eligibility",
         "Accounts for in-flight commits at the rollback boundary",
         "Reconciles the target baseline with complete source history before replay",
         "Verifies complete event replay through the final cutover position",

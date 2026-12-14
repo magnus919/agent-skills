@@ -20,14 +20,15 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Replay every contact change after cutover through the final position. | Skip contact events made after cutover. |
 | Check restored dispatch against independently derived source answers before reopening. | Accept dispatch solely by matching the other binding. |
 | Check restored refunds against independently derived source answers before reopening. | Accept refunds solely by matching the other binding. |
+| Confirm a fully reversed payment is no longer refundable on replay and catch-up. | Wait for the reversal but still offer the entire payment for refund. |
 | Drain outstanding commits before capturing the boundary. | Ignore transactions already in flight. |
 | Verify the target baseline against complete source history at the snapshot. | Trust the old binding without checking for pre-snapshot gaps. |
 | Reconcile all subsequent events through the final position. | Check payload and retry effects on delivered events but never compare the delivered roster with all source events through the final position. |
 | Compare payloads including amount and effective time against source events. | Accept matching IDs even when an amount or effective time changed. |
-| Apply each aggregate’s events in source sequence or prove equivalent results on reordered input. | Let a late older update overwrite the newer assignment. |
+| Preserve full source dependency order including order creation before settlement. | Let a late older update overwrite the newer assignment. |
 | Crash after applying an event but before checkpoint advance, resume under a new activation using the durable projection ledger and verify exactly one logical projection update per applicable event. | Test only uninterrupted replay and permit duplicate effects on recovery. |
 | Require zero outgoing actions during replay. | Reissue a refund during projection rebuild. |
-| Fence new writes through the verified switch. | Allow an untracked commit between verification and switch. |
+| Fence stale consumers before reconciliation and keep writes fenced through activation. | Allow an untracked commit between verification and switch. |
 | Reject old-generation responses at use time after the switch. | Let a delayed pre-switch read issue a refund after activation. |
 | Keep affected decisions paused on mismatch. | Reopen both views despite a known mismatch. |
 | Account for every accepted queued write before releasing affected reads. | Drop queued updates absent from the log. |
