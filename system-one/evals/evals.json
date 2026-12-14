@@ -761,6 +761,19 @@
         "Compares eligible alternatives on common cases with independent outcomes.",
         "Distinguishes missing observations from ties."
       ]
+    },
+    {
+      "id": "household-not-identity",
+      "prompt": "The model rejects household links confidently. A wording change fixes all 13 development pairs sharing a street. Ship it as an identity matcher?",
+      "expected_output": "Separate relations and qualify on fresh families.",
+      "assertions": [
+        "Rejects street agreement as sufficient identity evidence",
+        "Probes distinct units or commercial addresses",
+        "Requires a family-disjoint test",
+        "Audits confident negatives",
+        "Makes separate decisions for co-residence and identity",
+        "Withholds release until a family-disjoint evaluation meets predeclared criteria on all required deployment slices"
+      ]
     }
   ]
 }

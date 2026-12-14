@@ -29,6 +29,8 @@ Keep hard business rules, authority checks, thresholds, action execution,
 confirmation, and rollback in code or human control. A legal response shape
 does not imply a correct judgment; a high probability is not permission.
 
+When confident negatives evade escalation, isolate definition, evidence, representation, question and routing errors. See [definition error diagnosis](references/definition-error-diagnosis.md).
+
 ## Start here
 
 1. Inspect the real application's state source, action boundary, tests, and
