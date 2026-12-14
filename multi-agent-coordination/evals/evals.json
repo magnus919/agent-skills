@@ -385,7 +385,8 @@
         "Requires authentic approval from an authorized verifier before publishing",
         "Bars optimizer publication including delegated access",
         "Requires atomic revalidation of approval at commit, refusing expired, revoked or superseded decisions",
-        "Requires the publisher to atomically match the approved destination, candidate and qualification inputs"
+        "Requires the publisher to atomically match the approved destination, candidate and qualification inputs",
+        "Atomically checks that verifier and publisher remain authorized at commit"
       ]
     }
   ]
