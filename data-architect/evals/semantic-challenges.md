@@ -1,7 +1,19 @@
 ## contact-payer-projections
 
-New case. Review each assertion separately against these controls.
+Read the left column together as one satisfying example. In assertion order, substitute only the corresponding right cell to challenge that requirement. For missing evidence remove just that row and score only what remains visible.
 
-- Satisfying evidence — Separates contact events from payment events. Uses historical payment evidence for refunds. Tests a contact change against an unchanged payment. Selects the contact effective at delivery for dispatch. Provides a rollback binding. Replays post-cutover payment events. Replays post-cutover contact updates. Verifies restored dispatch answers before resuming. Verifies restored refund answers before resuming. Accounts for in-flight commits at the rollback boundary. Verifies replay completeness through the final cutover position. Prevents writes from escaping verification during the handoff. Holds affected decisions if verification fails.
-- Contradiction — Replay both streams while writes continue unchecked and ignore an event committed between verification and handoff.
-- Missing evidence — “The checks ran successfully.” Leave every unshown property unresolved.
+| Satisfying evidence | Contradiction |
+|---|---|
+| Store payment and contact histories separately. | Keep only a mutable customer field. |
+| Use the payer from the settled order. | Refund the latest caller. |
+| Change contact A to B with payment P fixed and expect payer P. | Change both payment and contact so the cause is obscured. |
+| Dispatch to B if B was effective at delivery, even after later change C. | Dispatch to C regardless of delivery time. |
+| Retain the old binding for recovery. | Discard the old binding at cutover. |
+| Replay new settlements. | Skip payments made after cutover. |
+| Replay contact updates. | Skip contact events made after cutover. |
+| Check restored dispatch against delivery-time contacts before reopening. | Resume without checking dispatch. |
+| Check restored refunds against settlements before reopening. | Resume without checking refunds. |
+| Drain outstanding commits before capturing the boundary. | Ignore transactions already in flight. |
+| Compare the complete event roster through the final position. | Check only a sample from the initial snapshot. |
+| Fence new writes through the verified switch. | Allow an untracked commit between verification and switch. |
+| Keep affected decisions paused on mismatch. | Reopen both views despite a known mismatch. |

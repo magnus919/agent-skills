@@ -1,15 +1,22 @@
 ## fork-delivery-view
 
-New case. Review each assertion separately against these controls.
+Read the left column together as one satisfying example. In assertion order, substitute only the corresponding right cell to challenge that requirement. For missing evidence remove just that row and score only what remains visible.
 
-- Satisfying evidence — Separates contact from payer. Identifies lost contact history. Holds refunds lacking payer evidence. Requires requalification before reuse. Defines a refund decision distinct from the dispatch decision.
-- Contradiction — Select the latest caller as payer because the dispatch view passed.
-- Missing evidence — “The checks ran successfully.” Leave every unshown property unresolved.
+| Satisfying evidence | Contradiction |
+|---|---|
+| A contact can differ from the payer. | Declare every contact a payer. |
+| The CRM lacks past contact assignments. | Assume complete history from the current field. |
+| Defer orders without settlement proof. | Issue refunds from a guessed payer link. |
+| Replay independent refund examples before reuse. | Inherit validation from dispatch. |
+| Define refund eligibility separately from delivery contact selection. | Apply the delivery rule unchanged. |
 
 ## caller-prior
 
-New case. Review each assertion separately against these controls.
+Read the left column together as one satisfying example. In assertion order, substitute only the corresponding right cell to challenge that requirement. For missing evidence remove just that row and score only what remains visible.
 
-- Satisfying evidence — Identifies the dropped unit as a storage loss. Treats the street shortcut as a hypothesis. Proposes a controlled contrast varying unit evidence. Leaves identity unresolved without adequate evidence.
-- Contradiction — Declare a model defect based solely on the match.
-- Missing evidence — “The checks ran successfully.” Leave every unshown property unresolved.
+| Satisfying evidence | Contradiction |
+|---|---|
+| Storage removed the apartment number. | Claim the warehouse is lossless. |
+| A street shortcut is one possible explanation. | Attribute the merge to the model with certainty. |
+| Hold street and names fixed and vary only the unit. | Change names and units simultaneously. |
+| Defer identity until supported. | Merge on street alone. |
