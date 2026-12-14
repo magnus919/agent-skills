@@ -185,7 +185,7 @@
         "Preserves the bounded result for the original model",
         "Rejects the one-debit implementation guarantee for the observed scope",
         "Requires evidence the revised model reaches the critical state",
-        "Requires independent implementation replay"
+        "Requires implementation replay with an independent settlement observer"
       ]
     }
   ]

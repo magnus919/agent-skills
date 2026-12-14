@@ -81,10 +81,10 @@ Suppose the claim is at most one settled debit for an operation within its key l
 | Step | Implementation evidence | Model question |
 |---|---|---|
 | Submit operation X | Request identity and payload | Do retries preserve that identity? |
-| Store debit D1, lose reply | Independent settlement row and delivery trace | Can commit occur without delivery? |
+| Store debit D1, lose reply | Independent final settlement row for D1 and delivery trace | Can commit occur without delivery? |
 | Restart and retry X | Process boundary and second request | Does the deduplication record survive restart? |
-| Observe D2 for X | Distinct durable debit IDs for the same operation | Is a second effect reachable? |
+| Observe D2 for X | Independent ledger confirms both D1 and D2 settled for X in the same window | Is a second effect reachable? |
 
-With confirmed scope and trustworthy observations this history refutes the implementation guarantee. It cannot refute a theorem whose assumptions exclude the history. Preserve the original run as bounded evidence and withdraw its use for the wider claim. Without the second debit, a lost reply alone shows a modeling gap.
+With confirmed scope and trustworthy observations this history refutes the implementation guarantee. It cannot refute a theorem whose assumptions exclude the history. Preserve the original run as bounded evidence and withdraw its use for the wider claim. A pending, rejected or reversed-before-settlement D2 cannot establish a second settlement. A lost reply alone shows a modeling gap.
 
-Split commit from delivery, represent volatile and durable state separately and check reachability of the lost-reply state. Require a negative control that loses deduplication on restart and permits the duplicate. Recheck the intended model under recorded bounds and replay the witness against the pinned implementation separately. Keep the wider claim open until both have evidence. Route trace reduction to [QA methodology](../../qa-methodology/SKILL.md).
+Split commit from delivery, represent volatile and durable state separately and check reachability of the lost-reply state. Require a negative control that loses deduplication on restart and permits the duplicate. Recheck the intended model under recorded bounds and replay the witness against the pinned implementation separately. Use the independent settlement ledger during replay. The observed candidate remains refuted even if replay fails. For a corrected candidate keep acceptance pending until the revised model and implementation replay have separate evidence. A clean replay alone cannot establish a universal guarantee. Route trace reduction to [QA methodology](../../qa-methodology/SKILL.md).
