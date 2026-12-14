@@ -161,3 +161,7 @@ claims have evidence or explicit uncertainty, and unresolved decisions have an
 accountable route and next review trigger. Do not imply ongoing monitoring without
 an authorized mechanism. If three diagnostic passes yield no new evidence, stop
 with the missing input and affected decision; do not manufacture certainty.
+
+## Readiness repair backlog
+
+When repeated repository findings compete for engineering time, plan shared repairs and independent closure. Use the [readiness repair backlog procedure](references/readiness-repair-backlog.md) and [record](templates/readiness-repair-backlog.md). Route whole-operation assessments to `repository-readiness`.
