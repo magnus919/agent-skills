@@ -6,7 +6,7 @@ For each stage retain a versioned baseline by source, effective window and decis
 |---|---|---|
 | Rare category disappears | No raw occurrences versus eligible raw events mapped elsewhere | Inspect raw code variants and compare keyed destinations |
 | Parsed dates collapse | Source outage versus nonblank raw dates yielding nulls | Segment by locale and parser revision |
-| Net and row counts stable | Reversals assigned to different keys | Reconcile signed amounts by source ID and currency |
+| Net and row counts stable | Reversals assigned to different keys | Reconcile signed amounts by source ID, currency and independently expected destination order and payer. Check for duplicate or missing edges |
 | Confident negatives increase | Population change versus broken routing | Blindly audit accepted negatives and compare the previous route |
 
 Before rollout record owner, minimum volume, observation window, warning threshold, hard invariants and authorized stop scope. For example, one independently confirmed misdirected payment blocks the affected partition immediately. An empty category with no eligible source events is insufficient evidence of corruption. For sparse windows extend observation or request review instead of declaring health.
