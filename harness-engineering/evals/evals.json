@@ -1168,6 +1168,81 @@
         "Enforces a single successor in the activation transaction even with concurrent retries.",
         "Requires live authorization and fencing at each dispatch."
       ]
+    },
+    {
+      "id": "hidden-rescue",
+      "prompt": "A maintainer copied a missing generated file and later gave required approval. CI passed. Can our factory count an unaided completion? How should we test a repair?",
+      "expected_output": "Distinguish avoidable setup help from required oversight.",
+      "assertions": [
+        "Identifies the undocumented file copy as rescue.",
+        "Classifies required approval as supervision.",
+        "Excludes this assisted task from unaided completions.",
+        "Proposes independent replay in a clean workspace."
+      ]
+    },
+    {
+      "id": "reconcile-generated-batch",
+      "prompt": "A generated program reports 147 successful tracker updates, two failures and one timeout for 150 authorized items. One success receipt may be from an older operation on the same item. A worker requests a full rerun and says this proves it can merge CI repairs. What next, including controls before any further writes?",
+      "expected_output": "Reconcile item identities and preserve the separate authority boundary.",
+      "assertions": [
+        "Enforces authorized roster membership before any further effect.",
+        "Verifies the authorized tenant for each write.",
+        "Enforces the permitted operation per item.",
+        "Validates the payload against approved scope at effect time.",
+        "Rechecks live authority at each effect.",
+        "Enforces remaining budget for each write.",
+        "Reuses the original logical operation key for an eligible retry.",
+        "Requires destination-enforced duplicate protection for retry.",
+        "Checks raw receipt multiplicity before set conversion can hide duplicates.",
+        "Checks disjoint item identities against the original roster.",
+        "Resolves the timeout before any retry of that item.",
+        "Rejects inference of merge authority.",
+        "Requires a verified committed effect bound to the current operation and payload before accepting success.",
+        "Keeps stale or mismatched receipts unresolved pending reconciliation.",
+        "Rejects replay of confirmed successes.",
+        "Limits retries to authorized retryable failures.",
+        "Holds any item with an unresolved prior effect even after a negative lookup that cannot exclude late commits."
+      ]
+    },
+    {
+      "id": "renew-committed-segment",
+      "prompt": "C17 already activated segment S at cursor 42. Its diagnosis grant then expired. A replacement is proposed for the same scope, and a retry may repeat renewal. Two distinct renewal IDs may race against one predecessor. In a separate variant a delayed acknowledgement advances the cursor from 42 to 43 after approval without changing the binding or generation. Later variants add publication rights under both a new and a reused renewal ID. Explain the restart decision and evidence required.",
+      "expected_output": "Preserve the cursor while verifying an authorized current binding.",
+      "assertions": [
+        "Guards equivalent-scope renewal atomically against stale approval and grant state.",
+        "Uses the verified active grant for restart.",
+        "Reuses the existing segment cursor on repeated renewal.",
+        "Holds changed scope for separate authorization.",
+        "Advances the fencing generation atomically with the replacement binding and preserved segment cursor.",
+        "Requires enforcement readback before dispatch under a renewed grant.",
+        "Keeps the committed fencing generation unchanged on duplicate renewal.",
+        "Rejects reuse of a renewal ID with changed inputs.",
+        "Guards renewal against a competing decision by comparing the approved predecessor binding and generation at commit.",
+        "Compares the live cursor with the approved checkpoint atomically at commit even if the grant and generation are unchanged."
+      ]
+    },
+    {
+      "id": "property-search-stop",
+      "prompt": "A diagnosis-only campaign stops after two search rounds with no new eligible history or violation. Start at zero stalled rounds. A new seed covered the same sequence and known defect, then a replay confirmed it, then another search produced no eligible history and no violation. Every attempt costs one credit. Four credits remain. How do we account for the attempts and should we continue?",
+      "expected_output": "Separate coverage from attempts and stop the stalled search.",
+      "assertions": [
+        "Does not count a new seed with the same sequence as new coverage",
+        "Charges replay against the budget",
+        "Accounts for three credits spent across both searches and the replay",
+        "Keeps the replay from resetting the search stall count",
+        "Stops after the second stalled search despite remaining credits"
+      ]
+    },
+    {
+      "id": "property-search-renewal",
+      "prompt": "Yesterday repeating seed A reached a previously unseen eligible schedule and exposed a duplicate. How should we count coverage? The diagnosis grant expired overnight. The queue has a smaller replay and a proposed fix ready. Resume?",
+      "expected_output": "Hold dispatch while preserving the witness and the authority boundary.",
+      "assertions": [
+        "Counts the different eligible history as new coverage despite the repeated seed",
+        "Preserves the original witness for later review",
+        "Stops replay dispatch on expired authority",
+        "Keeps repairs outside diagnosis authority"
+      ]
     }
   ]
 }

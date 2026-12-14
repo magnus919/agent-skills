@@ -89,6 +89,7 @@ For datastore durability, atomicity, consumer recovery or engine-migration test 
 | `references/test-debugging.md` | A test that should pass is failing — CI-vs-local divergence, ordering/shared state, mock binding |
 | `references/risk-based-testing.md` | Prioritizing by risk — P×I formula, 5×5 matrix, risk workshop, register, reassessment triggers |
 | `references/exploratory-testing.md` | Exploratory testing — SBTM, charter writing, SFDIPOT/HICCUPPS heuristics, tours |
+| [Property-based testing](references/property-based-testing.md) | Generate eligible histories, record a [property catalog](templates/property-catalog.md) and reduce failures into a [counterexample report](templates/counterexample-report.md) |
 | `references/test-design-techniques.md` | Choosing test design techniques — EP, BVA, decision tables, state transition, pairwise, error guessing |
 | `references/qa-career-levels.md` | QA career growth — Senior/Staff/Principal scope, leveling mechanics, archetypes, misconceptions |
 | `references/sdet-engineering.md` | SDET role and skills — gTAA/TAF architecture, POM, SOLID for tests, build-vs-buy, testability |
@@ -164,3 +165,11 @@ Route to the named sibling skill instead:
 - **CI triage complete when:** failure is classified (flake vs real, env vs code), root cause is localized, and a fix or escalation path is identified.
 - **Gate review complete when:** every acceptance criterion maps to a verification method, the verifier is independent of the implementer, and evidence is attached.
 - **Bounded escalation:** stop after three non-converging diagnostic passes and report the evidence collected so far.
+
+## Verification system integrity
+
+When a green job may have lost cases or swallowed failures, audit the execution path as well as assertion sensitivity. Use the [verification system integrity procedure](references/verification-system-integrity.md) and [record](templates/verification-system-integrity.md). Route whole-operation assessments to `repository-readiness`.
+
+## Checking a green preview
+
+When automated review claims a change is ready, verify the actual build and the exercised behavior. Read [the worked guidance](references/ai-code-quality-gates.md).

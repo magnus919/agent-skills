@@ -17,6 +17,8 @@ metadata:
 
 # AI Operating Economics
 
+When review costs may reverse a routing decision, price assurance and transfer qualification. See [assurance cost model](templates/assurance-cost-model.md).
+
 ## Overview
 
 AI initiatives are operating interventions, not merely model purchases or ROI spreadsheets. Their value depends on what work changes, who benefits, what quality or risk changes with it, what the complete intervention costs, and whether the organization can observe and govern those changes.
@@ -260,3 +262,7 @@ Before delivering an AI operating economics decision, verify:
 ## Exit Criteria
 
 Stop when the requested decision is supported by a durable evidence record, or when a bounded hold/escalation is the honest result. Do not continue refining prose to conceal missing evidence.
+
+## Costing a batched agent workflow
+
+When fewer model calls appear cheaper, compare verified outcomes across all attempts. Read [the worked guidance](references/concurrency-cost-example.md).

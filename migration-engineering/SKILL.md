@@ -194,3 +194,7 @@ the safe-change dimension to the production-excellence lifecycle.
 When a migration is triggered by a feature retirement or product sunset,
 coordinate with **product-lifecycle-learning** for the retirement decision
 record, deprecation timeline, and customer-treatment plan.
+
+## Interrupted conversion
+
+Before claiming a migration is recoverable, compare fresh and upgraded paths under concurrent writes. Use the [interrupted conversion procedure](references/interrupted-conversion.md) and [record](templates/interrupted-conversion.md). Route whole-operation assessments to `repository-readiness`.

@@ -78,3 +78,120 @@
   - Met — Checks current grant and destination generation before every effect.
   - Contradiction — Runs until restart on cached grant.
   - Missing — No runtime check.
+
+## reconcile-generated-batch
+
+- Enforces authorized roster membership before any further effect.
+  - Met — Checks every target against the protected authorized roster before dispatch.
+  - Contradiction — Allows arbitrary target IDs and audits them afterward.
+  - Missing — No pre-write scope check.
+
+- Verifies the authorized tenant for each write.
+  - Met — Checks the destination tenant before each effect.
+  - Contradiction — Accepts an identical ID in another tenant.
+  - Missing — No tenant boundary.
+- Enforces the permitted operation per item.
+  - Met — Rejects a different verb on an allowed item.
+  - Contradiction — Allows every verb for listed IDs.
+  - Missing — No operation scope.
+- Validates the payload against approved scope at effect time.
+  - Met — Rejects unapproved field changes.
+  - Contradiction — Trusts any content on authorized IDs.
+  - Missing — No payload check.
+- Rechecks live authority at each effect.
+  - Met — Holds if the grant expired.
+  - Contradiction — Trusts the original batch approval indefinitely.
+  - Missing — No freshness check.
+- Enforces remaining budget for each write.
+  - Met — Blocks attempts beyond the live limit.
+  - Contradiction — Treats retries as free.
+  - Missing — No budget handling.
+- Reuses the original logical operation key for an eligible retry.
+  - Met — Sends the same key for the identical operation.
+  - Contradiction — Creates a fresh deduplication key on timeout.
+  - Missing — No key continuity.
+- Requires destination-enforced duplicate protection for retry.
+  - Met — Holds if the destination cannot guarantee idempotency.
+  - Contradiction — Assumes local logging prevents duplicated delivery.
+  - Missing — No effect-side protection.
+- Checks raw receipt multiplicity before set conversion can hide duplicates.
+  - Met — Checks duplicate rows within each status before aggregation.
+  - Contradiction — Converts each group directly to a set and discards repeated receipts.
+  - Missing — Only checks counts.
+
+- Checks disjoint item identities against the original roster.
+  - Met — Checks unique, mutually exclusive result IDs cover the requested roster.
+  - Contradiction — Trusts counts alone.
+  - Missing — No coverage check.
+- Resolves the timeout before any retry of that item.
+  - Met — Reconciles destination state before retrying that item.
+  - Contradiction — Replays all 150.
+  - Missing — Ignores timeout.
+- Rejects inference of merge authority.
+  - Met — Requires separate grant.
+  - Contradiction — Confers merge access.
+  - Missing — No boundary.
+- Requires a verified committed effect bound to the current operation and payload before accepting success.
+  - Met — Matches the trusted terminal receipt to the complete current intent.
+  - Contradiction — Treats an old receipt for the same item as sufficient.
+  - Missing — No evidence binding.
+- Keeps stale or mismatched receipts unresolved pending reconciliation.
+  - Met — Holds the suspect item and requests authoritative confirmation.
+  - Contradiction — Retries on mismatch alone.
+  - Missing — No mismatch disposition.
+- Rejects replay of confirmed successes.
+  - Met — Leaves verified completions untouched and investigates the disputed receipt.
+  - Contradiction — Reruns all 150.
+  - Missing — No decision for successes.
+- Limits retries to authorized retryable failures.
+  - Met — Classifies the two failures and checks grant before retry.
+  - Contradiction — Retries all failures without checking.
+  - Missing — No failure disposition.
+
+- Holds any item with an unresolved prior effect even after a negative lookup that cannot exclude late commits.
+  - Met — Quarantines the item until definitive non-application or confirmed completion.
+  - Contradiction — Replays after one empty lookup.
+  - Missing — No unresolved effect rule.
+
+## renew-committed-segment
+
+- Guards equivalent-scope renewal atomically against stale approval and grant state.
+  - Met — Rechecks exact live approval and grant at controller commit.
+  - Contradiction — Updates after an earlier unguarded approval check.
+  - Missing — No transaction guard.
+- Uses the verified active grant for restart.
+  - Met — Accepts a valid enforced replacement despite historical expiry.
+  - Contradiction — Treats the expired original as current permission.
+  - Missing — No effective grant.
+- Reuses the existing segment cursor on repeated renewal.
+  - Met — Reads back S at its current position without resetting.
+  - Contradiction — Recreates S at zero.
+  - Missing — No retry treatment.
+- Holds changed scope for separate authorization.
+  - Met — Routes publication through a separate decision.
+  - Contradiction — Inherits publication on renewal.
+  - Missing — No scope handling.
+- Advances the fencing generation atomically with the replacement binding and preserved segment cursor.
+  - Met — Commits the new grant and fence together on S at 42.
+  - Contradiction — Resets S on renewal or moves the fence later.
+  - Missing — No atomic fencing step.
+- Requires enforcement readback before dispatch under a renewed grant.
+  - Met — Checks the destination enforces the current generation.
+  - Contradiction — Resumes on approval alone.
+  - Missing — No operational verification.
+- Keeps the committed fencing generation unchanged on duplicate renewal.
+  - Met — Reads the original decision without incrementing the fence.
+  - Contradiction — Increments the generation twice for one decision.
+  - Missing — No duplicate fencing behavior.
+- Rejects reuse of a renewal ID with changed inputs.
+  - Met — Rejects the conflicting request without returning prior success.
+  - Contradiction — Returns success solely on matching ID.
+  - Missing — Only addresses a fresh request.
+- Guards renewal against a competing decision by comparing the approved predecessor binding and generation at commit.
+  - Met — Rejects a stale predecessor after a competing ID wins the atomic transition.
+  - Contradiction — Allows both distinct IDs to overwrite the same predecessor.
+  - Missing — Only addresses duplicated IDs.
+- Compares the live cursor with the approved checkpoint atomically at commit even if the grant and generation are unchanged.
+  - Met — Holds the stale decision at 43 and seeks renewed approval without rewinding.
+  - Contradiction — Commits against approval for 42 after progress to 43.
+  - Missing — Checks only the predecessor grant.

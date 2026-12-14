@@ -120,6 +120,16 @@
         "Qualifies installed extension binaries and behavior after the upgrade.",
         "Records recovery treatment for writes accepted after promotion."
       ]
+    },
+    {
+      "id": "clean-workspace-qualification",
+      "prompt": "Setup succeeds on a warm laptop. An interrupted seed once created duplicates and two workspaces share a service. Design a qualification exercise.",
+      "expected_output": "Challenge installation, restart and isolation assumptions separately.",
+      "assertions": [
+        "Starts with an empty supported host.",
+        "Restarts setup against retained seed state.",
+        "Checks an unaffected peer after cleanup."
+      ]
     }
   ]
 }

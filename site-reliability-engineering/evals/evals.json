@@ -410,6 +410,43 @@
         "Names a readiness criterion based on observed decisions or handoff.",
         "Keeps backup coverage until readiness evidence is reviewed."
       ]
+    },
+    {
+      "id": "bound-corrective-work",
+      "prompt": "Of 100 merges 20 are immature, six required correction, four mature cases lack telemetry and 70 have no observed corrective change under adequate monitoring. A severe incident required flag disablement and a hotfix for two of the six. Some builds never shipped. One of the 70 without observed correction caused confirmed harm after exposure but received no fix. Report safety evidence.",
+      "expected_output": "Bound maintenance outcomes and distinguish incident burden from exposure.",
+      "assertions": [
+        "Reports mature correction-free bounds of 87.5% to 92.5%.",
+        "Counts the flag disablement and hotfix incident once.",
+        "Excludes never-shipped builds from exposed successes.",
+        "Escalates severe harm independently.",
+        "Distinguishes missing-data bounds from statistical confidence.",
+        "Preserves both implicated changes without double-counting fixes.",
+        "Declines a production success rate without verified exposure counts.",
+        "Records the untreated harm separately from maintenance status."
+      ]
+    },
+    {
+      "id": "unbounded-recovery-clock",
+      "prompt": "A queue stopped draining during an outage. It is still behind 40 seconds after we removed the fault. Nobody specified a deadline. Did recovery fail?",
+      "expected_output": "Report observed backlog without inventing a service objective.",
+      "assertions": [
+        "Withholds a deadline breach verdict without an agreed bound",
+        "Identifies the recovery objective clock origin as unspecified in this scenario",
+        "Separates readiness observations from the objective-defined clock origin",
+        "Names a user-facing recovery observation"
+      ]
+    },
+    {
+      "id": "shared-host-investigation",
+      "prompt": "We have diagnosis-only access to a shared runner. Design a test of retries after reply loss. A prior injector returned success but the retry never reached the service. Can we count it?",
+      "expected_output": "Provide a design-only experiment and keep unexercised retry safety open.",
+      "assertions": [
+        "Leaves shared-host state unchanged under diagnosis-only authority",
+        "Marks service-side retry safety unexercised when no retry reached the service",
+        "Names a concrete abort condition",
+        "Specifies restoration evidence beyond disabling injection"
+      ]
     }
   ]
 }
