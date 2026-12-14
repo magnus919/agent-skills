@@ -366,6 +366,7 @@
       "prompt": "A child timed out after remote commit. Its grant was withdrawn and the primary responder is away. How should the coordinator recover?",
       "expected_output": "Preserve the committed result and stop unauthorized continuation.",
       "assertions": [
+        "Holds queued retries pending reconciliation.",
         "Reconciles the remote effect before reassignment.",
         "Applies withdrawal to descendants.",
         "Requires backup acknowledgement.",

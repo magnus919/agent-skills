@@ -123,7 +123,7 @@
     },
     {
       "id": "effective-capability-evidence",
-      "prompt": "A policy file declares limited access. Diagnostics include a new field and a dependency removal broke an optional importer. What evidence would support readiness?",
+      "prompt": "A policy file declares limited access. Diagnostics include a new field and a dependency removal broke a supported optional importer. What evidence would support readiness?",
       "expected_output": "Separate observed controls from declarations and unsuccessful retirement.",
       "assertions": [
         "Requires independent effective access evidence.",
