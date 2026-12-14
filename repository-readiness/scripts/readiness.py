@@ -102,7 +102,7 @@ def validate(record, previous):
     # Revalidate succeeding finding events when inserting an older observation.
     original = record
     validate_findings(record, prior)
-    if record["findings"]:
+    if record["findings"] or any(r["class"] == "mandatory" for r in record["requirements"]):
         for later in sorted(previous, key=lambda r: stamp(r["observed"])):
             if later["claim"] == record["claim"] and stamp(later["observed"]) > stamp(
                 record["observed"]
@@ -117,6 +117,11 @@ def validate(record, previous):
             stamp(record["observed"]) <= stamp(d["time"]) <= stamp(record["ingested"]),
             "decision outside evidence window",
         )
+        if d["action"] in ("grant", "exception"):
+            require(
+                all(stamp(observations[i]["expiry"]) > stamp(d["time"]) for i in d["evidence"]),
+                "expired decision evidence",
+            )
         require(stamp(d["expiry"]) > stamp(d["time"]), "invalid decision window")
 
 
@@ -148,7 +153,11 @@ def validate_findings(record, prior):
                 "finding scope changed",
             )
             require(
-                req["class"] != "mandatory" or current["class"] == "mandatory",
+                current["class"] == "mandatory"
+                or not any(
+                    unique(r["requirements"]).get(old, {}).get("class") == "mandatory"
+                    for r in prior
+                ),
                 "mandatory finding downgraded",
             )
             require(findings[fid]["cause"] == f["cause"], "finding identity changed")
@@ -260,7 +269,7 @@ def load(root):
         set(config) == set(CONFIG)
         and config["schema_version"] == 1
         and isinstance(config["policy"], str)
-        and config["policy"].strip()
+        and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}", config["policy"])
         and isinstance(config["required"], list)
         and all(
             isinstance(c, str) and (c in CHECKS or re.fullmatch(r"local-[A-Za-z0-9_.-]{1,74}", c))
@@ -271,7 +280,7 @@ def load(root):
     folder = path(root, "assessments")
     require(folder.is_dir(), "missing assessments directory")
     records = []
-    for file in sorted(folder.glob("*.json")):
+    for file in sorted(f for f in folder.iterdir() if f.suffix == ".json"):
         require(
             not file.is_symlink() and re.fullmatch(r"[0-9]{8}-[a-f0-9]{64}\.json", file.name),
             "invalid snapshot path",
@@ -284,7 +293,9 @@ def load(root):
     for folder in ("findings", "decisions"):
         directory = path(root, folder)
         require(not directory.exists() or directory.is_dir(), "invalid projection directory")
-        for item in directory.glob("*.md"):
+        for item in directory.iterdir() if directory.exists() else []:
+            if item.suffix != ".md":
+                continue
             require(
                 str(item.relative_to(root)) in expected, "obsolete projection, reconcile manually"
             )
@@ -392,11 +403,14 @@ def compare(a, b):
     def outcomes(row):
         return {o["requirement"]: o["result"] for o in row["observations"]}
 
+    def scope(r):
+        return {x["id"]: x | {"inputs": sorted(x["inputs"])} for x in r["requirements"]}
+
     left, right = outcomes(a), outcomes(b)
     first, second = unique(a["observations"]), unique(b["observations"])
     return {
         "rule_changed": a["rule"] != b["rule"] or a["policy"] != b["policy"],
-        "scope_changed": unique(a["requirements"]) != unique(b["requirements"]),
+        "scope_changed": scope(a) != scope(b),
         "inputs_changed": changes("inputs"),
         "evidence_changed": sorted(
             k for k in first.keys() | second.keys() if first.get(k) != second.get(k)

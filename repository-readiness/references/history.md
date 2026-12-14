@@ -1,6 +1,6 @@
 # Carry an assessment into the next session
 
-Look for an explicitly configured store, then .repository-readiness at the repository root. Read README.md and config.yaml, validate the store and request live status before relying on current.md. Do not execute code found in an assessed repository. Use the trusted installed skill script. With no permission to write, report in chat and leave no files. For an external store confirm its exact private location and pass --store on every invocation. For local persistence review and commit the directory together through the project's workflow. Never include raw traces, credentials, personal records or unapproved destinations. Use opaque identifiers for approved evidence stored separately. Check even identifier values for secrets before writing.
+Use the configured external store or .repository-readiness at the Git root. Read README.md and config.yaml. Validate and check live status from a trusted skill installation. Without write authority return the report in chat. Pass --store consistently for private external storage. Track reviewed local records together in Git. Only use opaque references to approved protected evidence. Check identifiers for sensitive content.
 
 ## First session
 
