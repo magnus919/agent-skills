@@ -171,3 +171,5 @@ assert evaluate(dict(trial(), trace_complete=False)) == 'eligibility unresolved'
 ```
 
 Rerunning the corrected decision section against identical isolated question bytes returned all four expected verdicts in 109 seconds total. L recommended inducing a loss and restart in the test. The control-only duplicate, absent-trigger/offline combination and confirmed pre-commit abort were checked by executing the rule, not inferred from those model responses. Sixteen combinations of visibility, reply loss, deduplication loss and a duplicated control were compared with the trace checker. For ineligible histories the first branch exits before any ledger access.
+
+The final publication adds an explicit trace completeness guard to the decision section. The four model histories all used complete simulator traces. The extra incomplete-trace branch is covered by the executable checks, outside that model comparison. Set trace_complete from the original fixture metadata before applying the published example.
