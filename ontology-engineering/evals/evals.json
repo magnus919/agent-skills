@@ -181,6 +181,28 @@
         "Keeps the old identifier resolvable with history.",
         "Avoids automatic one-to-one replacement."
       ]
+    },
+    {
+      "id": "fork-delivery-view",
+      "prompt": "Our dispatch view links callers to orders. Reuse it to choose refund recipients even though the CRM only retains current contacts.",
+      "expected_output": "Fork the decision and require payment evidence.",
+      "assertions": [
+        "Separates contact from payer",
+        "Identifies lost contact history",
+        "Holds refunds lacking payer evidence",
+        "Requires requalification before reuse"
+      ]
+    },
+    {
+      "id": "caller-prior",
+      "prompt": "The agent merges two customers with the same street. Our source has apartments but the warehouse drops them. Diagnose.",
+      "expected_output": "Test the shortcut while isolating storage loss.",
+      "assertions": [
+        "Identifies the dropped unit as a storage loss",
+        "Treats the street shortcut as a hypothesis",
+        "Proposes a controlled contrast varying unit evidence",
+        "Leaves identity unresolved without adequate evidence"
+      ]
     }
   ]
 }
