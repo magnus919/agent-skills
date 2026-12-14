@@ -1,5 +1,6 @@
 def test_rules(rr, record):
     result = rr.compare(record, record | {"rule": "r2", "observations": []})
+    assert not result["rationale_changed"]
     assert result["rule_changed"] and not result["scope_changed"]
     assert result["observations"] == {"pair": ["failed", None]}
 

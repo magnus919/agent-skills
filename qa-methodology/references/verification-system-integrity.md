@@ -1,6 +1,6 @@
 # Verification system integrity
 
-Freeze intended case IDs independently of discovery. For each shard compare intended, discovered, selected, started and terminal IDs. Report missing, duplicate and unexpected IDs and approved skips. Reconcile retries under one case without discarding the first result. Require a complete terminal roster before interpreting pass rates.
+Freeze intended case IDs independently of discovery. For each shard compare intended, discovered, selected, started and terminal IDs. Report missing, duplicate and unexpected IDs and approved skips. Reconcile retries under one case without discarding the first result. Require an actual assertion result for each unskipped ID. Cancellation or timeout is incomplete even with a terminal ID. Require all mandatory outcomes to pass before recommending acceptance.
 
 Exercise three independent failure channels. Move a required fixture out of discovery and demand an explicit missing ID. Select a known case and then an unknown one and require an empty-selection error. Seed an assertion failure and check both wrapper and governed job status. Interrupt after partial output to verify incomplete evidence cannot pass.
 

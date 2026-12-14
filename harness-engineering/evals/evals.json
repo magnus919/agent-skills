@@ -1174,6 +1174,7 @@
       "prompt": "A maintainer copied a missing generated file and later gave required approval. CI passed. Can our factory count an unaided completion? How should we test a repair?",
       "expected_output": "Distinguish avoidable setup help from required oversight.",
       "assertions": [
+        "Identifies the undocumented file copy as rescue.",
         "Classifies required approval as supervision.",
         "Excludes this assisted task from unaided completions.",
         "Proposes independent replay in a clean workspace."

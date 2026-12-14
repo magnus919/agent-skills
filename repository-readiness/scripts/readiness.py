@@ -390,12 +390,12 @@ def compare(a, b):
         return {x["id"]: (x["check"], x["class"], sorted(x["inputs"])) for x in r["requirements"]}
 
     left, right = outcomes(a), outcomes(b)
+    old, new = unique(a["requirements"]), unique(b["requirements"])
     first, second = unique(a["observations"]), unique(b["observations"])
     return {
         "rule_changed": a["rule"] != b["rule"] or a["policy"] != b["policy"],
         "scope_changed": scope(a) != scope(b),
-        "rationale_changed": {x["id"]: x["rationale"] for x in a["requirements"]}
-        != {x["id"]: x["rationale"] for x in b["requirements"]},
+        "rationale_changed": any(old[i]["rationale"] != new[i]["rationale"] for i in old.keys() & new.keys()),
         "inputs_changed": changes("inputs"),
         "evidence_changed": sorted(k for k in first.keys() | second.keys() if first.get(k) != second.get(k)),
         "observations": {
