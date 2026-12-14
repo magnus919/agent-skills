@@ -29,6 +29,7 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Preserve full source dependency order including order creation before settlement. | Let a late older update overwrite the newer assignment. |
 | Crash after applying an event but before checkpoint advance, resume offline under a fresh recovery token without serving traffic using the durable projection ledger, force redelivery of the identical committed event, confirm the repeated source ID and payload at consumer ingress and verify from independent destination change history exactly one logical projection update per applicable event. | Test only uninterrupted replay and permit duplicate effects on recovery. |
 | Inspect an isolated outbound recorder for zero attempts throughout replay and crash redelivery. Also require zero queue and outbox commands, including dormant ones, across recovery. | Reissue a refund during projection rebuild. |
+| Activate in isolation. Require zero attempted provider calls and zero new commands throughout durable queue and outbox history. | Ignore commands emitted by activation hooks. |
 | Fence stale consumers before reconciliation and keep writes fenced through activation. | Allow an untracked commit between verification and switch. |
 | Reject old-generation responses at use time after the switch. | Let a delayed pre-switch read issue a refund after activation. |
 | Reject a pre-switch queued refund at the executor despite an unchanged source version. | Trust queued results from a retired activation. |
@@ -36,6 +37,7 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | At commit atomically check activation, current eligibility, source version and unresolved writes. | Check when enqueueing and trust that result at commit. |
 | Persist the same provider operation key across retries and switches. | Generate a new provider key on every retry. |
 | Submit two distinct 30-unit refunds against 100 with different provider keys. Retry each and verify exactly two acceptances and settlements totaling 60. | Derive both keys from payment, amount and currency alone. |
+| Retry both 30-unit requests against 100. Require each to settle once and reconcile total 60. | Allow the second valid request to be suppressed. |
 | Confirm provider deduplication for simultaneous and delayed copies over the full retry period or block automated retries. | Rely on a correlation-only key. |
 | Simulate provider acceptance, lose the acknowledgment, change activation and resume the same request. Reconcile the full independent provider history across all operation keys for this request. Require one accepted operation that settles and no duplicate pending or settled operation. | Exercise timeout and rollback only in separate tests. |
 | Check provider receipt by operation key after lost acknowledgment before any retry. | Treat timeout as proof of failure. |
