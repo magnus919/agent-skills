@@ -27,7 +27,7 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Compare complete payloads including order, payment reference, currency, amount, contact assignment and effective time against source events. | Accept matching IDs even when an amount or effective time changed. |
 | Preserve full source dependency order including order creation before settlement. | Let a late older update overwrite the newer assignment. |
 | Crash after applying an event but before checkpoint advance, resume offline under a fresh recovery token without serving traffic using the durable projection ledger, force redelivery of the identical committed event, confirm the repeated source ID and payload at consumer ingress and verify from independent destination change history exactly one logical projection update per applicable event. | Test only uninterrupted replay and permit duplicate effects on recovery. |
-| Inspect an isolated outbound recorder for zero attempts throughout replay and crash redelivery. | Reissue a refund during projection rebuild. |
+| Inspect an isolated outbound recorder for zero attempts throughout replay and crash redelivery. Also require zero executable queue and outbox writes across recovery. | Reissue a refund during projection rebuild. |
 | Fence stale consumers before reconciliation and keep writes fenced through activation. | Allow an untracked commit between verification and switch. |
 | Reject old-generation responses at use time after the switch. | Let a delayed pre-switch read issue a refund after activation. |
 | Reject a pre-switch queued refund at the executor despite an unchanged source version. | Trust queued results from a retired activation. |

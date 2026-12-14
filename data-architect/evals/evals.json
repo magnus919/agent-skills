@@ -245,7 +245,7 @@
         "Checks complete semantic payloads including order, payment reference, amount, currency, contact assignment and effective time against source",
         "Preserves source ordering semantics when projecting replayed events",
         "Independently observes destination changes to verify exactly one logical projection update per applicable event after a crash between projection commit and checkpoint advance followed by redelivery",
-        "Observes the outbound boundary to verify zero external actions throughout replay and crash redelivery",
+        "Verifies no direct or deferred executable effects including queue and outbox commands during replay and crash redelivery",
         "Prevents writes from escaping verification during the handoff",
         "Prevents stale in-flight reads from producing decisions after the switch",
         "Rejects a queued decision from an earlier activation at execution even if its source version is unchanged",
