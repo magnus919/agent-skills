@@ -1,6 +1,6 @@
 # Can a generated history break this promise?
 
-Use when examples miss combinations of values, actions or schedules. Start with one consequence a user would notice. Write the [property catalog](../templates/property-catalog.md) before choosing a generator.
+Start your [property catalog](../templates/property-catalog.md) with a user-visible consequence.
 
 ## Define the claim
 
@@ -41,4 +41,4 @@ Reduce a failure by removing one action or simplifying one value at a time. Reta
 
 ## Batch report
 
-For similar traces, isolate each history in a separate input before combining results. Keep the policy fixed. Bind commit and reply loss to the same attempt, then verify restart and completed retry handling. A different attempt losing a cached reply does not qualify. A restart alone is not a retry. Filter the independent ledger by operation before counting distinct debit IDs. A different operation is a control. It never increases the target count. Check the combined report against each source. Withhold any verdict that conflicts with its evidence.
+Isolate each history. Bind commit and loss to one attempt. Confirm restart and completed retry handling. Group effects by operation. Resolve any contradiction between the combined report and the original traces before acceptance.

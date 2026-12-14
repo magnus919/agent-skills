@@ -50,7 +50,11 @@ def retry_evidence(run):
             op: sorted({d for key,d in rows if key == op}) for op in ('X','Y')}
     return facts
 
+# Export only these fixed histories. Check Y even when X never retries.
 for key, run in runs.items():
+    rows = run['external_ledger']
+    if rows != 'offline' and len({d for op,d in rows if op == 'Y'}) != 1:
+        raise ValueError('Report control failure separately before export')
     print(json.dumps({key: retry_evidence(run)}))
 
 def evaluate(run):
@@ -102,4 +106,4 @@ The baseline called every run nondeterministic. The candidate identified one dis
 
 The result depends on evidence preparation. Batch prompts transferred debits across histories. Long guidance exhausted the output budget. Raw event counting missed retries. An ordered table mislabeled eligible runs and flat ledger rows concealed duplicates. Grouping by operation still yielded a clean verdict on L until first-attempt evidence was separated. An earlier answer proposed enabling a measured condition as a feature. Reject that advice and generate the sequence in the fixture.
 
-Reviewers should shuffle answers without prompts or version labels and check both verdict and evidence against the source. Presentation was masked in selected comparisons, but wording was recognizable and the same assessor saw development results. These reused fixtures cannot measure general accuracy or authorize repair. See the [development record](https://github.com/magnus919/agent-skills/blob/82381b26166e28245392a77c1a8610d1f49dff71/qa-methodology/evals/property-pilot.md) for intermediate trials.
+Selected reviews hid labels. The assessor saw earlier rounds and could recognize wording. Reused fixtures cannot measure general accuracy or authorize repair. See the [development record](https://github.com/magnus919/agent-skills/blob/82381b26166e28245392a77c1a8610d1f49dff71/qa-methodology/evals/property-pilot.md) for intermediate trials.
