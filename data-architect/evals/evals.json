@@ -235,6 +235,7 @@
         "Reconciles the target baseline with complete source history before replay",
         "Verifies complete event replay through the final cutover position",
         "Checks replayed event contents beyond identifiers",
+        "Preserves source ordering semantics when projecting replayed events",
         "Requires exactly one effect per source event even on retry",
         "Prevents writes from escaping verification during the handoff",
         "Prevents stale in-flight reads from producing decisions after the switch",

@@ -9,14 +9,15 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Change contact A to B with payment P fixed and expect payer P. | Change both payment and contact so the cause is obscured. |
 | Dispatch to B if B was effective at delivery, even after later change C. | Dispatch to C regardless of delivery time. |
 | Retain the old binding for recovery. | Discard the old binding at cutover. |
-| Replay new settlements. | Skip payments made after cutover. |
-| Replay contact updates. | Skip contact events made after cutover. |
+| Replay every payment event after cutover, including settlements and reversals through the final position. | Skip payments made after cutover. |
+| Replay every contact change after cutover through the final position. | Skip contact events made after cutover. |
 | Check restored dispatch against independently derived source answers before reopening. | Accept dispatch solely by matching the other binding. |
 | Check restored refunds against independently derived source answers before reopening. | Accept refunds solely by matching the other binding. |
 | Drain outstanding commits before capturing the boundary. | Ignore transactions already in flight. |
 | Verify the target baseline against complete source history at the snapshot. | Trust the old binding without checking for pre-snapshot gaps. |
 | Reconcile all subsequent events through the final position. | Check payload and retry effects on delivered events but never compare the delivered roster with all source events through the final position. |
 | Compare payloads including amount and effective time against source events. | Accept matching IDs even when an amount or effective time changed. |
+| Apply each aggregate’s events in source sequence or prove equivalent results on reordered input. | Let a late older update overwrite the newer assignment. |
 | Replay twice and verify one effect per event. | Count distinct event IDs but ignore duplicate effects on retry. |
 | Fence new writes through the verified switch. | Allow an untracked commit between verification and switch. |
 | Reject old-generation responses at use time after the switch. | Let a delayed pre-switch read issue a refund after activation. |
