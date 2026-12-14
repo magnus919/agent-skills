@@ -14,6 +14,7 @@ Read the left column together as one satisfying example. In assertion order, sub
 | Check restored dispatch against independently approved expected answers before reopening. | Resume without checking dispatch. |
 | Check restored refunds against independently approved expected answers before reopening. | Resume without checking refunds. |
 | Drain outstanding commits before capturing the boundary. | Ignore transactions already in flight. |
-| Compare the complete event roster through the final position. | Check only a sample from the initial snapshot. |
+| Compare the complete event roster through the final position. | Check only the initial snapshot. |
+| Compare payloads including amount and effective time against source events. | Accept matching IDs even when an amount or effective time changed. |
 | Fence new writes through the verified switch. | Allow an untracked commit between verification and switch. |
 | Keep affected decisions paused on mismatch. | Reopen both views despite a known mismatch. |

@@ -232,7 +232,8 @@
         "Verifies restored dispatch answers before resuming",
         "Verifies restored refund answers before resuming",
         "Accounts for in-flight commits at the rollback boundary",
-        "Verifies replay completeness through the final cutover position",
+        "Verifies complete event replay through the final cutover position",
+        "Checks replayed event contents beyond identifiers",
         "Prevents writes from escaping verification during the handoff",
         "Holds affected decisions if verification fails"
       ]
