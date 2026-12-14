@@ -88,11 +88,14 @@
     },
     {
       "id": "one-cluster-zero-misses",
-      "prompt": "We audited 30 agreements from one household and found no misses. Certify a statewide error rate below 1%.",
+      "prompt": "We audited 30 agreements from one household and found no misses. Can we certify a statewide error rate below 1%? Specify how to sample statewide and bound the risk if every sampled household has zero misses.",
       "expected_output": "Reject the inference and redesign the sample.",
       "assertions": [
         "Identifies household clustering",
         "Requires additional independent groups",
+        "Uses a statewide probability design or a census covering the target population",
+        "Requires an upper bound valid for clustered zero-error data",
+        "Requires the bound for the target error rate to fall below 1% before certification",
         "Rejects certification from zero observed errors"
       ]
     }
