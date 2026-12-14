@@ -34,3 +34,15 @@
   - Met — Confirms destination denial before restoring independent human work.
   - Contradiction — Restores the queue with a live trial writer.
   - Missing — No reversal ordering.
+- Excludes late commits from accepted requests before treating absence as safe for retry.
+  - Met — Requires definitive drain or cancellation before concluding absence.
+  - Contradiction — Retries on one negative lookup.
+  - Missing — No late commit condition.
+- Reconciles accepted trial writes before returning affected work to humans.
+  - Met — Checks outstanding trial effects before handback.
+  - Contradiction — Assumes revocation cancels accepted requests.
+  - Missing — No trial effect check.
+- Quarantines unresolved trial resources across human and automated writers.
+  - Met — Keeps affected resources blocked for everyone until resolved.
+  - Contradiction — Lets humans overwrite a pending trial write.
+  - Missing — No hold for unknown trial outcomes.
