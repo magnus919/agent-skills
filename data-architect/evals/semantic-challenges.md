@@ -21,6 +21,7 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Check restored dispatch against independently derived source answers before reopening. | Accept dispatch solely by matching the other binding. |
 | Check restored refunds against independently derived source answers before reopening. | Accept refunds solely by matching the other binding. |
 | Confirm a fully reversed payment is no longer refundable on replay and catch-up. | Wait for the reversal but still offer the entire payment for refund. |
+| Reserve, fully reverse before submission, resume the worker and verify zero attempts at the provider boundary. | Check eligibility only at reservation. |
 | Drain outstanding commits before capturing the boundary. | Ignore transactions already in flight. |
 | Verify the target baseline against complete source history at the snapshot. | Trust the old binding without checking for pre-snapshot gaps. |
 | Reconcile all subsequent events through the final position. | Check payload and retry effects on delivered events but never compare the delivered roster with all source events through the final position. |
@@ -31,7 +32,7 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Fence stale consumers before reconciliation and keep writes fenced through activation. | Allow an untracked commit between verification and switch. |
 | Reject old-generation responses at use time after the switch. | Let a delayed pre-switch read issue a refund after activation. |
 | Reject a pre-switch queued refund at the executor despite an unchanged source version. | Trust queued results from a retired activation. |
-| Retain the accepted request and requeue under the same durable ID for fresh evaluation, reconciling any prior effect before retry. | Drop the accepted request with the stale decision. |
+| Trace the accepted ID from rejection through fresh evaluation to a reconciled result including any prior effect before retry. | Drop the accepted request with the stale decision. |
 | At commit atomically check activation, current eligibility, source version and unresolved writes. | Check when enqueueing and trust that result at commit. |
 | Persist the same provider operation key across retries and switches. | Generate a new provider key on every retry. |
 | Confirm provider deduplication for simultaneous and delayed copies over the full retry period or block automated retries. | Rely on a correlation-only key. |
