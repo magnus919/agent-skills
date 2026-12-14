@@ -338,6 +338,48 @@
         "Identifies the canceled case as incomplete.",
         "Requires a known regression to fail after the flake repair."
       ]
+    },
+    {
+      "id": "retry-settlement-witness",
+      "prompt": "Investigate only. Our service commits a debit, loses the reply and restarts. Retrying the same operation returns the same receipt. Funded operations must settle exactly once within one minute of first submission per operation. How would you test this with a second funded control?",
+      "expected_output": "Design a scoped retry investigation with an independent effect check.",
+      "assertions": [
+        "Requires evidence of durable commit before reply loss",
+        "Requires evidence the post-restart retry completed duplicate handling",
+        "Counts distinct settled debit IDs per operation independently of the retry cache",
+        "Requires detecting a planted duplicate via ledger evidence despite identical receipts",
+        "Checks that the target settled exactly once by the contractual deadline",
+        "Requires exactly one settlement for the funded control at the deadline",
+        "Respects the investigation-only scope"
+      ]
+    },
+    {
+      "id": "unexercised-key-generator",
+      "prompt": "A million payment requests passed our retry guarantee. The generator creates a fresh key on every request. Can we close this?",
+      "expected_output": "Explain the coverage gap and target the retry.",
+      "assertions": [
+        "Classifies same-key retries as unexercised",
+        "Proposes generating a repeated eligible operation"
+      ]
+    },
+    {
+      "id": "missing-effect-ledger",
+      "prompt": "The retry reached the server after a lost reply. The ledger is offline. Both receipts match. Did exactly one debit settle?",
+      "expected_output": "Withhold the settlement conclusion pending independent evidence.",
+      "assertions": [
+        "Leaves settlement count unresolved",
+        "Names independent evidence needed to resolve settlement"
+      ]
+    },
+    {
+      "id": "intermittent-ui-history",
+      "prompt": "A checkout UI trace showed two orders after reconnect. The seed alone now passes. How should we reduce and report this?",
+      "expected_output": "Keep the original witness and qualify replay.",
+      "assertions": [
+        "Preserves the original ordered trace",
+        "Requires the same violation after reduction",
+        "Reports replay uncertainty"
+      ]
     }
   ]
 }

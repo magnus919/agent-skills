@@ -461,7 +461,7 @@ A failure that cannot be reproduced cannot be diagnosed with certainty. If you c
 - Replaying the exact request that failed (from logs or trace data).
 - Creating an identical environment (same configuration, same dependencies, same data).
 - Simulating the conditions under which the failure occurs (load, traffic pattern, resource constraints).
-- Using chaos engineering tools to inject the suspected failure mode.
+- Designing a [bounded fault experiment](../templates/fault-experiment.md) for the suspected failure. Keep diagnosis read-only until execution is authorized.
 
 If a failure is truly non-reproducible, it may be a transient issue (network blip, CPU steal, cosmic ray). Document it and move on, but ensure monitoring is in place to detect recurrence.
 

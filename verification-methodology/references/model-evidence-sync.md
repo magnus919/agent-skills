@@ -73,3 +73,18 @@ it; retain a negative control that can produce two receipts if atomic claiming
 is removed. If a check times out, record the open claim rather than reporting it
 as satisfied. Keep deployment and broader concurrency claims separate from the
 bounded result.
+
+## When a passing model omits reply loss
+
+Suppose the claim is at most one settled debit for an operation within its key lifetime. The model combines durable commit and delivery of a receipt into one atomic action. A bounded pass can cover the modeled transitions while excluding a real state in which the debit exists but the client has no receipt.
+
+| Step | Implementation evidence | Model question |
+|---|---|---|
+| Submit operation X | Request identity and payload | Do retries preserve that identity? |
+| Store debit D1, lose reply | Attempt-correlated causal trace from durable commit acknowledgement to dropped reply | Can commit occur without delivery? |
+| Restart and retry X | Process boundary and second request | Does the deduplication record survive restart? |
+| Observe D2 for X | Independent ledger confirms both D1 and D2 settled for X in the same window | Is a second effect reachable? |
+
+With confirmed scope and trustworthy observations this history refutes the implementation guarantee. It cannot refute a theorem whose assumptions exclude the history. Preserve the original run as bounded evidence and withdraw its use for the wider claim. A pending, rejected or reversed-before-settlement D2 cannot establish a second settlement. Two settlements refute safety even if timing is unknown. Without causal order, leave the specific post-commit path unresolved.
+
+Split commit from delivery, represent volatile and durable state separately and check reachability of the lost-reply state. Require a negative control that loses deduplication on restart and permits the duplicate. Recheck the intended model under recorded bounds and replay the witness against the pinned implementation separately. Use the independent settlement ledger during replay. The observed candidate remains refuted even if replay fails. For a corrected candidate keep acceptance pending until the revised model and implementation replay have separate evidence. A clean replay alone cannot establish a universal guarantee. Route trace reduction to [QA methodology](../../qa-methodology/SKILL.md).

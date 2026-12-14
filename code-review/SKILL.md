@@ -284,3 +284,7 @@ the remainder; reschedule or split instead of pretending coverage.
 | [scripts/review_record_check.py](scripts/review_record_check.py) | Validate a review record for completeness and verdict consistency |
 | [scripts/test_review_scope.py](scripts/test_review_scope.py) | Tests for the scope tool against real temporary repositories |
 | [scripts/test_review_record_check.py](scripts/test_review_record_check.py) | Tests for the record checker, including the shipped template |
+
+## Maintenance handoff
+
+For simplification or fallback retirement, test whether a new reviewer can reconstruct the behavioral change. Use the [maintenance handoff procedure](references/maintenance-handoff.md) and [record](templates/maintenance-handoff.md). Route whole-operation assessments to `repository-readiness`.

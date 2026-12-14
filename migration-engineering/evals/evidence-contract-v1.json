@@ -11,7 +11,7 @@
       "authoritative_sources": [
         {
           "path": "SKILL.md",
-          "sha256": "6cbc9cda44a5fc3c84b6cb1dc4cde232be692cc99652bc9306468cb3c44a1596"
+          "sha256": "85348d8923d7e9c3bc9f2812285921fc6ebbef31f301aca1f623ca315191f548"
         }
       ],
       "oracle_type": "human_review",

@@ -263,3 +263,7 @@ For business rules, do not invent authoritative clauses or owner approvals. Requ
 ## Review findings that expand scope
 
 When a review changes the proposed work, separate stop authority from repair authority. Read [the worked guidance](references/factory-review-lanes.md).
+
+## Blind acceptance
+
+When an apparently precise ticket still produces divergent decisions, extend the agent readiness gate with independent examples. Use the [blind acceptance procedure](references/blind-acceptance.md) and [record](templates/blind-acceptance.md). Route whole-operation assessments to `repository-readiness`.

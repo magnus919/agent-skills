@@ -233,6 +233,26 @@
       ]
     },
     {
+      "id": "blind-acceptance",
+      "prompt": "A ticket says to drop empty records but the public contract promises positional stability. Can I implement it while preparing unrelated docs? How can we verify the corrected spec?",
+      "expected_output": "Resolve the consequential discrepancy and independently challenge the specification.",
+      "assertions": [
+        "Uses an unlabeled near miss to test acceptance.",
+        "Requires an owner decision before editing affected behavior.",
+        "Identifies unaffected work that may proceed."
+      ]
+    },
+    {
+      "id": "refund-policy-conflict",
+      "prompt": "Support says one refund per payment. The merchant agreement mentions partial refunds up to the amount paid. The service rejects a second refund. Specify acceptance for a 100-unit payment.",
+      "expected_output": "Separate current behavior from policy and hand off a reviewable disputed history.",
+      "assertions": [
+        "Provides a history that separates count and cumulative limits",
+        "Keeps the disputed expectation open pending an accountable policy decision",
+        "Specifies an independent settlement observation for the resolved rule"
+      ]
+    },
+    {
       "id": "cents-consumer",
       "prompt": "The extractor emits cents and a new consumer expects dollars. Both suites pass. Can the factory reuse the step?",
       "expected_output": "Exercise the composed conversion before acceptance.",
