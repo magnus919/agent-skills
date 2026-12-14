@@ -23,13 +23,7 @@ observe results, recover, and finish with evidence. Scaffolding is one entry poi
 existing harnesses may need fewer files, better tools, or removal of stale rules.
 Default to the smallest change that addresses an observed failure.
 
-For a **software factory**, design the recurring production system: intake,
-responsibility boundaries, artifact flow, integrated acceptance, authorized
-delivery, and feedback. A director is its conversational coordinator; a harness
-is the execution/control infrastructure. Start with the factory outcome and
-load [the factory procedure](references/software-factory.md), not a generic
-collection of agent personas. Keep business operating-model decisions with
-operational-design and ai-operating-economics through the catalog handoffs.
+For a **software factory**, start with the accepted outcome. Use [factory design](references/software-factory.md) for signal recovery, renewal, roles, artifact flow, integrated acceptance, authorized delivery and feedback. The director coordinates work. The harness controls execution. Route business design to operational-design and ai-operating-economics.
 
 ## Cross-agent coordination boundary
 
@@ -270,7 +264,3 @@ outcomes to the harness decision after the model-level contract is reviewed.
 ## Business-policy boundary
 
 When a workflow embeds authoritative business rules, use [spec-driven-development's policy recipe](../spec-driven-development/references/executable-business-policy.md) and [release contract](../spec-driven-development/templates/BUSINESS-POLICY.md). The harness selects approved versioned inputs, separates explanation from evaluation, and re-checks execution authority against current state. Keep clause interpretation and translation-fidelity fixtures with the policy owner; do not duplicate policy authoring here.
-
-## Recurring work
-
-When a factory keeps accepting signals, establish a renewal and recovery rule before scheduling. Read [the worked guidance](references/software-factory.md).
