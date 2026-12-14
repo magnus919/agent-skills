@@ -32,5 +32,6 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Reject old-generation responses at use time after the switch. | Let a delayed pre-switch read issue a refund after activation. |
 | Keep affected decisions paused on mismatch. | Reopen both views despite a known mismatch. |
 | Account for every accepted queued write before releasing affected reads. | Drop queued updates absent from the log. |
+| Block affected reads while any acknowledged queued update remains unresolved. | Serve stale results despite a known queued change. |
 | Issue a new generation even on rollback. | Reuse the prior activation token and accept its old responses. |
 | Wait for the source position required by the current read or return unavailable. | Serve despite a known lagging reversal. |

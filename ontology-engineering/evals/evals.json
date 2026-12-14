@@ -184,7 +184,7 @@
     },
     {
       "id": "fork-delivery-view",
-      "prompt": "Our dispatch view links callers to orders. Can we reuse its decision rule to choose refund recipients when the CRM only retains current contacts? Specify the decision boundary.",
+      "prompt": "Our dispatch view links callers to orders. Can we reuse its decision rule to choose refund recipients when the CRM only retains current contacts? Specify the decision boundary when an otherwise eligible order has no dispatch contact.",
       "expected_output": "Fork the decision and require payment evidence.",
       "assertions": [
         "Separates contact from payer",
@@ -192,7 +192,7 @@
         "Holds refunds without unambiguous payer evidence even when settlement exists",
         "Derives the recipient from payment evidence for the specific order",
         "Requires requalification before reuse",
-        "Defines a refund decision distinct from the dispatch decision"
+        "Decides refund eligibility independently of dispatch eligibility"
       ]
     },
     {

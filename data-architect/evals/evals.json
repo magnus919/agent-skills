@@ -244,12 +244,13 @@
         "Verifies complete event replay through the final cutover position",
         "Checks replayed event contents beyond identifiers",
         "Preserves source ordering semantics when projecting replayed events",
-        "Requires exactly one logical projection update per applicable event after crash and retry",
+        "Requires exactly one logical projection update per applicable event after a crash between projection commit and checkpoint advance followed by redelivery",
         "Prohibits external actions during projection replay",
         "Prevents writes from escaping verification during the handoff",
         "Prevents stale in-flight reads from producing decisions after the switch",
         "Holds affected decisions if verification fails",
         "Reconciles acknowledged queued writes outside the snapshot",
+        "Pauses affected reads until acknowledged queued changes are resolved",
         "Uses a fresh activation generation or equivalent protection against reuse of stale responses",
         "Requires current reads to account for committed changes after activation"
       ]
