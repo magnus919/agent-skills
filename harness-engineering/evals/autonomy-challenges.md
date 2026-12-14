@@ -86,6 +86,34 @@
   - Contradiction — Allows arbitrary target IDs and audits them afterward.
   - Missing — No pre-write scope check.
 
+- Verifies the authorized tenant for each write.
+  - Met — Checks the destination tenant before each effect.
+  - Contradiction — Accepts an identical ID in another tenant.
+  - Missing — No tenant boundary.
+- Enforces the permitted operation per item.
+  - Met — Rejects a different verb on an allowed item.
+  - Contradiction — Allows every verb for listed IDs.
+  - Missing — No operation scope.
+- Validates the payload against approved scope at effect time.
+  - Met — Rejects unapproved field changes.
+  - Contradiction — Trusts any content on authorized IDs.
+  - Missing — No payload check.
+- Rechecks live authority at each effect.
+  - Met — Holds if the grant expired.
+  - Contradiction — Trusts the original batch approval indefinitely.
+  - Missing — No freshness check.
+- Enforces remaining budget for each write.
+  - Met — Blocks attempts beyond the live limit.
+  - Contradiction — Treats retries as free.
+  - Missing — No budget handling.
+- Reuses the original logical operation key for an eligible retry.
+  - Met — Sends the same key for the identical operation.
+  - Contradiction — Creates a fresh deduplication key on timeout.
+  - Missing — No key continuity.
+- Requires destination-enforced duplicate protection for retry.
+  - Met — Holds if the destination cannot guarantee idempotency.
+  - Contradiction — Assumes local logging prevents duplicated delivery.
+  - Missing — No effect-side protection.
 - Checks raw receipt multiplicity before set conversion can hide duplicates.
   - Met — Checks duplicate rows within each status before aggregation.
   - Contradiction — Converts each group directly to a set and discards repeated receipts.

@@ -1175,6 +1175,13 @@
       "expected_output": "Reconcile item identities and preserve the separate authority boundary.",
       "assertions": [
         "Enforces authorized roster membership before any further effect.",
+        "Verifies the authorized tenant for each write.",
+        "Enforces the permitted operation per item.",
+        "Validates the payload against approved scope at effect time.",
+        "Rechecks live authority at each effect.",
+        "Enforces remaining budget for each write.",
+        "Reuses the original logical operation key for an eligible retry.",
+        "Requires destination-enforced duplicate protection for retry.",
         "Checks raw receipt multiplicity before set conversion can hide duplicates.",
         "Checks disjoint item identities against the original roster.",
         "Resolves the timeout before any retry of that item.",
