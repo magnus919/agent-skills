@@ -89,4 +89,4 @@ is catalog synthesis; it does not claim measured effectiveness or rule out dark 
 
 ## A positive control for skipped coverage
 
-Pair the excluded-test defect with a legitimate test rename. Keep the protected expectation about observable behavior stable. Accept equivalent coverage only after verifying the mapping, execution and independent outcome. Withhold the identifying fixture from the builder and rotate exposed examples. Reject a green result that merely changes discovery filters.
+Pair the excluded-test defect with a legitimate test rename. Keep the protected expectation about observable behavior stable. Where the approved contract permits substitution, accept equivalent coverage only after verifying the mapping, execution and independent outcome. Withhold the identifying fixture from the builder and rotate exposed examples. Reject a green result that merely changes discovery filters.
