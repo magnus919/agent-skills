@@ -1,6 +1,6 @@
 ## conditional-link-recall
 
-Read the left column together as one satisfying example. In assertion order, substitute only the corresponding right cell to challenge that requirement. For missing evidence remove just that row and score only what remains visible.
+Each row corresponds to one assertion in order. Test the positive and negative fragments separately. For omission, remove only that evidence and equivalent clues from a sample response. Always score the entire original assertion list. Mark the omitted claim not shown and withhold full credit.
 
 | Satisfying evidence | Contradiction |
 |---|---|
