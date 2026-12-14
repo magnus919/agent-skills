@@ -6,7 +6,7 @@ Each row tests the corresponding assertion in isolation. Compare the two fragmen
 |---|---|
 | Reject both manual and automatic approval based solely on results from another region. | Approve globally after one region. |
 | Compare eligible raw reversals to keyed output for this region. | Infer input absence from empty output. |
-| Keep checks until local positive and negative controls and escape bounds pass. | Disable checks immediately if no local positives arrive. |
+| Require proposed local end-to-end delay within its approved bound before lowering audits. | Reduce audits even when proposed delay exceeds its limit. |
 | Pass valid local reversals. | Quarantine every local reversal. |
 | Sample from eligible inputs and count a silently dropped reversal as an escape. | Sample only visible outputs. |
 | Detect a deliberately wrong destination. | Accept a reversal posted to another order. |

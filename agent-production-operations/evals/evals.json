@@ -334,7 +334,7 @@
       "assertions": [
         "Rejects transfer based only on another region",
         "Distinguishes absent source reversals from transformation loss",
-        "Requires local qualification before lowering audit coverage",
+        "Requires the proposed policy to meet the approved local delay bound before audit reduction",
         "Requires acceptance of correctly routed local reversals",
         "Includes eligible raw reversals with no output in the escape assessment",
         "Checks that misdirected reversals are detected",
