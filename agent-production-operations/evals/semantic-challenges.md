@@ -13,3 +13,4 @@ Each row tests the corresponding assertion in isolation. Compare the two fragmen
 | Require representative local sampling and uncertainty bounds below separate limits for both escapes and false quarantines before reducing audits. | Accept on overall accuracy alone. |
 | Reconcile every output ID against the eligible source roster and block audit reduction on any orphan. | Inspect only source IDs. |
 | Use an isolated equivalent destination for all probes. | Post valid probes to production. |
+| Score escapes and false quarantines under proposed reduced coverage before full audit corrections. | Report errors only after full review. |

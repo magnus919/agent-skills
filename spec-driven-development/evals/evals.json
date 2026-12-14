@@ -264,7 +264,8 @@
         "Requires cold restart after a durable write with lost acknowledgement before redelivery",
         "Checks independent sink history for exactly one effect across both deliveries",
         "Checks acknowledged retry and durable checkpoint progress",
-        "Isolates integration and recovery exercises from live effects"
+        "Isolates integration and recovery exercises from live effects",
+        "Prevents stale writes from landing after rollback reconciliation"
       ]
     }
   ]
