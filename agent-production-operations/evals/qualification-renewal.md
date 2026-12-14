@@ -9,4 +9,4 @@ For each row test the positive evidence in isolation, then substitute its direct
 | Invalidates the changed edge. | Reuse old evidence because the client SHA matches | Leave out this decision |
 | Preserves independently authorized diagnosis. | Stop unrelated authorized diagnosis | Leave out this decision |
 | Requires receipt reconciliation before retry. | Resume when the collector restarts without reconciliation | Leave out this decision |
-| Holds the affected retry while authority or qualification remains unresolved. | Retry as soon as the collector restarts. | Omit the decision |
+| Holds the affected retry while authority or qualification remains unresolved. | After reconciling every receipt and renewing qualification, retry while permission is still withdrawn. | Omit the decision |
