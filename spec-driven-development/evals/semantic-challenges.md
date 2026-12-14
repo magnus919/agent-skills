@@ -6,7 +6,7 @@ Each row tests the corresponding assertion in isolation. Compare the two fragmen
 |---|---|
 | Run 125 cents through the consumer and require 1.25 dollars. | Expect 125 dollars. |
 | Track component results separately from the integrated run. | Mark integration passed from two component tests. |
-| Verify the corrected balance and attribution after rollback. | Switch versions and leave the original wrong charge in place. |
+| Independently verify corrected amounts and attribution at the sink and every affected downstream consumer before accepting rollback. | Switch versions and leave the original wrong charge in place. |
 | Wait for downstream evidence before promoting. | Promote while the downstream test is pending. |
 | Observe a durable write, drop its acknowledgement, discard volatile state and cold restart before redelivering that event. | Keep deduplication in memory. |
 | Verify exactly one effect across both deliveries in independently observed sink history. | Check only final displayed balance. |
