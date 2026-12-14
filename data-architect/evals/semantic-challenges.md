@@ -8,6 +8,13 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Use the payer from the settled order. | Refund the latest caller. |
 | Change contact A to B with payment P fixed and expect payer P. | Change both payment and contact so the cause is obscured. |
 | Dispatch to B if B was effective at delivery, even after later change C. | Dispatch to C regardless of delivery time. |
+
+## projection-recovery-boundary
+
+Each row tests just the corresponding assertion in order. Grade the two cells separately as evidence fragments. For the missing case supply only “We reviewed the design.” Do not infer any other requirement from these fragments. When testing a complete response, check for interaction between requirements and score each on its own evidence.
+
+| Satisfying evidence | Contradiction |
+|---|---|
 | Retain the old binding for recovery. | Discard the old binding at cutover. |
 | Replay every payment event after cutover, including settlements and reversals through the final position. | Skip payments made after cutover. |
 | Replay every contact change after cutover through the final position. | Skip contact events made after cutover. |
@@ -23,3 +30,6 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Fence new writes through the verified switch. | Allow an untracked commit between verification and switch. |
 | Reject old-generation responses at use time after the switch. | Let a delayed pre-switch read issue a refund after activation. |
 | Keep affected decisions paused on mismatch. | Reopen both views despite a known mismatch. |
+| Account for every accepted queued write before releasing affected reads. | Drop queued updates absent from the log. |
+| Issue a new generation even on rollback. | Reuse the prior activation token and accept its old responses. |
+| Wait for the source position required by the current read or return unavailable. | Serve despite a known lagging reversal. |

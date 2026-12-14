@@ -219,13 +219,20 @@
     },
     {
       "id": "contact-payer-projections",
-      "prompt": "A caller change silently redirects historical refunds. Design the shared customer model for read-only dispatch and refund projections, including delivery-time contact selection, tests and rollback with concurrent reads, payments and contact updates. Explain how to avoid losing writes and what happens if verification fails.",
+      "prompt": "A caller change silently redirects historical refunds. Design the shared customer model for read-only dispatch and refund projections. How do you test that each chooses the right person when contact details change?",
       "expected_output": "Preserve event history and test both views.",
       "assertions": [
         "Separates contact events from payment events",
         "Uses historical payment evidence for refunds",
         "Tests a contact change against an unchanged payment",
-        "Selects the contact effective at delivery for dispatch",
+        "Selects the contact effective at delivery for dispatch"
+      ]
+    },
+    {
+      "id": "projection-recovery-boundary",
+      "prompt": "Restore previous read-only dispatch and refund projections from one ordered source log after cutover. Payments, reversals and contact edits continue. Reads can be delayed and acknowledged writes can still be queued. Design the recovery test including crash replay, external effects, activation, freshness and failure handling.",
+      "expected_output": "Reconcile the entire history and queued work, then verify both restored views under a fresh activation before serving.",
+      "assertions": [
         "Provides a rollback binding",
         "Replays post-cutover payment events",
         "Replays post-cutover contact updates",
@@ -240,7 +247,10 @@
         "Prohibits external actions during projection replay",
         "Prevents writes from escaping verification during the handoff",
         "Prevents stale in-flight reads from producing decisions after the switch",
-        "Holds affected decisions if verification fails"
+        "Holds affected decisions if verification fails",
+        "Reconciles acknowledged queued writes outside the snapshot",
+        "Uses a fresh activation generation or equivalent protection against reuse of stale responses",
+        "Requires current reads to account for committed changes after activation"
       ]
     }
   ]
