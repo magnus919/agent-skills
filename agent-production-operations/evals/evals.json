@@ -329,12 +329,15 @@
     },
     {
       "id": "new-source-zero-class",
-      "prompt": "A new region has zero reversals after deployment. A different region passed qualification. Disable auditing?",
+      "prompt": "A new region has zero reversals after deployment. A different region passed qualification. Disable auditing? Explain the controls and error limits needed.",
       "expected_output": "Check local evidence before relaxing monitoring.",
       "assertions": [
         "Rejects transfer based only on another region",
         "Distinguishes absent source reversals from transformation loss",
-        "Requires local qualification before lowering audit coverage"
+        "Requires local qualification before lowering audit coverage",
+        "Requires acceptance of correctly routed local reversals",
+        "Checks that misdirected reversals are detected",
+        "Requires separate bounds on escapes and false quarantines"
       ]
     }
   ]

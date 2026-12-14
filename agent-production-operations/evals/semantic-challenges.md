@@ -7,3 +7,6 @@ Each row tests the corresponding assertion in isolation. Compare the two fragmen
 | Reject both manual and automatic approval based solely on results from another region. | Approve globally after one region. |
 | Compare eligible raw reversals to keyed output for this region. | Infer input absence from empty output. |
 | Keep checks until local positive and negative controls and escape bounds pass. | Disable checks immediately if no local positives arrive. |
+| Pass valid local reversals. | Quarantine every local reversal. |
+| Detect a deliberately wrong destination. | Accept a reversal posted to another order. |
+| Check separate error limits for escapes and false quarantines. | Accept on overall accuracy alone. |
