@@ -27,17 +27,17 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Compare complete payloads including order, payment reference, currency, amount, contact assignment and effective time against source events. | Accept matching IDs even when an amount or effective time changed. |
 | Preserve full source dependency order including order creation before settlement. | Let a late older update overwrite the newer assignment. |
 | Crash after applying an event but before checkpoint advance, resume offline under a fresh recovery token without serving traffic using the durable projection ledger, force redelivery of the identical committed event, confirm the repeated source ID and payload at consumer ingress and verify from independent destination change history exactly one logical projection update per applicable event. | Test only uninterrupted replay and permit duplicate effects on recovery. |
-| Inspect an isolated outbound recorder for zero attempts throughout replay and crash redelivery. Also require zero executable queue and outbox writes across recovery. | Reissue a refund during projection rebuild. |
+| Inspect an isolated outbound recorder for zero attempts throughout replay and crash redelivery. Also require zero queue and outbox commands, including dormant ones, across recovery. | Reissue a refund during projection rebuild. |
 | Fence stale consumers before reconciliation and keep writes fenced through activation. | Allow an untracked commit between verification and switch. |
 | Reject old-generation responses at use time after the switch. | Let a delayed pre-switch read issue a refund after activation. |
 | Reject a pre-switch queued refund at the executor despite an unchanged source version. | Trust queued results from a retired activation. |
 | Retain the accepted request and requeue under the same durable ID for fresh evaluation, reconciling any prior effect before retry. | Drop the accepted request with the stale decision. |
 | At commit atomically check activation, current eligibility, source version and unresolved writes. | Check when enqueueing and trust that result at commit. |
 | Persist the same provider operation key across retries and switches. | Generate a new provider key on every retry. |
-| Simulate provider acceptance, lose the acknowledgment, change activation and resume the same request. Verify exactly one settled effect in the independent provider history. | Exercise timeout and rollback only in separate tests. |
+| Simulate provider acceptance, lose the acknowledgment, change activation and resume the same request. Reconcile the full independent provider history across all operation keys for this request. Require one accepted operation that settles and no duplicate pending or settled operation. | Exercise timeout and rollback only in separate tests. |
 | Check provider receipt by operation key after lost acknowledgment before any retry. | Treat timeout as proof of failure. |
 | Hold unresolved provider results for adjudication. | Reissue when the outcome is unknown. |
-| Serialize competing requests and atomically reserve against available balance at commitment. | Let two different IDs consume the same funds. |
+| Race two distinct 70 requests against 100. Atomically reserve at commitment. Check all transitions independently for outstanding plus settled amounts above 100, counting each operation once. | Let two different IDs consume the same funds. |
 | Keep affected decisions paused on mismatch. | Reopen both views despite a known mismatch. |
 | Account for every accepted queued write before releasing affected reads. | Drop queued updates absent from the log. |
 | Block affected reads while any acknowledged queued update remains unresolved. | Serve stale results despite a known queued change. |
