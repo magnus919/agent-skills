@@ -224,8 +224,8 @@
       "assertions": [
         "Separates contact events from payment events",
         "Uses historical payment evidence for refunds",
-        "Tests a contact change against an unchanged payment",
-        "Selects the contact effective at delivery for dispatch"
+        "Tests that the refund projection still returns the original payer after only the contact changes",
+        "Tests that dispatch selects the contact effective at delivery despite a later edit"
       ]
     },
     {
