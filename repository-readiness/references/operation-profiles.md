@@ -1,6 +1,6 @@
 # Selecting checks
 
-Read the profiles map on each check. Start includes the following IDs.
+Select by ID using this table. Assign a local accountable owner to each instance.
 
 | Profile | Starting scope | Expand for |
 |---|---|---|

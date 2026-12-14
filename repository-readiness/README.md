@@ -12,7 +12,7 @@ You get a list of obstacles, evidence for each one and a way to check whether th
 
 | Directory | Contents |
 |---|---|
-| assets | 75 checks with practical exercises and suggested owners |
+| assets | 75 checks with practical exercises and specialist routes |
 | references | Assessment, repair and reassessment guidance |
 | templates | Reports, findings, verification and portfolio summaries |
 | evals | Scenarios for reviewing assessment quality |
