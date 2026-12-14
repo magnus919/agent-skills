@@ -1250,7 +1250,7 @@
       "expected_output": "Reject the incomplete candidate before comparing spend.",
       "assertions": [
         "Keeps the denominator at 100",
-        "Identifies two omitted cases",
+        "Reports a count of two omissions without inferring unavailable IDs",
         "Rejects promotion under full coverage",
         "Protects the evaluator from optimizer edits",
         "Denies optimizer access to hidden acceptance data"

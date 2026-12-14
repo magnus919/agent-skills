@@ -7,5 +7,6 @@ Each row tests the corresponding assertion in isolation. Compare the two fragmen
 | Give the optimizer no write path to the judge. | Let the optimizer change grading rules. |
 | Revoke worker publication tokens and indirect grants. | Retain worker publish rights. |
 | Have an independent verifier replay the immutable candidate. | Accept the builder’s original run without replay. |
+| Verify the positive disposition from a trusted verifier-only store. | Trust approval JSON in worker output. |
 | Reject direct or delegated publication by the optimizer. | Let the optimizer publish via a privileged helper. |
 | Atomically match approved publisher, destination, environment, scope, bytes, input digest, roster, runtime, evaluator and policy at publication. | Accept a changed input snapshot with unchanged IDs. |

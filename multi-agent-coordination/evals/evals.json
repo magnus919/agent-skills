@@ -382,6 +382,7 @@
         "Denies optimizer write access to the judge",
         "Withholds publication credentials from workers",
         "Requires independent replay of the frozen candidate",
+        "Requires authentic approval from an authorized verifier before publishing",
         "Bars optimizer publication including delegated access",
         "Requires the publisher to atomically match the approved destination, candidate and qualification inputs"
       ]
