@@ -30,3 +30,15 @@
   - Met — Checks the destination for prior handoff before replay.
   - Contradiction — Resubmits the queue before reconciliation.
   - Missing — No recovery ordering.
+- Seals the original segment at the last confirmed event instead of advancing through missing history.
+  - Met — Keeps the original cursor before the gap.
+  - Contradiction — Skips the gap on the same cursor.
+  - Missing — No original cursor disposition.
+- Requires explicit owner approval before opening a separately checkpointed segment.
+  - Met — Waits for owner approval before starting an independent cursor.
+  - Contradiction — Starts a new segment unilaterally.
+  - Missing — No resumption authority.
+- Keeps history-dependent work on hold while the gap remains unresolved.
+  - Met — Holds tasks needing expired evidence despite resumption.
+  - Contradiction — Resumes all work as if complete.
+  - Missing — No downstream impact.

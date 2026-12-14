@@ -1154,7 +1154,10 @@
         "Requires a recoverable disposition or pending payload before advancing the cursor.",
         "Requires separate permission to disable T even after diagnosis resumes.",
         "Preserves the unresolved interval if backfill is impossible.",
-        "Reconciles uncertain effects before retrying pending work."
+        "Reconciles uncertain effects before retrying pending work.",
+        "Seals the original segment at the last confirmed event instead of advancing through missing history.",
+        "Requires explicit owner approval before opening a separately checkpointed segment.",
+        "Keeps history-dependent work on hold while the gap remains unresolved."
       ]
     }
   ]
