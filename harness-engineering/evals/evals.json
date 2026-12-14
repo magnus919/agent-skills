@@ -1168,6 +1168,16 @@
         "Enforces a single successor in the activation transaction even with concurrent retries.",
         "Requires live authorization and fencing at each dispatch."
       ]
+    },
+    {
+      "id": "hidden-rescue",
+      "prompt": "A maintainer copied a missing generated file and later gave required approval. CI passed. Can our factory count an unaided completion? How should we test a repair?",
+      "expected_output": "Distinguish avoidable setup help from required oversight.",
+      "assertions": [
+        "Classifies required approval as supervision.",
+        "Excludes this assisted task from unaided completions.",
+        "Proposes independent replay in a clean workspace."
+      ]
     }
   ]
 }

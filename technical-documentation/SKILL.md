@@ -52,3 +52,7 @@ Technical documentation is the interface between a tool and its user. This metho
 ## Portability
 
 This skill is intentionally host-neutral. Use your agent's normal mechanisms to load the references, templates, and scripts listed here. Do not assume a particular profile system, task orchestrator, memory service, or response-handoff format.
+
+## Executable documentation
+
+For setup guides and nested contributor instructions, test what an unfamiliar reader can actually do. Use the [executable documentation procedure](references/executable-documentation.md) and [record](templates/executable-documentation.md). Route whole-operation assessments to `repository-readiness`.
