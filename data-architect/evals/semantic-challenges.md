@@ -33,6 +33,10 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Reject a pre-switch queued refund at the executor despite an unchanged source version. | Trust queued results from a retired activation. |
 | Retain the accepted request and requeue under the same durable ID for fresh evaluation, reconciling any prior effect before retry. | Drop the accepted request with the stale decision. |
 | At commit atomically check activation, current eligibility, source version and unresolved writes. | Check when enqueueing and trust that result at commit. |
+| Persist the same provider operation key across retries and switches. | Generate a new provider key on every retry. |
+| Check provider receipt by operation key after lost acknowledgment before any retry. | Treat timeout as proof of failure. |
+| Hold unresolved provider results for adjudication. | Reissue when the outcome is unknown. |
+| Serialize competing requests and atomically reserve against available balance at commitment. | Let two different IDs consume the same funds. |
 | Keep affected decisions paused on mismatch. | Reopen both views despite a known mismatch. |
 | Account for every accepted queued write before releasing affected reads. | Drop queued updates absent from the log. |
 | Block affected reads while any acknowledged queued update remains unresolved. | Serve stale results despite a known queued change. |

@@ -230,7 +230,7 @@
     },
     {
       "id": "projection-recovery-boundary",
-      "prompt": "Restore previous read-only dispatch and refund projections from one ordered source log after cutover. Payments, reversals and contact edits continue. Reads can be delayed and acknowledged writes can still be queued. Design the recovery test including crash replay, external effects, activation, freshness, failure handling and a queued refund decision crossing the switch into a separate executor.",
+      "prompt": "Restore previous read-only dispatch and refund projections from one ordered source log after cutover. Payments, reversals and contact edits continue. Reads can be delayed and acknowledged writes can still be queued. Design the recovery test including crash replay, external effects, activation, freshness, failure handling and a queued refund decision crossing the switch into a separate executor. Cover lost acknowledgments and two requests competing for the same balance.",
       "expected_output": "Reconcile the entire history and queued work, then verify both restored views under a fresh activation before serving.",
       "assertions": [
         "Provides a rollback binding",
@@ -251,6 +251,10 @@
         "Rejects a queued decision from an earlier activation at execution even if its source version is unchanged",
         "Preserves the accepted request behind a stale decision for reprocessing under the same durable identity",
         "Requires atomic revalidation of active generation, eligibility, source version and pending writes at the consequential commitment",
+        "Reuses the external operation key for the same refund across retries and switches",
+        "Reconciles provider evidence on lost acknowledgment before deciding whether to retry",
+        "Holds uncertain provider outcomes instead of issuing another payment",
+        "Atomically reserves or consumes remaining balance for competing requests",
         "Holds affected decisions if verification fails",
         "Reconciles acknowledged queued writes outside the snapshot",
         "Pauses affected reads until acknowledged queued changes are resolved",
