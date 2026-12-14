@@ -61,3 +61,11 @@ and supersession from the linked evidence and attempts in that same record.
 Put unavailable results in the existing blind spots and next-evidence fields.
 A recommendation about landing remains separate from its eligibility checks,
 authority and the actual side effect.
+
+## Replay the decision before help
+
+Keep the human gate in place. Freeze the eligible roster and record the original action or abstention, candidate digest, effective grant, trusted policy, available evidence and decision time. Link the revised candidate separately. Use approved redacted references, access limits and expiry. If historical originals are unavailable, collect them prospectively within scope. Never infer them from final diffs.
+
+Have a second reviewer classify the original against the accepted contract before revealing the intervention where possible. Distinguish material rescue, changed intent, cosmetic edit, false block and unresolved disagreement. Sample apparently correct approvals and ignored reports for misses. Replay the original through unchanged downstream controls without external effects. Only count prevention before the relevant effect. Report warning receipt, understanding, ability to act and actual prevention independently.
+
+Synthetic CI example C17. Of 100 eligible reports, 20 abstain and 80 propose drafts. Reviewers materially correct 8/80. Replay of those eight catches five, misses two and lacks one snapshot. Report 2/80 demonstrated misses and 1/80 unknown replay among proposals, alongside 20/100 abstentions. The 72 unchanged proposals still require sampling. These conditional observations do not estimate actual customer harm.
