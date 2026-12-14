@@ -25,6 +25,8 @@ what success looks like through metric trees and leading/lagging indicators, to
 specifying how that success is tracked through event taxonomies and tracking plans,
 to verifying that the instrumentation actually captures what it claims.
 
+When a metric changes population, separate reclassification from behavior. See [metric tree](references/metric-tree.md).
+
 ## Loading Guide
 
 Load this skill when the task involves any of:

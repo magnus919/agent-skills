@@ -20,6 +20,8 @@ metadata:
 
 Machine learning engineering is the bridge between model research and production systems. This methodology covers the engineering disciplines needed to train, evaluate, deploy, and maintain ML models reliably.
 
+When a specialist transfers to a new source, account for errors before inference. See [evaluation and lineage](references/evaluation-and-lineage.md).
+
 ## The ML Engineer's Domain
 
 | You own | You don't own |
