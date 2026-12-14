@@ -276,3 +276,7 @@ This skill is complete when the requested architecture artifact exists, the evid
 - [references/coupling-modularity-and-decomposition.md](references/coupling-modularity-and-decomposition.md) — Six coupling lenses, modularity signals, and decomposition-readiness assessment.
 - [references/data-ownership-and-workflow-analysis.md](references/data-ownership-and-workflow-analysis.md) — Data authority, transaction/workflow topology, failure, and reconciliation analysis.
 - [templates/architecture-health-assessment.md](templates/architecture-health-assessment.md) — Reusable architecture health report template.
+
+## Consumer qualification
+
+When a shared contract moves independently of its consumers, identify which evidence must be renewed. Use the [consumer qualification procedure](references/consumer-qualification.md) and [record](templates/consumer-qualification.md). Route whole-operation assessments to `repository-readiness`.
