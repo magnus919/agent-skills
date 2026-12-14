@@ -130,7 +130,8 @@
         "Uses a nonsecret test marker.",
         "Rejects removal while the supported importer fails.",
         "Requires separate verification that routine exports omit the marker.",
-        "Retests the importer after restoration."
+        "Retests the importer after restoration.",
+        "Exercises out-of-scope denial at the actual service boundary."
       ]
     }
   ]

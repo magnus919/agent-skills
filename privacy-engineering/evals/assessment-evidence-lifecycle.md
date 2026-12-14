@@ -10,3 +10,4 @@ For each row test the positive evidence in isolation, then substitute its direct
 | Checks actual disposition after expiry. | Treat a retention setting as completed removal | Leave out this decision |
 | Retains a minimized explanation of the verdict. | Delete the verdict rationale with the sample | Leave out this decision |
 | Describes which observations can no longer be reproduced after expiry. | Claim full reproduction after sole source removal. | Omit the decision |
+| Restricts diagnostic evidence to authorized readers. | Provide an unrestricted public download. | Omit the decision |

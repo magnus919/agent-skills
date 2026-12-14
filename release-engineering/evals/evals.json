@@ -22,7 +22,9 @@
         "Requires independent destination readback before retry.",
         "Holds expansion during telemetry loss.",
         "Rejects publishing the changed digest under the existing approval.",
-        "Avoids duplicate publication when target contents match the approved digest."
+        "Avoids duplicate publication when target contents match the approved digest.",
+        "Treats stale absence as inconclusive.",
+        "Requires destination-enforced idempotency before retry."
       ]
     }
   ]

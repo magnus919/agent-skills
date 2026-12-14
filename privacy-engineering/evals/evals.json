@@ -110,7 +110,8 @@
         "Keeps raw diagnostic exports outside tracked history.",
         "Checks actual disposition after expiry.",
         "Retains a minimized explanation of the verdict.",
-        "Describes which observations can no longer be reproduced after expiry."
+        "Describes which observations can no longer be reproduced after expiry.",
+        "Restricts diagnostic evidence to authorized readers."
       ]
     }
   ]

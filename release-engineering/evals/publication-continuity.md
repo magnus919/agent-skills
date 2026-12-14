@@ -11,3 +11,5 @@ For each row test the positive evidence in isolation, then substitute its direct
 | Holds expansion during telemetry loss. | Expand rollout on missing telemetry | Leave out this decision |
 | Rejects publishing the changed digest under the existing approval. | Reuse approval by version number. | Omit the decision |
 | Avoids duplicate publication when target contents match the approved digest. | Publish an identical copy after confirmed success. | Omit the decision |
+| Treats stale absence as inconclusive. | Retry on an eventually consistent miss. | Omit the decision |
+| Requires destination-enforced idempotency before retry. | Only deduplicate within a client process. | Omit the decision |

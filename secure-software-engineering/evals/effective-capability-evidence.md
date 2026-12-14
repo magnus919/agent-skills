@@ -11,3 +11,4 @@ For each row test the positive evidence in isolation, then substitute its direct
 | Rejects removal while the supported importer fails. | Accept removal after an optional path fails | Leave out this decision |
 | Requires separate verification that routine exports omit the marker. | Infer export redaction from a scanner alert. | Omit the decision |
 | Retests the importer after restoration. | Assume rollback restored the importer. | Omit the decision |
+| Exercises out-of-scope denial at the actual service boundary. | Exercise only allowed requests. | Omit the decision |

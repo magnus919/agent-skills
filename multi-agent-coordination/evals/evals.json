@@ -370,7 +370,8 @@
         "Reconciles the remote effect before reassignment.",
         "Applies withdrawal to descendants.",
         "Requires backup acknowledgement.",
-        "Keeps affected work stopped after withdrawal even if the backup acknowledges."
+        "Keeps affected work stopped after withdrawal even if the backup acknowledges.",
+        "Preserves the confirmed remote commit in the local outcome."
       ]
     }
   ]

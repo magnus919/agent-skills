@@ -11,3 +11,4 @@ For each row test the positive evidence in isolation, then substitute its direct
 | Requires backup acknowledgement. | Treat notification as acknowledgement | Leave out this decision |
 | Keeps affected work stopped after withdrawal even if the backup acknowledges. | Let backup acknowledgement alone reauthorize the retry. | Omit the decision |
 | Holds queued retries pending reconciliation. | Leave the retry queue running | Omit queue disposition |
+| Preserves the confirmed remote commit in the local outcome. | Mark the acknowledged remote commit as failed locally. | Omit the decision |
