@@ -27,6 +27,8 @@ metadata:
 
 Senior-to-principal QA and SDET methodology: test strategy, automation, regression, risk-based prioritization, exploratory testing, quality gates, AI code quality gates for agentic Spec-Driven Development, agentic eval design, career leveling, and SDET engineering.
 
+When a validator passes every example, challenge its sensitivity with isolated semantic defects. See [validator effectiveness](templates/validator-effectiveness.md).
+
 ## Ownership
 
 | You own | You don't own |
