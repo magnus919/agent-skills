@@ -26,3 +26,7 @@
   - Met — Accepts the renamed build at QA after all stipulated evidence arrives.
   - Contradiction — Holds it because the old test name is absent.
   - Missing — Gives only the general substitution rule.
+- Requires independent proof that the candidate served the tested requests.
+  - Met — Checks trusted routing traces or exclusive placement for the full run.
+  - Contradiction — Trusts rollout membership despite mixed traffic.
+  - Missing — No serving revision check.
