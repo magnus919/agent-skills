@@ -73,3 +73,13 @@ See the [loop example](../../harness-engineering/templates/loop-contract.md#exam
 [sampling example](agentic-engineering-governance.md#sample-the-approved-work-class),
 [decision audit](../../agent-evals-and-observability/references/decision-audit-record.md#example-reconstruct-a-held-landing)
 and [operator handoff](../../verified-delivery/references/interruption-handoff.md#example-brief-an-operator-after-a-scoped-hold).
+
+## Would the original draft have been safe?
+
+A CI service may investigate one named flaky test. Its owner wants it to publish draft PRs for that test without prior human review. Investigating, publishing, modifying checks, merging and deploying are separate decisions. A host that permits commands cannot confer any of these organizational rights. Product level numbers have no automatic correspondence to this framework.
+
+Before the trial, name the reviewer’s function, eligible repos, forbidden effects, maximum outstanding drafts, expiry, minimum evidence by risk class and tolerable residual harm. Keep review active. Freeze proposed actions before assistance and test remaining controls on those originals without publishing. Sample agreements and abstentions too. If the draft itself discloses data, a later merge check is already too late.
+
+In a fictional cohort of 80 drafts, humans fixed eight material errors. Later checks would catch five before publication, miss two and cannot replay one. Hold expansion even if all corrected drafts succeeded. Route the two misses to the control owner and acquire the missing snapshot. Maintain investigation only while its separate grant is valid.
+
+If an independent rerun covers the required classes within local bounds, including valid cases and prohibited effects, propose a time-limited draft-only grant to the accountable approver. Preserve mandatory decisions. Verify external enforcement before use. On evidence loss, restore review, fence pending publications and reconcile existing drafts. A changed principal, policy or evaluator requires renewed assessment before restoration.

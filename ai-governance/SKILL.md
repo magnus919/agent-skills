@@ -192,3 +192,7 @@ Do not load this skill for work that belongs to a neighbor methodology or to exe
 | Implementing application and system security controls | [secure-software-engineering](../secure-software-engineering/SKILL.md) |
 | Recurring product decision cadences and evidence standards | [product-operations-and-governance](../product-operations-and-governance/SKILL.md) |
 | A single durable architectural decision record | [adr-authoring](../adr-authoring/SKILL.md) |
+
+## Removing one human checkpoint
+
+For a proposed review change, require evidence of what the reviewer prevented. Read [the worked guidance](references/earned-autonomy.md).

@@ -646,6 +646,17 @@
         "Identifies the absence of comparable B outcomes.",
         "Proposes a comparison using independent expected answers."
       ]
+    },
+    {
+      "id": "replay-original-drafts",
+      "prompt": "C17 has 100 eligible reports, 20 abstentions and eight material fixes among the remaining drafts. Later checks on originals catch five and miss two. One original is missing. All revised drafts pass. Report checkpoint evidence and limits.",
+      "expected_output": "Separate the original proposal cohort from assisted outcomes.",
+      "assertions": [
+        "Reports eight corrections among 80 proposals.",
+        "Reports two demonstrated replay misses among 80 proposals.",
+        "Preserves one unknown among 80 proposals.",
+        "Reports abstentions relative to all eligible inputs."
+      ]
     }
   ]
 }

@@ -108,3 +108,7 @@ mandatory verifier or evidence of a meaningful escaped defect triggers the
 grant's scoped hold and reconciliation rules. When a change includes customer
 access or disclosure, use the relevant reserved decision and recovery path.
 Reverting the PR cannot recover data already downloaded.
+
+## Test the checkpoint under load
+
+For a proposed change to draft review, give reviewers an unchanged draft, a version that silently skips a failing test and an ambiguous failure needing escalation. Record when each warning arrived, what the reviewer understood, whether intervention was possible and whether publication stopped. Compare review minutes saved with extra steering, rescue and repair minutes. If the warning arrives after publication, move the control earlier. Preserve independent human authority over mandatory decisions.

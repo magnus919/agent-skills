@@ -23,3 +23,10 @@ Use one row per grant; duplicate the evidence and approval fields below for rows
 - Review date, material-change triggers, restoration requirements and handoff owner:
 
 Do not activate an initial or expanded grant while enforcement or approval evidence is missing. A clean audit period or readiness result alone never changes permissions.
+
+## When retiring a review step
+
+- Original decision, harm it prevents and earliest irreversible effect
+- Eligible cohort, original evidence IDs, replay coverage and unresolved disagreements
+- Remaining control, owner, tested prevention before effect and residual harm bound
+- Reserved decisions, restoration trigger, pending effects and readback receipt
