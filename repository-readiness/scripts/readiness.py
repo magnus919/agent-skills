@@ -27,7 +27,7 @@ def require(ok, message):
 
 
 def utc():
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
 
 
 def encode(obj):
@@ -181,6 +181,10 @@ def validate(record, previous):
             require(observations[f["observation"]]["result"] == "verified", "replay has not passed")
     for d in unique(record["decisions"]).values():
         require(set(d["evidence"]) <= observations.keys(), "unknown decision evidence")
+        require(
+            stamp(record["observed"]) <= stamp(d["time"]) <= stamp(record["ingested"]),
+            "decision outside evidence window",
+        )
         require(stamp(d["expiry"]) > stamp(d["time"]), "invalid decision window")
 
 
@@ -327,7 +331,12 @@ def status(config, records, changed=(), now=None):
             )
     for (claim, fid), (stage, kind, key) in events.items():
         result = claims[claim]
-        if stage != "resolved" and kind == "mandatory" and key not in result["failures"]:
+        current = unique(latest(records)[claim]["requirements"]).get(key, {})
+        if (
+            stage != "resolved"
+            and "mandatory" in (kind, current.get("class"))
+            and key not in result["failures"]
+        ):
             result["gaps"].append("open finding " + fid)
             if result["verdict"] == "demonstrated":
                 result["verdict"] = "undemonstrated"
@@ -351,6 +360,11 @@ def compare(a, b):
         "rule_changed": a["rule"] != b["rule"] or a["policy"] != b["policy"],
         "scope_changed": unique(a["requirements"]) != unique(b["requirements"]),
         "inputs_changed": changes("inputs"),
+        "evidence_changed": sorted(
+            k
+            for k in unique(a["observations"]).keys() | unique(b["observations"]).keys()
+            if unique(a["observations"]).get(k) != unique(b["observations"]).get(k)
+        ),
         "observations": {
             k: [left.get(k), right.get(k)]
             for k in sorted(left.keys() | right.keys())
@@ -398,6 +412,7 @@ def views(config, records):
                 logs.setdefault(name, []).append(
                     f"## {r['observed']} · {r['id']}\n\n```json\n{encode(item)}```\n"
                 )
+    require(len({k.casefold() for k in logs}) == len(logs), "case collision in projections")
     for name in logs:
         report.append(f"- [{name}]({name})")
     return {
@@ -422,6 +437,12 @@ def write(dest, content, create=False):
                 os.replace(temp, dest)
         finally:
             temp.unlink(missing_ok=True)
+    if os.name == "posix":
+        fd = os.open(dest.parent, os.O_RDONLY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
 
 
 def export(records):
