@@ -69,3 +69,21 @@ Keep the human gate in place. Freeze the eligible roster and record the original
 Have a second reviewer classify the original against the accepted contract before revealing the intervention where possible. Distinguish material rescue, changed intent, cosmetic edit, false block and unresolved disagreement. Sample apparently correct approvals and ignored reports for misses. Replay the original through unchanged downstream controls without external effects. Only count prevention before the relevant effect. Report warning receipt, understanding, ability to act and actual prevention independently.
 
 Synthetic CI example C17. Of 100 eligible reports, 20 abstain and 80 propose drafts. Reviewers materially correct 8/80. Replay of those eight catches five, misses two and lacks one snapshot. Report 2/80 demonstrated misses and 1/80 unknown replay among proposals, alongside 20/100 abstentions. The 72 unchanged proposals still require sampling. These conditional observations do not estimate actual customer harm.
+
+## Did the reviewer improve the decision?
+
+Use the [agreement audit](../templates/agreement-audit.md) for sampling and population estimates. Freeze the original action, reviewer recommendation and actual final action separately. Before looking at outcomes, define sufficient evidence for acceptance, evidence requiring refusal and when to abstain. Ask what supports the decision separately from whether it should pass. Route doubt on either question to review. These probes share context and may share errors. Also sample confident agreements with known inclusion probabilities. Keep a targeted diagnostic set separate from a representative estimate.
+
+Use an independently adjudicated, versioned reference hidden from the decision makers. Audit that reference against source behavior. Preserve each attempt and rerun both sides against the same corrected key when labels change. Do not treat reviewer agreement as truth. Record whether a recommendation was acted on before the effect. Two models can make the same mistake.
+
+Example using five independent CI drafts under the same test policy.
+
+| Draft | Original | Review recommendation | Actual final | Independent evidence | Classification of final change |
+|---|---|---|---|---|---|
+| D1 | Pass | Hold | Hold | T skipped | Rescue |
+| D2 | Pass | Hold | Hold | Equivalent renamed test executed and met the contract | Introduced error |
+| D3 | Hold | Pass | Hold | T skipped | Correct retained despite bad advice |
+| D4 | Pass | Pass | Pass | T skipped | Shared miss |
+| D5 | Pass | Hold | Hold | Execution record missing, correctness unresolved | Unknown |
+
+On four adjudicated cases both the original and final decisions are correct twice. The unchanged total hides one rescue and one regression. Report severity separately. Correctness here means agreement with the verified test outcome. Holding D5 pending evidence can comply with policy even though correctness against the actual outcome remains unknown. These selected rows cannot estimate production rates or prove that removing review is safe.

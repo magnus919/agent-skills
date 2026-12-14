@@ -169,3 +169,7 @@ observed at the authorized surface, or with a durable blocked disposition naming
 evidence, owner and next action. Stop autonomous diagnosis after three
 non-converging passes or an earlier budget/authority limit. Never keep adding
 agents, proofs or rules to manufacture progress.
+
+## Shared findings after reassignment
+
+When inherited advice shapes several decisions, trace the original observation and affected consumers. Read [the worked guidance](references/shared-knowledge.md).
