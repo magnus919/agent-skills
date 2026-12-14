@@ -85,6 +85,16 @@
         "The explanation distinguishes documented rationale from inference.",
         "The README can route across jobs without applying a rigid one-mode-per-file rule."
       ]
+    },
+    {
+      "id": "executable-documentation",
+      "prompt": "Our quick start works for its author. A subdirectory changes commands and our example checker always passes. How can we qualify these docs?",
+      "expected_output": "Verify usability, instruction precedence and check sensitivity.",
+      "assertions": [
+        "Requires an unaided unfamiliar reader.",
+        "Compares instructions at different paths.",
+        "Requires detection of a deliberately broken example."
+      ]
     }
   ]
 }

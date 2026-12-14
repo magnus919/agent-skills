@@ -120,3 +120,7 @@ The profile using this skill produces artifact pyramids. The response to any cal
 - `mermaid-diagrams` — architecture diagram generation
 - `site-reliability-engineering` — sister domain for post-deployment reliability
 - `release-engineering` — release process, artifact promotion, readiness, rollout, and rollback policy; this skill owns the delivery platform that implements those decisions
+
+## Clean workspace qualification
+
+For a developer platform onboarding or portability claim, measure the path from an empty supported host to a useful result. Use the [clean workspace qualification procedure](references/clean-workspace-qualification.md) and [record](templates/clean-workspace-qualification.md). Route whole-operation assessments to `repository-readiness`.
