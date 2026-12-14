@@ -86,6 +86,14 @@ and their own triggers and permissions still apply.
 
 ## Build and instrument
 
+### Qualify engineering operations (`qualify-repository`)
+
+- **Applies:** When delegating work across repositories or reassessing a changed environment.
+- **Owner:** `repository-readiness`.
+- **Supporting skills, only when relevant:** `qa-methodology`.
+- **Hard predecessors when applicable:** `plan`.
+- **Exit evidence:** Scoped verdict, missing demonstrations and independent repair checks.
+
 ### Prepare acceptance fixtures (`fixtures`)
 
 - **Applies:** When the change needs fixtures and the relevant acceptance contract is stable.

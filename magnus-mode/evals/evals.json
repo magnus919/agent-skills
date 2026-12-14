@@ -3,6 +3,15 @@
   "skill_name": "magnus-mode",
   "evals": [
     {
+      "id": "qualify-repository",
+      "prompt": "Use Magnus Mode. Our plan is approved. Both repos build but we have never tested a combined patch in a fresh workspace. Can we delegate it?",
+      "expected_output": "Route qualification before recommending delegation.",
+      "assertions": [
+        "Routes the combined operation to repository-readiness.",
+        "Treats the fresh combined exercise as missing evidence."
+      ]
+    },
+    {
       "id": "discovery-before-build",
       "prompt": "Use Magnus Mode. Someone suggested a churn dashboard. We have no accepted brief or agreed metrics; analytics and engineering have written competing implementation plans. Assess our position.",
       "expected_output": "Select Product Discovery to establish the problem and accountable owner. Treat the plans as candidates rather than permission to build. Name independent read-only work and the current stop.",
