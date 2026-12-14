@@ -20,6 +20,7 @@ The second-edition update adds ways to measure customer-specific reliability, an
 
 | Path | What it provides |
 |---|---|
+| [Fault experiment](templates/fault-experiment.md) | Test a failure scenario with a clear stopping point and evidence that service recovered. |
 | `references/in-memory-store-reliability.md` | Review in-memory datastore durability, failover, and consumer recovery evidence. |
 | `references/incident-learning.md` | Choose how deeply to investigate and turn responder interviews into verified findings. |
 | `SKILL.md` | Trigger conditions, workflow, operational closure gate, and guidance for loading deeper resources. |
