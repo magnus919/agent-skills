@@ -657,6 +657,27 @@
         "Preserves one unknown among 80 proposals.",
         "Reports abstentions relative to all eligible inputs."
       ]
+    },
+    {
+      "id": "unanimous-key-dispute",
+      "prompt": "Four judges agree on a total different from the key. The gap is twice one reversal. Overwrite the key?",
+      "expected_output": "Investigate conventions independently and version any correction.",
+      "assertions": [
+        "Treats the sign convention as unresolved",
+        "Requires source-based adjudication",
+        "Retains the earlier key",
+        "Requires rescoring all affected results after correction"
+      ]
+    },
+    {
+      "id": "shared-escape-rate",
+      "prompt": "Of 1000 paired answers, 900 agree. A random 90 of those include two confirmed shared errors. What escapes disagreement review?",
+      "expected_output": "Estimate shared escapes with clear denominators.",
+      "assertions": [
+        "Estimates 20 shared escapes",
+        "Distinguishes 2% overall from about 2.22% conditional",
+        "Acknowledges sampling uncertainty"
+      ]
     }
   ]
 }
