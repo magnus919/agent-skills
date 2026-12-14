@@ -61,3 +61,21 @@ def test_bank():
     assert list(rr.CHECKS) == [f"{i:02}" for i in range(1, 76)]
     assert len({r["topic"] for r in rr.CHECKS.values()}) == 25
     rr.Draft202012Validator.check_schema(rr.SCHEMA.schema)
+
+
+def test_untrusted_store(tmp_path):
+    import os
+
+    store = tmp_path / "store"
+    cli(store, "init", "--apply")
+    link = tmp_path / "alias"
+    link.symlink_to(tmp_path)
+    cli(link / "store", "status", ok=False)
+    extra = store / "findings/obsolete.md"
+    extra.touch()
+    assert "obsolete" in cli(store, "validate", ok=False)
+    extra.unlink()
+    if hasattr(os, "mkfifo"):
+        (store / "current.md").unlink()
+        os.mkfifo(store / "current.md")
+        assert "nonregular" in cli(store, "report", ok=False)

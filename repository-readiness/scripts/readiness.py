@@ -92,7 +92,29 @@ def validate(record, previous):
     findings = {f["id"]: f for r in prior for f in r["findings"]}
     for fid, f in unique(record["findings"]).items():
         require(f["observation"] in observations, "missing finding evidence")
+        require(
+            not any(
+                r["observed"] > record["observed"] and fid in unique(r["findings"])
+                for r in previous
+                if r["claim"] == record["claim"]
+            ),
+            "late finding conflicts with subsequent history",
+        )
         if fid in findings:
+            prior_row = next(r for r in reversed(prior) if fid in unique(r["findings"]))
+            old = unique(prior_row["observations"])[findings[fid]["observation"]]["requirement"]
+            req = unique(prior_row["requirements"])[old]
+            current = requirements[observations[f["observation"]]["requirement"]]
+            require(
+                old == current["id"]
+                and req["check"] == current["check"]
+                and set(req["inputs"]) <= set(current["inputs"]),
+                "finding scope changed",
+            )
+            require(
+                req["class"] != "mandatory" or current["class"] == "mandatory",
+                "mandatory finding downgraded",
+            )
             require(findings[fid]["cause"] == f["cause"], "finding identity changed")
         if f["status"] == "resolved":
             require(
@@ -140,17 +162,32 @@ def validate(record, previous):
         require(stamp(d["expiry"]) > stamp(d["time"]), "invalid decision window")
 
 
+def store_root():
+    cwd = Path.cwd()
+    for root in (cwd, *cwd.parents):
+        if (root / ".git").exists() or (root / ".repository-readiness").exists():
+            return root / ".repository-readiness"
+    return cwd / ".repository-readiness"
+
+
+def regular(file):
+    require(file.is_file() and not file.is_symlink(), "expected regular file")
+    return file.read_text(encoding="utf8")
+
+
 def path(root, name):
     dest = root / name
     require(
         not root.is_symlink() and not dest.parent.is_symlink() and not dest.is_symlink(),
         "symlink in store",
     )
+    if dest.exists() and name not in ("assessments", "findings", "decisions"):
+        require(dest.is_file(), "nonregular destination")
     return dest
 
 
 def load(root):
-    config = json.loads(path(root, "config.yaml").read_text())
+    config = json.loads(regular(path(root, "config.yaml")))
     require(isinstance(config, dict), "invalid configuration")
     require(
         set(config) == set(CONFIG)
@@ -169,10 +206,16 @@ def load(root):
             not file.is_symlink() and re.fullmatch(r"[0-9]{8}-[a-f0-9]{64}\.json", file.name),
             "invalid snapshot path",
         )
-        row = json.loads(file.read_text())
+        row = json.loads(regular(file))
         validate(row, records)
         require(file.name == filename(records, row), "snapshot digest or sequence mismatch")
         records.append(row)
+    expected = views(config, records)
+    for folder in ("findings", "decisions"):
+        for item in path(root, folder).glob("*.md"):
+            require(
+                str(item.relative_to(root)) in expected, "obsolete projection, reconcile manually"
+            )
     return config, records
 
 
@@ -422,7 +465,7 @@ def run(args):
                 "views changed, verify store before regenerating",
             )
         require(args.file, "record requires --file")
-        data = json.loads(args.file.read_text())
+        data = json.loads(regular(args.file))
         validate(data, rows)
         dest = path(root, "assessments/" + filename(rows, data))
         rows.append(data)
@@ -468,7 +511,7 @@ def main():
         choices=["local-patch", "publish", "rollout", "maintain"],
         default="local-patch",
     )
-    parser.add_argument("--store", type=Path, default=Path(".repository-readiness"))
+    parser.add_argument("--store", type=Path, default=store_root())
     parser.add_argument("--file", type=Path)
     parser.add_argument("--before")
     parser.add_argument("--after")
@@ -477,6 +520,13 @@ def main():
     parser.add_argument("--json", action="store_true", help="JSON is default except CSV export")
     args = parser.parse_args()
     try:
+        require(
+            ".." not in args.store.parts
+            and not any(
+                p.is_symlink() for p in (args.store.absolute(), *args.store.absolute().parents)
+            ),
+            "unsafe store ancestor",
+        )
         require(not args.apply or args.command in ("record", "init", "report"), "read-only command")
         if args.apply and args.command != "init":
             lock = path(args.store.absolute(), ".writer")

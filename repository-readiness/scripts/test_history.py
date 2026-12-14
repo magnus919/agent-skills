@@ -74,3 +74,32 @@ def test_open_finding_survives_omission(record):
     result = rr.status(rr.CONFIG, [record, later])["claims"]["cart"]
     assert result["verdict"] == "undemonstrated"
     assert "open finding F1" in result["gaps"]
+
+
+@pytest.mark.parametrize("change", ["downgrade", "narrow", "late"])
+def test_finding_lineage(record, change):
+    record["findings"] = [
+        {"id": "F", "cause": "field", "owner": "team", "observation": "O1", "status": "open"}
+    ]
+    update = deepcopy(record)
+    update.update(id="A2", parent=rr.digest(record), observed="2025-01-01T02:00:00Z")
+    if change == "downgrade":
+        update["requirements"][0]["class"] = "advisory"
+    if change == "narrow":
+        update["requirements"][0]["inputs"] = ["app"]
+    if change == "late":
+        update["observed"] = "2024-12-31T00:00:00Z"
+    with pytest.raises(ValueError):
+        rr.validate(update, [record])
+
+
+def test_newline(record):
+    with pytest.raises(ValueError):
+        rr.validate(record | {"claim": "cart\n"}, [])
+
+
+def test_discover(tmp_path, monkeypatch):
+    (tmp_path / ".git").mkdir()
+    (tmp_path / "child").mkdir()
+    monkeypatch.chdir(tmp_path / "child")
+    assert rr.store_root() == tmp_path / ".repository-readiness"

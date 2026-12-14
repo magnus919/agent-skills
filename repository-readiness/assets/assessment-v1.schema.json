@@ -1,346 +1,318 @@
 {
-  "type": "object",
-  "properties": {
-    "schema_version": {
-      "const": 1
-    },
-    "id": {
-      "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-    },
-    "parent": {
-      "type": "string",
-      "pattern": "^(root|[a-f0-9]{64})$"
-    },
-    "claim": {
-      "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-    },
-    "operation": {
-      "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-    },
-    "policy": {
-      "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-    },
-    "rule": {
-      "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-    },
-    "observed": {
-      "type": "string",
-      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
-    },
-    "ingested": {
-      "type": "string",
-      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
-    },
-    "inputs": {
-      "type": "object",
-      "propertyNames": {
-        "type": "string",
-        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-      },
-      "additionalProperties": {
-        "type": "string",
-        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-      },
-      "minProperties": 1
-    },
-    "requirements": {
+ "type": "object",
+ "properties": {
+  "schema_version": {
+   "const": 1
+  },
+  "id": {
+   "$ref": "#/$defs/id"
+  },
+  "parent": {
+   "type": "string",
+   "pattern": "^(root|[a-f0-9]{64})(?![\\s\\S])"
+  },
+  "claim": {
+   "$ref": "#/$defs/id"
+  },
+  "operation": {
+   "$ref": "#/$defs/id"
+  },
+  "policy": {
+   "$ref": "#/$defs/id"
+  },
+  "rule": {
+   "$ref": "#/$defs/id"
+  },
+  "observed": {
+   "$ref": "#/$defs/time"
+  },
+  "ingested": {
+   "$ref": "#/$defs/time"
+  },
+  "inputs": {
+   "type": "object",
+   "propertyNames": {
+    "$ref": "#/$defs/id"
+   },
+   "additionalProperties": {
+    "$ref": "#/$defs/id"
+   },
+   "minProperties": 1
+  },
+  "requirements": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/id"
+     },
+     "check": {
+      "$ref": "#/$defs/id"
+     },
+     "inputs": {
       "type": "array",
       "items": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-          },
-          "check": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-          },
-          "inputs": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-            },
-            "minItems": 1,
-            "uniqueItems": true
-          },
-          "rationale": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-          },
-          "class": {
-            "enum": [
-              "mandatory",
-              "advisory",
-              "inapplicable"
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "check",
-          "inputs",
-          "rationale",
-          "class"
-        ],
-        "additionalProperties": false
+       "$ref": "#/$defs/id"
       },
       "minItems": 1,
       "uniqueItems": true
+     },
+     "rationale": {
+      "$ref": "#/$defs/id"
+     },
+     "class": {
+      "enum": [
+       "mandatory",
+       "advisory",
+       "inapplicable"
+      ]
+     }
     },
-    "observations": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-          },
-          "requirement": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-          },
-          "result": {
-            "enum": [
-              "verified",
-              "failed",
-              "blocked",
-              "detected",
-              "unknown",
-              "stale"
-            ]
-          },
-          "reference": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-          },
-          "collector": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-          },
-          "expiry": {
-            "type": "string",
-            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
-          }
-        },
-        "required": [
-          "id",
-          "requirement",
-          "result",
-          "reference",
-          "collector",
-          "expiry"
-        ],
-        "additionalProperties": false
-      },
-      "minItems": 0,
-      "uniqueItems": true
-    },
-    "findings": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-          },
-          "cause": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-          },
-          "owner": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-          },
-          "observation": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-          },
-          "status": {
-            "enum": [
-              "open",
-              "pending",
-              "resolved"
-            ]
-          },
-          "mitigation": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-              },
-              "author": {
-                "type": "string",
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-              },
-              "revision": {
-                "type": "string",
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-              }
-            },
-            "required": [
-              "id",
-              "author",
-              "revision"
-            ],
-            "additionalProperties": false
-          },
-          "verification": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-              },
-              "verifier": {
-                "type": "string",
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-              },
-              "counterexample": {
-                "type": "string",
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-              },
-              "replay": {
-                "type": "string",
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-              }
-            },
-            "required": [
-              "id",
-              "verifier",
-              "counterexample",
-              "replay"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "required": [
-          "id",
-          "cause",
-          "owner",
-          "observation",
-          "status"
-        ],
-        "additionalProperties": false
-      },
-      "minItems": 0,
-      "uniqueItems": true
-    },
-    "decisions": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-          },
-          "actor": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-          },
-          "authority": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-          },
-          "time": {
-            "type": "string",
-            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
-          },
-          "expiry": {
-            "type": "string",
-            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
-          },
-          "evidence": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-            },
-            "minItems": 1,
-            "uniqueItems": true
-          },
-          "action": {
-            "enum": [
-              "hold",
-              "grant",
-              "exception",
-              "revoke"
-            ]
-          },
-          "enforcement": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-              },
-              "controller": {
-                "type": "string",
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-              },
-              "receipt": {
-                "type": "string",
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
-              },
-              "status": {
-                "enum": [
-                  "active",
-                  "revoked",
-                  "denied",
-                  "expired"
-                ]
-              }
-            },
-            "required": [
-              "id",
-              "controller",
-              "receipt",
-              "status"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "required": [
-          "id",
-          "actor",
-          "authority",
-          "time",
-          "expiry",
-          "evidence",
-          "action"
-        ],
-        "additionalProperties": false
-      },
-      "minItems": 0,
-      "uniqueItems": true
-    }
+    "required": [
+     "id",
+     "check",
+     "inputs",
+     "rationale",
+     "class"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1,
+   "uniqueItems": true
   },
-  "required": [
-    "schema_version",
-    "id",
-    "parent",
-    "claim",
-    "operation",
-    "policy",
-    "rule",
-    "observed",
-    "ingested",
-    "inputs",
-    "requirements",
-    "observations",
-    "findings",
-    "decisions"
-  ],
-  "additionalProperties": false,
-  "$schema": "https://json-schema.org/draft/2020-12/schema"
+  "observations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/id"
+     },
+     "requirement": {
+      "$ref": "#/$defs/id"
+     },
+     "result": {
+      "enum": [
+       "verified",
+       "failed",
+       "blocked",
+       "detected",
+       "unknown",
+       "stale"
+      ]
+     },
+     "reference": {
+      "$ref": "#/$defs/id"
+     },
+     "collector": {
+      "$ref": "#/$defs/id"
+     },
+     "expiry": {
+      "$ref": "#/$defs/time"
+     }
+    },
+    "required": [
+     "id",
+     "requirement",
+     "result",
+     "reference",
+     "collector",
+     "expiry"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 0,
+   "uniqueItems": true
+  },
+  "findings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/id"
+     },
+     "cause": {
+      "$ref": "#/$defs/id"
+     },
+     "owner": {
+      "$ref": "#/$defs/id"
+     },
+     "observation": {
+      "$ref": "#/$defs/id"
+     },
+     "status": {
+      "enum": [
+       "open",
+       "pending",
+       "resolved"
+      ]
+     },
+     "mitigation": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "author": {
+        "$ref": "#/$defs/id"
+       },
+       "revision": {
+        "$ref": "#/$defs/id"
+       }
+      },
+      "required": [
+       "id",
+       "author",
+       "revision"
+      ],
+      "additionalProperties": false
+     },
+     "verification": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "verifier": {
+        "$ref": "#/$defs/id"
+       },
+       "counterexample": {
+        "$ref": "#/$defs/id"
+       },
+       "replay": {
+        "$ref": "#/$defs/id"
+       }
+      },
+      "required": [
+       "id",
+       "verifier",
+       "counterexample",
+       "replay"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "id",
+     "cause",
+     "owner",
+     "observation",
+     "status"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 0,
+   "uniqueItems": true
+  },
+  "decisions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/id"
+     },
+     "actor": {
+      "$ref": "#/$defs/id"
+     },
+     "authority": {
+      "$ref": "#/$defs/id"
+     },
+     "time": {
+      "$ref": "#/$defs/time"
+     },
+     "expiry": {
+      "$ref": "#/$defs/time"
+     },
+     "evidence": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/id"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+     },
+     "action": {
+      "enum": [
+       "hold",
+       "grant",
+       "exception",
+       "revoke"
+      ]
+     },
+     "enforcement": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "controller": {
+        "$ref": "#/$defs/id"
+       },
+       "receipt": {
+        "$ref": "#/$defs/id"
+       },
+       "status": {
+        "enum": [
+         "active",
+         "revoked",
+         "denied",
+         "expired"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "controller",
+       "receipt",
+       "status"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "id",
+     "actor",
+     "authority",
+     "time",
+     "expiry",
+     "evidence",
+     "action"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 0,
+   "uniqueItems": true
+  }
+ },
+ "required": [
+  "schema_version",
+  "id",
+  "parent",
+  "claim",
+  "operation",
+  "policy",
+  "rule",
+  "observed",
+  "ingested",
+  "inputs",
+  "requirements",
+  "observations",
+  "findings",
+  "decisions"
+ ],
+ "additionalProperties": false,
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$defs": {
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}(?![\\s\\S])"
+  },
+  "time": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z(?![\\s\\S])"
+  }
+ }
 }
