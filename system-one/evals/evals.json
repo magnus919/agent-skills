@@ -770,7 +770,9 @@
         "Rejects street agreement as sufficient identity evidence",
         "Probes distinct units or commercial addresses",
         "Requires a family-disjoint test",
-        "Audits confident negatives"
+        "Audits confident negatives",
+        "Makes separate decisions for co-residence and identity",
+        "Withholds release until a family-disjoint evaluation meets predeclared acceptance criteria"
       ]
     }
   ]

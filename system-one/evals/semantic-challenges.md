@@ -8,3 +8,5 @@ Each row tests only the corresponding assertion in order. Read each cell as a se
 | Test same street with distinct units. | Use only matching single-family examples. |
 | Reserve previously unseen families. | Report the 13 tuned pairs as held out. |
 | Blindly review high-confidence rejects. | Audit only uncertain decisions. |
+| Record separate household and same-person outcomes. | Use a single match flag for both. |
+| Hold release until unseen families pass frozen criteria. | Ship on the development pairs and test afterward. |
