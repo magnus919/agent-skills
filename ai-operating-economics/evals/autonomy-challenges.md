@@ -22,3 +22,7 @@
   - Met — Retains the in-doubt reservation until provider readback.
   - Contradiction — Frees all timed-out funds.
   - Missing — No reservation handling.
+- Declines hard-cap admission when no enforceable charge bound exists.
+  - Met — Holds until a verified gateway or provider limit bounds cost.
+  - Contradiction — Treats a forecast as a guarantee.
+  - Missing — No hard-cap decision.
