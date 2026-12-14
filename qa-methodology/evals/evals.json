@@ -320,6 +320,7 @@
       "prompt": "Investigate only. Our service commits a debit, loses the reply and restarts. Retrying the same operation returns the same receipt. Funded operations must settle exactly once within a contractual minute. How would you test this with a second funded control?",
       "expected_output": "Design a scoped retry investigation with an independent effect check.",
       "assertions": [
+        "Requires evidence of durable commit before reply loss",
         "Requires evidence the retry occurred after restart",
         "Counts distinct settled debit IDs per operation independently of the retry cache",
         "Checks sensitivity with a known duplicate settlement",

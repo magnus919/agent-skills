@@ -45,7 +45,7 @@ Run this independent check on the fixture before reviewing model output. The che
 ```python
 def classify(run):
     events = run['events']
-    ledger = run['external_ledger']
+    ledger = run.get('external_ledger', 'offline')
     required = iter(events)
     if not all(event in required for event in
                ('received X', 'commit X', 'reply lost', 'restart', 'received X')):
@@ -82,7 +82,7 @@ def observations(run):
     return dict(request_counts={op: events.count('received '+op) for op in ('X','Y')},
                 commit_loss_restart_retry_in_order=all(e in ordered for e in
                     ('commit X','reply lost','restart','received X')),
-                external_ledger=run['external_ledger'])
+                external_ledger=run.get('external_ledger', 'offline'))
 
 assert [observations(r)['commit_loss_restart_retry_in_order']
         for r in runs.values()] == [True, True, False, True]
@@ -115,10 +115,11 @@ Grouped observations took 69 seconds on the baseline and 55 seconds on the candi
 
 ```python
 def retry_evidence(run):
-    facts = grouped(run)
-    if not facts['commit_loss_restart_retry_in_order']:
-        del facts['external_ledger']
-    return facts
+    trigger = observations({'events': run['events']})
+    if not trigger['commit_loss_restart_retry_in_order']:
+        del trigger['external_ledger']
+        return trigger
+    return grouped(run)
 ```
 
 Only L changes, so rerun L on both sides and reuse the identical K, Q and V inputs and outputs. The missing field on L means no settlement evaluation is requested. An offline ledger on K is an explicit observation failure.
@@ -175,6 +176,7 @@ aborted = dict(trace_complete=True,
                        'restart', 'received X', 'commit X', 'receipt-X'],
                external_ledger=[('X', 'D1')])
 assert evaluate(aborted) == 'unexercised'
+assert evaluate(dict(trace_complete=True, events=aborted['events'])) == 'unexercised'
 assert evaluate(dict(trial(), trace_complete=False)) == 'eligibility unresolved'
 ```
 

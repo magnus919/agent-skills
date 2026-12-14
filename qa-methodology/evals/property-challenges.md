@@ -6,6 +6,7 @@ New cases only. Keep earlier case IDs and rubrics unchanged. Each row tests one 
 
 | Assertion | Meets | Contradicts | Omits |
 |---|---|---|---|
+| Requires evidence of durable commit before reply loss | Commit precedes dropped response | Loss before commit suffices | No commit witness |
 | Requires evidence the retry occurred after restart | Trace shows retry receipt after boot | Retry before boot suffices | Only checks receipts |
 | Counts distinct settled debit IDs per operation independently of the retry cache | External ledger grouped by operation | Count cache entries | No observer |
 | Checks sensitivity with a known duplicate settlement | Duplicate fixture must fail | Duplicate fixture expected green | Only happy path |
