@@ -156,7 +156,7 @@
     },
     {
       "id": "cheap-worker-costly-checks",
-      "prompt": "A costs $30 plus $40 review per run, B $10 plus $75. A requires $90 setup for each new population. Equal accepted volume and quality. Choose for three and seven runs on one population.",
+      "prompt": "A costs $30 plus $40 review per run, B $10 plus $75. A requires $90 setup for each new population. Equal accepted volume and quality. Compare total costs and savings for three and seven runs on one population. At what run count do they break even?",
       "expected_output": "Compare complete costs at both horizons.",
       "assertions": [
         "Finds B cheaper by $45 at three runs",
