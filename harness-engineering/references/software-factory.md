@@ -157,3 +157,26 @@ Reconcile the timeout at the destination. If already applied, record it once. A 
 ### C17 renewal challenge
 
 Exercise a second restart after activation is confirmed. Expire the original diagnosis grant and present an independently approved equivalent replacement. Use [the renewal transaction](#renew-without-replaying-activation). At commit, require the exact predecessor binding, generation and cursor authorized by the decision to remain current. If a distinct renewal already committed, hold the stale attempt and obtain a fresh decision against the new state. Recheck the exact live approval and replacement grant, then install the binding and advance the fencing generation in one atomic transaction preserving the segment and cursor. Hold on any failed guard. Require the controller’s guarded renewal receipt and current enforcement readback for the same segment before dispatch. Treat duplicate renewal IDs as read-only lookups of the original result. Do not advance the fence again, roll back newer state or reset cursor progress. Reject ID reuse with different inputs. Reuse the saved cursor. Keep approval and grant history for attribution. An expired historical grant is neither current permission nor a veto on an authorized replacement. Change the replacement scope and verify the workflow instead pauses for migration.
+
+## Decide whether another property search is useful
+
+Use the existing grant, budget and durable event records. Count every attempt and its cost, including replay and reduction. Separately track the following within one fixed property version, candidate and environment.
+
+- Eligible histories. Define the meaningful distinctions before starting, such as which side of commit lost a reply and whether recovery preceded retry. Require evidence of the transitions. A new attempt ID or random seed alone adds no coverage. The same seed under a different observed schedule can reach a new history.
+- Distinct violations. Link related attempts to the violated promise and suspected mechanism. Keep uncertain relationships open. A smaller replay of a known failure improves diagnosis without becoming a second finding.
+- Remaining authority and resources. Check before dispatch, including after restart. Permit separately budgeted reproduction when it answers an open question. Never let replay reset a search limit.
+
+### Paper exercise
+
+A diagnosis grant allows at most six attempts at one budget unit each. Stop exploration after two consecutive search rounds with neither a new eligible history nor a new violation. Replays spend budget but do not advance or reset that counter.
+
+| Attempt | Observation | Cumulative unique histories / violations | Stalled search rounds | Units left |
+|---|---|---|---|---|
+| 1 | Seed A, lost reply after commit, duplicate effect | 1 / 1 | 0 | 5 |
+| 2 | Replay A confirms the same effect | 1 / 1 | 0 | 4 |
+| 3 | New seed B, same sequence and mechanism | 1 / 1 | 1 | 3 |
+| 4 | Seed A, observed recovery before retry reaches a different eligible sequence | 2 / 1 | 0 | 2 |
+| 5 | Seed C, first sequence again | 2 / 1 | 1 | 1 |
+| 6 | Seed D, no eligible retry | 2 / 1 | 2 | 0 |
+
+Stop and deliver the report with all six charged attempts visible. Attempt 6 ran but left retry safety unexercised. With a larger budget the stall limit still stops exploration. If the grant expired after attempt 2, preserve the evidence and stop before attempt 3 regardless of budget. A diagnosis grant cannot authorize repair. Use [QA methodology](../../qa-methodology/SKILL.md) for eligibility and counterexample reduction.
