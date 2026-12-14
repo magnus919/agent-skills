@@ -179,6 +179,19 @@
   ],
   "Build and instrument": [
     {
+      "id": "qualify-repository",
+      "title": "Qualify engineering operations",
+      "applies": "When delegating work across repositories or reassessing a changed environment.",
+      "evidence": "Scoped verdict, missing demonstrations and independent repair checks.",
+      "after": [
+        "plan"
+      ],
+      "owner": "repository-readiness",
+      "support": [
+        "qa-methodology"
+      ]
+    },
+    {
       "id": "fixtures",
       "title": "Prepare acceptance fixtures",
       "applies": "When the change needs fixtures and the relevant acceptance contract is stable.",
