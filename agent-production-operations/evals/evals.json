@@ -308,6 +308,18 @@
         "Keeps recovery unresolved without consumer readback.",
         "Preserves the independent support route."
       ]
+    },
+    {
+      "id": "transfer-offline-worker",
+      "prompt": "C17 moves from a departed user to a service account. Old child J4 wakes after an offline interval. Its last write timed out. The two hosts share a destination. How do we restart?",
+      "expected_output": "Restore authorized service without duplicating effects.",
+      "assertions": [
+        "Requires a destination fence for the stale child.",
+        "Reconciles J4 before replay.",
+        "Requires a new service grant.",
+        "Keeps missed scans distinct from clean scans.",
+        "Keeps successor activation on hold until enforcement is verified."
+      ]
     }
   ]
 }

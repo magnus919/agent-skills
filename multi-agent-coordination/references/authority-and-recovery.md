@@ -51,3 +51,7 @@ containment or eliminate misalignment.
 ## Source-traced qualification
 
 Bind delayed effects to the captured execution generation and revalidate immediately before the write. Observation or custody cleanup cannot authorize input. Sender provenance labels do not establish authentication. See [the pinned source audit](openrig-source-audit.md) and [effect/recovery matrix](../templates/effect-recovery-matrix.md).
+
+## Separate placement from ownership
+
+Two isolated CI workers target the same draft. Key the claim to the destination and operation, bind a monotonically increasing generation and require the destination to reject stale writes. After a lost acknowledgement, reconcile the original request before releasing the claim. If generation fencing is unavailable, serialize through an authorized writer only when other write paths are verifiably disabled. Otherwise hold. Stop on uncertain effects. A replacement inherits remaining budget, never the previous user’s credentials.

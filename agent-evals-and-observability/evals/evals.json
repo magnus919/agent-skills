@@ -678,6 +678,30 @@
         "Distinguishes 2% overall from about 2.22% conditional",
         "Acknowledges sampling uncertainty"
       ]
+    },
+    {
+      "id": "challenge-popular-retry",
+      "prompt": "An accepted retry suggestion masked a defect predicted by an ignored comment. How would you evaluate a conditional replacement before sharing it?",
+      "expected_output": "Test the candidate under controlled contrasts and keep promotion independent.",
+      "assertions": [
+        "Compares no memory, raw advice and the reviewed candidate.",
+        "Reserves unseen contradictory cases.",
+        "Checks stale reuse after withdrawal.",
+        "Keeps lesson promotion with an independent owner."
+      ]
+    },
+    {
+      "id": "distinguish-review-harm",
+      "prompt": "Independently verified CI outcomes show D1 should hold, D2 should pass, D3 and D4 should hold. D5 is unresolved. Initial decisions in order are pass, pass, hold, pass, pass. Review suggests hold, hold, pass, pass, hold. All suggestions except D3 take effect. Should a flat accuracy score justify removing review?",
+      "expected_output": "Compare original with actual final action and count helpful and harmful changes separately.",
+      "assertions": [
+        "Identifies D1 as a rescue.",
+        "Identifies D2 as an introduced error.",
+        "Preserves D3 as correct despite ignored advice.",
+        "Identifies the shared miss on D4.",
+        "Excludes D5 from adjudicated accuracy.",
+        "Declines removal based on equal accuracy alone."
+      ]
     }
   ]
 }

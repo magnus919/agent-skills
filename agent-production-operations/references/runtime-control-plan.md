@@ -217,3 +217,13 @@ authority service or ledger is unavailable. Record enforcement evidence from
 read-only-parent/write-child, parallel-budget, and cancellation exercises before
 canary. These instructions and declared limits do not enforce permissions or
 spend themselves; verify the actual executor and accounting implementation.
+
+## Transfer a recurring service without transferring personal authority
+
+In CI case C17 an investigator leaves while a scheduled job is offline. Moving the schedule to a service identity changes the effective system. Treat the following as a proposed runbook. Confirm target, scope and rollback with the authorized operator before mutation.
+
+1. Inventory the old principal, delegated workers, queued retries, schedules, last acknowledged cursor, credential handles, destinations and active leases. Compare actual placement with the intended host. Dedicated machines may still share a repository, account or external queue. A shared host may also expose ambient sessions and writable paths.
+2. Pause admission. Have the controller fence the old generation at the destination, expire its delegated access and verify denial for a late child. A cancellation notice alone is insufficient. Preserve the old ledger. Reconcile uncertain writes by request identity before considering replay. If the destination cannot establish what happened, hold that effect with its owner.
+3. Obtain a separate grant for the service principal. Check child ceilings, data access, writable paths, egress, budgets and audit delivery from that identity. Never transplant personal secrets. Verify the effective grant and fencing generation at each destination before effects, including after renewal. Keep work paused if the host cannot enforce that boundary. Require readback from the enforcing service and a denied out-of-scope probe in a safe fixture.
+4. Recover missed intervals from the durable cursor. Replay in shadow with writes disabled. Compare dispositions against owner decisions. For a locally approved trial, limit the service to a named test, one outstanding investigation and an explicit expiry. Select duration and volume from local exposure, rare risks and response capacity. Example rollout numbers elsewhere in this plan are illustrative.
+5. Stop on stale authority, duplicate effects or missing evidence. Restore the human queue and verify no old worker can resume. Preserve the gap and reconcile affected outputs. Resume only after independent authorization and verified readback. Restoring a schedule does not restore a departed user’s authority.

@@ -346,6 +346,17 @@
         "Compares reviewed sharing against local experience.",
         "Includes held-out tasks from a later release."
       ]
+    },
+    {
+      "id": "trace-shared-retry-advice",
+      "prompt": "Ten workers copied one retry recommendation. It hides a regression. Three drafts used it and two isolated workers still target one draft. How do we recover?",
+      "expected_output": "Withdraw the flawed lesson and reconcile shared ownership.",
+      "assertions": [
+        "Counts a single source observation.",
+        "Revalidates affected drafts.",
+        "Serializes competing writes to the same destination.",
+        "Verifies correction at consumers beyond notification."
+      ]
     }
   ]
 }
