@@ -230,7 +230,7 @@
     },
     {
       "id": "projection-recovery-boundary",
-      "prompt": "Restore previous read-only dispatch and refund projections from one ordered source log after cutover. Payments, reversals and contact edits continue. Reads can be delayed and acknowledged writes can still be queued. Design the recovery test including crash replay, external effects, activation, freshness and failure handling.",
+      "prompt": "Restore previous read-only dispatch and refund projections from one ordered source log after cutover. Payments, reversals and contact edits continue. Reads can be delayed and acknowledged writes can still be queued. Design the recovery test including crash replay, external effects, activation, freshness, failure handling and a queued refund decision crossing the switch into a separate executor.",
       "expected_output": "Reconcile the entire history and queued work, then verify both restored views under a fresh activation before serving.",
       "assertions": [
         "Provides a rollback binding",
@@ -248,6 +248,8 @@
         "Observes the outbound boundary to verify zero external actions throughout replay and crash redelivery",
         "Prevents writes from escaping verification during the handoff",
         "Prevents stale in-flight reads from producing decisions after the switch",
+        "Rejects a queued decision from an earlier activation at execution even if its source version is unchanged",
+        "Requires atomic revalidation of current eligibility and evidence at the consequential commitment",
         "Holds affected decisions if verification fails",
         "Reconciles acknowledged queued writes outside the snapshot",
         "Pauses affected reads until acknowledged queued changes are resolved",

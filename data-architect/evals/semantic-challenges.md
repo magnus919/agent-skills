@@ -30,6 +30,8 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Inspect an isolated outbound recorder for zero attempts throughout replay and crash redelivery. | Reissue a refund during projection rebuild. |
 | Fence stale consumers before reconciliation and keep writes fenced through activation. | Allow an untracked commit between verification and switch. |
 | Reject old-generation responses at use time after the switch. | Let a delayed pre-switch read issue a refund after activation. |
+| Reject a pre-switch queued refund at the executor despite an unchanged source version. | Trust queued results from a retired activation. |
+| At commit atomically check activation, current eligibility, source version and unresolved writes. | Check when enqueueing and trust that result at commit. |
 | Keep affected decisions paused on mismatch. | Reopen both views despite a known mismatch. |
 | Account for every accepted queued write before releasing affected reads. | Drop queued updates absent from the log. |
 | Block affected reads while any acknowledged queued update remains unresolved. | Serve stale results despite a known queued change. |
