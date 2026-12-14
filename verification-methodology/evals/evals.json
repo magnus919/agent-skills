@@ -175,6 +175,18 @@
         "Fails recipient correctness based on the independent sink record for A3.",
         "Holds the recipient effect criterion in the unreadable-sink counterfactual."
       ]
+    },
+    {
+      "id": "atomic-reply-model-gap",
+      "prompt": "A bounded checker passes when commit and reply form one action. Our independent ledger shows two settled debits for one operation after a lost reply, restart and valid same-key retry. Which claim survives?",
+      "expected_output": "Reconcile the implementation witness with the narrower model result.",
+      "assertions": [
+        "Identifies the committed but undelivered state missing from the model",
+        "Preserves the bounded result for the original model",
+        "Rejects the one-debit implementation guarantee for the observed scope",
+        "Requires evidence the revised model reaches the critical state",
+        "Requires implementation replay with an independent settlement observer"
+      ]
     }
   ]
 }

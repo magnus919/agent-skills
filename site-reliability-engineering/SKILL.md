@@ -105,6 +105,7 @@ For post-incident work, follow [Incident Learning](references/incident-learning.
 |---|---|---|
 | Incident Commander Checklist | `templates/incident-command-checklist.md` | Step-by-step IC response |
 | Postmortem Template | `templates/postmortem-template.md` | Blameless postmortem document |
+| Fault experiment | [Experiment plan](templates/fault-experiment.md) | Check exposure, abort limits and restoration before declaring recovery |
 | Runbook Template | `templates/runbook-template.md` | Operational runbook standard |
 | SLO Declaration Template | `templates/slo-declaration-template.md` | Service-level objective specification |
 | Error Budget Policy | `templates/error-budget-policy.md` | Team-level error budget governance |

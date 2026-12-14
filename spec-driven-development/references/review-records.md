@@ -92,3 +92,13 @@ pre-effect decision boundaries above remain governed by the project's contract.
 ## Example finding C17-F1
 
 CI event B4 and customer report R17 support investigation under goal G2. G2 requires T to execute. Candidate A17 skips T. QA owns the failing observation. The release owner holds acceptance pending independent evidence that T actually executed and satisfied G2 on the exact revised candidate. Enabling T or observing a green suite is insufficient if filters or sharding skip execution. Other required gates remain independent. A request to remove T remains proposed as G3 and has no effect on G2. Record remaining effort, approver, affected artifacts and next review time separately for each finding.
+
+## Hand off a disputed property
+
+Capture a stable claim ID, versioned sources, decision owner and the smallest history that separates interpretations. Keep each interpretation provisional until resolved. A passing implementation test establishes current behavior only.
+
+For refund-limit-01, support says “one refund” but the merchant agreement allows partial refunds up to the original settled amount. On a 100-unit payment, a single 40-unit refund fits either reading. A second distinct refund of 60 separates them. A second refund of 61 exceeds both policies. A repeat submission of the first refund with the same identity poses a separate idempotency question.
+
+Ask the accountable policy owner which rule applies to this payment class and how to treat pending, reversed or concurrent refunds. Record the answer, effective scope and source revision. Until then keep the 40 + 60 outcome open. Allow unrelated review to proceed. Do not codify the current rejection as a requirement.
+
+If cumulative settlement is confirmed, hand QA the claim ID, payment identity, same-currency preconditions, allowed and forbidden histories and independent settlement ledger. Generate interleavings including concurrent requests and reconcile distinct settled refunds. A narrower decision changes the expected histories. Revisit dependent examples and verification records whenever the rule changes. Use [QA methodology](../../qa-methodology/SKILL.md) for generation and [verification methodology](../../verification-methodology/SKILL.md) for evidence boundaries.
