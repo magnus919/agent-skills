@@ -1151,7 +1151,7 @@
         "Marks the unrecoverable interval unknown.",
         "Keeps distinct impact under one investigation.",
         "Pauses dispatch pending ownership renewal.",
-        "Requires a recoverable disposition or pending payload before advancing the cursor.",
+        "Requires a durable final disposition or recoverable pending work by the time cursor advancement commits.",
         "Requires separate permission to disable T even after diagnosis resumes.",
         "Preserves the unresolved interval if backfill is impossible.",
         "Reconciles uncertain effects before retrying pending work.",
