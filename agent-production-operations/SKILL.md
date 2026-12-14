@@ -305,3 +305,7 @@ used in this bundle. Reference files are loaded on trigger:
 | [templates/service-condition-record.md](templates/service-condition-record.md) | Record workload limits, acceptance thresholds, evidence, and stop conditions |
 | [evals/evals.json](evals/evals.json) | Integrated output-quality evaluation cases |
 | [manifest.yaml](manifest.yaml) | Machine-readable composition contract (schema v1): purpose, audience, stages, included skills, prerequisites, outputs, handoffs, conflicts, and eval suite; consumed by the lifecycle capability matrix |
+
+## Changing the operating identity
+
+When a persistent job outlives its original owner, reconcile outstanding work before enabling a successor. Read [the worked guidance](references/runtime-control-plan.md).

@@ -162,3 +162,7 @@ A publication owner discovers that a compatibility view omitted a won opportunit
 5. **Close.** Record corrected, denied, unaffected and unknown outcomes separately. Link the regression case to the bad revision and verify a later release. A corrected example alone does not demonstrate that derived copies were removed.
 
 [OpenLineage](https://openlineage.io/docs/spec/object-model/) separates design metadata from observed runs. [EvoOntology, Table 5](https://arxiv.org/pdf/2609.15779) tests acceptance of proposed edits on a benchmark. Neither supplies evidence that a particular consumer has recovered.
+
+## Mine disagreements as well as accepted edits
+
+Join acted-on, rejected and unanswered suggestions to later exposure and repair records. Record why advice was declined when known. For C17 a widely adopted retry hid a defect and an ignored warning anticipated it. Preserve both in a sanitized development pair. Route the proposed lesson to independent testing with unseen counterexamples. Keep the evaluator and approval policy outside the worker’s update path.
