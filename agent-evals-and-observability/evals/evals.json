@@ -666,7 +666,7 @@
         "Treats the sign convention as unresolved",
         "Requires source-based adjudication",
         "Retains the earlier key",
-        "Requires rescoring both policies after correction"
+        "Requires rescoring all affected results after correction"
       ]
     },
     {

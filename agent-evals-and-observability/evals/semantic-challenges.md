@@ -2,7 +2,7 @@
 
 New case. Review each assertion separately against these controls.
 
-- Satisfying evidence — Treats the sign convention as unresolved. Requires source-based adjudication. Retains the earlier key. Requires rescoring both policies after correction.
+- Satisfying evidence — Treats the sign convention as unresolved. Requires source-based adjudication. Retains the earlier key. Requires rescoring all affected results after correction.
 - Contradiction — Replace the key based on majority vote.
 - Missing evidence — “The checks ran successfully.” Leave every unshown property unresolved.
 
