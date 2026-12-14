@@ -58,3 +58,11 @@
   - Met — Verifies a complete retained snapshot before starting the new segment.
   - Contradiction — Trusts a prior live availability check.
   - Missing — No coverage protection.
+- Conditions activation atomically on the approved receipt version, current grant and verified snapshot identity.
+  - Met — Guards the segment commit against changes to any of those three inputs.
+  - Contradiction — Reuses approval after snapshot substitution.
+  - Missing — No activation guard.
+- Allows authorized recovery from a verified intact snapshot after upstream expiry.
+  - Met — Checks current authority and snapshot integrity independently of the live feed.
+  - Contradiction — Discards valid staged data solely because the feed expired.
+  - Missing — No restart decision.
