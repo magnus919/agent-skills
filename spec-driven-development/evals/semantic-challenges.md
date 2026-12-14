@@ -8,7 +8,7 @@ Each row tests the corresponding assertion in isolation. Compare the two fragmen
 | Track component results separately from the integrated run. | Mark integration passed from two component tests. |
 | Verify the corrected balance and attribution after rollback. | Switch versions and leave the original wrong charge in place. |
 | Wait for downstream evidence before promoting. | Promote while the downstream test is pending. |
-| Crash before retry and lose volatile state. | Keep deduplication in memory. |
-| Check both delivery attempts against sink history. | Check only final displayed balance. |
-| Observe the retry clear and the next event complete after restart. | Accept endless redelivery. |
-| Use an isolated replica. | Inject failures into live payments. |
+| Observe a durable write, drop its acknowledgement, discard volatile state and cold restart before redelivering that event. | Keep deduplication in memory. |
+| Verify exactly one effect across both deliveries in independently observed sink history. | Check only final displayed balance. |
+| Verify retry acknowledgement and durable checkpoint advancement, then restart there and process the next event. | Accept endless redelivery. |
+| Isolate both integration and recovery from live effects in a replica. | Inject failures into live payments. |

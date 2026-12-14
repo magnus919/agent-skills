@@ -11,5 +11,5 @@ Each row tests the corresponding assertion in isolation. Compare the two fragmen
 | Sample from eligible inputs and count a silently dropped reversal as an escape. | Sample only visible outputs. |
 | Detect a deliberately wrong destination. | Accept a reversal posted to another order. |
 | Require representative local sampling and uncertainty bounds below separate limits for both escapes and false quarantines before reducing audits. | Accept on overall accuracy alone. |
-| Reject a fabricated reversal with a new ID. | Inspect only source IDs. |
+| Reconcile every output ID against the eligible source roster and block audit reduction on any orphan. | Inspect only source IDs. |
 | Use an isolated equivalent destination for all probes. | Post valid probes to production. |
