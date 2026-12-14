@@ -162,6 +162,16 @@
         "Tests the target allocation in a disposable rehearsal.",
         "Identifies how target writes affect recovery after cutover."
       ]
+    },
+    {
+      "id": "interrupted-conversion",
+      "prompt": "A backfill can crash between batch commit and checkpoint. Operations says the restored database starts. What would prove recovery?",
+      "expected_output": "Verify both data paths and durable recovery.",
+      "assertions": [
+        "Compares fresh and upgraded state.",
+        "Resumes twice from retained progress with concurrent writes.",
+        "Requires business-level readback after restore."
+      ]
     }
   ]
 }

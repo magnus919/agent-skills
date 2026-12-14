@@ -175,6 +175,16 @@
         "Tests concurrent duplicates for one stored row and the same returned ID.",
         "Handles external delivery idempotency separately from row uniqueness."
       ]
+    },
+    {
+      "id": "ambiguous-completion",
+      "prompt": "The service committed an order but the old client timed out. New clients retry automatically. How do we qualify rollout?",
+      "expected_output": "Check mixed consumers and reconcile uncertain effects.",
+      "assertions": [
+        "Preserves a stable identity across retries.",
+        "Verifies the durable order count.",
+        "Includes the old caller against the new service."
+      ]
     }
   ]
 }
