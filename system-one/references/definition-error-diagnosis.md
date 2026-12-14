@@ -5,7 +5,7 @@ Trigger when a specialist consistently rejects a relation, especially when escal
 | Probe in order | Controlled test | Interpret the result |
 |---|---|---|
 | Definition | Ask two blinded domain reviewers to apply the same inclusion and exclusion rules | Adjudicate disagreements and version the definition before scoring |
-| Evidence | Trace the correct candidate and source span into the exact request | An omitted candidate is a retrieval failure |
+| Evidence | Trace the known candidate from source through index, retrieval, filtering, assembly and truncation into the rendered request | Find the first loss. Distinguish absent source, indexing gaps, retrieval misses, filters and context truncation. If traces are unavailable leave attribution unresolved |
 | Representation | Compare raw and rendered unit numbers, signs and effective dates | Repair lossy preprocessing and replay downstream cases |
 | Question | Vary only the relation wording and explicit examples | Improvement on development pairs justifies a fresh test |
 | Capability | Hold the qualified request fixed across candidate workers | Inspect error classes and abstention before choosing a worker |

@@ -1,12 +1,15 @@
 ## one-cluster-zero-misses
 
-Read the left column together as one satisfying example. In assertion order, substitute only the corresponding right cell to challenge that requirement. For missing evidence remove just that row and score only what remains visible.
+Each row tests only the corresponding assertion in order. Read each cell as a separate fragment. For missing evidence use only “The report is ready.” without the rest of the table.
 
 | Satisfying evidence | Contradiction |
 |---|---|
 | The rows share one household. | Assume thirty independent draws. |
-| Sample additional independently selected households. | Add only more rows from this family. |
-| Randomly sample households from the complete statewide frame and audit all eligible rows in each. | Recruit only nearby volunteers. |
-| Invert the zero-hit probability for the finite household frame and conservatively weight affected households by their largest possible row counts. | Use a percentile bootstrap on all zeros. |
+| Draw 50 distinct households uniformly without replacement. | Add only more rows from this family. |
+| Build a roster covering all 100 households statewide. | Recruit only nearby volunteers. |
+| Audit all eligible agreements in each sampled household. | Audit one agreement per household. |
+| Retain the largest K with C(100−K,50) divided by C(100,50) at least 0.05. | Use a percentile bootstrap on all zeros. |
+| At most four affected households at this confidence level. | Assert zero affected households. |
+| Equal sizes imply at most 4% if all rows in affected households are wrong at the upper limit. | Divide four by the sample size for 8%. |
 | Certify only when the row-rate upper bound is below 1%. | Accept a point estimate below 1% despite a 5% upper bound. |
 | Decline the statewide claim. | Certify below 1% because no misses were seen. |

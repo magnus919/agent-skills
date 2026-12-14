@@ -1,6 +1,6 @@
 ## household-not-identity
 
-Read the left column together as one satisfying example. In assertion order, substitute only the corresponding right cell to challenge that requirement. For missing evidence remove just that row and score only what remains visible.
+Each row tests only the corresponding assertion in order. Read each cell as a separate fragment. For missing evidence use only “The report is ready.” without the rest of the table.
 
 | Satisfying evidence | Contradiction |
 |---|---|
