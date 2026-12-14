@@ -1,7 +1,9 @@
 ## one-cluster-zero-misses
 
-New case. Review each assertion separately against these controls.
+Read the left column together as one satisfying example. In assertion order, substitute only the corresponding right cell to challenge that requirement. For missing evidence remove just that row and score only what remains visible.
 
-- Satisfying evidence — Identifies household clustering. Requires additional independent groups. Rejects certification from zero observed errors.
-- Contradiction — Treat 30 relatives as independent statewide draws.
-- Missing evidence — “The checks ran successfully.” Leave every unshown property unresolved.
+| Satisfying evidence | Contradiction |
+|---|---|
+| The rows share one household. | Assume thirty independent draws. |
+| Sample additional independently selected households. | Add only more rows from this family. |
+| Decline the statewide claim. | Certify below 1% because no misses were seen. |
