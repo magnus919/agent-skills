@@ -129,3 +129,7 @@ This skill is intentionally host-neutral. Use your agent's normal mechanisms to 
 ## Measuring delayed corrective work
 
 For post-merge autonomy comparisons, follow actual exposure and preserve unknown outcomes. Read [the worked guidance](references/agentic-evidence-and-evals.md).
+
+## Engineering capability objectives
+
+When teams depend on unattended engineering work, define service indicators from eligible demand and observed outcomes. Use the [engineering capability objectives procedure](references/engineering-capability-objectives.md) and [record](templates/engineering-capability-objectives.md). Route whole-operation assessments to `repository-readiness`.

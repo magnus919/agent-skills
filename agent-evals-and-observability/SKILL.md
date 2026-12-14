@@ -136,3 +136,7 @@ For a proposed shared lesson, compare reviewed advice with raw notes and no memo
 ## When review changes the answer
 
 When assessing whether a checkpoint helps, count newly introduced errors alongside rescues. Read [the worked guidance](references/decision-audit-record.md).
+
+## Environment attribution
+
+When task infrastructure affects an agent evaluation, separate the validity of the setup, agent behavior and task completion. Use the [environment attribution procedure](references/environment-attribution.md) and [record](templates/environment-attribution.md). Route whole-operation assessments to `repository-readiness`.

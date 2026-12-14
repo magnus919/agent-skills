@@ -326,6 +326,17 @@
         "Reconciles accepted trial writes before returning affected work to humans.",
         "Quarantines unresolved trial resources across human and automated writers."
       ]
+    },
+    {
+      "id": "qualification-renewal",
+      "prompt": "The client commit is unchanged but a dependency contract moved. The receipt collector went dark during publication. Can a queued retry and independent diagnosis proceed?",
+      "expected_output": "Bound the hold and reconcile uncertain publication.",
+      "assertions": [
+        "Invalidates the changed edge.",
+        "Preserves independently authorized diagnosis.",
+        "Requires receipt reconciliation before retry.",
+        "Holds the affected retry while authority or qualification remains unresolved."
+      ]
     }
   ]
 }

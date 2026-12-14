@@ -382,6 +382,17 @@
         "Keeps merge outside any proposed draft permission.",
         "Requires independent authorization even after favorable retesting."
       ]
+    },
+    {
+      "id": "qualification-and-authority",
+      "prompt": "A team passed patch qualification and received a temporary exception for a failed delivery control. No activation receipt exists. Can it publish independently?",
+      "expected_output": "Keep capability, exception and effective permission distinct.",
+      "assertions": [
+        "Declines automatic delegation from patch success.",
+        "Retains the failed control observation.",
+        "Identifies missing activation evidence.",
+        "Withholds independent publication until effective scoped permission is demonstrated."
+      ]
     }
   ]
 }

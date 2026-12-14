@@ -447,6 +447,17 @@
         "Names a concrete abort condition",
         "Specifies restoration evidence beyond disabling injection"
       ]
+    },
+    {
+      "id": "engineering-capability-objectives",
+      "prompt": "Retries doubled attempt volume. A correct stop received timely escalation acknowledgement but missed delivery. Another team had no eligible tasks. How do we report reliability?",
+      "expected_output": "Count demand and separate commitments.",
+      "assertions": [
+        "Deduplicates retries by opportunity.",
+        "Counts the stop as a missed delivery.",
+        "Reports no estimate for the idle team.",
+        "Counts the acknowledged escalation as meeting its own deadline."
+      ]
     }
   ]
 }
