@@ -30,3 +30,7 @@ new evidence. Continue within the current grant or pause the affected transition
 as the existing stop rule requires. When the owner revises the contract, record
 the accepted revision, reconcile affected work and rerun those checks before
 closing the relevant decision.
+
+## A new signal during C17
+
+A request to disable test T arrives while the investigator reproduces a flake. Log a proposed intent change. Acknowledge receipt without adopting it. Keep independent diagnosis running if authorized. If the owner changes the test contract, invalidate only dependent reproductions and previews and obtain new acceptance evidence. A new report alone cannot expand the grant.

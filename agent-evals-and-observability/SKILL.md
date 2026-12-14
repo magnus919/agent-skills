@@ -19,6 +19,9 @@ metadata:
 
 Evaluation asks whether behavior meets a defined criterion on a declared dataset or production sample. Observability supplies traces, logs, metrics, correlations, and diagnostic context. Use both; neither proves what the other does.
 
+When review depends on judge disagreement, measure escaped errors among agreements. See [agreement audit](templates/agreement-audit.md).
+
+
 ## Multi-agent evaluation boundary
 
 Use [multi-agent-coordination](../multi-agent-coordination/SKILL.md) to define the

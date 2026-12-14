@@ -119,3 +119,16 @@ Cole Medin distinguishes [validation and code review at 14:26](https://www.youtu
 and discusses [release planning at 9:03](https://www.youtube.com/watch?v=GQatuTWSRqY&t=543s)
 in his 16 October 2026 practitioner account. The lane contract is our synthesis,
 not a measured improvement or a universal requirement for human review of every PR.
+
+## Contain review growth
+
+For each finding, name the contract revision, observed behavior, evidence owner and latest safe decision. Classify before scheduling more work.
+
+| C17 finding | Disposition |
+|---|---|
+| Candidate suppresses the specified flaky test | Violates the accepted requirement to execute T. Block acceptance. Return for bounded correction only if repair is authorized. |
+| Preview exposes a previously unknown material risk | Stop the affected transition and alert its accountable owner. Permission to stop confers no right to change the system. |
+| A requester now wants T retired | Record a proposed change of intent with source and impact. Obtain an owner decision and new acceptance conditions before replanning affected tasks. |
+| Reviewer prefers replacing the test framework | Route separately for prioritization. Do not consume the current repair budget. |
+
+Retain independent engineering objections when behavior passes. When review exhausts the time or attempt limit, return the unresolved evidence to the decision owner. Neither a new reviewer nor a revised plan resets the limit.

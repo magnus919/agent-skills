@@ -22,6 +22,9 @@ Treat cleaning as a controlled transformation of an observed dataset, not cosmet
 When a model proposes data transformations, load [the AI boundary workflow](references/ai-repair-review.md)
 and use [the companion record](templates/ai-repair-ledger.csv).
 
+To challenge cleaning checks with synthetic transactions, run `python3 scripts/semantic-mutation-suite.py`. See [semantic mutations](references/semantic-mutations.md).
+
+
 ## Route by task
 
 | Need | Read next |
