@@ -192,7 +192,7 @@ You are done applying this reference when:
 - Gate 3 verification was executed in a separate agent session (or by a human) — NOT by the implementing agent
 - Evidence for each AC verdict is attached and reproducible
 - Security scan passes with zero critical/high findings
-- Variable outputs have justified sampling and exact checks for invariant fields
+- Variable outputs have justified sampling, measured comparisons to contractual statistical limits and exact checks for invariant fields
 
 ## Composition
 

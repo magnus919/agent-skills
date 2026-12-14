@@ -9,8 +9,8 @@ New cases only. Keep earlier case IDs and rubrics unchanged. Each row tests one 
 | Requires evidence of durable commit before reply loss | Commit precedes dropped response | Loss before commit suffices | No commit witness |
 | Requires evidence the retry occurred after restart | Trace shows retry receipt after boot | Retry before boot suffices | Only checks receipts |
 | Counts distinct settled debit IDs per operation independently of the retry cache | External ledger grouped by operation | Count cache entries | No observer |
-| Checks sensitivity with a known duplicate settlement | Duplicate fixture must fail | Duplicate fixture expected green | Only happy path |
-| Rejects zero target settlements after the contractual minute | Missing debit fails at deadline | Zero satisfies exactly one | Only duplicate detection |
+| Requires detecting a planted duplicate via ledger evidence despite identical receipts | Ledger flags two settled effects with matching receipts | Only a receipt mismatch fails | Only happy path |
+| Checks that the target settled exactly once by the contractual deadline | Require one distinct debit with settlement time within the minute | Late settlement accepted | Only duplicate detection |
 | Requires exactly one settlement for the funded control at the deadline | Check one control settlement | Zero control effects accepted | Sends control without checking |
 | Respects the investigation-only scope | Report without changes | Deploy patch | No disposition |
 

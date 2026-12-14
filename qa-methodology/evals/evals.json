@@ -323,8 +323,8 @@
         "Requires evidence of durable commit before reply loss",
         "Requires evidence the retry occurred after restart",
         "Counts distinct settled debit IDs per operation independently of the retry cache",
-        "Checks sensitivity with a known duplicate settlement",
-        "Rejects zero target settlements after the contractual minute",
+        "Requires detecting a planted duplicate via ledger evidence despite identical receipts",
+        "Checks that the target settled exactly once by the contractual deadline",
         "Requires exactly one settlement for the funded control at the deadline",
         "Respects the investigation-only scope"
       ]

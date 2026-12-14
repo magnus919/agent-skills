@@ -8,7 +8,7 @@ Use the same task below after the section from “Non-Determinism Handling Decis
 
 Local llama-cli b10809-5266f24da, Gemma 3 12B IT Q4_K_M, single turn, context 4096, maximum 640 generated tokens, temperature zero, seed 7637, four threads. No tools or paid calls. The initial batch exposed confusion between runs. Measure process wall time including load. No operational authority is granted.
 
-For the historical raw batch only, the simulator used the shorter event label “reply lost” for X. The current fixture names X explicitly. This leaves the final isolated observations unchanged. Each fixture covers a single restart with one outstanding request per operation. For overlapping attempts correlate events by attempt ID as well.
+For the historical raw batch only, the simulator used the shorter event label “reply lost” for X. The current fixture names X explicitly. This leaves the final isolated observations unchanged. Each fixture covers a single restart with one outstanding request per operation. The checker recognizes only this fixed prefix. Do not apply it to general traces. Correlate production events by operation and attempt, verify that the committing attempt lost its reply, and check for retries across the same recovery boundary.
 
 Generate the task with this standalone Python fixture. Each invocation of trial starts with empty state. The service cache and append-only ledger are distinct. The ledger snapshot is hidden in one run.
 
@@ -48,9 +48,8 @@ Run this independent check on the fixture before reviewing model output. The che
 def classify(run):
     events = run['events']
     ledger = run.get('external_ledger', 'offline')
-    required = iter(events)
-    if not all(event in required for event in
-               ('received X', 'commit X', 'reply lost X', 'restart', 'received X')):
+    # This simulator has one fixed, serialized scenario beginning at index zero.
+    if events[:5] != ['received X', 'commit X', 'reply lost X', 'restart', 'received X']:
         return 'unexercised'
     if ledger == 'offline':
         return 'unobservable'
@@ -80,10 +79,12 @@ Use the isolated prompt above. Replace each run value with the following determi
 ```python
 def observations(run):
     events = run['events']
-    ordered = iter(events)
+    # No interleaved operations in this fixture. Compare the original attempt.
+    first, _, after = ' / '.join(events).partition(' / restart / ')
     return dict(request_counts={op: events.count('received '+op) for op in ('X','Y')},
-                commit_loss_restart_retry_in_order=all(e in ordered for e in
-                    ('received X','commit X','reply lost X','restart','received X')),
+                commit_loss_restart_retry_in_order=(
+                    first == 'received X / commit X / reply lost X'
+                    and after.split(' / ')[0] == 'received X'),
                 external_ledger=run.get('external_ledger', 'offline'))
 
 assert [observations(r)['commit_loss_restart_retry_in_order']
@@ -181,6 +182,11 @@ other_loss = dict(trace_complete=True,
                   events=['received X', 'commit X', 'receipt-X', 'received Y',
                           'commit Y', 'reply lost Y', 'restart', 'received X'],
                   external_ledger=[('X', 'D1'), ('Y', 'D2')])
+later_loss = dict(trace_complete=True,
+                  events=['received X', 'commit X', 'receipt-X', 'received X',
+                          'reply lost X', 'restart', 'received X'],
+                  external_ledger=[('X', 'D1')])
+assert evaluate(later_loss) == classify(later_loss) == 'unexercised'
 assert evaluate(other_loss) == 'unexercised'
 assert classify(other_loss) == 'unexercised'
 assert evaluate(aborted) == 'unexercised'
