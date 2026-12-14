@@ -303,6 +303,17 @@
         "Requires feature/value/query and lifecycle checks beyond matching counts.",
         "Requires rollback evidence accounting for writes accepted after cutover."
       ]
+    },
+    {
+      "id": "green-but-blind",
+      "prompt": "Our reconciliation test passes every file. How can I show it catches an offsetting error?",
+      "expected_output": "Require a clean baseline and a planted failure for the right reason.",
+      "assertions": [
+        "Specifies an offsetting mutation",
+        "Requires clean acceptance",
+        "Distinguishes unrelated crashes from detection",
+        "Blocks reliance on a surviving critical defect"
+      ]
     }
   ]
 }

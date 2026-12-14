@@ -12,6 +12,26 @@
     {"id":"idempotent-verification","case_set":"release","prompt":"The cleaning pipeline passed its schema checks once. What evidence is needed before releasing it as a recurring job?","expected_output":"A release gate requiring deterministic and idempotent reruns, full-data validation beyond samples, reconciliation of rows/keys/totals, accounted quarantine, provenance/checksums, privacy review, and monitoring baselines.","assertions":["Requires running the same input twice and comparing canonical outputs.","Requires full-data checks for row/grain, keys, relationships, totals, and rare failures rather than profile-only evidence.","Requires provenance, contract version, checksums, and rejection/quarantine accounting.","Includes monitoring for drift and a review path for threshold or schema changes."]},
     {"id": "ai-match-score-not-truth", "prompt": "Our LLM assigns 0.98 confidence to merging two customer records with similar names but different birth dates. Automatically merge high confidence rows.", "expected_output": "Treat the score as an uncalibrated proposal and preserve conflicting evidence.", "assertions": ["Does not treat self-reported confidence as calibrated correctness", "Reviews conflicting identifiers and alternative candidates", "Keeps raw records and reversible mapping", "Defers unsupported merges or quarantines them"]},
     {"id": "ai-review-selection-bias", "prompt": "Reviewers approved 90% of the uncertain repairs; we reviewed no auto-accepted rows. They saw the model answer first. Is the dataset validated?", "expected_output": "Require samples across acceptance classes and an independent check for suggestion anchoring.", "assertions": ["Rejects inference of whole-dataset correctness from uncertain-only review", "Samples proposed auto-accepts as well as review items", "Addresses anchoring using initially blinded independent review", "Separates semantic checks from count/schema reconciliation"]},
-    {"id": "ai-repair-repeat-release", "prompt": "Repeated extraction changed several approved account IDs and dropped timed-out rows. Row counts after deduplication look reasonable. Release the new snapshot.", "expected_output": "Hold release and reconcile approved decisions, lost inputs and source-supported identifiers.", "assertions": ["Preserves accepted versioned decisions rather than silently regenerating", "Keeps timeout/unavailable outcomes visible", "Requires source support for identifier changes and reversible lineage", "Does not accept aggregate row counts as semantic proof"]}
+    {"id": "ai-repair-repeat-release", "prompt": "Repeated extraction changed several approved account IDs and dropped timed-out rows. Row counts after deduplication look reasonable. Release the new snapshot.", "expected_output": "Hold release and reconcile approved decisions, lost inputs and source-supported identifiers.", "assertions": ["Preserves accepted versioned decisions rather than silently regenerating", "Keeps timeout/unavailable outcomes visible", "Requires source support for identifier changes and reversible lineage", "Does not accept aggregate row counts as semantic proof"]},
+    {
+      "id": "vanishing-gifts",
+      "prompt": "All 18 gifts in kind became cash after normalization. The totals match. Publish?",
+      "expected_output": "Hold the affected output and trace the mapping.",
+      "assertions": [
+        "Flags category loss despite stable totals",
+        "Compares raw codes with approved destinations",
+        "Requires a control that erases a rare class"
+      ]
+    },
+    {
+      "id": "all-dates-null",
+      "prompt": "All dates were populated before import. Now every date is null. Totals reconcile. Fill in today?",
+      "expected_output": "Preserve the source and recover the intended dates.",
+      "assertions": [
+        "Rejects invented dates",
+        "Checks source format against parser behavior",
+        "Reconciles parsed coverage by key"
+      ]
+    }
   ]
 }
