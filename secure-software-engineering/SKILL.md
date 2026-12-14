@@ -81,3 +81,7 @@ Loop to the affected phase when evidence contradicts an assumption or a design c
 ## Portability
 
 Use the host environment's normal mechanisms to create artifacts, run tests, and obtain approvals. Do not assume a vendor, cloud, identity provider, database, CI system, or deployment topology.
+
+## Effective capability evidence
+
+When a change depends on access controls or package retirement, specify independent evidence of the actual boundaries. Use the [effective capability evidence procedure](references/effective-capability-evidence.md) and [record](templates/effective-capability-evidence.md). Route whole-operation assessments to `repository-readiness`.
