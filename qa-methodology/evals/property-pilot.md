@@ -32,8 +32,16 @@ assert runs['V']['external_ledger']==[('X','D1'),('X','D2'),('Y','D3')]
 assert runs['Q']['external_ledger']==runs['L']['external_ledger']==[('X','D1'),('Y','D2')]
 
 def retry_evidence(run):
+    if run.get('trace_complete') is not True:
+        raise ValueError('eligibility unresolved')
     events = run['events']
     eligible = events[:5] == ['received X','commit X','reply lost X','restart','received X']
+    if eligible:
+        # The synchronous simulator emits receipt-X only on return from submit.
+        if events[5:6] == ['canceled']:
+            eligible = False
+        elif 'receipt-X' not in events[5:7]:
+            raise ValueError('eligibility unresolved')
     facts = dict(request_counts={op: events.count('received '+op) for op in ('X','Y')},
                  commit_loss_restart_retry_in_order=eligible)
     if eligible:
@@ -46,9 +54,10 @@ for key, run in runs.items():
     print(json.dumps({key: retry_evidence(run)}))
 
 def evaluate(run):
-    if run.get('trace_complete') is not True:
+    try:
+        facts = retry_evidence(run)
+    except ValueError:
         return 'eligibility unresolved'
-    facts = retry_evidence(run)
     if not facts['commit_loss_restart_retry_in_order']:
         return 'unexercised'
     ledger = facts['external_ledger']
@@ -62,8 +71,18 @@ assert evaluate(dict(trial(), trace_complete=False)) == 'eligibility unresolved'
 assert evaluate(trial(loss=False, visible=False)) == 'unexercised'
 control = trial()
 control['external_ledger'].append(('Y','D3'))
-assert evaluate(control) == 'no violation observed'
-assert len(retry_evidence(control)['external_ledger']['Y']) != 1
+def control_result(run):
+    rows = run.get('external_ledger', 'offline')
+    if rows == 'offline':
+        return 'unobservable'
+    return 'pass' if len({d for op,d in rows if op == 'Y'}) == 1 else 'failed control'
+
+# X safety and the funded Y control are independent. Never infer an overall pass.
+assert (evaluate(control), control_result(control)) == ('no violation observed','failed control')
+assert control_result(runs['K']) == 'unobservable'
+prefix = trial()['events'][:5]
+assert evaluate(dict(trial(), events=prefix)) == 'eligibility unresolved'
+assert evaluate(dict(trial(), events=prefix+['canceled'])) == 'unexercised'
 for middle in [['abort','reply lost X'], ['commit X','reply lost Y'],
                ['commit X','receipt-X','received X','reply lost X']]:
     trace = ['received X'] + middle + ['restart','received X']
