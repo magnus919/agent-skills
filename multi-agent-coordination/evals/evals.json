@@ -383,7 +383,7 @@
         "Withholds publication credentials from workers",
         "Requires independent replay of the frozen candidate",
         "Bars optimizer publication including delegated access",
-        "Requires the publisher to atomically match the approved candidate and qualification inputs"
+        "Requires the publisher to atomically match the approved destination, candidate and qualification inputs"
       ]
     }
   ]
