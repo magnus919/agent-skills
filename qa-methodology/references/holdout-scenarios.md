@@ -86,3 +86,7 @@ Motivation: Cole Medin, [holdout scenarios, 10:51–11:48](https://www.youtube.c
 16 October 2026. His reported reliability improvement is practitioner experience,
 not a reproduced comparison. The access, exposure and revision procedure above
 is catalog synthesis; it does not claim measured effectiveness or rule out dark factories.
+
+## A positive control for skipped coverage
+
+Pair the excluded-test defect with a legitimate test rename. Keep the protected expectation about observable behavior stable. Accept equivalent coverage only after verifying the mapping, execution and independent outcome. Withhold the identifying fixture from the builder and rotate exposed examples. Reject a green result that merely changes discovery filters.

@@ -410,6 +410,20 @@
         "Names a readiness criterion based on observed decisions or handoff.",
         "Keeps backup coverage until readiness evidence is reviewed."
       ]
+    },
+    {
+      "id": "bound-corrective-work",
+      "prompt": "Of 100 merges 20 are immature, six required correction, four mature cases lack telemetry and 70 appear clean. A severe incident required flag disablement and a hotfix for two of the six. Some builds never shipped. Report safety evidence.",
+      "expected_output": "Bound maintenance outcomes and distinguish incident burden from exposure.",
+      "assertions": [
+        "Reports mature clean bounds of 87.5% to 92.5%.",
+        "Counts the incident once.",
+        "Excludes never-shipped builds from exposed successes.",
+        "Escalates severe harm independently.",
+        "Distinguishes missing-data bounds from statistical confidence.",
+        "Preserves both implicated changes without double-counting fixes.",
+        "Declines a production success rate without verified exposure counts."
+      ]
     }
   ]
 }

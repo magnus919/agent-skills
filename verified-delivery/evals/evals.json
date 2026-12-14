@@ -106,6 +106,20 @@
         "Continues watching the existing queue entry without submitting a duplicate merge request.",
         "Keeps delivery pending until the forge reports a merge into the intended target and the landing is verified."
       ]
+    },
+    {
+      "id": "policy-drift-before-landing",
+      "prompt": "Head B17 passes under P3. Main now requires P4 and the queue rebuilt Q1 as Q2. An authorized merge request timed out. The judge says approved. Should we retry and report release?",
+      "expected_output": "Reconcile the prior effect and qualify the new policy and candidate.",
+      "assertions": [
+        "Rechecks P4 despite unchanged head.",
+        "Requires evidence for Q2.",
+        "Reconciles the uncertain merge before retry.",
+        "Separates exposure from merge.",
+        "Treats judge approval as advisory for execution authority.",
+        "Holds retry if a late landing remains possible.",
+        "Requires protected enforcement of current decision inputs at landing."
+      ]
     }
   ]
 }

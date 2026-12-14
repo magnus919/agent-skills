@@ -187,3 +187,11 @@ You are done applying this reference when:
 ---
 
 *Sources: Ahmed, Ganhotra, Shinnar, Hirzel, "Is the Cure Still Worse Than the Disease? Test Overfitting by LLMs in APR" (IBM Research, arXiv:2511.16858, 2025); Pearce et al., "Examining Zero-Shot Vulnerability Repair with Large Language Models" (IEEE S&P, 2022, ~40% vulnerable code rate); Bacchelli & Bird, "Expectations, Outcomes, and Challenges of Modern Code Review" (ICSE, 2013); PIT project README (github.com/hcoles/pitest; pitest.org); StrykerJS project README (github.com/stryker-mutator/stryker-js; stryker-mutator.io); mutmut documentation (mutmut.readthedocs.io); ACH (arXiv:2501.12862); Pact Foundation (docs.pact.io); METR, "Recent Frontier Models Are Reward Hacking" (metr.org, 2025, 30.4% reward-hacking rate on RE-Bench).*
+
+## Can a green preview still violate the contract?
+
+For CI case C17, goal G2 requires test T to execute. Record the trusted acceptance revision and test inventory before inspecting the candidate. Bind source head, integrated tree, build digest, preview identity, configuration and observation time. Confirm the running service exposes the expected build through an independent receipt. A URL reused by successive deployments is insufficient.
+
+Compare discovery, execution and skip counts against the trusted inventory. A17 returns success after excluding T. Record a violation even though the suite passes. For B17, verify that T ran, challenge the behavior with an independent stimulus and inspect the result. Rerun under the original failure conditions. One passing retry does not demonstrate that a flake is fixed.
+
+Record behavior, engineering objections and required security findings independently with owner, evidence and disposition. Missing required evidence holds acceptance. Advisory preferences remain visible without becoming new requirements. Rebuild or policy drift invalidates affected evidence. Hand off the candidate and unresolved risks, never an implied merge grant.
