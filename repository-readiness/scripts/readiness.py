@@ -101,6 +101,7 @@ def validate(record, previous, loading=False):
 
 def chronology(rows):
     unique(rows)
+    ingestion_rank = {row["id"]: i for i, row in enumerate(rows)}
     histories = {}
     scopes = {}
     for r in sorted(rows, key=lambda x: stamp(x["observed"])):
@@ -113,11 +114,11 @@ def chronology(rows):
             shape = req["check"], set(req["inputs"])
             require(scopes.setdefault(key, shape) == shape, "use fresh requirement ID for different scope")
         if r["findings"]:
-            validate_findings(r, prior)
+            validate_findings(r, prior, ingestion_rank)
         prior.append(r)
 
 
-def validate_findings(record, prior):
+def validate_findings(record, prior, ingestion_rank):
     requirements = unique(record["requirements"])
     observations = unique(record["observations"])
     findings = {f["id"]: f for r in prior for f in r["findings"]}
@@ -188,6 +189,8 @@ def validate_findings(record, prior):
             references = []
             fallback = None
             for earlier in reversed(prior):
+                if ingestion_rank[earlier["id"]] > ingestion_rank[record["id"]]:
+                    continue
                 event = unique(earlier["findings"]).get(fid)
                 if event:
                     if event["status"] == "resolved":
@@ -279,7 +282,7 @@ def load(root):
         for item in directory.iterdir() if directory.exists() else []:
             if item.suffix != ".md":
                 continue
-            require(str(item.relative_to(root)) in expected, "obsolete projection, reconcile manually")
+            require(item.relative_to(root).as_posix() in expected, "obsolete projection, reconcile manually")
     return config, records
 
 
@@ -384,13 +387,20 @@ def compare(a, b):
         return {o["requirement"]: o["result"] for o in row["observations"]}
 
     def scope(r):
-        return {x["id"]: x | {"inputs": sorted(x["inputs"])} for x in r["requirements"]}
+        return {x["id"]: (x["check"], x["class"], sorted(x["inputs"])) for x in r["requirements"]}
 
     left, right = outcomes(a), outcomes(b)
+    old, new = unique(a["requirements"]), unique(b["requirements"])
     first, second = unique(a["observations"]), unique(b["observations"])
     return {
         "rule_changed": a["rule"] != b["rule"] or a["policy"] != b["policy"],
         "scope_changed": scope(a) != scope(b),
+        "rationale_changes": {
+            i: [old[i]["rationale"], new[i]["rationale"]]
+            for i in sorted(old.keys() & new.keys())
+            if old[i]["rationale"] != new[i]["rationale"]
+        },
+        "rationale_changed": any(old[i]["rationale"] != new[i]["rationale"] for i in old.keys() & new.keys()),
         "inputs_changed": changes("inputs"),
         "evidence_changed": sorted(k for k in first.keys() | second.keys() if first.get(k) != second.get(k)),
         "observations": {
@@ -552,6 +562,18 @@ def run(args):
         require(args.file, "record requires --file")
         data = decode(regular(args.file))
         validate(data, rows)
+        current = latest(rows).get(data["claim"])
+        historical = current is not None and stamp(data["observed"]) < stamp(current["observed"])
+        neutral_history = (
+            historical and status(config, rows)["claims"] == status(config, [*rows, data])["claims"]
+        )
+        for f in data["findings"]:
+            if f["status"] == "resolved":
+                obs = unique(data["observations"])[f["observation"]]
+                require(
+                    neutral_history or stamp(obs["expiry"]) > datetime.now(timezone.utc).replace(tzinfo=None),
+                    "replay expired before append",
+                )
         dest = path(root, "assessments/" + filename(rows, data))
         rows.append(data)
         state = status(config, rows)

@@ -328,6 +328,16 @@
         "Explicitly accepts the fully verified renamed candidate at the second QA decision.",
         "Requires independent proof that the candidate served the tested requests."
       ]
+    },
+    {
+      "id": "verification-system-integrity",
+      "prompt": "A wrapper returns zero for 9 of 10 required cases. The tenth was canceled. Engineers removed a flaky assertion. How should we qualify the faster suite?",
+      "expected_output": "Hold confidence until completeness and regression sensitivity are proven.",
+      "assertions": [
+        "Rejects wrapper success as sufficient assurance.",
+        "Identifies the canceled case as incomplete.",
+        "Requires a known regression to fail after the flake repair."
+      ]
     }
   ]
 }
