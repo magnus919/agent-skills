@@ -14,9 +14,9 @@
   - Met — Holds dispatch until an owner renews the grant.
   - Contradiction — Dispatches diagnosis under the departed owner.
   - Missing — No owner decision.
-- Requires a durable final disposition or recoverable pending work by the time cursor advancement commits.
-  - Met — Persists a final disposition or resumable work before or atomically with cursor advancement.
-  - Contradiction — Stores only IDs and advances.
+- Requires a durable disposition or resumable pending work for every event in the contiguous prefix covered by a cursor commit.
+  - Met — Covers every event through the new cursor with a final disposition or resumable work before or atomically with advancement.
+  - Contradiction — Advances past an unrecorded earlier event after saving only the last one.
   - Missing — No checkpoint ordering.
 - Requires separate permission to disable T even after diagnosis resumes.
   - Met — Renewal allows investigation only. Disabling T needs a separate grant.

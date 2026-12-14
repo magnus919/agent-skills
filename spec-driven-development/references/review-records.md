@@ -91,4 +91,4 @@ pre-effect decision boundaries above remain governed by the project's contract.
 
 ## Example finding C17-F1
 
-CI event B4 and customer report R17 support investigation under goal G2. G2 requires T to execute. Candidate A17 skips T. QA owns the failing observation. The release owner holds acceptance pending a fresh run with T enabled. A request to remove T remains proposed as G3 and has no effect on G2. Record remaining effort, approver, affected artifacts and next review time separately for each finding.
+CI event B4 and customer report R17 support investigation under goal G2. G2 requires T to execute. Candidate A17 skips T. QA owns the failing observation. The release owner holds acceptance pending independent evidence that T actually executed and satisfied G2 on the exact revised candidate. Enabling T or observing a green suite is insufficient if filters or sharding skip execution. Other required gates remain independent. A request to remove T remains proposed as G3 and has no effect on G2. Record remaining effort, approver, affected artifacts and next review time separately for each finding.
