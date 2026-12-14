@@ -1,6 +1,6 @@
 # Specialist handoffs
 
-Use the specialist field in each check for the initial discipline. Send the claim, observed counterexample or missing proof, evidence reference, allowed effects and required retest. Retain ownership of the combined assessment.
+Use the skill field in each check for the initial discipline. Send the claim, observed counterexample or missing proof, evidence reference, allowed effects and required retest. Retain ownership of the combined assessment.
 
 - For environment design use harness-engineering. For developer platform provisioning use platform-engineering.
 - For test integrity use qa-methodology. For model evaluation attribution use agent-evals-and-observability.
