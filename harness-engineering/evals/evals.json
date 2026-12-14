@@ -1176,6 +1176,7 @@
       "assertions": [
         "Does not count a new seed with the same sequence as new coverage",
         "Charges replay against the budget",
+        "Accounts for three credits spent across both searches and the replay",
         "Keeps the replay from resetting the search stall count",
         "Stops after the second stalled search despite remaining credits"
       ]
@@ -1186,6 +1187,7 @@
       "expected_output": "Hold dispatch while preserving the witness and the authority boundary.",
       "assertions": [
         "Recognizes a changed observed schedule can expand coverage despite a repeated seed",
+        "Preserves the original witness for later review",
         "Stops replay dispatch on expired authority",
         "Keeps repairs outside diagnosis authority"
       ]

@@ -161,4 +161,4 @@ A diagnosis grant allows at most six attempts at one budget unit each. Stop expl
 | 5 | Seed C, first sequence again | 2 / 1 | 1 | 1 |
 | 6 | Seed D, no eligible retry | 2 / 1 | 2 | 0 |
 
-Stop and deliver the report with the unexercised attempt visible. With a larger budget the stall limit still stops exploration. If the grant expired after attempt 2, preserve the evidence and stop before attempt 3 regardless of budget. A diagnosis grant cannot authorize repair. Use [QA methodology](../../qa-methodology/SKILL.md) for eligibility and counterexample reduction.
+Stop and deliver the report with all six charged attempts visible. Attempt 6 ran but left retry safety unexercised. With a larger budget the stall limit still stops exploration. If the grant expired after attempt 2, preserve the evidence and stop before attempt 3 regardless of budget. A diagnosis grant cannot authorize repair. Use [QA methodology](../../qa-methodology/SKILL.md) for eligibility and counterexample reduction.
