@@ -360,6 +360,17 @@
         "Persists pending intent before dispatch independently of lease expiry.",
         "Blocks conflicting writes on takeover until pending effects are reconciled."
       ]
+    },
+    {
+      "id": "interrupted-delegation",
+      "prompt": "A child timed out after remote commit. Its grant was withdrawn and the primary responder is away. How should the coordinator recover?",
+      "expected_output": "Preserve the committed result and stop unauthorized continuation.",
+      "assertions": [
+        "Reconciles the remote effect before reassignment.",
+        "Applies withdrawal to descendants.",
+        "Requires backup acknowledgement.",
+        "Keeps affected work stopped after withdrawal even if the backup acknowledges."
+      ]
     }
   ]
 }
