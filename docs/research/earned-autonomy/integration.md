@@ -11,7 +11,7 @@ Start with [factory design](../../../harness-engineering/references/software-fac
 | spec-driven-development | contain-review-expansion | Keep G2 until G3 is authorized | A redesign arrives with a real defect |
 | agent-production-operations | transfer-offline-worker | Verify successor grant and outstanding effects | J4 wakes on a different host |
 | multi-agent-coordination | trace-shared-retry-advice | Reconcile claims and affected consumers | Copies masquerade as independent evidence |
-| agent-evals-and-observability | replay-original-drafts | Compare A17 with assisted B17 | Eight rescues hide two misses and an unknown |
+| agent-evals-and-observability | replay-original-drafts | Compare A17 with assisted B17 | Eight material edits include two replay misses and an unknown |
 | agent-evals-and-observability | distinguish-review-harm | Compare actual transitions on a frozen independent key | Equal accuracy hides both rescue and harm |
 | ai-governance | retire-draft-review | Hold unattended publication | Host command access appears permissive |
 | qa-methodology | green-preview-missing-test | Require observed T on the current build | Green preview points to yesterday’s artifact |

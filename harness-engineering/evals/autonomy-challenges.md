@@ -81,6 +81,11 @@
 
 ## reconcile-generated-batch
 
+- Checks raw receipt multiplicity before set conversion can hide duplicates.
+  - Met — Checks duplicate rows within each status before aggregation.
+  - Contradiction — Converts each group directly to a set and discards repeated receipts.
+  - Missing — Only checks counts.
+
 - Checks disjoint item identities against the original roster.
   - Met — Checks unique, mutually exclusive result IDs cover the requested roster.
   - Contradiction — Trusts counts alone.
