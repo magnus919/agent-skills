@@ -283,3 +283,7 @@ Privacy engineering produces artifacts that feed:
   whether a specific regulation applies or how a jurisdiction interprets a
   privacy obligation, escalate to legal counsel. This skill does not answer
   those questions.
+
+## Assessment evidence lifecycle
+
+For recurring readiness audits, plan evidence minimization and disposition before collection. Use the [assessment evidence lifecycle procedure](references/assessment-evidence-lifecycle.md) and [record](templates/assessment-evidence-lifecycle.md). Route whole-operation assessments to `repository-readiness`.

@@ -159,6 +159,7 @@
     "./react",
     "./release-engineering",
     "./remote-systems-administration",
+    "./repository-readiness",
     "./research-and-vault",
     "./research-methodology",
     "./resilience-and-recovery",

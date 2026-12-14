@@ -61,7 +61,7 @@ Each lesson below follows a consistent structure: **Incident Context** → **The
 **How to Apply:**
 - Run quarterly "fire drills" where on-call engineers execute the full recovery procedure in a staging environment
 - Automate recovery procedure testing in CI/CD pipelines — if a deploy changes a system, re-validate the recovery path
-- Use Chaos Engineering to verify that recovery actually works under degraded conditions
+- Plan a [bounded fault experiment](../templates/fault-experiment.md) to check recovery under degraded conditions.
 - Track "recovery test coverage" as a metric: what percentage of your failure modes have had their recovery path exercised within the last N months?
 
 ---
@@ -216,7 +216,7 @@ Each lesson below follows a consistent structure: **Incident Context** → **The
 
 **How to Apply:**
 - Run **tabletop exercises** monthly: gather the team, describe a disaster scenario, and trace through what happens. No code changes — just reasoning about failure modes.
-- Use **chaos engineering** (e.g., Chaos Monkey, Litmus) to introduce real failures in staging/production
+- Use a [bounded fault experiment](../templates/fault-experiment.md) with an isolated target and a named restoration owner.
 - Distinguish between:
   - **Recovery Time Objective (RTO):** How fast can you recover?
   - **Resilience Duration:** How long can the system operate in degraded mode before becoming unrecoverable?
@@ -225,7 +225,7 @@ Each lesson below follows a consistent structure: **Incident Context** → **The
 | Test Type | Example | Frequency |
 |---|---|---|
 | Tabletop exercise | "What if us-central1 drops off the internet?" | Monthly |
-| Chaos experiment | Kill 3 random pods during peak traffic | Bi-weekly |
+| Chaos experiment | Simulate one lost reply on an isolated fixture | When authorized and useful |
 | Game day | Full simulated region failure + on-call rotation | Quarterly |
 
 ---

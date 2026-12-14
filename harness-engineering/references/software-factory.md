@@ -139,3 +139,44 @@ A changed grant stops automatic restart. Keep the original activation immutable.
 Only after securing contiguous coverage start a separately checkpointed segment at the approved first recoverable event, inclusive. Apply the same durable handoff rule during capture and recheck on restart. Preserve gaps across restarts and deduplicate across segments. Hold work dependent on missing history. Only verified recovery can mark the interval complete.
 
 Two notifications for build B4, revision A17, test T and attempt 3 repeat one event. One customer report describes a second impact of that failure. Keep its source and affected party separately under the same investigation. A different attempt remains distinct evidence. The current grant covers diagnosis only. Stop dispatch when the owner leaves, preserve pending claims and resume only after renewal.
+
+## See C17 through to a decision
+
+C17 is a recurring CI investigation. A duplicate alert and a second customer impact yield one investigation under G2. The investigator may diagnose T, not publish. Freeze draft A17 before assistance. It skips the test. Record the reviewer’s correction as B17. Keep the proposal to publish unattended on hold because replay of the wider cohort exposed two misses and one unknown. The original investigator gains no authority from the correction.
+
+A separately authorized maintainer can submit B17. QA verifies T executes on the actual preview. Recheck the integrated candidate Q2 under the current protected policy P4. Record the controller’s receipt, deployed revision and exposure independently. If a flag rollback follows, trace attribution and alert the grant owner. Preserve an unresolved cause as unknown. Propose any lesson through separate review.
+
+For a positive path, consider a later independent trial after the control is fixed. If held-out failures are prevented before publication, valid drafts still pass, coverage and local limits are met, and a reversal drill succeeds, submit a bounded draft-only proposal. Only independent approval and effective enforcement permit activation. On a late breach, stop the affected transition, account for pending drafts and return to human review. A standing goal never renews itself.
+
+### Keep compact output and detailed receipts
+
+For 150 independently authorized tracker updates, a generated program can return 147 confirmed successes, two explicit failures and one unknown. Freeze the authorized roster outside generated code. Before dispatch and at each effect, independently enforce the exact canonical target, tenant, operation, payload scope, valid grant and remaining budget against that roster. Reject unexpected IDs and ambiguous aliases before writing. Require destination-enforced deduplication for repeated item attempts. If these guards are unavailable, hold the affected batch. Before dispatch persist the stable item and operation IDs, attempt, payload digest, input revision and grant reference outside the model summary. Append the destination receipt and status after the attempt. Before classifying success, authenticate the authoritative terminal receipt and match it to the immutable intent, including tenant, canonical target, operation key, verb, payload digest and input revision. Require evidence that the requested effect committed. A receipt for an earlier operation on the same item is insufficient. Treat missing, stale, conflicting or mismatched evidence as unknown, never as permission to replay. Preserve missing acknowledgements as pending across crashes. Redact sensitive fields. Validate the input roster for unique logical item IDs. Before any set conversion, inspect raw receipt identity and multiplicity, flag duplicate entries within a status as well as across statuses, and retain attempt history. Reconcile retransmissions against authoritative receipts without counting an effect twice. Resolve distinct attempts to exactly one current disposition per requested item. Quarantine unresolved duplicates, unexpected IDs and omissions. Only then check that the three disjoint sets cover the original roster. A count alone cannot detect one duplicated and one missing ID.
+
+Reconcile the timeout at the destination. If already applied, record it once. A negative lookup can race delayed commits. Retry only after definitive non-application and exclusion of late commits, with verified current authority, the same payload and destination-enforced idempotency under the original key. If unresolved, hold it. Apply the same effect checks to both failures before retry. A failed response can mask a partial write. Hold inconsistent rosters or unverifiable receipts for reconciliation. Preserve all costs. A success receipt establishes the effect. Verify the requested outcome independently.
+
+### C17 renewal challenge
+
+Exercise a second restart after activation is confirmed. Expire the original diagnosis grant and present an independently approved equivalent replacement. Use [the renewal transaction](#renew-without-replaying-activation). At commit, require the exact predecessor binding, generation and cursor authorized by the decision to remain current. If a distinct renewal already committed, hold the stale attempt and obtain a fresh decision against the new state. Recheck the exact live approval and replacement grant, then install the binding and advance the fencing generation in one atomic transaction preserving the segment and cursor. Hold on any failed guard. Require the controller’s guarded renewal receipt and current enforcement readback for the same segment before dispatch. Treat duplicate renewal IDs as read-only lookups of the original result. Do not advance the fence again, roll back newer state or reset cursor progress. Reject ID reuse with different inputs. Reuse the saved cursor. Keep approval and grant history for attribution. An expired historical grant is neither current permission nor a veto on an authorized replacement. Change the replacement scope and verify the workflow instead pauses for migration.
+
+## Decide whether another property search is useful
+
+Use the existing grant, budget and durable event records. Count every attempt and its cost, including replay and reduction. Separately track the following within one fixed property version, candidate and environment.
+
+- Eligible histories. Define the meaningful distinctions before starting, such as which side of commit lost a reply and whether recovery preceded retry. Require evidence of the transitions. A new attempt ID or random seed alone adds no coverage. The same seed under a different observed schedule can reach a new history.
+- Distinct violations. Link related attempts to the violated promise and suspected mechanism. Keep uncertain relationships open. A smaller replay of a known failure improves diagnosis without becoming a second finding.
+- Remaining authority and resources. Check before dispatch, including after restart. Permit separately budgeted reproduction when it answers an open question. Never let replay reset a search limit.
+
+### Paper exercise
+
+A diagnosis grant allows at most six attempts at one budget unit each. Stop exploration after two consecutive search rounds with neither a new eligible history nor a new violation. Replays spend budget but do not advance or reset that counter.
+
+| Attempt | Observation | Cumulative unique histories / violations | Stalled search rounds | Units left |
+|---|---|---|---|---|
+| 1 | Seed A, lost reply after commit, duplicate effect | 1 / 1 | 0 | 5 |
+| 2 | Replay A confirms the same effect | 1 / 1 | 0 | 4 |
+| 3 | New seed B, same sequence and mechanism | 1 / 1 | 1 | 3 |
+| 4 | Seed A, observed recovery before retry reaches a different eligible sequence | 2 / 1 | 0 | 2 |
+| 5 | Seed C, first sequence again | 2 / 1 | 1 | 1 |
+| 6 | Seed D, no eligible retry | 2 / 1 | 2 | 0 |
+
+Stop and deliver the report with all six charged attempts visible. Attempt 6 ran but left retry safety unexercised. With a larger budget the stall limit still stops exploration. If the grant expired after attempt 2, preserve the evidence and stop before attempt 3 regardless of budget. A diagnosis grant cannot authorize repair. Use [QA methodology](../../qa-methodology/SKILL.md) for eligibility and counterexample reduction.

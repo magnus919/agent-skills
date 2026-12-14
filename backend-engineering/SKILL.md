@@ -110,3 +110,7 @@ This skill is complete when the implementation has explicit dependency direction
 transaction and authority boundaries, classified failure/retry behavior, observable
 message or coexistence paths, focused tests for duplicate and failure cases, and clear
 links to the neighboring owner for every out-of-scope decision.
+
+## Ambiguous completion
+
+When an interface can commit work before the caller sees success, qualify retries across supported versions. Use the [ambiguous completion procedure](references/ambiguous-completion.md) and [record](templates/ambiguous-completion.md). Route whole-operation assessments to `repository-readiness`.

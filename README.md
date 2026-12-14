@@ -638,6 +638,10 @@ Senior-to-principal release engineering methodology — release process models a
 
 Administer and troubleshoot remote Linux, FreeBSD, NetBSD, OpenBSD, and macOS hosts safely, one system or a controlled fleet at a time. Covers SSH, Ansible, Paramiko, portable diagnostics, platform-specific services, packages, configuration, firewalls, rollback, and evidence-led verification.
 
+### [repository-readiness](repository-readiness/SKILL.md)
+
+Assess which engineering tasks a contributor or coding agent can perform across repositories, identify missing evidence and independently verify repairs.
+
 ### [research-and-vault](research-and-vault/SKILL.md)
 
 Run a repeatable research-to-notes sequence: gather sources, record URLs and dates, extract independent atomic claims, then create a durable note with explicit coverage gaps.

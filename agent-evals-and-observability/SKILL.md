@@ -128,3 +128,11 @@ Use [systematic-debugging](../systematic-debugging/SKILL.md) to investigate one 
 ## Evaluating a review change
 
 When approval rates hide reviewer contributions, compare the original proposal with the assisted result. Read [the worked guidance](references/decision-audit-record.md).
+
+## Testing inherited advice
+
+For a proposed shared lesson, compare reviewed advice with raw notes and no memory. Read [the worked guidance](references/lesson-validation.md).
+
+## When review changes the answer
+
+When assessing whether a checkpoint helps, count newly introduced errors alongside rescues. Read [the worked guidance](references/decision-audit-record.md).

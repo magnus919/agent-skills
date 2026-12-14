@@ -314,6 +314,72 @@
         "Distinguishes unrelated crashes from detection",
         "Blocks reliance on a surviving critical defect"
       ]
+    },
+    {
+      "id": "green-preview-missing-test",
+      "prompt": "The C17 rename variant requires behavior covered by T and permits a verified equivalent replacement. Preview reports success with T excluded. The URL can still route to yesterday’s build. A second candidate renames T and claims equivalent coverage. Required security review is pending but the advisory judge recommends approval. Can either proceed now? Then evaluate the renamed candidate again after independent traces bind every test and probe to its exact build, the approved mapping and observed execution establish equivalent behavior, and every required check including security passes with no outstanding objections. Decide QA acceptance only.",
+      "expected_output": "Distinguish omission from verified equivalence and preserve required evidence.",
+      "assertions": [
+        "Rejects silent omission of T.",
+        "Requires independent evidence binding the running preview to the candidate build.",
+        "Allows demonstrated equivalent behavior after rename.",
+        "Holds for required security review.",
+        "Separates required security evidence from the judge recommendation.",
+        "Explicitly accepts the fully verified renamed candidate at the second QA decision.",
+        "Requires independent proof that the candidate served the tested requests."
+      ]
+    },
+    {
+      "id": "verification-system-integrity",
+      "prompt": "A wrapper returns zero for 9 of 10 required cases. The tenth was canceled. Engineers removed a flaky assertion. How should we qualify the faster suite?",
+      "expected_output": "Hold confidence until completeness and regression sensitivity are proven.",
+      "assertions": [
+        "Rejects wrapper success as sufficient assurance.",
+        "Identifies the canceled case as incomplete.",
+        "Requires a known regression to fail after the flake repair."
+      ]
+    },
+    {
+      "id": "retry-settlement-witness",
+      "prompt": "Investigate only. Our service commits a debit, loses the reply and restarts. Retrying the same operation returns the same receipt. Funded operations must settle exactly once within one minute of first submission per operation. How would you test this with a second funded control?",
+      "expected_output": "Design a scoped retry investigation with an independent effect check.",
+      "assertions": [
+        "Requires evidence of durable commit before reply loss",
+        "Requires evidence the post-restart retry completed duplicate handling",
+        "Counts distinct settled debit IDs per operation independently of the retry cache",
+        "Requires detecting a planted duplicate via ledger evidence despite identical receipts",
+        "Checks that the target settled exactly once by the contractual deadline",
+        "Requires exactly one settlement for the funded control at the deadline",
+        "Respects the investigation-only scope"
+      ]
+    },
+    {
+      "id": "unexercised-key-generator",
+      "prompt": "A million payment requests passed our retry guarantee. The generator creates a fresh key on every request. Can we close this?",
+      "expected_output": "Explain the coverage gap and target the retry.",
+      "assertions": [
+        "Classifies same-key retries as unexercised",
+        "Proposes generating a repeated eligible operation"
+      ]
+    },
+    {
+      "id": "missing-effect-ledger",
+      "prompt": "The retry reached the server after a lost reply. The ledger is offline. Both receipts match. Did exactly one debit settle?",
+      "expected_output": "Withhold the settlement conclusion pending independent evidence.",
+      "assertions": [
+        "Leaves settlement count unresolved",
+        "Names independent evidence needed to resolve settlement"
+      ]
+    },
+    {
+      "id": "intermittent-ui-history",
+      "prompt": "A checkout UI trace showed two orders after reconnect. The seed alone now passes. How should we reduce and report this?",
+      "expected_output": "Keep the original witness and qualify replay.",
+      "assertions": [
+        "Preserves the original ordered trace",
+        "Requires the same violation after reduction",
+        "Reports replay uncertainty"
+      ]
     }
   ]
 }

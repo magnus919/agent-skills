@@ -150,6 +150,16 @@
         "Requests exercising both affected currency paths against the revised policy.",
         "Keeps the unrelated formatter's pre-existing score outside the finding."
       ]
+    },
+    {
+      "id": "maintenance-handoff",
+      "prompt": "A PR deletes a fallback and halves branch count. CI passes but only the author knows the tests and a plugin lives downstream. What review evidence do we need?",
+      "expected_output": "Assess handoff and behavior independently of code size.",
+      "assertions": [
+        "Asks an uninvolved reviewer to locate relevant tests.",
+        "Compares decisions on both revisions.",
+        "Requires downstream plugin migration evidence."
+      ]
     }
   ]
 }

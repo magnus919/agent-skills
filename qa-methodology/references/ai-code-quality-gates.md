@@ -47,12 +47,29 @@ AI-generated code often exhibits non-deterministic behavior (LLM outputs, random
 
 | Condition | Verification Approach |
 |-----------|----------------------|
-| Output is deterministic (same input → same output always) | Single-run equality check |
-| Output varies across N runs but has invariants | Property-based assertions (shape, bounds, invariants) + N-run sampling (N≥5) |
+| Output is deterministic (same input → same output always) | Exact checks for each selected input and history |
+| Output varies across N runs but has invariants | Check invariants per observation and justify sampling against the risk |
 | Output is probabilistic with known distribution | Statistical tolerance bands (e.g., p95 latency < X) |
 | Output depends on external state (time, random seed) | Pin the external state; verify under controlled conditions |
 
-**Decision rule:** Run the implementation 5 times with identical inputs. If any output differs, the code is non-deterministic — use property-based or statistical verification. Never assert exact equality on non-deterministic output.
+Vary inputs to explore the domain and schedules to explore ordering. Repeat fixed conditions to measure variability with a stated sample rationale. Agreement across repeats cannot establish determinism. Keep exact checks for contractual fields even when other fields vary. Use [property-based testing](property-based-testing.md) for generated histories, including deterministic code.
+
+For an investigation, report only the requested verdict, evidence and next step. Classify the user promise, not the randomness of the program. Compute eligibility from the ordered source trace. Keep a deterministic check of the verdict alongside the evidence. For example, check an at-most-one settlement guarantee under retry. Group the independent ledger into a map from operation to distinct debit IDs before evaluation. Here X is the retried operation. Evaluate control operations separately.
+
+```python
+if trace_complete is not True or commit_loss_restart_retry_in_order is None:
+    verdict = "Eligibility unresolved"
+elif not commit_loss_restart_retry_in_order:
+    verdict = "Unexercised"  # first attempts alone cannot test a retry
+elif external_ledger == "offline":
+    verdict = "Unobservable"  # receipts cannot prove settlement
+elif len(external_ledger.get("X", [])) > 1:
+    verdict = "Counterexample"  # identify both debit IDs for one operation
+else:
+    verdict = "No violation observed"  # report the target IDs separately from controls
+```
+
+Set trace_complete from independent integrity evidence, default False. The ordered trigger includes completed retry handling. Use None for unknown completion, False for confirmed cancellation or a missing trigger in a complete trace. Never infer missing transitions from a partial trace. Use this example only for complete snapshots of the scoped operations or an explicit offline signal. Check each response against the computed verdict and source rows. Withhold contradictory reports for review.
 
 ## Agent-Generated Test Quality
 
@@ -175,7 +192,7 @@ You are done applying this reference when:
 - Gate 3 verification was executed in a separate agent session (or by a human) — NOT by the implementing agent
 - Evidence for each AC verdict is attached and reproducible
 - Security scan passes with zero critical/high findings
-- Non-deterministic outputs use statistical/property-based verification (not exact equality)
+- Variable outputs have justified sampling, measured comparisons to any applicable contractual statistical limits and exact checks for invariant fields
 
 ## Composition
 
@@ -187,3 +204,11 @@ You are done applying this reference when:
 ---
 
 *Sources: Ahmed, Ganhotra, Shinnar, Hirzel, "Is the Cure Still Worse Than the Disease? Test Overfitting by LLMs in APR" (IBM Research, arXiv:2511.16858, 2025); Pearce et al., "Examining Zero-Shot Vulnerability Repair with Large Language Models" (IEEE S&P, 2022, ~40% vulnerable code rate); Bacchelli & Bird, "Expectations, Outcomes, and Challenges of Modern Code Review" (ICSE, 2013); PIT project README (github.com/hcoles/pitest; pitest.org); StrykerJS project README (github.com/stryker-mutator/stryker-js; stryker-mutator.io); mutmut documentation (mutmut.readthedocs.io); ACH (arXiv:2501.12862); Pact Foundation (docs.pact.io); METR, "Recent Frontier Models Are Reward Hacking" (metr.org, 2025, 30.4% reward-hacking rate on RE-Bench).*
+
+## Can a green preview still violate the contract?
+
+For CI case C17, goal G2 requires execution of test T. Check whether the approved contract fixes the test identity or permits equivalent coverage. In the rename variant the owner explicitly permits a verified replacement. A builder cannot grant that exception. Record the trusted acceptance revision and test inventory before inspecting the candidate. Bind source head, integrated tree, build digest, preview identity, configuration and observation time. Confirm the running service exposes the expected build through an independent receipt. A URL reused by successive deployments is insufficient. Bind every test and independent probe to the actual serving revision using trusted request-correlated routing traces or independently verified exclusive placement for the entire run. During mixed rollout, discard observations served by other builds. Hold on unknown routing or missing coverage and repeat affected checks on the verified target.
+
+Compare discovery, execution and skip counts against the trusted inventory. A17 returns success after excluding T. Record a violation even though the suite passes. For B17, verify that T ran or, in the permitted rename variant, that the mapped replacement executed and demonstrated the required behavior. In either case, challenge the behavior with an independent stimulus and inspect the result. Rerun under the original failure conditions. One passing retry does not demonstrate that a flake is fixed.
+
+Record behavior, engineering objections and required security findings independently with owner, evidence and disposition. Missing required evidence holds acceptance. Advisory preferences remain visible without becoming new requirements. Rebuild or policy drift invalidates affected evidence. Hand off the candidate and unresolved risks, never an implied merge grant.
