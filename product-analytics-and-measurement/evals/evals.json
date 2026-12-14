@@ -128,6 +128,16 @@
         "Reports four of five exposed, three of four observed revised, and two of five verified accepted.",
         "Keeps the unobserved channel outcome unknown."
       ]
+    },
+    {
+      "id": "caller-payer-bridge",
+      "prompt": "After replacing payers with callers our dashboard shows 80% preference from 20 of 25 volunteer callers. Claim payer demand increased?",
+      "expected_output": "Separate sampling and definition effects.",
+      "assertions": [
+        "Rejects payer-wide extrapolation",
+        "Requests both definitions on both periods",
+        "Preserves the volunteer denominator"
+      ]
     }
   ]
 }

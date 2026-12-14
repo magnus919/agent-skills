@@ -21,6 +21,8 @@ Treat annotation as a measurement system and a human workflow. The objective is
 useful, auditable labels for a defined downstream decision, not the largest
 possible label count.
 
+When an answer key changes meaning, separate policy revisions from label errors. See [annotator quality](references/annotator-quality.md).
+
 ## Workflow
 
 1. Define the downstream task, population, label unit, label set, edge cases,
