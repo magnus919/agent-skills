@@ -36,3 +36,9 @@ For direct weight interventions, also record the immutable base, exact tensor
 patch, editor/probe history and final artifact identity using
 `templates/weight-edit-study.md`. Require held-out behavioral and post-export
 checks; sparse changes and successful tensor diffs do not establish limited impact.
+
+## Transfer a specialist by failure class
+
+Freeze the candidate generator, input representation, worker, route and label policy as one versioned system. For each new source, sample from the raw eligible roster before retrieval. Link each independently confirmed positive to its first failure stage. Count missing candidates, lost evidence, confident rejections, unresolved escalations and wrong final decisions separately.
+
+Report end-to-end recall over all true positives alongside worker recall conditional on receiving a viable candidate. For 100 positive inputs with 20 retrieval misses and 76 of 80 remaining links recovered by the worker, conditional recall is 95% and final recall is 76% if no other route recovers links or changes answers. Keep related entities together in splits. Require held-out support per consequential slice, a preset limit and a rollback route. Send question diagnosis to system-one.

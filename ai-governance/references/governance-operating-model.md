@@ -276,3 +276,9 @@ A sales agent recommends a faster provider after successful lookups. Support wan
 | Promote or withdraw | Accountable workflow owner | Independent review, affected recipients, limits, expiry and rollback. Stop promotion after an access regression |
 
 Record each decision with its scope, revision, evidence reference, approver and next review trigger. For example, approval to use a snapshot for sales reporting cannot extend to support's live lookup. First exclude out-of-purpose sources even when their measured success is higher. If access is withdrawn, enforce denial immediately, then have the publication owner retract stale recommendations. Require recipient readback before closing the correction. Route retention exceptions to the privacy owner.
+
+## Changing the authorized use of an inferred relationship
+
+A household link inferred for mailing deduplication does not establish payment responsibility. Before another workflow consumes it, record the original and proposed purpose, affected people, evidence and uncertainty, relation revision, accountable policy owner, allowed consumers, expiry, review and correction channel. Require a separate decision on whether the new use is permitted and adequately supported. A model confidence score cannot grant that authority.
+
+Hold consequential use when authority or evidence is missing. If a link is disputed, suspend dependent automation for that case, preserve restricted evidence, identify affected decisions and route correction to each consumer. Require receipts for downstream repair and a named owner for unresolved effects. Route technical enforcement to backend-engineering.

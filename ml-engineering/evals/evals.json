@@ -471,6 +471,16 @@
         "Identifies the model-by-context difference and holds M2 editable below the declared floor.",
         "Reports billed spend and cache or compute measures using distinct units."
       ]
+    },
+    {
+      "id": "conditional-link-recall",
+      "prompt": "Of 100 confirmed positives retrieval misses 20. The worker recovers 76 of the remaining 80. There is no fallback. Report recall and diagnose.",
+      "expected_output": "Separate retrieval from worker performance.",
+      "assertions": [
+        "Reports 95% conditional recall",
+        "Reports 76% end-to-end recall",
+        "Attributes 20 misses to retrieval"
+      ]
     }
   ]
 }

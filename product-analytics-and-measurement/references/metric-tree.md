@@ -176,3 +176,9 @@ North Star: Successful Outcome Rate
     ├── % eligible population using the service
     └── Countermetric: Appeals rate (indicates incorrect decisions)
 ```
+
+## When a customer count changes meaning
+
+Freeze the observation window and event roster. Compute distinct active callers, paying accounts and verified households separately. Choose the unit tied to the decision before interpreting movement. A support staffing question may need caller volume while renewal analysis needs eligible paying accounts. Report unknown links and many-to-many edges. Never silently collapse roommates.
+
+Bridge old and new definitions on both periods. Compare each period under both definitions to isolate reclassification. Compare periods at fixed definition for behavioral change. With 20 favorable responses from 25 volunteer callers, report counts, recruitment and window. The sample supplies no payer-wide preference estimate. Route contested relations to ontology-engineering and clustered uncertainty to data-scientist.
