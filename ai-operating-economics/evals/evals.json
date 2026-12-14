@@ -138,6 +138,16 @@
         "Identifies $4,800 of extra annual loss as the high-use break-even amount.",
         "Conditions adoption on equivalent service constraints."
       ]
+    },
+    {
+      "id": "cheap-worker-costly-checks",
+      "prompt": "A costs $30 plus $40 review per run, B $10 plus $75. A requires $90 setup for each new population. Equal accepted volume and quality. Choose for three and seven runs on one population.",
+      "expected_output": "Compare complete costs at both horizons.",
+      "assertions": [
+        "Finds B cheaper by $45 at three runs",
+        "Finds A cheaper by $15 at seven runs",
+        "Identifies six runs as break-even"
+      ]
     }
   ]
 }

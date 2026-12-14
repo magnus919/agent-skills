@@ -17,6 +17,8 @@ metadata:
 
 # AI Operating Economics
 
+When review costs may reverse a routing decision, price assurance and transfer qualification. See [assurance cost model](templates/assurance-cost-model.md).
+
 ## Overview
 
 AI initiatives are operating interventions, not merely model purchases or ROI spreadsheets. Their value depends on what work changes, who benefits, what quality or risk changes with it, what the complete intervention costs, and whether the organization can observe and govern those changes.
