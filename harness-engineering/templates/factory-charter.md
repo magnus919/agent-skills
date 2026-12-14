@@ -25,3 +25,9 @@
 - Delivery rate, lead time, queue age, rework, escaped defects, full cost and intervention measures:
 - Baseline/candidate task roster / adverse scenarios / evidence limits:
 - Role promotion owner / evaluation / rollback / recurrence window:
+
+## Recurring sources only
+
+| Source and scope | Responsible owner and grant | Retention and last durable cursor | Gap and recovery disposition | Event key and related impacts | Yield sample and missed reports | Renewal date and retirement condition |
+|---|---|---|---|---|---|---|
+| CI test T | CI lead, diagnosis only | Seven days, event 42 | Offline until 09:00, replay pending | Build, revision, test, attempt | Audit dismissed reports weekly | Review monthly, stop on test retirement |

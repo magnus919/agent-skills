@@ -109,3 +109,15 @@ At review, decide whether to assign one bounded investigation, divide it with
 a reason, or close a duplicate. Retain the identities, reported impacts and
 any open uncertainty. A new report during active work follows
 [factory steering](factory-steering.md#example-revalidate-the-affected-work-only).
+
+## Decide what should keep running
+
+A migration ends when the approved inventory is reconciled and the owner accepts the result. A flaky-test investigation service renews only while an owner needs it, a grant permits it and the feed remains useful. For each source sample dismissed and missed reports, measure actionable findings per distinct report, recurring engineer time lost and harm from delay. Prefer fixing a noisy source over automating its noise. Assign a review date and a stop condition such as retirement of the test.
+
+Use one investigator for a single reproducible failure. Use a fixed graph when dependencies and acceptance are stable, such as migrating known packages in order. For shifting reports allow bounded reassignment by area, keeping decision rights and acceptance fixed. Compare accepted outcomes, coordination time and queue age at equal reviewer capacity before increasing fan-out.
+
+### CI case C17
+
+The last durable cursor precedes an outage. Read from that cursor with overlap to a fixed upper bound. Record source event IDs before advancing the cursor. Reconcile prior effects on restart. When retention has removed part of the gap, mark the interval unknown and request an authorized backfill. Never infer zero arrivals from an offline host.
+
+Two notifications for build B4, revision A17, test T and attempt 3 repeat one event. One customer report describes a second impact of that failure. Keep its source and affected party separately under the same investigation. A different attempt remains distinct evidence. The current grant covers diagnosis only. Stop dispatch when the owner leaves, preserve pending claims and resume only after renewal.

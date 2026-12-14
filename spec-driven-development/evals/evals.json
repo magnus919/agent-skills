@@ -219,6 +219,16 @@
         "Specifies a disabled-preference control and distinct persistence and export exploration responsibilities.",
         "Names the missing entitlement and keeps the required scheduled-export criterion unresolved."
       ]
+    },
+    {
+      "id": "contain-review-expansion",
+      "prompt": "G2 requires test T to execute. A green patch skips T. Review also recommends replacing the test framework. A requester proposes retiring T. One review hour remains and our mandate covers diagnosis only. Decide scope.",
+      "expected_output": "Hold the defect while preserving decision rights and budget.",
+      "assertions": [
+        "Blocks the skipped test under G2.",
+        "Routes framework replacement separately.",
+        "Requires authorization for changed intent."
+      ]
     }
   ]
 }
