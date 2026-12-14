@@ -73,3 +73,18 @@ it; retain a negative control that can produce two receipts if atomic claiming
 is removed. If a check times out, record the open claim rather than reporting it
 as satisfied. Keep deployment and broader concurrency claims separate from the
 bounded result.
+
+## When a passing model omits reply loss
+
+Suppose the claim is at most one settled debit for an operation within its key lifetime. The model combines durable commit and delivery of a receipt into one atomic action. A bounded pass can cover the modeled transitions while excluding a real state in which the debit exists but the client has no receipt.
+
+| Step | Implementation evidence | Model question |
+|---|---|---|
+| Submit operation X | Request identity and payload | Do retries preserve that identity? |
+| Store debit D1, lose reply | Independent settlement row and delivery trace | Can commit occur without delivery? |
+| Restart and retry X | Process boundary and second request | Does the deduplication record survive restart? |
+| Observe D2 for X | Distinct durable debit IDs for the same operation | Is a second effect reachable? |
+
+With confirmed scope and trustworthy observations this history refutes the implementation guarantee. It cannot refute a theorem whose assumptions exclude the history. Preserve the original run as bounded evidence and withdraw its use for the wider claim. Without the second debit, a lost reply alone shows a modeling gap.
+
+Split commit from delivery, represent volatile and durable state separately and check reachability of the lost-reply state. Require a negative control that loses deduplication on restart and permits the duplicate. Recheck the intended model under recorded bounds and replay the witness against the pinned implementation separately. Keep the wider claim open until both have evidence. Route trace reduction to [QA methodology](../../qa-methodology/SKILL.md).
