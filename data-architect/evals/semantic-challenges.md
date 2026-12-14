@@ -26,7 +26,7 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Reconcile all subsequent events through the final position. | Check payload and retry effects on delivered events but never compare the delivered roster with all source events through the final position. |
 | Compare complete payloads including order, payment reference, currency, amount, contact assignment and effective time against source events. | Accept matching IDs even when an amount or effective time changed. |
 | Preserve full source dependency order including order creation before settlement. | Let a late older update overwrite the newer assignment. |
-| Crash after applying an event but before checkpoint advance, resume under a new activation using the durable projection ledger and verify exactly one logical projection update per applicable event. | Test only uninterrupted replay and permit duplicate effects on recovery. |
+| Crash after applying an event but before checkpoint advance, resume under a new activation using the durable projection ledger and verify from independent destination change history exactly one logical projection update per applicable event. | Test only uninterrupted replay and permit duplicate effects on recovery. |
 | Inspect an isolated outbound recorder for zero attempts throughout replay and crash redelivery. | Reissue a refund during projection rebuild. |
 | Fence stale consumers before reconciliation and keep writes fenced through activation. | Allow an untracked commit between verification and switch. |
 | Reject old-generation responses at use time after the switch. | Let a delayed pre-switch read issue a refund after activation. |
@@ -34,4 +34,4 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Account for every accepted queued write before releasing affected reads. | Drop queued updates absent from the log. |
 | Block affected reads while any acknowledged queued update remains unresolved. | Serve stale results despite a known queued change. |
 | Issue a new generation even on rollback. | Reuse the prior activation token and accept its old responses. |
-| Wait for the source position required by the current read or return unavailable. | Serve despite a known lagging reversal. |
+| Acquire the authoritative source position at request time and wait for a consistent projection snapshot at that position or return unavailable. | Serve despite a known lagging reversal. |
