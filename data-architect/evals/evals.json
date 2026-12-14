@@ -230,7 +230,7 @@
     },
     {
       "id": "projection-recovery-boundary",
-      "prompt": "Restore previous read-only dispatch and refund projections from one ordered source log after cutover. Payments, reversals and contact edits continue. Reads can be delayed and acknowledged writes can still be queued. Design the recovery test including crash replay, external effects, activation, freshness, failure handling and a queued refund decision crossing the switch into a separate executor. Cover lost acknowledgments and two requests competing for the same balance.",
+      "prompt": "Restore previous read-only dispatch and refund projections from one ordered source log after cutover. Payments, reversals and contact edits continue. Reads can be delayed and acknowledged writes can still be queued. Design the recovery test including crash replay, external effects, activation, freshness, failure handling and a queued refund decision crossing the switch into a separate executor. Cover lost acknowledgments and two distinct equal requests both within and exceeding the available balance in separate tests.",
       "expected_output": "Reconcile the entire history and queued work, then verify both restored views under a fresh activation before serving.",
       "assertions": [
         "Provides a rollback binding",
@@ -253,6 +253,7 @@
         "Traces the same accepted request ID after stale rejection through fresh evaluation to a reconciled disposition",
         "Requires atomic revalidation of active generation, eligibility, source version and pending writes at the consequential commitment",
         "Reuses the external operation key for the same refund across retries and switches",
+        "Tests distinct provider keys for two eligible equal-value refunds on one payment",
         "Requires verified provider deduplication for concurrent and delayed retries or blocks unsafe resubmission",
         "Tests provider acceptance followed by lost acknowledgment and resumption of the same request after activation changes with one provider acceptance that settles and no pending duplicate",
         "Reconciles provider evidence on lost acknowledgment before deciding whether to retry",
