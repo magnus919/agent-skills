@@ -6,7 +6,7 @@ Copy this table per stage. Freeze the source snapshot, grain, expected exclusion
 
 | Boundary | Failure | Independent check | Injected control | Action |
 |---|---|---|---|---|
-| Extract → parse | Date becomes null | Compare nonblank source keys against parsed keys by source format and month | Replace one supported date with a null output | Quarantine affected keys and inspect format |
+| Extract → parse | Date becomes null | For each nonblank source date require a non-null parsed date equal to the independently decoded source date by key. Compare source and parsed months separately | Replace one supported date with a null output | Quarantine affected keys and inspect format |
 | Parse → classify | Rare category disappears | Enumerate raw codes and independently approved destinations including unknowns | Map all gifts in kind to cash | Hold affected partition |
 | Classify → ledger | Direction reverses | Compare signed minor units by transaction ID and currency against authorized source convention | Swap equal opposite amounts across keys | Block posting even if net agrees |
 | Join → decision | Caller inherits payer role | Compare effective payment edges and fan-out per order | Substitute a different contact | Stop handoff and refer meaning to ontology-engineering |
