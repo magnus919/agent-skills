@@ -39,7 +39,9 @@ def digest(obj):
 
 
 def stamp(value):
-    return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ")
+    return datetime.strptime(
+        value, "%Y-%m-%dT%H:%M:%S.%fZ" if "." in value else "%Y-%m-%dT%H:%M:%SZ"
+    )
 
 
 def unique(rows):
@@ -83,18 +85,22 @@ def validate(record, previous):
         require(stamp(o["expiry"]) > stamp(record["observed"]), "invalid expiry")
     prior = [r for r in previous if r["claim"] == record["claim"]]
     require(all(r["operation"] == record["operation"] for r in prior), "claim operation changed")
-    require(all(r["observed"] != record["observed"] for r in prior), "ambiguous observation time")
+    require(
+        all(stamp(r["observed"]) != stamp(record["observed"]) for r in prior),
+        "ambiguous observation time",
+    )
     if previous:
-        require(record["ingested"] >= previous[-1]["ingested"], "ingestion order")
+        require(stamp(record["ingested"]) >= stamp(previous[-1]["ingested"]), "ingestion order")
     prior = sorted(
-        (r for r in prior if r["observed"] < record["observed"]), key=lambda r: r["observed"]
+        (r for r in prior if stamp(r["observed"]) < stamp(record["observed"])),
+        key=lambda r: stamp(r["observed"]),
     )
     findings = {f["id"]: f for r in prior for f in r["findings"]}
     for fid, f in unique(record["findings"]).items():
         require(f["observation"] in observations, "missing finding evidence")
         require(
             not any(
-                r["observed"] > record["observed"] and fid in unique(r["findings"])
+                stamp(r["observed"]) > stamp(record["observed"]) and fid in unique(r["findings"])
                 for r in previous
                 if r["claim"] == record["claim"]
             ),
@@ -154,7 +160,23 @@ def validate(record, previous):
                 "repair outside scope",
             )
             require(v["counterexample"] != v["replay"], "distinct replay required")
-            require(v["counterexample"] == old_obs["reference"], "wrong prior evidence")
+            references = []
+            for earlier in reversed(prior):
+                event = unique(earlier["findings"]).get(fid)
+                if event:
+                    if event["status"] == "resolved":
+                        break
+                    evidence = unique(earlier["observations"])[event["observation"]]
+                    if evidence["result"] == "failed":
+                        references.append(evidence["reference"])
+            require(
+                v["counterexample"] == (references or [old_obs["reference"]])[0],
+                "wrong prior evidence",
+            )
+            require(
+                stamp(observations[f["observation"]]["expiry"]) > stamp(record["ingested"]),
+                "expired replay",
+            )
             require(v["verifier"] != f["mitigation"]["author"], "self verification")
             require(observations[f["observation"]]["result"] == "verified", "replay has not passed")
     for d in unique(record["decisions"]).values():
@@ -162,12 +184,27 @@ def validate(record, previous):
         require(stamp(d["expiry"]) > stamp(d["time"]), "invalid decision window")
 
 
+def decode(text):
+    def strict(pairs):
+        require(len(dict(pairs)) == len(pairs), "duplicate JSON key")
+        return dict(pairs)
+
+    return json.loads(text, object_pairs_hook=strict)
+
+
 def store_root():
     cwd = Path.cwd()
     for root in (cwd, *cwd.parents):
-        if (root / ".git").exists() or (root / ".repository-readiness").exists():
+        if (root / ".git").exists():
             return root / ".repository-readiness"
-    return cwd / ".repository-readiness"
+    return next(
+        (
+            r / ".repository-readiness"
+            for r in (cwd, *cwd.parents)
+            if (r / ".repository-readiness").exists()
+        ),
+        cwd / ".repository-readiness",
+    )
 
 
 def regular(file):
@@ -187,7 +224,7 @@ def path(root, name):
 
 
 def load(root):
-    config = json.loads(regular(path(root, "config.yaml")))
+    config = decode(regular(path(root, "config.yaml")))
     require(isinstance(config, dict), "invalid configuration")
     require(
         set(config) == set(CONFIG)
@@ -206,13 +243,15 @@ def load(root):
             not file.is_symlink() and re.fullmatch(r"[0-9]{8}-[a-f0-9]{64}\.json", file.name),
             "invalid snapshot path",
         )
-        row = json.loads(regular(file))
+        row = decode(regular(file))
         validate(row, records)
         require(file.name == filename(records, row), "snapshot digest or sequence mismatch")
         records.append(row)
     expected = views(config, records)
     for folder in ("findings", "decisions"):
-        for item in path(root, folder).glob("*.md"):
+        directory = path(root, folder)
+        require(not directory.exists() or directory.is_dir(), "invalid projection directory")
+        for item in directory.glob("*.md"):
             require(
                 str(item.relative_to(root)) in expected, "obsolete projection, reconcile manually"
             )
@@ -226,9 +265,11 @@ def filename(records, row):
 def latest(records):
     current = {}
     for row in records:
-        if row["claim"] not in current or row["observed"] > current[row["claim"]]["observed"]:
+        if row["claim"] not in current or stamp(row["observed"]) > stamp(
+            current[row["claim"]]["observed"]
+        ):
             current[row["claim"]] = row
-        elif row["observed"] == current[row["claim"]]["observed"]:
+        elif stamp(row["observed"]) == stamp(current[row["claim"]]["observed"]):
             raise ValueError("ambiguous observation time for claim")
     return current
 
@@ -251,7 +292,7 @@ def summary(row, config, changed=(), now=None):
             continue
         o = obs.get(key)
         result = o["result"] if o else "unknown"
-        if o and (o["expiry"] <= now or affected.intersection(req["inputs"])):
+        if o and (stamp(o["expiry"]) <= stamp(now) or affected.intersection(req["inputs"])):
             result = "stale"
         results[key] = result
         if req["class"] == "mandatory":
@@ -276,7 +317,7 @@ def summary(row, config, changed=(), now=None):
 def status(config, records, changed=(), now=None):
     claims = {claim: summary(r, config, changed, now) for claim, r in latest(records).items()}
     events = {}
-    for row in sorted(records, key=lambda r: r["observed"]):
+    for row in sorted(records, key=lambda r: stamp(r["observed"])):
         for f in row["findings"]:
             req = unique(row["observations"])[f["observation"]]["requirement"]
             events[row["claim"], f["id"]] = (
@@ -320,7 +361,7 @@ def compare(a, b):
 
 def views(config, records):
     # Use recorded ingestion time for reproducible reports. Live status uses UTC now.
-    now = max((r["ingested"] for r in records), default=None)
+    now = records[-1]["ingested"] if records else None
     state = status(config, records, now=now)
     report = [
         "# Repository readiness",
@@ -350,7 +391,7 @@ def views(config, records):
             )
         )
         evidence[r["id"]] = {o["id"]: o["reference"] for o in r["observations"]}
-    for r in sorted(records, key=lambda x: x["observed"]):
+    for r in sorted(records, key=lambda x: stamp(x["observed"])):
         for category in ("findings", "decisions"):
             for item in r[category]:
                 name = f"{category}/{len(r['claim'])}-{r['claim']}--{item['id']}.md"
@@ -465,7 +506,7 @@ def run(args):
                 "views changed, verify store before regenerating",
             )
         require(args.file, "record requires --file")
-        data = json.loads(regular(args.file))
+        data = decode(regular(args.file))
         validate(data, rows)
         dest = path(root, "assessments/" + filename(rows, data))
         rows.append(data)

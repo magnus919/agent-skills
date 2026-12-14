@@ -103,3 +103,15 @@ def test_discover(tmp_path, monkeypatch):
     (tmp_path / "child").mkdir()
     monkeypatch.chdir(tmp_path / "child")
     assert rr.store_root() == tmp_path / ".repository-readiness"
+
+
+def test_precision_and_duplicates(record):
+    with pytest.raises(ValueError):
+        rr.decode('{"result":"failed","result":"verified"}')
+    later = record | {
+        "id": "A2",
+        "parent": rr.digest(record),
+        "observed": "2025-01-01T00:00:00.01Z",
+    }
+    rr.validate(later, [record])
+    assert rr.latest([record, later])["cart"] == later
