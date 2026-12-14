@@ -47,12 +47,29 @@ AI-generated code often exhibits non-deterministic behavior (LLM outputs, random
 
 | Condition | Verification Approach |
 |-----------|----------------------|
-| Output is deterministic (same input → same output always) | Single-run equality check |
-| Output varies across N runs but has invariants | Property-based assertions (shape, bounds, invariants) + N-run sampling (N≥5) |
+| Output is deterministic (same input → same output always) | Exact checks for each selected input and history |
+| Output varies across N runs but has invariants | Check invariants per observation and justify sampling against the risk |
 | Output is probabilistic with known distribution | Statistical tolerance bands (e.g., p95 latency < X) |
 | Output depends on external state (time, random seed) | Pin the external state; verify under controlled conditions |
 
-**Decision rule:** Run the implementation 5 times with identical inputs. If any output differs, the code is non-deterministic — use property-based or statistical verification. Never assert exact equality on non-deterministic output.
+Vary inputs to explore the domain and schedules to explore ordering. Repeat fixed conditions to measure variability with a stated sample rationale. Agreement across repeats cannot establish determinism. Keep exact checks for contractual fields even when other fields vary. Use [property-based testing](property-based-testing.md) for generated histories, including deterministic code.
+
+For an investigation, report only the requested verdict, evidence and next step. Classify the user promise, not the randomness of the program. Compute eligibility from the ordered source trace. Keep a deterministic check of the verdict alongside the evidence. For example, check an at-most-one settlement guarantee under retry. Group the independent ledger into a map from operation to distinct debit IDs before evaluation. Here X is the retried operation. Evaluate control operations separately.
+
+```python
+if trace_complete is not True:
+    verdict = "Eligibility unresolved"
+elif not commit_loss_restart_retry_in_order:
+    verdict = "Unexercised"  # first attempts alone cannot test a retry
+elif external_ledger == "offline":
+    verdict = "Unobservable"  # receipts cannot prove settlement
+elif len(external_ledger.get("X", [])) > 1:
+    verdict = "Counterexample"  # identify both debit IDs for one operation
+else:
+    verdict = "No violation observed"  # report the target IDs separately from controls
+```
+
+Set trace_complete from independent trace integrity evidence, defaulting to False when unknown. Never infer missing transitions from a partial trace. Use this example only for complete snapshots of the scoped operations or an explicit offline signal. Check each response against the computed verdict and source rows. Withhold contradictory reports for review.
 
 ## Agent-Generated Test Quality
 
@@ -175,7 +192,7 @@ You are done applying this reference when:
 - Gate 3 verification was executed in a separate agent session (or by a human) — NOT by the implementing agent
 - Evidence for each AC verdict is attached and reproducible
 - Security scan passes with zero critical/high findings
-- Non-deterministic outputs use statistical/property-based verification (not exact equality)
+- Variable outputs have justified sampling, measured comparisons to contractual statistical limits and exact checks for invariant fields
 
 ## Composition
 

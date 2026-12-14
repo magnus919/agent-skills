@@ -2,6 +2,8 @@
 
 Systematic methods for deriving test cases from specifications. Load when designing test cases for a specific feature, choosing which technique fits a scenario, or reviewing test coverage gaps. Not for test strategy allocation (that's [test-strategy.md](./test-strategy.md)) or exploratory discovery (that's [exploratory-testing.md](./exploratory-testing.md)).
 
+For generated values and action sequences, use [property-based testing](property-based-testing.md) to check whether the critical transition occurred.
+
 ## Technique Overview
 
 | Technique | Input Model | Strength | Weakness |

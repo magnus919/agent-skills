@@ -16,12 +16,13 @@ Design Valkey/Redis failure tests with independent oracles for acknowledged writ
 
 | Directory | Contents |
 |-----------|----------|
+| [Property-based testing](references/property-based-testing.md) | Turn a user promise into generated tests with a [catalog](templates/property-catalog.md) and a [failure report](templates/counterexample-report.md). |
 | `references/in-memory-store-failure-tests.md` | Design Valkey/Redis failure tests with independent oracles for acknowledged writes, duplicate effects, memory pressure and migration boundaries. |
 | `references/` | Focused guides, including: test-strategy, test-automation, quality-gates-and-metrics, regression-testing, test-data-management, performance-testing, security-testing, ci-failure-triage, test-debugging, risk-based-testing, exploratory-testing, test-design-techniques, qa-career-levels, sdet-engineering, ai-code-quality-gates, agentic-eval-design, ai-test-artifact-evidence, agent-ui-navigation, holdout-scenarios |
 | `templates/` | Fillable templates for strategy, verification, mutation review, risk, exploratory work, and AI-assisted artifact evidence and agent UI run records, plus holdout exposure records |
 | `assets/` | 3 quick-reference assets: risk-matrix-grid, test-design-techniques-checklist, qa-definition-of-done |
 | `scripts/` | 2 Python CLIs: risk-prioritize (P×I ranking with --json output), check-ac-testability (vague-AC scanner) |
-| `evals/` | Schema-v1 output-quality eval manifest (26 cases) |
+| `evals/` | Practice cases for reviewing test designs |
 
 ## Quick Start
 
@@ -39,6 +40,7 @@ python3 qa-methodology/scripts/check-ac-testability.py spec.md
 
 ## Triggers
 
+- Check whether retries, restarts or reordered events can violate a user promise.
 - Test strategy design or review
 - Regression suite building, selection, or evolution
 - CI failure triage (exit codes, flake classification, bisect)
