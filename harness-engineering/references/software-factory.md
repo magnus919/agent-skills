@@ -118,6 +118,8 @@ Use one investigator for a single reproducible failure. Use a fixed graph when d
 
 ### CI case C17
 
+On all paths, including uninterrupted operation, require live authorization for each intake, dispatch and external effect. Enforce current scope, approval, expiry, revocation and writer generation at the point of use. Fence stale work and hold on missing proof. Reconcile in-flight effects before reassignment.
+
 The last durable cursor precedes an outage. Read from that cursor with overlap to a fixed upper bound. Within each continuous segment advance only through a contiguous prefix whose events have a durable final disposition or a durable pending record with sufficient authorized payload to resume independently of the source. An ID alone cannot recover expired data. Commit each handoff before or atomically with its cursor. If durable storage is prohibited or fails, hold the cursor and escalate the gap.
 
 On restart, fence stale writers and deduplicate overlapping deliveries against the ledger. Before draining any pending record, reconcile prior effects by stable operation key against the authoritative destination. Mark confirmed effects complete without repeating them. Hold unknown effects for resolution. Retry only confirmed absent work under current authorization with duplicate protection. Never use cursor position as proof of dispatch. Test a crash on both sides of cursor commit followed by source expiry. When retention has removed part of the gap, mark the interval unknown and request an authorized backfill if available. Never infer zero arrivals from an offline host.

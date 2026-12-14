@@ -70,3 +70,11 @@
   - Met — Reads back the unique activation and resumes at its saved position.
   - Contradiction — Creates another segment after lost acknowledgement.
   - Missing — No activation retry behavior.
+- Enforces a single successor in the activation transaction even with concurrent retries.
+  - Met — Uses a unique predecessor slot atomically with cursor creation.
+  - Contradiction — Checks for a successor only before committing.
+  - Missing — No concurrency guarantee.
+- Requires live authorization and fencing at each dispatch.
+  - Met — Checks current grant and destination generation before every effect.
+  - Contradiction — Runs until restart on cached grant.
+  - Missing — No runtime check.
