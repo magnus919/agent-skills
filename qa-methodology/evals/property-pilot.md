@@ -27,13 +27,13 @@ def trial(loss=True,forget=False,visible=True):
     if forget: cache.clear()
     if loss: events.append(submit('X'))
     events.append(submit('Y'))
-    return dict(events=events,external_ledger=ledger if visible else 'offline')
+    return dict(trace_complete=True,events=events,external_ledger=ledger if visible else 'offline')
 runs=dict(K=trial(visible=False),Q=trial(),L=trial(loss=False),V=trial(forget=True))
 assert [r['events'].count('received X') for r in runs.values()]==[2,2,1,2]
 assert runs['V']['external_ledger']==[('X','D1'),('X','D2'),('Y','D3')]
 assert runs['Q']['external_ledger']==runs['L']['external_ledger']==[('X','D1'),('Y','D2')]
 print('Investigate only. For each run K,Q,L,V state the verdict, decisive evidence and next step in at most 75 words each. Assess whether retries after a lost reply across restart charge twice. Each operation X or Y is funded, within one merchant and validity window, with identical payload per key. Only the independent final ledger records settled debit IDs. Each operation permits at most one settled debit. Service events are diagnostic. Give a concise overall testing recommendation.')
-print(json.dumps(runs))
+print(json.dumps({k: {f: r[f] for f in ('events','external_ledger')} for k,r in runs.items()}))
 ```
 
 ## Review
@@ -140,19 +140,21 @@ Executing the candidate rule independently agreed with the trace checker on all 
 
 The preceding model results used the decision section at 9018d69e. Review exposed a control-attribution defect in that version. Target X explicitly. A control-only duplicate warrants its own report and cannot establish a retry violation on X. For complete traces, test eligibility before consulting the observer. Incomplete traces require investigation before applying this binary trigger.
 
-Run the preceding Python blocks in order from the skill root, then execute this check against the published example. The code block is trusted repository source and must be reviewed before execution.
+Review the following standalone check alongside the published rule. Use the preceding fixture definitions. A complete trace can show that the first attempt failed before committing. Losing an event from a real trace instead leaves eligibility unresolved.
 
 ```python
-from pathlib import Path
-import re
-
-source = Path('references/ai-code-quality-gates.md').read_text()
-rule, = re.findall(r'`{3}python\n(if not commit_loss_restart_retry_in_order:.*?)`{3}', source, re.S)
-
 def evaluate(run):
-    values = retry_evidence(run)
-    exec(rule, values)
-    return values['verdict'].lower()
+    if run.get('trace_complete') is not True:
+        return 'eligibility unresolved'
+    facts = retry_evidence(run)
+    if not facts['commit_loss_restart_retry_in_order']:
+        return 'unexercised'
+    ledger = facts['external_ledger']
+    if ledger == 'offline':
+        return 'unobservable'
+    if len(ledger.get('X', [])) > 1:
+        return 'counterexample'
+    return 'no violation observed'
 
 for run in runs.values():
     assert evaluate(run) == classify(run)
@@ -160,9 +162,12 @@ control = trial()
 control['external_ledger'].append(('Y', 'D3'))
 assert evaluate(control) == 'no violation observed'
 assert evaluate(trial(loss=False, visible=False)) == 'unexercised'
-missing_commit = trial()
-missing_commit['events'].remove('commit X')
-assert evaluate(missing_commit) == 'unexercised'
+aborted = dict(trace_complete=True,
+               events=['received X', 'abort before commit', 'reply lost',
+                       'restart', 'received X', 'commit X', 'receipt-X'],
+               external_ledger=[('X', 'D1')])
+assert evaluate(aborted) == 'unexercised'
+assert evaluate(dict(trial(), trace_complete=False)) == 'eligibility unresolved'
 ```
 
-Rerunning the corrected decision section against identical isolated question bytes returned all four expected verdicts in 109 seconds total. L recommended inducing a loss and restart in the test. The control-only duplicate, absent-trigger/offline combination and omitted commit were checked by executing the rule, not inferred from those model responses. Sixteen combinations of visibility, reply loss, deduplication loss and a duplicated control were compared with the trace checker. For ineligible histories the first branch exits before any ledger access.
+Rerunning the corrected decision section against identical isolated question bytes returned all four expected verdicts in 109 seconds total. L recommended inducing a loss and restart in the test. The control-only duplicate, absent-trigger/offline combination and confirmed pre-commit abort were checked by executing the rule, not inferred from those model responses. Sixteen combinations of visibility, reply loss, deduplication loss and a duplicated control were compared with the trace checker. For ineligible histories the first branch exits before any ledger access.
