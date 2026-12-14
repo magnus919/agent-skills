@@ -1275,6 +1275,15 @@
       "description": "Administer and troubleshoot remote Linux, FreeBSD, NetBSD, OpenBSD, and macOS systems safely, one host or a fleet at a time. Use when a task requires SSH, Ansible, Paramiko, POSIX diagnostics, service management, software updates, system configuration, firewall changes, or evidence-led remote operations. Do not use for local-only desktop administration, container or cluster orchestration (route to kubernetes), or cloud consoles that expose no remote shell."
     },
     {
+      "name": "repository-readiness",
+      "source": "./",
+      "skills": [
+        "./repository-readiness"
+      ],
+      "strict": false,
+      "description": "Assess whether humans or coding agents can perform specified engineering operations across software repositories. Use for clean workspace qualification, repository readiness audits, remediation histories, cross-repository reassessment and portfolio comparisons. Do not use for designing a harness, reviewing an individual patch, granting authority or deciding a production launch."
+    },
+    {
       "name": "research-and-vault",
       "source": "./",
       "skills": [
