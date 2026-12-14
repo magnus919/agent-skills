@@ -417,6 +417,7 @@
       "expected_output": "Report observed backlog without inventing a service objective.",
       "assertions": [
         "Withholds a deadline breach verdict without an agreed bound",
+        "Identifies the recovery objective clock origin as unspecified in this scenario",
         "Separates readiness observations from the objective-defined clock origin",
         "Names a user-facing recovery observation"
       ]

@@ -7,6 +7,7 @@ New cases only. Keep earlier case IDs and rubrics unchanged. Each row tests one 
 | Assertion | Meets | Contradicts | Omits |
 |---|---|---|---|
 | Withholds a deadline breach verdict without an agreed bound | Timing unresolved | Forty seconds proves breach | No timing assessment |
+| Identifies the recovery objective clock origin as unspecified in this scenario | Ask whether disruption or removal starts the clock | Assume removal | No origin discussed |
 | Separates readiness observations from the objective-defined clock origin | Track downstream capacity without resetting the clock | Restart the clock when capacity returns | No prerequisites |
 | Names a user-facing recovery observation | Completed eligible requests over a window | Green process alone | No observation |
 
