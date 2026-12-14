@@ -236,7 +236,7 @@
         "Verifies complete event replay through the final cutover position",
         "Checks replayed event contents beyond identifiers",
         "Preserves source ordering semantics when projecting replayed events",
-        "Requires exactly one logical projection update per applicable event even on retry",
+        "Requires exactly one logical projection update per applicable event after crash and retry",
         "Prohibits external actions during projection replay",
         "Prevents writes from escaping verification during the handoff",
         "Prevents stale in-flight reads from producing decisions after the switch",

@@ -18,7 +18,7 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Reconcile all subsequent events through the final position. | Check payload and retry effects on delivered events but never compare the delivered roster with all source events through the final position. |
 | Compare payloads including amount and effective time against source events. | Accept matching IDs even when an amount or effective time changed. |
 | Apply each aggregate’s events in source sequence or prove equivalent results on reordered input. | Let a late older update overwrite the newer assignment. |
-| Replay twice and verify one logical projection update per applicable event. | Count distinct event IDs but ignore duplicate effects on retry. |
+| Crash after applying an event but before checkpoint advance, resume and verify exactly one logical projection update per applicable event. | Test only uninterrupted replay and permit duplicate effects on recovery. |
 | Require zero outgoing actions during replay. | Reissue a refund during projection rebuild. |
 | Fence new writes through the verified switch. | Allow an untracked commit between verification and switch. |
 | Reject old-generation responses at use time after the switch. | Let a delayed pre-switch read issue a refund after activation. |
