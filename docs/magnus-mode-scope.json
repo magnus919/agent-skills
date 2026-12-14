@@ -563,6 +563,10 @@
     "scope": "route",
     "description_sha256": "b56aec8193b5bea3abe96f2e6cb0007d614d706f8765e517adcaa813e076c495"
   },
+  "repository-readiness": {
+    "scope": "route",
+    "description_sha256": "d69d8e4d06ddb2b910a833c9c5c0caadb8166ba4953ac9c38191171302013910"
+  },
   "research-and-vault": {
     "scope": "unrelated",
     "description_sha256": "36599c1565128227a39e945830989ca4a97064da19bb9737a12959bfe0245a6c"
