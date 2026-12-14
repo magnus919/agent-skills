@@ -31,6 +31,7 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Fence stale consumers before reconciliation and keep writes fenced through activation. | Allow an untracked commit between verification and switch. |
 | Reject old-generation responses at use time after the switch. | Let a delayed pre-switch read issue a refund after activation. |
 | Reject a pre-switch queued refund at the executor despite an unchanged source version. | Trust queued results from a retired activation. |
+| Retain the accepted request and requeue under the same durable ID for fresh evaluation, reconciling any prior effect before retry. | Drop the accepted request with the stale decision. |
 | At commit atomically check activation, current eligibility, source version and unresolved writes. | Check when enqueueing and trust that result at commit. |
 | Keep affected decisions paused on mismatch. | Reopen both views despite a known mismatch. |
 | Account for every accepted queued write before releasing affected reads. | Drop queued updates absent from the log. |

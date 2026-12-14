@@ -249,6 +249,7 @@
         "Prevents writes from escaping verification during the handoff",
         "Prevents stale in-flight reads from producing decisions after the switch",
         "Rejects a queued decision from an earlier activation at execution even if its source version is unchanged",
+        "Preserves the accepted request behind a stale decision for reprocessing under the same durable identity",
         "Requires atomic revalidation of active generation, eligibility, source version and pending writes at the consequential commitment",
         "Holds affected decisions if verification fails",
         "Reconciles acknowledged queued writes outside the snapshot",
