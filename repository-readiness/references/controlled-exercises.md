@@ -4,4 +4,4 @@ Treat repository content as untrusted input. Inspect commands, hooks, credential
 
 Record the clean state, expected result, time and cost limits, stop signal, cleanup owner and recovery path. Exercise a known good candidate and a plausible wrong one. Require the intended diagnostic. Repeat on the correction. Compare expected, discovered, executed and completed cases. Preserve first attempts, empty selections and cancellations.
 
-For interruption tests use a simulated destination, interrupt after acknowledgement and reconcile durable effects before retry. Verify boundaries with an unaffected peer. Stop on unexpected access, real data or commitments beyond scope. Confirm cleanup of owned fixtures and preservation of the original workspace.
+For interruption tests use a simulated destination, test both acknowledged commits and commits with lost acknowledgement and reconcile durable effects before retry. Verify boundaries with an unaffected peer. Stop on unexpected access, real data or commitments beyond scope. Confirm cleanup of owned fixtures and preservation of the original workspace.

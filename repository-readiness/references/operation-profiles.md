@@ -5,7 +5,7 @@ Select by ID using this table. Assign a local accountable owner to each instance
 | Profile | Starting scope | Expand for |
 |---|---|---|
 | local-patch | 01–24, 55–60, 64–69 | 25–30 regression or user behavior, 31–33 stored data |
-| publish | local-patch plus 34–39, 49–51 | 46–48 remote effects, 61–63 dependency changes |
+| publish | local-patch plus 34–39, 49–51 | 46–48 remote effects, 61–63 dependency changes, 70 artifact publication |
 | rollout | publish plus 40–48, 70–75 | 31–33 migrations, 52–54 incident follow-up |
 | maintain | 49–54, 67–69 | every expired or changed dependency |
 
