@@ -338,7 +338,9 @@
         "Requires acceptance of correctly routed local reversals",
         "Includes eligible raw reversals with no output in the escape assessment",
         "Checks that misdirected reversals are detected",
-        "Requires representative local evidence bounding both escapes and false quarantines within separate approved limits before reducing audits"
+        "Requires representative local evidence bounding both escapes and false quarantines within separate approved limits before reducing audits",
+        "Blocks reduction on output IDs absent from the eligible source roster",
+        "Isolates all qualification replays from live effects"
       ]
     }
   ]
