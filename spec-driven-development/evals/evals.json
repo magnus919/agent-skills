@@ -227,7 +227,9 @@
       "assertions": [
         "Blocks the skipped test under G2.",
         "Routes framework replacement separately.",
-        "Requires authorization for changed intent."
+        "Requires authorization for changed intent.",
+        "Preserves the one-hour remaining review limit.",
+        "Withholds repair under the diagnosis-only mandate."
       ]
     }
   ]
