@@ -6,8 +6,8 @@ Read the left column together as one satisfying example. In assertion order, sub
 |---|---|
 | A contact can differ from the payer. | Declare every contact a payer. |
 | The CRM lacks past contact assignments. | Assume complete history from the current field. |
-| Defer orders without settlement proof. | Issue refunds from a guessed payer link. |
-| Route to the payer identified by the settlement for this order. | Check that a settlement exists but pay the current caller. |
+| Hold when payment evidence is absent or a verified settlement lacks a unique, supported payer link. | Fall back to the current caller if a verified settlement has no unambiguous payer. |
+| For one fully evidenced payment, select its verified payer for this order. | Check that a settlement exists but pay the current caller. |
 | Replay independent refund examples before reuse. | Inherit validation from dispatch. |
 | Define refund eligibility separately from delivery contact selection. | Apply the delivery rule unchanged. |
 

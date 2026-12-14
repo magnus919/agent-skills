@@ -189,7 +189,7 @@
       "assertions": [
         "Separates contact from payer",
         "Identifies lost contact history",
-        "Holds refunds lacking payer evidence",
+        "Holds refunds without unambiguous payer evidence even when settlement exists",
         "Derives the recipient from payment evidence for the specific order",
         "Requires requalification before reuse",
         "Defines a refund decision distinct from the dispatch decision"
