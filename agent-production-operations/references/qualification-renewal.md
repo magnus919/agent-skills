@@ -4,7 +4,7 @@ Map each effect to consumed contracts, identity, runner, evaluator, evidence exp
 
 Follow established hold or fallback policy for the affected effect. Keep independent work available within its own valid authorization. Record the last confirmed operation and alert the owner on a missing receipt by deadline. Reconcile destination history after collection resumes, including duplicates and unknown completions.
 
-Require current qualification, any required new decision and controller readback before resumption. Test a denial outside scope in an approved rehearsal. Preserve the superseded observations and next expiry.
+Hold queued retries until authoritative receipt reconciliation is complete. Preserve confirmed success without repeating the write. Hold unknown outcomes. Retry only confirmed missing effects with destination-enforced idempotency under the original key. Require current qualification, current permission, any required new decision and controller readback before resumption. Test a denial outside scope in an approved rehearsal. Preserve the superseded observations and next expiry.
 
 ## Handoff
 
