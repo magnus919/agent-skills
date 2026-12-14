@@ -12,3 +12,4 @@ Each row tests the corresponding assertion in isolation. Compare the two fragmen
 | Reject approval invalidated between read and publication in the commit transaction. | Check freshness only when reading the decision. |
 | Atomically match approved publisher, destination, environment, scope, bytes, input digest, roster, runtime, evaluator and policy at publication. | Accept a changed input snapshot with unchanged IDs. |
 | At commit atomically reject withdrawal of either verifier or publisher authority even with a valid approval. | Check both grants only at admission. |
+| Authenticate the successful replay result and evidence digest for that exact approved tuple including input snapshot and evaluator. | Approve a different snapshot from the one replayed. |
