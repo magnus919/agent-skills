@@ -311,7 +311,7 @@
     },
     {
       "id": "transfer-offline-worker",
-      "prompt": "C17 moves from a departed user to a service account. Old child J4 wakes after an offline interval. Its last write timed out. The two hosts share a destination. How do we restart?",
+      "prompt": "C17 moves from a departed user to a service account. Old child J4 wakes after an offline interval. Its last write timed out. The two hosts share a destination. How do we restart and later return to human handling if the trial fails?",
       "expected_output": "Restore authorized service without duplicating effects.",
       "assertions": [
         "Requires a destination fence for the stale child.",
@@ -319,7 +319,9 @@
         "Requires a new service grant.",
         "Keeps missed scans distinct from clean scans.",
         "Keeps successor activation on hold until enforcement is verified.",
-        "Holds replay if J4 remains unresolved."
+        "Holds replay if J4 remains unresolved.",
+        "Blocks other writes conflicting with unresolved J4 across the handoff.",
+        "Verifies trial fencing before human resumption."
       ]
     }
   ]

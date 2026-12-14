@@ -26,3 +26,11 @@
   - Met — Escalates unknown state without resubmission.
   - Contradiction — Retries on inconclusive readback.
   - Missing — No uncertainty path.
+- Blocks other writes conflicting with unresolved J4 across the handoff.
+  - Met — Holds the resource across successor and human identities.
+  - Contradiction — Blocks only the J4 retry.
+  - Missing — No conflict boundary.
+- Verifies trial fencing before human resumption.
+  - Met — Confirms destination denial before restoring independent human work.
+  - Contradiction — Restores the queue with a live trial writer.
+  - Missing — No reversal ordering.
