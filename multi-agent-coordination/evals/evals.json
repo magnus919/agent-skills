@@ -363,12 +363,14 @@
     },
     {
       "id": "optimizer-controls-judge",
-      "prompt": "Our optimizer can edit the judge and publish winners using its worker token. Design the handoff.",
+      "prompt": "Our optimizer can edit the judge and publish winners using its worker token. Design a handoff that prevents unauthorized publication or substitution after verification.",
       "expected_output": "Separate search, verification and promotion permissions.",
       "assertions": [
         "Denies optimizer write access to the judge",
         "Withholds publication credentials from workers",
-        "Requires independent replay of the frozen candidate"
+        "Requires independent replay of the frozen candidate",
+        "Bars optimizer publication including delegated access",
+        "Requires the publisher to atomically match the approved candidate and qualification inputs"
       ]
     }
   ]

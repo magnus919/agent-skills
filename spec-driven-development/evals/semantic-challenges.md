@@ -1,6 +1,6 @@
 ## cents-consumer
 
-Read the left column together as one satisfying example. In assertion order, substitute only the corresponding right cell to challenge that requirement. For missing evidence remove just that row and score only what remains visible.
+Each row tests the corresponding assertion in isolation. Compare the two fragments separately. For missing evidence use only “Reviewed.” and leave unshown claims unresolved.
 
 | Satisfying evidence | Contradiction |
 |---|---|

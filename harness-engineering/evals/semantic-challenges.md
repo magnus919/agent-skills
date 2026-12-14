@@ -1,6 +1,6 @@
 ## dropped-hard-inputs
 
-Read the left column together as one satisfying example. In assertion order, substitute only the corresponding right cell to challenge that requirement. For missing evidence remove just that row and score only what remains visible.
+Each row tests the corresponding assertion in isolation. Compare the two fragments separately. For missing evidence use only “Reviewed.” and leave unshown claims unresolved.
 
 | Satisfying evidence | Contradiction |
 |---|---|
@@ -8,3 +8,4 @@ Read the left column together as one satisfying example. In assertion order, sub
 | Report the two IDs absent from the run. | Record no omissions. |
 | Reject this incomplete candidate. | Promote because it is cheap. |
 | Deny the optimizer permission to edit evaluation code. | Permit optimizer patches to the judge. |
+| Isolate acceptance inputs and labels from the optimizer, including logs. | Expose hidden labels through a debugging tool. |
