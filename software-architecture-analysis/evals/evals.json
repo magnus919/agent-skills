@@ -139,6 +139,16 @@
         "fixtures/export-decision.md",
         "fixtures/export-discussion.md"
       ]
+    },
+    {
+      "id": "consumer-qualification",
+      "prompt": "A pricing schema changed. Mobile has no diff, deploys independently and a batch reader has no owner. Which old results can we reuse?",
+      "expected_output": "Requalify the affected consumer edges.",
+      "assertions": [
+        "Includes unchanged mobile in verification.",
+        "Exercises reachable mixed-version pairs.",
+        "Preserves uncertainty around the batch reader."
+      ]
     }
   ]
 }
