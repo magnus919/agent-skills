@@ -12,3 +12,7 @@ Freeze the eligible roster, input snapshot, definition, reference version, worke
 Example — 900 agreements, 100 disagreements. A simple random audit of 90 agreements finds two confirmed shared errors and no unknowns. Estimate 20 escaped cases, about 2.22% of agreements or 2% of all inputs, before sampling uncertainty. This excludes errors introduced by review. If review capacity cannot establish the required bound, hold promotion.
 
 [Kim et al., ICML 2025](https://proceedings.mlr.press/v267/kim25e.html) document correlated errors. [The talk at 16:33](https://ai.engineer/talks/Fa3hQVIKShw-just-in-time-ontologies-what-cheap-intelligence) reports an unresolved sign dispute. Unanimity alone cannot adjudicate it.
+
+## Overall promotion gate
+
+Reconcile every original ID to one final disposition. Audit final actions across agreements, reviewed disagreements (including missed repairs and reviewer regressions), abstentions, timeouts and unmatched inputs. Partition by original path and consequence so each eligible ID contributes once. Apply the sampling procedure to final harm within each partition, including harmful omissions under the declared deadline. Treat missing final evidence as potentially harmful for the upper bound. Sum population-weighted simultaneous upper bounds (for example with Bonferroni-adjusted confidence levels) over the original roster. Also check each required slice, coverage floor and latency limit. Hold if any limit is exceeded or unsupported. The 20-case estimate above cannot authorize promotion by itself.
