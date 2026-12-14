@@ -17,6 +17,7 @@ It works across CSV, JSON, text, DataFrames, SQL extracts, and pipeline boundari
 | `templates/` | Cleaning plan, decision log, transformation log, exception register, schema contract, quality report |
 | `scripts/profile_dataset.py` | Read-only CSV/TSV/JSONL profiler |
 | `scripts/reconcile_dataset.py` | Read-only key, row-count, and aggregate reconciliation |
+| `scripts/semantic-mutation-suite.py` | Print five synthetic cases to check whether lost dates, categories or signs slip through |
 | `scripts/test_*` | Deterministic tests for bundled scripts |
 | `evals/evals.json` | Output-quality evaluation cases |
 
