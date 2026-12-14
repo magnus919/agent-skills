@@ -100,3 +100,7 @@ into the [trace-to-eval feedback pipeline](trace-to-eval-feedback.md). Breaches
 that reveal an eval gap (the eval suite did not catch a behavior that led to a
 breach) generate new eval cases. Tool failures that follow a pattern (e.g.,
 timeout spikes after deploy) feed release-gate updates.
+
+## Handoff receipt
+
+Record C17 job J4, old generation 6, proposed generation 7, destination, last cursor, missed intervals, denial receipt, observed prior effect and successor grant expiry. Distinguish unreachable host, missed run, attempted failure and successful empty scan. If J4 timed out after publication, query the destination for J4 under authorized read access. Report unknown until reconciled. Do not issue a second write just because the client timed out.

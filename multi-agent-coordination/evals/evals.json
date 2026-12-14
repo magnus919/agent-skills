@@ -346,6 +346,20 @@
         "Compares reviewed sharing against local experience.",
         "Includes held-out tasks from a later release."
       ]
+    },
+    {
+      "id": "trace-shared-retry-advice",
+      "prompt": "Ten workers copied one retry recommendation. It hides a regression. Three drafts used it and two isolated workers use different operations to change the same field of one draft. A lease expires after a lost write acknowledgement. How do we recover?",
+      "expected_output": "Withdraw the flawed lesson and reconcile shared ownership.",
+      "assertions": [
+        "Counts a single source observation.",
+        "Revalidates affected drafts.",
+        "Prevents competing writes to the same destination.",
+        "Verifies correction at consumers beyond notification.",
+        "Uses a common exclusion boundary across different conflicting operations.",
+        "Persists pending intent before dispatch independently of lease expiry.",
+        "Blocks conflicting writes on takeover until pending effects are reconciled."
+      ]
     }
   ]
 }
