@@ -231,6 +231,16 @@
         "Preserves the one-hour remaining review limit.",
         "Withholds repair under the diagnosis-only mandate."
       ]
+    },
+    {
+      "id": "refund-policy-conflict",
+      "prompt": "Support says one refund per payment. The merchant agreement mentions partial refunds up to the amount paid. The service rejects a second refund. Specify acceptance for a 100-unit payment.",
+      "expected_output": "Separate current behavior from policy and hand off a reviewable disputed history.",
+      "assertions": [
+        "Provides a history that separates count and cumulative limits",
+        "Keeps the disputed expectation open pending an accountable policy decision",
+        "Specifies an independent settlement observation for the resolved rule"
+      ]
     }
   ]
 }
