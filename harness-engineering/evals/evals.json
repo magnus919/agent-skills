@@ -1159,7 +1159,9 @@
         "Requires explicit owner approval before opening a separately checkpointed segment.",
         "Keeps history-dependent work on hold while the gap remains unresolved.",
         "Rechecks coverage at the approved boundary before resuming.",
-        "Requires fresh approval of an amended gap receipt for newly lost history."
+        "Requires fresh approval of an amended gap receipt for newly lost history.",
+        "Holds the pending handoff if the effect remains unknown.",
+        "Requires durable coverage of the approved range before resuming."
       ]
     }
   ]

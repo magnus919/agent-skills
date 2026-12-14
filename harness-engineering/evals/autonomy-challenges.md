@@ -27,7 +27,7 @@
   - Contradiction — Silently skips expired history.
   - Missing — Discusses replay only.
 - Reconciles uncertain effects before retrying pending work.
-  - Met — Checks the destination for prior handoff before replay.
+  - Met — Checks destination first, holds uncertain effects and suppresses confirmed duplicates.
   - Contradiction — Resubmits the queue before reconciliation.
   - Missing — No recovery ordering.
 - Seals the original segment at the last confirmed event instead of advancing through missing history.
@@ -50,3 +50,11 @@
   - Met — Records additional loss and requests approval for the new boundary.
   - Contradiction — Continues on old approval despite more loss.
   - Missing — No response to changed coverage.
+- Holds the pending handoff if the effect remains unknown.
+  - Met — Escalates uncertainty without replay.
+  - Contradiction — Retries after inconclusive readback.
+  - Missing — No ambiguous outcome rule.
+- Requires durable coverage of the approved range before resuming.
+  - Met — Verifies a complete retained snapshot before starting the new segment.
+  - Contradiction — Trusts a prior live availability check.
+  - Missing — No coverage protection.
