@@ -1,0 +1,14 @@
+# Who may change a decision pipeline?
+
+Separate permissions even when one model plays multiple roles. A new prompt alone cannot isolate credentials or provide independent evidence.
+
+| Actor | May produce | Must not control |
+|---|---|---|
+| Builder | Decision specification, data scope, cost proposal, known failure examples | Approval of its own consequential changes |
+| Worker | One typed proposal per task, source references, uncertainty and failure status | Changes to the task roster or policy |
+| Optimizer | Versioned alternatives within a preapproved search space | Hidden answers, evaluator changes or production promotion |
+| Independent verifier | Replay evidence and disposition against frozen criteria | Retroactive relaxation of failed criteria |
+
+Assign the decision owner responsibility for budgets, exceptions and promotion. Give every dispatch a run ID, input digest, contract revision, deadline, spend reservation and destination. Reject stale results. Preserve failed attempts and reconcile reservations on cancellation. When one actor fills several roles, require an isolated checker and separately authorized approval for consequential changes.
+
+Example — an optimizer proposes skipping uncertain cases. Compare the returned roster with the original before computing quality. Quarantine omissions and route any proposed scope change to the owner as a new experiment. Stop dispatch when the budget cannot cover checking. Resume only after the owner approves a new envelope and outstanding work is reconciled.

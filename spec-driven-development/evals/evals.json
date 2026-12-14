@@ -219,6 +219,16 @@
         "Specifies a disabled-preference control and distinct persistence and export exploration responsibilities.",
         "Names the missing entitlement and keeps the required scheduled-export criterion unresolved."
       ]
+    },
+    {
+      "id": "cents-consumer",
+      "prompt": "The extractor emits cents and a new consumer expects dollars. Both suites pass. Can the factory reuse the step?",
+      "expected_output": "Exercise the composed conversion before acceptance.",
+      "assertions": [
+        "Requires an integrated example with correct conversion",
+        "Separates local from integrated evidence",
+        "Holds promotion pending consumer evidence"
+      ]
     }
   ]
 }

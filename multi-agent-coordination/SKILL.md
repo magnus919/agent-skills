@@ -25,6 +25,8 @@ mechanics; this skill supplies the cross-agent contract those harnesses must uph
 Existing factory material in harness-engineering remains usable through explicit
 handoffs; do not create a competing scheduler, task database or authority registry.
 
+When builders, workers and optimizers share a pipeline, separate authority for changing the checks. See [optimization authority](references/optimization-authority.md).
+
 ## Authority and first move
 
 Confirm the target, scope, and rollback path before acting. Read-only discovery may proceed without confirmation.

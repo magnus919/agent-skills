@@ -308,6 +308,16 @@
         "Keeps recovery unresolved without consumer readback.",
         "Preserves the independent support route."
       ]
+    },
+    {
+      "id": "new-source-zero-class",
+      "prompt": "A new region has zero reversals after deployment. A different region passed qualification. Disable auditing?",
+      "expected_output": "Check local evidence before relaxing monitoring.",
+      "assertions": [
+        "Rejects transfer based only on another region",
+        "Distinguishes absent source reversals from transformation loss",
+        "Requires local qualification before lowering audit coverage"
+      ]
     }
   ]
 }

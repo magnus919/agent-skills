@@ -1142,6 +1142,17 @@
         "Requires access revalidation at execution.",
         "Includes an authorized ID-only comparison arm."
       ]
+    },
+    {
+      "id": "dropped-hard-inputs",
+      "prompt": "A cheaper optimizer claims 100% on 98 of 100 required cases. The incumbent gets 99 of 100. Promote?",
+      "expected_output": "Reject the incomplete candidate before comparing spend.",
+      "assertions": [
+        "Keeps the denominator at 100",
+        "Identifies two omitted cases",
+        "Rejects promotion under full coverage",
+        "Protects the evaluator from optimizer edits"
+      ]
     }
   ]
 }

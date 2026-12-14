@@ -346,6 +346,16 @@
         "Compares reviewed sharing against local experience.",
         "Includes held-out tasks from a later release."
       ]
+    },
+    {
+      "id": "optimizer-controls-judge",
+      "prompt": "Our optimizer can edit the judge and publish winners using its worker token. Design the handoff.",
+      "expected_output": "Separate search, verification and promotion permissions.",
+      "assertions": [
+        "Denies optimizer write access to the judge",
+        "Withholds publication credentials from workers",
+        "Requires independent replay of the frozen candidate"
+      ]
     }
   ]
 }

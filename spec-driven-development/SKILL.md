@@ -25,6 +25,8 @@ metadata:
 
 A methodology for building software where **specifications are the executable input** to an AI code generation pipeline. The factory model: specs are blueprints, AI agents are the assembly line, verification is quality control, and gates catch defects before they compound.
 
+When a factory step is reused, qualify it with its actual consumer. See [segment promotion](references/segment-promotion.md).
+
 ## Pipeline Overview
 
 ```

@@ -1,0 +1,25 @@
+# Reusable transformation record
+
+Fill once per candidate. A passing segment establishes only its own contract. Qualify the composed path separately.
+
+| Field | Evidence to bind |
+|---|---|
+| Decision | Consumer, question, excluded uses, accountable owner and cost of a wrong result |
+| Input | Snapshot hash, eligible ID roster and grain, source permissions, effective time and unresolved states |
+| Execution | Runtime adapter and model revisions, prompt, tools, code, mapping and dependency digests |
+| Output | Typed records, evidence pointers, unique disposition for every input, parent keys for fan-out |
+| Failure definition | Independent oracle, signed or otherwise protected checker revision, required slices, hard limits, clean and planted controls |
+| Experiment | Baseline, allowed knobs, trial limit, total money and time caps, permissions, stop owner |
+| Recovery | Checkpoint, idempotency key, sink receipt, reconciliation query and prior accepted revision |
+| Reuse | Qualified domains, expiry, change triggers, reviewer, decision and evidence location |
+
+## Run a bounded search
+
+1. Replay the incumbent in an isolated adapter with stable input, output, checkpoint and cancellation semantics. Require a clean pass and a known defect rejected for the expected reason. If the detector cannot distinguish them, stop search.
+2. Give the optimizer redacted failure traces and past trial notes. Keep the eligibility list, evaluator, acceptance thresholds, hidden labels and promotion credentials outside its write boundary. Reserve verification budget before admitting trials. Stop on a hard failure, exhausted limit or no remaining affordable trial.
+3. Append every attempt, including errors, retries and excluded candidates. Compare feasible runs on cost, quality and elapsed time with repeats. Remove dominated candidates only within comparable workloads. Let the owner choose trade-offs under predeclared constraints.
+4. Have an independent verifier replay the frozen winner on untouched cases and check downstream joins. A new domain, changed parser or altered question invalidates the corresponding evidence. Requalify affected dependents before reuse. Roll back by restoring compatible bindings and reconciling committed effects before replay.
+
+Example — a classifier returns 98 correct answers from 98 attempted after dropping two hard inputs. A baseline returned 99 correct from 100. With complete coverage required, reject the candidate before comparing prices. Preserve both missing IDs in the trial log.
+
+Adapted from [bounded pilots in Olickel’s talk](https://ai.engineer/talks/Fa3hQVIKShw-just-in-time-ontologies-what-cheap-intelligence). These controls apply across runtimes.

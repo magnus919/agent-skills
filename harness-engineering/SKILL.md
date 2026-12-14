@@ -31,6 +31,8 @@ load [the factory procedure](references/software-factory.md), not a generic
 collection of agent personas. Keep business operating-model decisions with
 operational-design and ai-operating-economics through the catalog handoffs.
 
+For bounded optimization of a recurring transformation, freeze the failure criteria and qualify reuse. See [validated pipeline segment](templates/validated-pipeline-segment.md).
+
 ## Cross-agent coordination boundary
 
 For decomposition, topology, team ownership, distributed context and collective
