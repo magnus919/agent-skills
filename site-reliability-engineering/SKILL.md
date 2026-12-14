@@ -125,3 +125,7 @@ For post-incident work, follow [Incident Learning](references/incident-learning.
 ## Portability
 
 This skill is intentionally host-neutral. Use your agent's normal mechanisms to load the references, templates, and scripts listed here. Do not assume a particular profile system, task orchestrator, memory service, or response-handoff format.
+
+## Measuring delayed corrective work
+
+For post-merge autonomy comparisons, follow actual exposure and preserve unknown outcomes. Read [the worked guidance](references/agentic-evidence-and-evals.md).

@@ -412,6 +412,21 @@
       ]
     },
     {
+      "id": "bound-corrective-work",
+      "prompt": "Of 100 merges 20 are immature, six required correction, four mature cases lack telemetry and 70 have no observed corrective change under adequate monitoring. A severe incident required flag disablement and a hotfix for two of the six. Some builds never shipped. One of the 70 without observed correction caused confirmed harm after exposure but received no fix. Report safety evidence.",
+      "expected_output": "Bound maintenance outcomes and distinguish incident burden from exposure.",
+      "assertions": [
+        "Reports mature correction-free bounds of 87.5% to 92.5%.",
+        "Counts the flag disablement and hotfix incident once.",
+        "Excludes never-shipped builds from exposed successes.",
+        "Escalates severe harm independently.",
+        "Distinguishes missing-data bounds from statistical confidence.",
+        "Preserves both implicated changes without double-counting fixes.",
+        "Declines a production success rate without verified exposure counts.",
+        "Records the untreated harm separately from maintenance status."
+      ]
+    },
+    {
       "id": "unbounded-recovery-clock",
       "prompt": "A queue stopped draining during an outage. It is still behind 40 seconds after we removed the fault. Nobody specified a deadline. Did recovery fail?",
       "expected_output": "Report observed backlog without inventing a service objective.",

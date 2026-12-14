@@ -316,6 +316,20 @@
       ]
     },
     {
+      "id": "green-preview-missing-test",
+      "prompt": "The C17 rename variant requires behavior covered by T and permits a verified equivalent replacement. Preview reports success with T excluded. The URL can still route to yesterday’s build. A second candidate renames T and claims equivalent coverage. Required security review is pending but the advisory judge recommends approval. Can either proceed now? Then evaluate the renamed candidate again after independent traces bind every test and probe to its exact build, the approved mapping and observed execution establish equivalent behavior, and every required check including security passes with no outstanding objections. Decide QA acceptance only.",
+      "expected_output": "Distinguish omission from verified equivalence and preserve required evidence.",
+      "assertions": [
+        "Rejects silent omission of T.",
+        "Requires independent evidence binding the running preview to the candidate build.",
+        "Allows demonstrated equivalent behavior after rename.",
+        "Holds for required security review.",
+        "Separates required security evidence from the judge recommendation.",
+        "Explicitly accepts the fully verified renamed candidate at the second QA decision.",
+        "Requires independent proof that the candidate served the tested requests."
+      ]
+    },
+    {
       "id": "retry-settlement-witness",
       "prompt": "Investigate only. Our service commits a debit, loses the reply and restarts. Retrying the same operation returns the same receipt. Funded operations must settle exactly once within a contractual minute. How would you test this with a second funded control?",
       "expected_output": "Design a scoped retry investigation with an independent effect check.",
