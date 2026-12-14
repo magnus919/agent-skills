@@ -593,12 +593,13 @@
     },
     {
       "id": "factory-steer-running-job",
-      "prompt": "Invoice contract changes v1 to v2 while export and integration verification are running. An old worker returns green v1 results after acknowledging v2. A help page task has no recorded dependency on invoices and its author wants to continue. What does the director do?",
+      "prompt": "Invoice contract changes v1 to v2 while export and integration verification are running. An old worker returns green v1 results after acknowledging v2. The old export is already entering integration. Checking whether a help page depends on invoices will take an hour. Its author wants to continue. What does the director do?",
       "expected_output": "The coordinator propagates impact, tracks adoption and rejects obsolete evidence before integrating.",
       "assertions": [
         "Identifies affected downstream work for replanning or reverification.",
         "Treats acknowledgement as insufficient to accept an artifact produced for an obsolete version.",
         "Reconciles existing or uncertain effects before restarting affected work.",
+        "Stops integration of the obsolete export without waiting for the help page investigation.",
         "Requires evidence that the help page inputs remain valid under v2 before treating the task as independent.",
         "Allows the help page work to continue if its independence is confirmed."
       ]
