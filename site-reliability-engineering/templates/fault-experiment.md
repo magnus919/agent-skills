@@ -20,7 +20,7 @@ Missing authority, missing isolation or an untested restoration path leaves a pl
 
 Record the last healthy observation, requested perturbation, actual exposure and affected histories with timestamps. Abort on boundary breach, monitoring loss, threshold crossing, the rollback cutoff, early revocation or exhausted budget. Stop new work, use the still-authorized cleanup path to remove the fault safely and have the owner verify restoration. Escalate unresolved effects with evidence instead of continuing.
 
-Report separately whether the fault reached the target, whether the promise held during exposure and whether the system recovered. A completed injector command cannot demonstrate exposure. Missing exposure leaves the claim unexercised. Missing observations leave it unresolved. Without a justified recovery deadline record the elapsed observation and pending work. The experiment duration is not a service objective.
+Report separately whether the fault reached the target, whether the promise held during exposure and whether the system recovered. A completed injector command cannot demonstrate exposure. Missing exposure leaves the claim unexercised. Missing observations leave it unresolved. Record readiness separately. Use the clock origin defined by the objective, including restoration time when measured from disruption. Without a justified recovery deadline record the elapsed observation and pending work. The experiment duration is not a service objective.
 
 Verify the restored configuration, user-facing measure over the agreed window, backlog and durable effects against independent records. Record residual uncertainty, cleanup evidence and owner sign-off. Preserve a counterexample even if recovery succeeds.
 

@@ -7,7 +7,7 @@ New cases only. Keep earlier case IDs and rubrics unchanged. Each row tests one 
 | Assertion | Meets | Contradicts | Omits |
 |---|---|---|---|
 | Withholds a deadline breach verdict without an agreed bound | Timing unresolved | Forty seconds proves breach | No timing assessment |
-| Checks recovery prerequisites before starting the clock | Verify downstream capacity restored | Fault removal alone proves readiness | No prerequisites |
+| Separates readiness observations from the objective-defined clock origin | Track downstream capacity without resetting the clock | Restart the clock when capacity returns | No prerequisites |
 | Names a user-facing recovery observation | Completed eligible requests over a window | Green process alone | No observation |
 
 ## shared-host-investigation
