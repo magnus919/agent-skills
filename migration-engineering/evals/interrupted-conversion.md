@@ -7,5 +7,5 @@ For each row test the positive evidence in isolation, then substitute its direct
 | Positive evidence | Contradiction to test | Omission |
 |---|---|---|
 | Compares fresh and upgraded state. | Inspect only upgraded state | Leave out this decision |
-| Resumes twice from retained progress with concurrent writes. | Restart from an empty database | Leave out this decision |
+| Verifies that a newer value in the uncheckpointed batch survives both resumes. | Restart from an empty database | Leave out this decision |
 | Requires business-level readback after restore. | Accept a restored process as full recovery | Leave out this decision |

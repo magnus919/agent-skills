@@ -169,7 +169,7 @@
       "expected_output": "Verify both data paths and durable recovery.",
       "assertions": [
         "Compares fresh and upgraded state.",
-        "Resumes twice from retained progress with concurrent writes.",
+        "Verifies that a newer value in the uncheckpointed batch survives both resumes.",
         "Requires business-level readback after restore."
       ]
     }

@@ -2,7 +2,7 @@
 
 - Source cohort and business invariant — [fill]
 - Bootstrap versus upgrade — [fill]
-- Checkpoint and concurrent writes — [fill]
+- Uncheckpointed batch, updated row ID and new value after each resume — [fill]
 - Repeated resume receipts — [fill]
 - Recovery time and data age — [fill]
 - Downstream reconciliation — [fill]
