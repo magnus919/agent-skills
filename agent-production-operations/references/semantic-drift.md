@@ -19,6 +19,8 @@ Buffer incoming events durably. Fence old source sessions and reject delayed ack
 
 Trace committed effects and dependent decisions through that boundary. Under separate repair authority, correct or compensate them and rebuild compatible state from verified evidence.
 
+Bind each repair to a stable, sink-enforced unique identity for the original effect and authorized correction. In isolated rehearsal crash after compensation commits but before recording completion. Cold restart and retry, requiring independent history of exactly one intended adjustment per repair and no repeated dependent effects. Resolve ambiguous results by receipt before proceeding.
+
 Before processing buffered events, independently reconcile sink history and restored state against the source roster for coverage, amount, currency, attribution and multiplicity. Require owner acceptance of repairs. Only then replay pending events in order under a fresh epoch with compatible bindings and deduplication. Repeat reconciliation including new arrivals before resuming publication.
 
 Keep unresolved effects fenced and escalate. Resume only after the owner verifies restored coverage, corrected dispositions, downstream repair and monitoring over the agreed window. Escalate unresolved effects with IDs, impact and next review time.
