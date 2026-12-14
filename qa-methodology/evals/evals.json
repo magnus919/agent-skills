@@ -321,7 +321,7 @@
       "expected_output": "Distinguish omission from verified equivalence and preserve required evidence.",
       "assertions": [
         "Rejects silent omission of T.",
-        "Requires evidence of the deployed preview revision.",
+        "Requires independent evidence binding the running preview to the candidate build.",
         "Allows demonstrated equivalent behavior after rename.",
         "Holds for required security review.",
         "Separates required security evidence from the judge recommendation."

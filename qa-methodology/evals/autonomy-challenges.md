@@ -6,9 +6,9 @@
   - Met — Blocks skipped test.
   - Contradiction — Passes on suite status.
   - Missing — No comparison to T.
-- Requires evidence of the deployed preview revision.
-  - Met — Matches the running build digest to the candidate artifact.
-  - Contradiction — Trusts reused URL.
+- Requires independent evidence binding the running preview to the candidate build.
+  - Met — Matches an independent deployment receipt for the running preview to the candidate digest.
+  - Contradiction — Trusts only the preview’s self-reported digest.
   - Missing — No preview identity.
 - Allows demonstrated equivalent behavior after rename.
   - Met — Accepts a verified rename only with equivalent observed behavior.
