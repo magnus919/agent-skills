@@ -6,3 +6,4 @@
 - Retention basis and deadline — [fill]
 - Disposition receipt — [fill]
 - Remaining reproducibility — [fill]
+- Verdict, minimum supporting facts and retained rationale — [fill]
