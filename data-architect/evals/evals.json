@@ -254,6 +254,7 @@
         "Reconciles acknowledged queued writes outside the snapshot",
         "Pauses affected reads until acknowledged queued changes are resolved",
         "Uses a fresh activation generation or equivalent protection against reuse of stale responses",
+        "Atomically publishes the verified binding with its generation so readers cannot mix them",
         "Requires current reads to account for committed changes after activation"
       ]
     }
