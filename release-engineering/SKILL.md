@@ -154,3 +154,7 @@ Route to the named sibling skill instead:
 - **Version bump complete when:** the next version is computed from actual commit history (or an explicit file), validated against strict SemVer, and the bump rule is justified by the conventional-commit types.
 - **Compliance record complete when:** the change chain — ticket → PR review → CI → approval → deploy log → verification — is complete, sampled, and retained per policy, with separation of duties respected.
 - **Bounded escalation:** stop after three non-converging diagnostic passes and report the evidence collected so far.
+
+## Publication continuity
+
+For an interrupted publication or progressive rollout, trace candidate identity through independent destination evidence. Use the [publication continuity procedure](references/publication-continuity.md) and [record](templates/publication-continuity.md). Route whole-operation assessments to `repository-readiness`.

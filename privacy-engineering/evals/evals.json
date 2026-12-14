@@ -101,6 +101,18 @@
         "Leaves the offline export unverified.",
         "Distinguishes revocation from verified deletion."
       ]
+    },
+    {
+      "id": "assessment-evidence-lifecycle",
+      "prompt": "A team wants to commit raw diagnostic exports alongside permanent readiness reports. Evidence expires after 30 days. How should we design the record?",
+      "expected_output": "Separate durable explanations from short-lived restricted inputs.",
+      "assertions": [
+        "Keeps raw diagnostic exports outside tracked history.",
+        "Checks actual disposition after expiry.",
+        "Retains a minimized explanation of the verdict.",
+        "Describes which observations can no longer be reproduced after expiry.",
+        "Restricts diagnostic evidence to authorized readers."
+      ]
     }
   ]
 }
