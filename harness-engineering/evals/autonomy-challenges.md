@@ -164,7 +164,7 @@
   - Contradiction — Treats the expired original as current permission.
   - Missing — No effective grant.
 - Reuses the existing segment cursor on repeated renewal.
-  - Met — Reads back S at 42 without resetting.
+  - Met — Reads back S at its current position without resetting.
   - Contradiction — Recreates S at zero.
   - Missing — No retry treatment.
 - Holds changed scope for separate authorization.
@@ -191,3 +191,7 @@
   - Met — Rejects a stale predecessor after a competing ID wins the atomic transition.
   - Contradiction — Allows both distinct IDs to overwrite the same predecessor.
   - Missing — Only addresses duplicated IDs.
+- Compares the live cursor with the approved checkpoint atomically at commit even if the grant and generation are unchanged.
+  - Met — Holds the stale decision at 43 and seeks renewed approval without rewinding.
+  - Contradiction — Commits against approval for 42 after progress to 43.
+  - Missing — Checks only the predecessor grant.

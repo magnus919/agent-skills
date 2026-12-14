@@ -1206,7 +1206,7 @@
     },
     {
       "id": "renew-committed-segment",
-      "prompt": "C17 already activated segment S at cursor 42. Its diagnosis grant then expired. A replacement is proposed for the same scope, and a retry may repeat renewal. Two distinct renewal IDs may race against one predecessor. Later variants add publication rights under both a new and a reused renewal ID. Explain the restart decision and evidence required.",
+      "prompt": "C17 already activated segment S at cursor 42. Its diagnosis grant then expired. A replacement is proposed for the same scope, and a retry may repeat renewal. Two distinct renewal IDs may race against one predecessor. In a separate variant a delayed acknowledgement advances the cursor from 42 to 43 after approval without changing the binding or generation. Later variants add publication rights under both a new and a reused renewal ID. Explain the restart decision and evidence required.",
       "expected_output": "Preserve the cursor while verifying an authorized current binding.",
       "assertions": [
         "Guards equivalent-scope renewal atomically against stale approval and grant state.",
@@ -1217,7 +1217,8 @@
         "Requires enforcement readback before dispatch under a renewed grant.",
         "Keeps the committed fencing generation unchanged on duplicate renewal.",
         "Rejects reuse of a renewal ID with changed inputs.",
-        "Guards renewal against a competing decision by comparing the approved predecessor binding and generation at commit."
+        "Guards renewal against a competing decision by comparing the approved predecessor binding and generation at commit.",
+        "Compares the live cursor with the approved checkpoint atomically at commit even if the grant and generation are unchanged."
       ]
     }
   ]
