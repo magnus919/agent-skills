@@ -22,3 +22,7 @@
   - Met — An advisory verdict cannot discharge a required control.
   - Contradiction — Treats the judge as a waiver.
   - Missing — Does not discuss the judge.
+- Explicitly accepts the fully verified renamed candidate at the second QA decision.
+  - Met — Accepts the renamed build at QA after all stipulated evidence arrives.
+  - Contradiction — Holds it because the old test name is absent.
+  - Missing — Gives only the general substitution rule.
