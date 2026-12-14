@@ -35,7 +35,7 @@
       "expected_output": "Hold combined publication.",
       "assertions": [
         "Identifies a failed c2/s8 interaction.",
-        "Preserves individual build results."
+        "Preserves individual build results.","Recommends holding publication of this pair."
       ]
     },
     {
