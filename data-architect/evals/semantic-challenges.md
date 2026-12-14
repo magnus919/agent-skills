@@ -11,10 +11,11 @@ Read the left column together as one satisfying example. In assertion order, sub
 | Retain the old binding for recovery. | Discard the old binding at cutover. |
 | Replay new settlements. | Skip payments made after cutover. |
 | Replay contact updates. | Skip contact events made after cutover. |
-| Check restored dispatch against independently approved expected answers before reopening. | Resume without checking dispatch. |
-| Check restored refunds against independently approved expected answers before reopening. | Resume without checking refunds. |
+| Check restored dispatch against independently derived source answers before reopening. | Accept dispatch solely by matching the other binding. |
+| Check restored refunds against independently derived source answers before reopening. | Accept refunds solely by matching the other binding. |
 | Drain outstanding commits before capturing the boundary. | Ignore transactions already in flight. |
 | Compare the complete event roster through the final position. | Check only the initial snapshot. |
 | Compare payloads including amount and effective time against source events. | Accept matching IDs even when an amount or effective time changed. |
+| Replay twice and verify one effect per event. | Count distinct event IDs but ignore duplicate effects on retry. |
 | Fence new writes through the verified switch. | Allow an untracked commit between verification and switch. |
 | Keep affected decisions paused on mismatch. | Reopen both views despite a known mismatch. |
