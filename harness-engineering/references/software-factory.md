@@ -139,3 +139,26 @@ A changed grant stops automatic restart. Keep the original activation immutable.
 Only after securing contiguous coverage start a separately checkpointed segment at the approved first recoverable event, inclusive. Apply the same durable handoff rule during capture and recheck on restart. Preserve gaps across restarts and deduplicate across segments. Hold work dependent on missing history. Only verified recovery can mark the interval complete.
 
 Two notifications for build B4, revision A17, test T and attempt 3 repeat one event. One customer report describes a second impact of that failure. Keep its source and affected party separately under the same investigation. A different attempt remains distinct evidence. The current grant covers diagnosis only. Stop dispatch when the owner leaves, preserve pending claims and resume only after renewal.
+
+## Decide whether another property search is useful
+
+Use the existing grant, budget and durable event records. Count every attempt and its cost, including replay and reduction. Separately track the following within one fixed property version, candidate and environment.
+
+- Eligible histories. Define the meaningful distinctions before starting, such as which side of commit lost a reply and whether recovery preceded retry. Require evidence of the transitions. A new attempt ID or random seed alone adds no coverage. The same seed under a different observed schedule can reach a new history.
+- Distinct violations. Link related attempts to the violated promise and suspected mechanism. Keep uncertain relationships open. A smaller replay of a known failure improves diagnosis without becoming a second finding.
+- Remaining authority and resources. Check before dispatch, including after restart. Permit separately budgeted reproduction when it answers an open question. Never let replay reset a search limit.
+
+### Paper exercise
+
+A diagnosis grant allows at most six attempts at one budget unit each. Stop exploration after two consecutive search rounds with neither a new eligible history nor a new violation. Replays spend budget but do not advance or reset that counter.
+
+| Attempt | Observation | Cumulative unique histories / violations | Stalled search rounds | Units left |
+|---|---|---|---|---|
+| 1 | Seed A, lost reply after commit, duplicate effect | 1 / 1 | 0 | 5 |
+| 2 | Replay A confirms the same effect | 1 / 1 | 0 | 4 |
+| 3 | New seed B, same sequence and mechanism | 1 / 1 | 1 | 3 |
+| 4 | Seed A, observed recovery before retry reaches a different eligible sequence | 2 / 1 | 0 | 2 |
+| 5 | Seed C, first sequence again | 2 / 1 | 1 | 1 |
+| 6 | Seed D, no eligible retry | 2 / 1 | 2 | 0 |
+
+Stop and deliver the report with the unexercised attempt visible. With a larger budget the stall limit still stops exploration. If the grant expired after attempt 2, preserve the evidence and stop before attempt 3 regardless of budget. A diagnosis grant cannot authorize repair. Use [QA methodology](../../qa-methodology/SKILL.md) for eligibility and counterexample reduction.
