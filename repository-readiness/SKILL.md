@@ -16,6 +16,12 @@ Confirm the target, scope, and rollback path before acting. Read-only discovery 
 
 Route runtime design to `harness-engineering`, individual changes to `code-review`, delegation to `ai-governance` and launch decisions to `production-readiness`. Use [specialist boundaries](references/specialist-routing.md) for deeper work. None is required to produce this assessment.
 
+## Resume or preserve an assessment
+
+Read [history and recovery](references/history.md) first when a store exists or persistence is requested. Default to read-only discovery. Prefer Git-tracked `.repository-readiness/` for authorized writes unless a separate destination is designated. Compare the actual inputs to recorded fingerprints, verify reported mitigations and retain recurrence links.
+
+Use [readiness.py](scripts/readiness.py) for profile, init, validate, status, record, compare, invalidated, report and export. Use the [v1 schema](assets/assessment-v1.schema.json) and [synthetic example](templates/assessment.json) for full-roster snapshots. A structural verdict covers declared evidence only. Independently review the required roster and supporting observations. Never take a successful command exit as permission.
+
 ## Procedure
 
 1. Discover prior records and local policy. Identify the assessment depth, exact operation, permitted effects, dependencies and terminal outcome using [assessment method](references/assessment-method.md). For multiple teams use [portfolio assessment](references/portfolio-assessment.md).

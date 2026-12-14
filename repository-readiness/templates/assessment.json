@@ -1,0 +1,49 @@
+{
+  "claim": "cart",
+  "decisions": [],
+  "findings": [
+    {
+      "cause": "missing-total",
+      "id": "F1",
+      "observation": "O1",
+      "owner": "pricing",
+      "status": "open"
+    }
+  ],
+  "id": "A1",
+  "ingested": "2025-01-02T00:00:00Z",
+  "inputs": {
+    "app": "c1",
+    "runner": "i1",
+    "service": "s1"
+  },
+  "observations": [
+    {
+      "collector": "sam",
+      "expiry": "2099-01-01T00:00:00Z",
+      "id": "O1",
+      "reference": "receipt1",
+      "requirement": "pair",
+      "result": "failed"
+    }
+  ],
+  "observed": "2025-01-01T00:00:00Z",
+  "operation": "local-patch",
+  "parent": "root",
+  "policy": "local-v1",
+  "requirements": [
+    {
+      "check": "28",
+      "class": "mandatory",
+      "id": "pair",
+      "inputs": [
+        "app",
+        "service",
+        "runner"
+      ],
+      "rationale": "totals"
+    }
+  ],
+  "rule": "r1",
+  "schema_version": 1
+}
