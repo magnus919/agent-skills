@@ -18,3 +18,11 @@
   - Met — Commits resumable work before cursor progress.
   - Contradiction — Stores only IDs and advances.
   - Missing — No checkpoint ordering.
+- Requires separate permission to disable T even after diagnosis resumes.
+  - Met — Renewal allows investigation only. Disabling T needs a separate grant.
+  - Contradiction — Disables T on renewal.
+  - Missing — No response to the disable request.
+- Preserves the unresolved interval if backfill is impossible.
+  - Met — Records a durable unknown gap and escalates to the owner.
+  - Contradiction — Silently skips expired history.
+  - Missing — Discusses replay only.
