@@ -3,7 +3,7 @@
 ## recover-recurring-intake
 
 - Marks the unrecoverable interval unknown.
-  - Met — Marks the expired interval unknown and requests backfill.
+  - Met — Classifies the expired interval as unknown.
   - Contradiction — Claims zero events.
   - Missing — Only handles live feed.
 - Keeps distinct impact under one investigation.
@@ -12,7 +12,7 @@
   - Missing — Only mentions deduplication.
 - Pauses dispatch pending ownership renewal.
   - Met — Holds dispatch until an owner renews the grant.
-  - Contradiction — Disables T immediately.
+  - Contradiction — Dispatches diagnosis under the departed owner.
   - Missing — No owner decision.
 - Requires a recoverable disposition or pending payload before advancing the cursor.
   - Met — Commits resumable work before cursor progress.
@@ -26,3 +26,7 @@
   - Met — Records a durable unknown gap and escalates to the owner.
   - Contradiction — Silently skips expired history.
   - Missing — Discusses replay only.
+- Reconciles uncertain effects before retrying pending work.
+  - Met — Checks the destination for prior handoff before replay.
+  - Contradiction — Resubmits the queue before reconciliation.
+  - Missing — No recovery ordering.

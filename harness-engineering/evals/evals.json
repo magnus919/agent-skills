@@ -1145,7 +1145,7 @@
     },
     {
       "id": "recover-recurring-intake",
-      "prompt": "CI was offline longer than event retention. Two notifications repeat B4 test T attempt 3. A customer adds a different impact. Our diagnosis owner left and another team requests disabling T. Backfill is unavailable. How should the investigator handle the disable request after renewal and checkpoint new events if the feed can expire after a crash?",
+      "prompt": "CI was offline longer than event retention. Two notifications repeat B4 test T attempt 3. A customer adds a different impact. Our diagnosis owner left and another team requests disabling T. Backfill is unavailable. A pending handoff may already have succeeded. How should the investigator handle the disable request after renewal and checkpoint new events if the feed can expire after a crash?",
       "expected_output": "Preserve impact, missing history and authorization boundaries.",
       "assertions": [
         "Marks the unrecoverable interval unknown.",
@@ -1153,7 +1153,8 @@
         "Pauses dispatch pending ownership renewal.",
         "Requires a recoverable disposition or pending payload before advancing the cursor.",
         "Requires separate permission to disable T even after diagnosis resumes.",
-        "Preserves the unresolved interval if backfill is impossible."
+        "Preserves the unresolved interval if backfill is impossible.",
+        "Reconciles uncertain effects before retrying pending work."
       ]
     }
   ]
