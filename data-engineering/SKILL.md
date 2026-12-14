@@ -22,6 +22,8 @@ When a working join changes the intended population or grain, send disputed bind
 When a model proposes data transformations, load [the AI boundary workflow](references/ai-transformation-boundaries.md)
 and use [the companion record](templates/ai-stage-contract.md).
 
+For staged transformations, assign independent checks and failure actions per boundary. See [semantic validation matrix](templates/semantic-validation-matrix.md).
+
 ## The Data Engineer's Domain
 
 | You own | You don't own |
