@@ -1145,7 +1145,7 @@
     },
     {
       "id": "recover-recurring-intake",
-      "prompt": "CI was offline longer than event retention. Two notifications repeat B4 test T attempt 3. A customer adds a different impact. Our diagnosis owner left and another team requests disabling T. Backfill is unavailable. Retention advances again while awaiting approval. A pending handoff may already have succeeded. How should the investigator handle the disable request after renewal and checkpoint new events? Explain how to guard activation against concurrent changes and restart after the upstream feed expires with a verified snapshot intact.",
+      "prompt": "CI was offline longer than event retention. Two notifications repeat B4 test T attempt 3. A customer adds a different impact. Our diagnosis owner left and another team requests disabling T. Backfill is unavailable. Retention advances again while awaiting approval. A pending handoff may already have succeeded. How should the investigator handle the disable request after renewal and checkpoint new events? Explain how to guard activation against concurrent changes and restart after a lost activation acknowledgement when the upstream feed expires with a verified snapshot intact.",
       "expected_output": "Preserve impact, missing history and authorization boundaries.",
       "assertions": [
         "Marks the unrecoverable interval unknown.",
@@ -1163,7 +1163,8 @@
         "Holds the pending handoff if the effect remains unknown.",
         "Requires durable coverage of the approved range before resuming.",
         "Conditions activation atomically on the approved receipt version, current grant and verified snapshot identity.",
-        "Allows authorized recovery from a verified intact snapshot after upstream expiry."
+        "Allows authorized recovery from a verified intact snapshot after upstream expiry.",
+        "Reuses an already committed segment on retry without resetting its cursor."
       ]
     }
   ]

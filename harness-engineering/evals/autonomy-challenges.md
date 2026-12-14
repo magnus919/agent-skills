@@ -66,3 +66,7 @@
   - Met — Checks current authority and snapshot integrity independently of the live feed.
   - Contradiction — Discards valid staged data solely because the feed expired.
   - Missing — No restart decision.
+- Reuses an already committed segment on retry without resetting its cursor.
+  - Met — Reads back the unique activation and resumes at its saved position.
+  - Contradiction — Creates another segment after lost acknowledgement.
+  - Missing — No activation retry behavior.
