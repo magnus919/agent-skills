@@ -4,7 +4,7 @@ Each row tests only the corresponding assertion in order. Read each cell as a se
 
 | Satisfying evidence | Contradiction |
 |---|---|
-| Do not equate housemates with one person. | Merge all residents of one street. |
+| A shared street alone cannot establish identity. | Merge all residents of one street. |
 | Test same street with distinct units. | Use only matching single-family examples. |
 | Reserve previously unseen families. | Report the 13 tuned pairs as held out. |
 | Blindly review high-confidence rejects. | Audit only uncertain decisions. |

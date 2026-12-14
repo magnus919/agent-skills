@@ -2,13 +2,21 @@
 
 Record the decision, accounting period, currency, eligible inputs, coverage floor, maximum error by consequence, latency deadline, reviewer capacity and evidence source. Compare policies on the same roster and quality constraints. Disqualify any policy missing a required bound. Keep pending, rejected and unresolved cases visible.
 
-| Cost bucket | Quantity × unit cost | Measured, estimated or unknown |
+| Cost bucket | Components | Accounting rule |
 |---|---|---|
 | Qualification | Definition work, independent labels, transfer tests | Allocate only over justified compatible runs |
 | Primary | Calls, tokens, tool use, failures and retries | Include unused outputs |
 | Assurance | Deterministic checks, second opinions, dispute resolution, independent audit | Count overlapping stages once per actual charge |
 | Operations | Human time, monitoring, correction, replay, storage | Include queue effects and drift response |
 | Residual harm | Escaped errors by severity × loss range | Report separately from cash spend |
+
+Copy one line per route, component and evidence status. Retain unknowns explicitly and bound their effect before choosing. Never substitute zero for a missing price.
+
+| Route | Bucket | Component | Quantity and unit | Unit price | Allocated amount in period currency | Measured / estimated / unknown | Evidence and date | Allocation basis |
+|---|---|---|---|---|---|---|---|---|
+| … | … | … | … | … | … | … | … | … |
+
+Multiply quantity by unit price and apply the documented allocation fraction. Reconcile line totals to the period bill and document unallocated amounts.
 
 Divide period spend by distinct accepted decisions meeting the contract. If none qualify, report cost per acceptance as undefined. Also show spend per eligible input, unresolved share and review hours. Keep parallel elapsed time separate from summed call time.
 
