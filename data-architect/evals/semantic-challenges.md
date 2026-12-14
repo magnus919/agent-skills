@@ -34,6 +34,7 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Retain the accepted request and requeue under the same durable ID for fresh evaluation, reconciling any prior effect before retry. | Drop the accepted request with the stale decision. |
 | At commit atomically check activation, current eligibility, source version and unresolved writes. | Check when enqueueing and trust that result at commit. |
 | Persist the same provider operation key across retries and switches. | Generate a new provider key on every retry. |
+| Confirm provider deduplication for simultaneous and delayed copies over the full retry period or block automated retries. | Rely on a correlation-only key. |
 | Simulate provider acceptance, lose the acknowledgment, change activation and resume the same request. Reconcile the full independent provider history across all operation keys for this request. Require one accepted operation that settles and no duplicate pending or settled operation. | Exercise timeout and rollback only in separate tests. |
 | Check provider receipt by operation key after lost acknowledgment before any retry. | Treat timeout as proof of failure. |
 | Hold unresolved provider results for adjudication. | Reissue when the outcome is unknown. |

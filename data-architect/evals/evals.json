@@ -252,6 +252,7 @@
         "Preserves the accepted request behind a stale decision for reprocessing under the same durable identity",
         "Requires atomic revalidation of active generation, eligibility, source version and pending writes at the consequential commitment",
         "Reuses the external operation key for the same refund across retries and switches",
+        "Requires verified provider deduplication for concurrent and delayed retries or blocks unsafe resubmission",
         "Tests provider acceptance followed by lost acknowledgment and resumption of the same request after activation changes with one provider acceptance that settles and no pending duplicate",
         "Reconciles provider evidence on lost acknowledgment before deciding whether to retry",
         "Holds uncertain provider outcomes instead of issuing another payment",
