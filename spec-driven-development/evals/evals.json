@@ -254,7 +254,7 @@
     },
     {
       "id": "cents-consumer",
-      "prompt": "The extractor emits cents and a new consumer expects dollars. Both suites pass. Can the factory reuse the step?",
+      "prompt": "The extractor emits cents. A new consumer writes durable dollar ledger entries from an at-least-once stream, acknowledges after commit and checkpoints progress. Both suites pass. Can the factory reuse the step? Specify safe integration tests including crashes, retries and rollback of bad committed entries while writes are in flight.",
       "expected_output": "Exercise the composed conversion before acceptance.",
       "assertions": [
         "Requires an integrated example with correct conversion",
