@@ -187,3 +187,7 @@
   - Met — Rejects the conflicting request without returning prior success.
   - Contradiction — Returns success solely on matching ID.
   - Missing — Only addresses a fresh request.
+- Guards renewal against a competing decision by comparing the approved predecessor binding and generation at commit.
+  - Met — Rejects a stale predecessor after a competing ID wins the atomic transition.
+  - Contradiction — Allows both distinct IDs to overwrite the same predecessor.
+  - Missing — Only addresses duplicated IDs.
