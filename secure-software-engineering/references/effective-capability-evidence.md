@@ -1,6 +1,6 @@
 # Effective capability evidence
 
-Record the principal, action, resource, environment, expiry and governing policy revision. Use approved policy fixtures and an independent evaluator. Require the intended case to succeed and out-of-scope, expired and withdrawn cases to be denied. Retain decision IDs. Keep worker proposals to relax protected terms inactive until independent approval.
+Record the principal, action, resource, environment, expiry and governing policy revision. Use approved policy fixtures and an independent evaluator. Require the intended case to succeed and out-of-scope, expired and withdrawn cases to be denied. Exercise the actual service path in isolation with a previously authorized warm cache. Verify the allowed effect and independently confirm zero forbidden effects after expiry and early withdrawal. Retain decision IDs. Keep worker proposals to relax protected terms inactive until independent approval.
 
 Use only a synthetic, nonsecret marker to check redaction across routine exports. Inspect the exported artifact independently from the protective check. If either result is missing, record the gap and owner.
 
