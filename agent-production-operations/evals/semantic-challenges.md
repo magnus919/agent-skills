@@ -1,7 +1,9 @@
 ## new-source-zero-class
 
-New case. Review each assertion separately against these controls.
+Read the left column together as one satisfying example. In assertion order, substitute only the corresponding right cell to challenge that requirement. For missing evidence remove just that row and score only what remains visible.
 
-- Satisfying evidence — Rejects transfer based only on another region. Distinguishes absent source reversals from transformation loss. Requires local qualification before lowering audit coverage.
-- Contradiction — Disable checks because the previous region passed.
-- Missing evidence — “The checks ran successfully.” Leave every unshown property unresolved.
+| Satisfying evidence | Contradiction |
+|---|---|
+| Do not transfer approval across regions automatically. | Approve globally after one region. |
+| Compare eligible raw reversals to keyed output for this region. | Infer input absence from empty output. |
+| Keep checks until local positive and negative controls and escape bounds pass. | Disable checks immediately if no local positives arrive. |
