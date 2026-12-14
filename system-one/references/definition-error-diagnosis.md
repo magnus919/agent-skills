@@ -17,6 +17,6 @@ Under a hypothetical policy, simultaneous residence in the same verified dwellin
 
 Split by connected family before tuning. Count false negatives among actual links and missed links among automatic negatives separately. Report identity-only and whole-family exact matches alongside relation counts. Review a probability sample of confident rejects as well as uncertain cases. Compare a direct worker, worker with selective escalation and proposal with independent checking against the same frozen references, including latency, coverage and all review costs.
 
-Stop when the cause is isolated and a previously unseen slice meets the predeclared limits, or hold the route and name the missing evidence. For a disputed key preserve both interpretations. Keep model-produced labels advisory.
+Stop when the cause is isolated and the family-disjoint held-out set covers the intended deployment mix and every required risk slice meets its predeclared limits with adequate support. Include apartments, single-family homes, business addresses and missing units when in scope. Never promote on a pooled score alone. Otherwise hold the route and name the missing evidence. For a disputed key preserve both interpretations. Keep model-produced labels advisory.
 
 [Southbridge’s study](https://www.southbridge.ai/blog/jev-entity-resolution) reports a wording change correcting 13 development examples. Those examples cannot establish transfer quality. Use the cascade qualification template for a new population.

@@ -772,7 +772,7 @@
         "Requires a family-disjoint test",
         "Audits confident negatives",
         "Makes separate decisions for co-residence and identity",
-        "Withholds release until a family-disjoint evaluation meets predeclared acceptance criteria"
+        "Withholds release until a family-disjoint evaluation meets predeclared criteria on all required deployment slices"
       ]
     }
   ]
