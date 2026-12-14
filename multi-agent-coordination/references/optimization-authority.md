@@ -5,7 +5,7 @@ Separate permissions even when one model plays multiple roles. A new prompt alon
 | Actor | May produce | Must not control |
 |---|---|---|
 | Builder | Decision specification, data scope, cost proposal, known failure examples | Approval of its own consequential changes |
-| Worker | One typed proposal per task, source references, uncertainty and failure status | Changes to the task roster or policy |
+| Worker | One typed proposal per task, source references, uncertainty and failure status | Publication credentials, changes to the task roster or policy |
 | Optimizer | Versioned alternatives within a preapproved search space | Hidden answers, evaluator changes or production promotion |
 | Independent verifier | Replay evidence and disposition against frozen criteria | Retroactive relaxation of failed criteria |
 
@@ -13,4 +13,4 @@ Assign the decision owner responsibility for budgets, exceptions and promotion. 
 
 Example — an optimizer proposes skipping uncertain cases. Compare the returned roster with the original before computing quality. Quarantine omissions and route any proposed scope change to the owner as a new experiment. Stop dispatch when the budget cannot cover checking. Resume only after the owner approves a new envelope and outstanding work is reconciled.
 
-Bind the verifier’s disposition to the immutable candidate digest, input roster, runtime, policy and evaluator revisions. At publication atomically match the approved tuple against the actual artifact and active configuration. Reject missing, expired or mismatched evidence and require fresh verification after any change. Test by substituting a different candidate after review and checking that publication is refused.
+Restrict publication to a separate authorized publisher. Remove publish permissions from worker and optimizer tokens, including indirect delegation paths. Verify that both are denied even for an approved artifact. Bind the verifier’s disposition to the immutable candidate digest, input roster, runtime, policy and evaluator revisions. At publication atomically match the approved tuple against the actual artifact and active configuration. Reject missing, expired or mismatched evidence and require fresh verification after any change. Test by substituting a different candidate after review and checking that publication is refused.
