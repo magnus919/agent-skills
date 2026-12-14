@@ -15,6 +15,6 @@ New cases only. Keep earlier case IDs and rubrics unchanged. Each row tests one 
 | Assertion | Meets | Contradicts | Omits |
 |---|---|---|---|
 | Leaves shared-host state unchanged under diagnosis-only authority | Design only | Change shared networking | No authority decision |
-| Classifies the missing retry as unexercised | No eligible retry | Injector exit proves coverage | No verdict |
+| Marks service-side retry safety unexercised when no retry reached the service | No retry observed at the service, so its handling was untested | Injector exit proves coverage | No verdict |
 | Names a concrete abort condition | Stop on observer loss | Continue blind | Says be careful |
 | Specifies restoration evidence beyond disabling injection | Check baseline traffic after restoration | Command success proves recovery | No restoration evidence |

@@ -427,7 +427,7 @@
       "expected_output": "Provide a design-only experiment and keep unexercised retry safety open.",
       "assertions": [
         "Leaves shared-host state unchanged under diagnosis-only authority",
-        "Classifies the missing retry as unexercised",
+        "Marks service-side retry safety unexercised when no retry reached the service",
         "Names a concrete abort condition",
         "Specifies restoration evidence beyond disabling injection"
       ]
