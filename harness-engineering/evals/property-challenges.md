@@ -7,7 +7,7 @@ New cases only. Keep earlier case IDs and rubrics unchanged. Each row tests one 
 | Assertion | Meets | Contradicts | Omits |
 |---|---|---|---|
 | Does not count a new seed with the same sequence as new coverage | No added history | New seed counts as coverage | Lists seeds only |
-| Accounts for three credits spent across both searches and the replay | Three spent | Only one spent | No total |
+| Accounts for three credits spent across both searches and the replay | Three spent | Any total other than three, including two if replay is omitted | No total |
 | Charges replay against the budget | Include replay cost | Replay is free | No accounting |
 | Keeps the replay from resetting the search stall count | Counter stays at one | Reset on confirmation | No counter handling |
 | Stops after the second stalled search despite remaining credits | Stop and report | Spend remaining credits | No disposition |
