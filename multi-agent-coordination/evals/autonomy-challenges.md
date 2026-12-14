@@ -18,3 +18,7 @@
   - Met — Checks observed behavior after withdrawal.
   - Contradiction — Stops after sending a message.
   - Missing — No propagation evidence.
+- Uses a common exclusion boundary across different conflicting operations.
+  - Met — Both writers contend for the same draft lock or equivalent single writer.
+  - Contradiction — Each verb acquires its own independent lock.
+  - Missing — No cross-operation boundary.
