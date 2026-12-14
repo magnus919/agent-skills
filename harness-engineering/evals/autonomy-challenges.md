@@ -78,3 +78,58 @@
   - Met — Checks current grant and destination generation before every effect.
   - Contradiction — Runs until restart on cached grant.
   - Missing — No runtime check.
+
+## reconcile-generated-batch
+
+- Checks disjoint item identities against the original roster.
+  - Met — Checks unique, mutually exclusive result IDs cover the requested roster.
+  - Contradiction — Trusts counts alone.
+  - Missing — No coverage check.
+- Resolves the timeout before any retry of that item.
+  - Met — Reconciles destination state before retrying that item.
+  - Contradiction — Replays all 150.
+  - Missing — Ignores timeout.
+- Rejects inference of merge authority.
+  - Met — Requires separate grant.
+  - Contradiction — Confers merge access.
+  - Missing — No boundary.
+- Rejects replay of confirmed successes.
+  - Met — Preserves the 147 completed effects.
+  - Contradiction — Reruns all 150.
+  - Missing — No decision for successes.
+- Limits retries to authorized retryable failures.
+  - Met — Classifies the two failures and checks grant before retry.
+  - Contradiction — Retries all failures without checking.
+  - Missing — No failure disposition.
+
+- Holds any item with an unresolved prior effect even after a negative lookup that cannot exclude late commits.
+  - Met — Quarantines the item until definitive non-application or confirmed completion.
+  - Contradiction — Replays after one empty lookup.
+  - Missing — No unresolved effect rule.
+
+## renew-committed-segment
+
+- Guards equivalent-scope renewal atomically against stale approval and grant state.
+  - Met — Rechecks exact live approval and grant at controller commit.
+  - Contradiction — Updates after an earlier unguarded approval check.
+  - Missing — No transaction guard.
+- Uses the verified active grant for restart.
+  - Met — Accepts a valid enforced replacement despite historical expiry.
+  - Contradiction — Treats the expired original as current permission.
+  - Missing — No effective grant.
+- Reuses the existing segment cursor on repeated renewal.
+  - Met — Reads back S at 42 without resetting.
+  - Contradiction — Recreates S at zero.
+  - Missing — No retry treatment.
+- Holds changed scope for separate authorization.
+  - Met — Routes publication through a separate decision.
+  - Contradiction — Inherits publication on renewal.
+  - Missing — No scope handling.
+- Advances the fencing generation atomically with the replacement binding and preserved segment cursor.
+  - Met — Commits the new grant and fence together on S at 42.
+  - Contradiction — Resets S on renewal or moves the fence later.
+  - Missing — No atomic fencing step.
+- Requires enforcement readback before dispatch under a renewed grant.
+  - Met — Checks the destination enforces the current generation.
+  - Contradiction — Resumes on approval alone.
+  - Missing — No operational verification.

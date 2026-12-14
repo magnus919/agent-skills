@@ -23,7 +23,7 @@ observe results, recover, and finish with evidence. Scaffolding is one entry poi
 existing harnesses may need fewer files, better tools, or removal of stale rules.
 Default to the smallest change that addresses an observed failure.
 
-For a **software factory**, start with the accepted outcome. Use [factory design](references/software-factory.md) for signal recovery, renewal, roles, artifact flow, integrated acceptance, authorized delivery and feedback. The director coordinates work. The harness controls execution. Route business design to operational-design and ai-operating-economics.
+For a **software factory**, start with the accepted outcome. Use [factory design](references/software-factory.md) for signal recovery, grant renewal, batch receipts, roles, artifact flow, integrated acceptance, authorized delivery and feedback. The director coordinates work. The harness controls execution. Route business design to operational-design and ai-operating-economics.
 
 ## Cross-agent coordination boundary
 

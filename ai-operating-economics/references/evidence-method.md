@@ -210,3 +210,13 @@ The foundational evidence is strongest for workflow-level productivity, measurem
 - Enterprise counterfactuals where adoption is voluntary and task mix changes
 
 Treat these as active evidence gaps. Do not fill them with vendor case studies or invented benchmarks.
+
+## Audit the denominator
+
+Keep eligible, attempted, effect-confirmed, independently accepted and still useful after the observation window distinct. Include failed and abandoned work in spend. Report context volume, elapsed time, retries, reconciliation and downstream labor. For recurring C17 triage use distinct accepted investigations, never raw tool calls. State the cutoff, unknown effects and the cost of delayed correction. A provider comparison restricted to common successes cannot establish whole-service savings.
+
+### Reserve before requesting a decision
+
+For a capped evaluation, estimate maximum charge including output, tool work and fallback. Atomically reserve against the shared ceiling before each billable attempt, including retries. Keep one logical case ID across attempts, a distinct reservation per billable attempt and a stable provider key for reconciling a duplicated delivery. Bind the reservation to a durable attempt ID before sending. Reconcile unknown provider status before replay. Settle each provider charge once in an atomic ledger update that replaces the corresponding reservation, retaining the unsettled balance for partial bills. Duplicate receipts cannot spend or release funds twice. If a charge exceeds its reservation, preserve the actual liability, stop new spending and reconcile with the budget owner. Freeze disputed amounts until reconciled. A timeout cannot release a reservation by itself.
+
+Compare batch sizes on the same frozen roster. Match each result to its input ID and preserve missing, duplicate and contradictory responses. Measure errors introduced by review alongside rescues and remaining coverage. When testing affordability in a separate diagnostic run, try large cases early to expose tail costs. For population estimates preserve the planned sample and report any truncation bias. Never claim an accuracy gain from dropping expensive cases.

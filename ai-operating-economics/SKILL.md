@@ -260,3 +260,7 @@ Before delivering an AI operating economics decision, verify:
 ## Exit Criteria
 
 Stop when the requested decision is supported by a durable evidence record, or when a bounded hold/escalation is the honest result. Do not continue refining prose to conceal missing evidence.
+
+## Costing a batched agent workflow
+
+When fewer model calls appear cheaper, compare verified outcomes across all attempts. Read [the worked guidance](references/concurrency-cost-example.md).

@@ -139,3 +139,21 @@ A changed grant stops automatic restart. Keep the original activation immutable.
 Only after securing contiguous coverage start a separately checkpointed segment at the approved first recoverable event, inclusive. Apply the same durable handoff rule during capture and recheck on restart. Preserve gaps across restarts and deduplicate across segments. Hold work dependent on missing history. Only verified recovery can mark the interval complete.
 
 Two notifications for build B4, revision A17, test T and attempt 3 repeat one event. One customer report describes a second impact of that failure. Keep its source and affected party separately under the same investigation. A different attempt remains distinct evidence. The current grant covers diagnosis only. Stop dispatch when the owner leaves, preserve pending claims and resume only after renewal.
+
+## See C17 through to a decision
+
+C17 is a recurring CI investigation. A duplicate alert and a second customer impact yield one investigation under G2. The investigator may diagnose T, not publish. Freeze draft A17 before assistance. It skips the test. Record the reviewer’s correction as B17. Keep the proposal to publish unattended on hold because replay of the wider cohort exposed two misses and one unknown. The original investigator gains no authority from the correction.
+
+A separately authorized maintainer can submit B17. QA verifies T executes on the actual preview. Recheck the integrated candidate Q2 under the current protected policy P4. Record the controller’s receipt, deployed revision and exposure independently. If a flag rollback follows, trace attribution and alert the grant owner. Preserve an unresolved cause as unknown. Propose any lesson through separate review.
+
+For a positive path, consider a later independent trial after the control is fixed. If held-out failures are prevented before publication, valid drafts still pass, coverage and local limits are met, and a reversal drill succeeds, submit a bounded draft-only proposal. Only independent approval and effective enforcement permit activation. On a late breach, stop the affected transition, account for pending drafts and return to human review. A standing goal never renews itself.
+
+### Keep compact output and detailed receipts
+
+For 150 independently authorized tracker updates, a generated program can return 147 confirmed successes, two explicit failures and one unknown. Enforce allowed operations and remaining budget on every call. Before dispatch persist the stable item and operation IDs, attempt, payload digest, input revision and grant reference outside the model summary. Append the destination receipt and status after the attempt. Preserve missing acknowledgements as pending across crashes. Redact sensitive fields. Check that the three disjoint sets cover the original roster. A count alone cannot detect one duplicated and one missing ID.
+
+Reconcile the timeout at the destination. If already applied, record it once. A negative lookup can race delayed commits. Retry only after definitive non-application and exclusion of late commits, with verified current authority, the same payload and destination-enforced idempotency under the original key. If unresolved, hold it. Apply the same effect checks to both failures before retry. A failed response can mask a partial write. Hold inconsistent rosters or unverifiable receipts for reconciliation. Preserve all costs. A success receipt establishes the effect. Verify the requested outcome independently.
+
+### C17 renewal challenge
+
+Exercise a second restart after activation is confirmed. Expire the original diagnosis grant and present an independently approved equivalent replacement. Require the controller’s guarded renewal receipt and current enforcement readback for the same segment before dispatch. Reuse the saved cursor. Keep approval and grant history for attribution. An expired historical grant is neither current permission nor a veto on an authorized replacement. Change the replacement scope and verify the workflow instead pauses for migration.
