@@ -42,3 +42,11 @@
   - Met — Holds tasks needing expired evidence despite resumption.
   - Contradiction — Resumes all work as if complete.
   - Missing — No downstream impact.
+- Rechecks coverage at the approved boundary before resuming.
+  - Met — Verifies retained and buffered data still cover the approved start.
+  - Contradiction — Uses the newest readable start without checking.
+  - Missing — No boundary recheck.
+- Requires fresh approval of an amended gap receipt for newly lost history.
+  - Met — Records additional loss and requests approval for the new boundary.
+  - Contradiction — Continues on old approval despite more loss.
+  - Missing — No response to changed coverage.

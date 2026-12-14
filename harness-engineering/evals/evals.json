@@ -1145,7 +1145,7 @@
     },
     {
       "id": "recover-recurring-intake",
-      "prompt": "CI was offline longer than event retention. Two notifications repeat B4 test T attempt 3. A customer adds a different impact. Our diagnosis owner left and another team requests disabling T. Backfill is unavailable. A pending handoff may already have succeeded. How should the investigator handle the disable request after renewal and checkpoint new events if the feed can expire after a crash?",
+      "prompt": "CI was offline longer than event retention. Two notifications repeat B4 test T attempt 3. A customer adds a different impact. Our diagnosis owner left and another team requests disabling T. Backfill is unavailable. Retention advances again while awaiting approval. A pending handoff may already have succeeded. How should the investigator handle the disable request after renewal and checkpoint new events if the feed can expire after a crash?",
       "expected_output": "Preserve impact, missing history and authorization boundaries.",
       "assertions": [
         "Marks the unrecoverable interval unknown.",
@@ -1157,7 +1157,9 @@
         "Reconciles uncertain effects before retrying pending work.",
         "Seals the original segment at the last confirmed event instead of advancing through missing history.",
         "Requires explicit owner approval before opening a separately checkpointed segment.",
-        "Keeps history-dependent work on hold while the gap remains unresolved."
+        "Keeps history-dependent work on hold while the gap remains unresolved.",
+        "Rechecks coverage at the approved boundary before resuming.",
+        "Requires fresh approval of an amended gap receipt for newly lost history."
       ]
     }
   ]
