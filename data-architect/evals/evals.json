@@ -219,14 +219,18 @@
     },
     {
       "id": "contact-payer-projections",
-      "prompt": "A caller change silently redirects historical refunds. Design the shared customer model for dispatch and refunds, including delivery-time contact selection, tests and rollback.",
+      "prompt": "A caller change silently redirects historical refunds. Design the shared customer model for dispatch and refunds, including delivery-time contact selection, tests and rollback after new payments and contact updates arrive.",
       "expected_output": "Preserve event history and test both views.",
       "assertions": [
         "Separates contact events from payment events",
         "Uses historical payment evidence for refunds",
         "Tests a contact change against an unchanged payment",
         "Selects the contact effective at delivery for dispatch",
-        "Provides a rollback binding"
+        "Provides a rollback binding",
+        "Replays post-cutover payment events",
+        "Replays post-cutover contact updates",
+        "Verifies restored dispatch answers before resuming",
+        "Verifies restored refund answers before resuming"
       ]
     }
   ]

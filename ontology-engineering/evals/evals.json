@@ -184,13 +184,14 @@
     },
     {
       "id": "fork-delivery-view",
-      "prompt": "Our dispatch view links callers to orders. Reuse it to choose refund recipients even though the CRM only retains current contacts.",
+      "prompt": "Our dispatch view links callers to orders. Can we reuse its decision rule to choose refund recipients when the CRM only retains current contacts? Specify the decision boundary.",
       "expected_output": "Fork the decision and require payment evidence.",
       "assertions": [
         "Separates contact from payer",
         "Identifies lost contact history",
         "Holds refunds lacking payer evidence",
-        "Requires requalification before reuse"
+        "Requires requalification before reuse",
+        "Defines a refund decision distinct from the dispatch decision"
       ]
     },
     {
