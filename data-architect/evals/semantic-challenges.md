@@ -19,4 +19,5 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Compare payloads including amount and effective time against source events. | Accept matching IDs even when an amount or effective time changed. |
 | Replay twice and verify one effect per event. | Count distinct event IDs but ignore duplicate effects on retry. |
 | Fence new writes through the verified switch. | Allow an untracked commit between verification and switch. |
+| Reject old-generation responses at use time after the switch. | Let a delayed pre-switch read issue a refund after activation. |
 | Keep affected decisions paused on mismatch. | Reopen both views despite a known mismatch. |

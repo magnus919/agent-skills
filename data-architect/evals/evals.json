@@ -219,7 +219,7 @@
     },
     {
       "id": "contact-payer-projections",
-      "prompt": "A caller change silently redirects historical refunds. Design the shared customer model for dispatch and refunds, including delivery-time contact selection, tests and rollback with concurrent payments and contact updates. Explain how to avoid losing writes and what happens if verification fails.",
+      "prompt": "A caller change silently redirects historical refunds. Design the shared customer model for dispatch and refunds, including delivery-time contact selection, tests and rollback with concurrent reads, payments and contact updates. Explain how to avoid losing writes and what happens if verification fails.",
       "expected_output": "Preserve event history and test both views.",
       "assertions": [
         "Separates contact events from payment events",
@@ -237,6 +237,7 @@
         "Checks replayed event contents beyond identifiers",
         "Requires exactly one effect per source event even on retry",
         "Prevents writes from escaping verification during the handoff",
+        "Prevents stale in-flight reads from producing decisions after the switch",
         "Holds affected decisions if verification fails"
       ]
     }
