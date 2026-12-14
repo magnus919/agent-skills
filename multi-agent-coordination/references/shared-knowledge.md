@@ -69,3 +69,9 @@ Freeze a set of eligible questions with independent outcomes. Run fixed routing,
 Eight successes on ten attempts at A leave B's outcomes unknown. Never promote a preference on volume alone. Compare permitted alternatives in isolation or retain an unresolved choice. Use [lesson validation](../../agent-evals-and-observability/references/lesson-validation.md) before promotion. If a reversal regresses, narrow or reject the rule and trace all derived copies.
 
 [XferAgent](https://arxiv.org/abs/2610.19581) reports benefits for selected cross-agent experience. [Sequential memory experiments](https://arxiv.org/abs/2604.27003) report interference on other tasks. These results motivate testing transfer; neither establishes a production routing policy.
+
+## Ten summaries, one observation
+
+In C17 ten workers repeat an instruction to retry every failed test. Follow each summary to its source. One inherited comment and nine copies give one observation. Record contradictory findings alongside it. Distinguish a measured retry result from a hypothesis, a proposed convention and a protected rule.
+
+Keep a versioned receipt outside the shared mutable folder recording source revision, consumers, decisions, owner and access limits. If the original disappears, mark provenance unresolved. On correction, pause use of that version and notify consumers. Require acknowledgement plus independent evidence that the corrected procedure was used. Recheck affected drafts and pending releases. Preserve unaffected work and escalate unreachable consumers with an owner and expiry. Deleting the shared note cannot withdraw cached copies.
