@@ -16,12 +16,8 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
-CHECKS = {
-    row["id"]: row for row in json.loads((ASSETS / "checks-v1.json").read_text(encoding="utf8"))
-}
-SCHEMA = Draft202012Validator(
-    json.loads((ASSETS / "assessment-v1.schema.json").read_text(encoding="utf8"))
-)
+CHECKS = {row["id"]: row for row in json.loads((ASSETS / "checks-v1.json").read_text(encoding="utf8"))}
+SCHEMA = Draft202012Validator(json.loads((ASSETS / "assessment-v1.schema.json").read_text(encoding="utf8")))
 CONFIG = {"schema_version": 1, "policy": "local-v1", "required": []}
 
 
@@ -43,9 +39,7 @@ def digest(obj):
 
 
 def stamp(value):
-    return datetime.strptime(
-        value, "%Y-%m-%dT%H:%M:%S.%fZ" if "." in value else "%Y-%m-%dT%H:%M:%SZ"
-    )
+    return datetime.strptime(value, "%Y-%m-%dT%H:%M:%S.%fZ" if "." in value else "%Y-%m-%dT%H:%M:%SZ")
 
 
 def unique(rows):
@@ -54,7 +48,7 @@ def unique(rows):
     return result
 
 
-def validate(record, previous):
+def validate(record, previous, loading=False):
     error = next(SCHEMA.iter_errors(record), None)
     if error:
         raise ValueError(f"schema violation at {error.json_path} ({error.validator})")
@@ -63,7 +57,7 @@ def validate(record, previous):
         record["parent"] == (digest(previous[-1]) if previous else "root"),
         "history fork or stale parent",
     )
-    require(record["id"] not in {r["id"] for r in previous}, "assessment id reused")
+
     stamp(record["observed"])
     require(
         stamp(record["observed"])
@@ -87,30 +81,10 @@ def validate(record, previous):
             "excluded requirement has result",
         )
         require(stamp(o["expiry"]) > stamp(record["observed"]), "invalid expiry")
-    prior = [r for r in previous if r["claim"] == record["claim"]]
-    require(all(r["operation"] == record["operation"] for r in prior), "claim operation changed")
-    require(
-        all(stamp(r["observed"]) != stamp(record["observed"]) for r in prior),
-        "ambiguous observation time",
-    )
     if previous:
         require(stamp(record["ingested"]) >= stamp(previous[-1]["ingested"]), "ingestion order")
-    prior = sorted(
-        (r for r in prior if stamp(r["observed"]) < stamp(record["observed"])),
-        key=lambda r: stamp(r["observed"]),
-    )
-    # Revalidate succeeding finding events when inserting an older observation.
-    original = record
-    validate_findings(record, prior)
-    if record["findings"] or any(r["class"] == "mandatory" for r in record["requirements"]):
-        for later in sorted(previous, key=lambda r: stamp(r["observed"])):
-            if later["claim"] == record["claim"] and stamp(later["observed"]) > stamp(
-                record["observed"]
-            ):
-                prior.append(record)
-                validate_findings(later, prior)
-                record = later
-    record = original
+    if not loading:
+        chronology([*previous, record])
     for d in unique(record["decisions"]).values():
         require(set(d["evidence"]) <= observations.keys(), "unknown decision evidence")
         require(
@@ -123,6 +97,24 @@ def validate(record, previous):
                 "expired decision evidence",
             )
         require(stamp(d["expiry"]) > stamp(d["time"]), "invalid decision window")
+
+
+def chronology(rows):
+    unique(rows)
+    histories = {}
+    scopes = {}
+    for r in sorted(rows, key=lambda x: stamp(x["observed"])):
+        prior = histories.setdefault(r["claim"], [])
+        if prior:
+            require(prior[-1]["operation"] == r["operation"], "claim operation changed")
+            require(stamp(prior[-1]["observed"]) != stamp(r["observed"]), "ambiguous observation time")
+        for req in r["requirements"]:
+            key = r["claim"], req["id"]
+            shape = req["check"], set(req["inputs"])
+            require(scopes.setdefault(key, shape) == shape, "use fresh requirement ID for different scope")
+        if r["findings"]:
+            validate_findings(r, prior)
+        prior.append(r)
 
 
 def validate_findings(record, prior):
@@ -154,10 +146,7 @@ def validate_findings(record, prior):
             )
             require(
                 current["class"] == "mandatory"
-                or not any(
-                    unique(r["requirements"]).get(old, {}).get("class") == "mandatory"
-                    for r in prior
-                ),
+                or not any(unique(r["requirements"]).get(old, {}).get("class") == "mandatory" for r in prior),
                 "mandatory finding downgraded",
             )
             require(findings[fid]["cause"] == f["cause"], "finding identity changed")
@@ -179,9 +168,7 @@ def validate_findings(record, prior):
                 old_obs["requirement"] == observations[f["observation"]]["requirement"],
                 "different verification scope",
             )
-            require(
-                fid in findings and findings[fid]["status"] != "resolved", "no open predecessor"
-            )
+            require(fid in findings and findings[fid]["status"] != "resolved", "no open predecessor")
             require("mitigation" in f and "verification" in f, "missing repair or replay")
             v = f["verification"]
             require(
@@ -194,8 +181,7 @@ def validate_findings(record, prior):
                 "different check",
             )
             require(
-                f["mitigation"]["revision"]
-                in {record["inputs"][k] for k in requirements[key]["inputs"]},
+                f["mitigation"]["revision"] in {record["inputs"][k] for k in requirements[key]["inputs"]},
                 "repair outside scope",
             )
             require(v["counterexample"] != v["replay"], "distinct replay required")
@@ -212,7 +198,7 @@ def validate_findings(record, prior):
                     if evidence["result"] == "failed":
                         references.append(evidence["reference"])
             require(
-                v["counterexample"] == (references or [fallback])[0],
+                v["counterexample"] in (references or [fallback]),
                 "wrong prior evidence",
             )
             require(
@@ -237,11 +223,7 @@ def store_root():
         if (root / ".git").exists():
             return root / ".repository-readiness"
     return next(
-        (
-            r / ".repository-readiness"
-            for r in (cwd, *cwd.parents)
-            if (r / ".repository-readiness").exists()
-        ),
+        (r / ".repository-readiness" for r in (cwd, *cwd.parents) if (r / ".repository-readiness").exists()),
         cwd / ".repository-readiness",
     )
 
@@ -286,9 +268,10 @@ def load(root):
             "invalid snapshot path",
         )
         row = decode(regular(file))
-        validate(row, records)
+        validate(row, records, loading=True)
         require(file.name == filename(records, row), "snapshot digest or sequence mismatch")
         records.append(row)
+    chronology(records)
     expected = views(config, records)
     for folder in ("findings", "decisions"):
         directory = path(root, folder)
@@ -296,9 +279,7 @@ def load(root):
         for item in directory.iterdir() if directory.exists() else []:
             if item.suffix != ".md":
                 continue
-            require(
-                str(item.relative_to(root)) in expected, "obsolete projection, reconcile manually"
-            )
+            require(str(item.relative_to(root)) in expected, "obsolete projection, reconcile manually")
     return config, records
 
 
@@ -309,9 +290,7 @@ def filename(records, row):
 def latest(records):
     current = {}
     for row in records:
-        if row["claim"] not in current or stamp(row["observed"]) > stamp(
-            current[row["claim"]]["observed"]
-        ):
+        if row["claim"] not in current or stamp(row["observed"]) > stamp(current[row["claim"]]["observed"]):
             current[row["claim"]] = row
         elif stamp(row["observed"]) == stamp(current[row["claim"]]["observed"]):
             raise ValueError("ambiguous observation time for claim")
@@ -359,7 +338,8 @@ def summary(row, config, changed=(), now=None):
 
 
 def status(config, records, changed=(), now=None):
-    claims = {claim: summary(r, config, changed, now) for claim, r in latest(records).items()}
+    current_rows = latest(records)
+    claims = {claim: summary(r, config, changed, now) for claim, r in current_rows.items()}
     events = {}
     for row in sorted(records, key=lambda r: stamp(r["observed"])):
         required = {r["id"] for r in row["requirements"] if r["class"] == "mandatory"}
@@ -379,7 +359,7 @@ def status(config, records, changed=(), now=None):
             )
     for (claim, fid), (stage, kind, key) in events.items():
         result = claims[claim]
-        current = unique(latest(records)[claim]["requirements"]).get(key, {})
+        current = unique(current_rows[claim]["requirements"]).get(key, {})
         if (
             stage != "resolved"
             and "mandatory" in (kind, current.get("class"))
@@ -412,9 +392,7 @@ def compare(a, b):
         "rule_changed": a["rule"] != b["rule"] or a["policy"] != b["policy"],
         "scope_changed": scope(a) != scope(b),
         "inputs_changed": changes("inputs"),
-        "evidence_changed": sorted(
-            k for k in first.keys() | second.keys() if first.get(k) != second.get(k)
-        ),
+        "evidence_changed": sorted(k for k in first.keys() | second.keys() if first.get(k) != second.get(k)),
         "observations": {
             k: [left.get(k), right.get(k)]
             for k in sorted(left.keys() | right.keys())
@@ -449,8 +427,7 @@ def views(config, records):
     for r in records:
         history.append(
             json.dumps(
-                {k: r[k] for k in ("id", "claim", "observed", "ingested", "parent")}
-                | {"digest": digest(r)},
+                {k: r[k] for k in ("id", "claim", "observed", "ingested", "parent")} | {"digest": digest(r)},
                 sort_keys=True,
             )
         )
@@ -497,7 +474,7 @@ def write(dest, content, create=False):
 
 def export(records):
     out = io.StringIO()
-    w = csv.writer(out)
+    w = csv.writer(out, lineterminator="\n")
     w.writerow(["assessment", "claim", "instance", "check", "class", "result", "reference"])
     for row in records:
         obs = {o["requirement"]: o for o in row["observations"]}
@@ -510,9 +487,7 @@ def export(records):
                     req["id"],
                     req["check"],
                     req["class"],
-                    o.get(
-                        "result", "inapplicable" if req["class"] == "inapplicable" else "unknown"
-                    ),
+                    o.get("result", "inapplicable" if req["class"] == "inapplicable" else "unknown"),
                     o.get("reference", ""),
                 ]
             )
@@ -526,9 +501,7 @@ def run(args):
         groups = {"local-patch": [(1, 24), (55, 60), (64, 69)], "maintain": [(49, 54), (67, 69)]}
         groups["publish"] = groups["local-patch"] + [(34, 39), (49, 51)]
         groups["rollout"] = groups["publish"] + [(40, 48), (70, 75)]
-        return [
-            c for k, c in CHECKS.items() if any(a <= int(k) <= b for a, b in groups[args.profile])
-        ]
+        return [c for k, c in CHECKS.items() if any(a <= int(k) <= b for a, b in groups[args.profile])]
     if cmd == "init":
         require(not root.exists() and not root.is_symlink(), "store exists")
         if args.apply:
@@ -585,9 +558,7 @@ def run(args):
         if args.apply:
             for name in views(config, rows):
                 target = path(root, name)
-                require(
-                    name in expected or not target.exists(), "unexpected file at projection path"
-                )
+                require(name in expected or not target.exists(), "unexpected file at projection path")
             write(dest, encode(data), True)
     outputs = views(config, rows)
     drift = []
@@ -634,9 +605,7 @@ def main():
     try:
         require(
             ".." not in args.store.parts
-            and not any(
-                p.is_symlink() for p in (args.store.absolute(), *args.store.absolute().parents)
-            ),
+            and not any(p.is_symlink() for p in (args.store.absolute(), *args.store.absolute().parents)),
             "unsafe store ancestor",
         )
         require(not args.apply or args.command in ("record", "init", "report"), "read-only command")
