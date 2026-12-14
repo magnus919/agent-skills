@@ -2,12 +2,14 @@
 
 Choose the workload before designing checkpoints. A one-off answer needs a reproducible input and decision receipt. A migration needs per-source reconciliation plus cross-source checks before cutover. A recurring pipeline also needs drift monitoring, replay keys and a rollback version.
 
+For every boundary derive the expected key multiset and allowed dispositions independently from the input. Full-outer-compare to actual outputs and exception records, including missing, extra and duplicate keys, wrong dispositions and parent-child multiplicities. Require a failure when all rows of one required class vanish, even if no outputs remain.
+
 Copy this table per stage. Freeze the source snapshot, grain, expected exclusions, owner and allowed tolerance before a pilot. Compute expectations from independent raw evidence, avoiding the transform’s parser or lookup table.
 
 | Boundary | Failure | Independent check | Injected control | Action |
 |---|---|---|---|---|
 | Extract → parse | Date becomes null | For each nonblank source date require a non-null parsed date equal to the independently decoded source date by key. Compare source and parsed months separately | Replace one supported date with a null output | Quarantine affected keys and inspect format |
-| Parse → classify | Rare category disappears | Compare each actual output class by key against the independently approved map of raw codes including unknowns | Overwrite a known in-kind output with cash | Hold affected partition |
+| Parse → classify | Rare category disappears | Compare each expected source key and its actual output class against the independently approved map of raw codes including unknowns | Overwrite a known in-kind output with cash, then separately drop every in-kind row | Hold affected partition |
 | Classify → ledger | Direction reverses | Compare signed minor units by transaction ID and currency against authorized source convention | Swap equal opposite amounts across keys | Block posting even if net agrees |
 | Join → decision | Caller inherits payer role | Compare effective payment edges and fan-out per order | Corrupt the output payer edge with a distinct caller while keeping the payment fixed | Stop handoff and refer meaning to ontology-engineering |
 
