@@ -22,7 +22,7 @@ Use a deterministic trace check to compute eligibility. Keep the full source acc
 
 ## Interpret each history
 
-Process one run at a time. First copy its run ID, actual retry evidence and ledger rows (or offline status) into one row. Never borrow a debit ID, event or verdict from another run. If the ledger is offline, write “unobservable” and stop settlement analysis for that row. If there is no retry, write “unexercised” for retry safety even when every observed charge is correct. Only then compare eligible observations against the rule. Check the final report against each source row.
+Process one run at a time. First copy its run ID, actual retry evidence and ledger rows (or offline status) into one row. Never borrow a debit ID, event or verdict from another run. If the required sequence is absent, write “unexercised” first, even if the ledger is offline. For an eligible retry with an offline ledger, write “unobservable” and stop settlement analysis for that row. If the trace itself is incomplete, mark eligibility unresolved. Only then compare eligible observations against the rule. Check the final report against each source row.
 
 - **Unexercised** when the trigger did not occur. Preserve any simpler result separately. Target the missing transition next.
 - **Unobservable** when the relevant effect cannot be measured. Recover the independent evidence before drawing a conclusion.
@@ -37,4 +37,4 @@ Reduce a failure by removing one action or simplifying one value at a time. Reta
 
 ## Batch report
 
-For similar traces, isolate each history in a separate input before combining results. Keep the policy fixed. Derive retry eligibility by counting receipts of the request at the service, checking for reply loss and restart between attempts. A restart alone is not a retry. Filter the independent ledger by operation before counting distinct debit IDs. A different operation is a control. It never increases the target count. Check the combined report against each source. Withhold any verdict that conflicts with its evidence.
+For similar traces, isolate each history in a separate input before combining results. Keep the policy fixed. Derive retry eligibility by counting receipts of the request at the service, checking for durable commit, reply loss and restart in that order between attempts. A restart alone is not a retry. Filter the independent ledger by operation before counting distinct debit IDs. A different operation is a control. It never increases the target count. Check the combined report against each source. Withhold any verdict that conflicts with its evidence.

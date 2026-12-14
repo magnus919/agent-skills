@@ -53,7 +53,6 @@ def classify(run):
     if ledger == 'offline':
         return 'unobservable'
     ids = {debit for op, debit in ledger if op == 'X'}
-    assert len({debit for op, debit in ledger if op == 'Y'}) == 1
     return 'counterexample' if len(ids) > 1 else 'no violation observed'
 
 assert {k: classify(v) for k, v in runs.items()} == {
@@ -136,3 +135,34 @@ Only L changes, so rerun L on both sides and reuse the identical K, Q and V inpu
 The final isolated comparison took about 71 versus 54 seconds including startup, with no paid calls. One distinct violation was identified by the candidate and none by the baseline. Neither claimed a second violation. The candidate classified all four histories correctly but suggested enabling the measured trigger as if it were a feature flag on L. Reject that action. Generate the missing sequence in the fixture. Nobody changed a service. Treat the verdict comparison as evidence for this bounded workflow only. Action advice still requires review.
 
 Executing the candidate rule independently agreed with the trace checker on all four cases. A further 16 combinations varied operation names, retry occurrence, ledger visibility and duplicate presence. These are synthetic checks. Repeated development on this fixture and a single model prevent general accuracy or cost conclusions. The comparison does not qualify raw trace reading or autonomous repair.
+
+### Review challenges
+
+The preceding model results used the decision section at 9018d69e. Review exposed a control-attribution defect in that version. Target X explicitly. A control-only duplicate warrants its own report and cannot establish a retry violation on X. For complete traces, test eligibility before consulting the observer. Incomplete traces require investigation before applying this binary trigger.
+
+Run the preceding Python blocks in order from the skill root, then execute this check against the published example. The code block is trusted repository source and must be reviewed before execution.
+
+```python
+from pathlib import Path
+import re
+
+source = Path('references/ai-code-quality-gates.md').read_text()
+rule, = re.findall(r'`{3}python\n(if not commit_loss_restart_retry_in_order:.*?)`{3}', source, re.S)
+
+def evaluate(run):
+    values = retry_evidence(run)
+    exec(rule, values)
+    return values['verdict'].lower()
+
+for run in runs.values():
+    assert evaluate(run) == classify(run)
+control = trial()
+control['external_ledger'].append(('Y', 'D3'))
+assert evaluate(control) == 'no violation observed'
+assert evaluate(trial(loss=False, visible=False)) == 'unexercised'
+missing_commit = trial()
+missing_commit['events'].remove('commit X')
+assert evaluate(missing_commit) == 'unexercised'
+```
+
+Rerunning the corrected decision section against identical isolated question bytes returned all four expected verdicts in 109 seconds total. L recommended inducing a loss and restart in the test. The control-only duplicate, absent-trigger/offline combination and omitted commit were checked by executing the rule, not inferred from those model responses. Sixteen combinations of visibility, reply loss, deduplication loss and a duplicated control were compared with the trace checker. For ineligible histories the first branch exits before any ledger access.

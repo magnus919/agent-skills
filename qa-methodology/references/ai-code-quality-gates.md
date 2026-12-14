@@ -54,17 +54,17 @@ AI-generated code often exhibits non-deterministic behavior (LLM outputs, random
 
 Vary inputs to explore the domain and schedules to explore ordering. Repeat fixed conditions to measure variability with a stated sample rationale. Agreement across repeats cannot establish determinism. Keep exact checks for contractual fields even when other fields vary. Use [property-based testing](property-based-testing.md) for generated histories, including deterministic code.
 
-For an investigation, report only the requested verdict, evidence and next step. Classify the user promise, not the randomness of the program. Compute eligibility from the ordered source trace. Keep a deterministic check of the verdict alongside the evidence. For example, check an at-most-one settlement guarantee under retry. Group the independent ledger into a map from operation to distinct debit IDs before evaluation.
+For an investigation, report only the requested verdict, evidence and next step. Classify the user promise, not the randomness of the program. Compute eligibility from the ordered source trace. Keep a deterministic check of the verdict alongside the evidence. For example, check an at-most-one settlement guarantee under retry. Group the independent ledger into a map from operation to distinct debit IDs before evaluation. Here X is the retried operation. Evaluate control operations separately.
 
 ```python
 if not commit_loss_restart_retry_in_order:
     verdict = "Unexercised"  # first attempts alone cannot test a retry
 elif external_ledger == "offline":
     verdict = "Unobservable"  # receipts cannot prove settlement
-elif any(len(ids) > 1 for ids in external_ledger.values()):
+elif len(external_ledger.get("X", [])) > 1:
     verdict = "Counterexample"  # identify both debit IDs for one operation
 else:
-    verdict = "No violation observed"  # name each operation and its own debit ID
+    verdict = "No violation observed"  # report the target IDs separately from controls
 ```
 
 Use this example only for complete snapshots of the scoped operations or an explicit offline signal. Check each response against the computed verdict and source rows. Withhold contradictory reports for review.
