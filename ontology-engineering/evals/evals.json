@@ -190,6 +190,7 @@
         "Separates contact from payer",
         "Identifies lost contact history",
         "Holds refunds lacking payer evidence",
+        "Derives the recipient from payment evidence for the specific order",
         "Requires requalification before reuse",
         "Defines a refund decision distinct from the dispatch decision"
       ]
