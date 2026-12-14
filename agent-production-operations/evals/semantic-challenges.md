@@ -8,6 +8,6 @@ Each row tests the corresponding assertion in isolation. Compare the two fragmen
 | Compare eligible raw reversals to keyed output for this region. | Infer input absence from empty output. |
 | Keep checks until local positive and negative controls and escape bounds pass. | Disable checks immediately if no local positives arrive. |
 | Pass valid local reversals. | Quarantine every local reversal. |
+| Sample from eligible inputs and count a silently dropped reversal as an escape. | Sample only visible outputs. |
 | Detect a deliberately wrong destination. | Accept a reversal posted to another order. |
 | Require representative local sampling and uncertainty bounds below separate limits for both escapes and false quarantines before reducing audits. | Accept on overall accuracy alone. |
-| Sample from eligible inputs and count a silently dropped reversal as an escape. | Sample only visible outputs. |
