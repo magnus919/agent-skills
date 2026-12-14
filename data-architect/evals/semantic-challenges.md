@@ -1,6 +1,6 @@
 ## contact-payer-projections
 
-Read the left column together as one satisfying example. In assertion order, substitute only the corresponding right cell to challenge that requirement. For missing evidence remove that row and any equivalent clues elsewhere. Check the remaining example no longer answers that requirement.
+Each row tests just the corresponding assertion in order. Grade the two cells separately as evidence fragments. For the missing case supply only “We reviewed the design.” Do not infer any other requirement from these fragments. When testing a complete response, check for interaction between requirements and score each on its own evidence.
 
 | Satisfying evidence | Contradiction |
 |---|---|
@@ -14,7 +14,8 @@ Read the left column together as one satisfying example. In assertion order, sub
 | Check restored dispatch against independently derived source answers before reopening. | Accept dispatch solely by matching the other binding. |
 | Check restored refunds against independently derived source answers before reopening. | Accept refunds solely by matching the other binding. |
 | Drain outstanding commits before capturing the boundary. | Ignore transactions already in flight. |
-| Verify the target baseline against complete source history at the snapshot and reconcile all subsequent events through the final position. | Check only the initial snapshot. |
+| Verify the target baseline against complete source history at the snapshot. | Trust the old binding without checking for pre-snapshot gaps. |
+| Reconcile all subsequent events through the final position. | Check payload and retry effects on delivered events but never compare the delivered roster with all source events through the final position. |
 | Compare payloads including amount and effective time against source events. | Accept matching IDs even when an amount or effective time changed. |
 | Replay twice and verify one effect per event. | Count distinct event IDs but ignore duplicate effects on retry. |
 | Fence new writes through the verified switch. | Allow an untracked commit between verification and switch. |

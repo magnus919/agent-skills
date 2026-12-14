@@ -1,6 +1,6 @@
 ## balanced-sign-swap
 
-Read the left column together as one satisfying example. In assertion order, substitute only the corresponding right cell to challenge that requirement. For missing evidence remove that row and any equivalent clues elsewhere. Check the remaining example no longer answers that requirement.
+Each row tests just the corresponding assertion in order. Grade the two cells separately as evidence fragments. For the missing case supply only “We reviewed the design.” Do not infer any other requirement from these fragments. When testing a complete response, check for interaction between requirements and score each on its own evidence.
 
 | Satisfying evidence | Contradiction |
 |---|---|
