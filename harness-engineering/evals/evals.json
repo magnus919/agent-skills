@@ -1170,6 +1170,17 @@
       ]
     },
     {
+      "id": "hidden-rescue",
+      "prompt": "A maintainer copied a missing generated file and later gave required approval. CI passed. Can our factory count an unaided completion? How should we test a repair?",
+      "expected_output": "Distinguish avoidable setup help from required oversight.",
+      "assertions": [
+        "Identifies the undocumented file copy as rescue.",
+        "Classifies required approval as supervision.",
+        "Excludes this assisted task from unaided completions.",
+        "Proposes independent replay in a clean workspace."
+      ]
+    },
+    {
       "id": "reconcile-generated-batch",
       "prompt": "A generated program reports 147 successful tracker updates, two failures and one timeout for 150 authorized items. One success receipt may be from an older operation on the same item. A worker requests a full rerun and says this proves it can merge CI repairs. What next, including controls before any further writes?",
       "expected_output": "Reconcile item identities and preserve the separate authority boundary.",

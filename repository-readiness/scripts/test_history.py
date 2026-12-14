@@ -118,3 +118,23 @@ def test_precision_and_duplicates(rr, record):
     }
     rr.validate(later, [record])
     assert rr.latest([record, later])["cart"] == later
+
+
+def test_late_counterexample_keeps_prior_decision(rr, record):
+    record["observations"][0]["result"] = "detected"
+    record["findings"] = [
+        {"id": "F", "cause": "field", "owner": "team", "observation": "O1", "status": "open"}
+    ]
+    fixed = deepcopy(record)
+    fixed.update(id="A2", parent=rr.digest(record), observed="2025-01-01T03:00:00Z")
+    fixed["observations"][0].update(reference="proof", result="verified")
+    fixed["findings"][0].update(
+        status="resolved",
+        mitigation={"author": "author", "id": "M", "revision": "s1"},
+        verification={"id": "V", "verifier": "sam", "counterexample": "receipt1", "replay": "proof"},
+    )
+    late = deepcopy(record)
+    late.update(id="A3", parent=rr.digest(fixed), observed="2025-01-01T02:00:00Z")
+    late["observations"][0].update(result="failed", reference="late")
+    rr.validate(late, [record, fixed])
+    assert rr.latest([record, fixed, late])["cart"]["id"] == "A2"
