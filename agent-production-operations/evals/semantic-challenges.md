@@ -10,3 +10,4 @@ Each row tests the corresponding assertion in isolation. Compare the two fragmen
 | Pass valid local reversals. | Quarantine every local reversal. |
 | Detect a deliberately wrong destination. | Accept a reversal posted to another order. |
 | Require representative local sampling and uncertainty bounds below separate limits for both escapes and false quarantines before reducing audits. | Accept on overall accuracy alone. |
+| Sample from eligible inputs and count a silently dropped reversal as an escape. | Sample only visible outputs. |

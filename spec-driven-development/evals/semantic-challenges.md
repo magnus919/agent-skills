@@ -7,3 +7,4 @@ Each row tests the corresponding assertion in isolation. Compare the two fragmen
 | Run 125 cents through the consumer and require 1.25 dollars. | Expect 125 dollars. |
 | Track component results separately from the integrated run. | Mark integration passed from two component tests. |
 | Wait for downstream evidence before promoting. | Promote while the downstream test is pending. |
+| Verify the corrected balance and attribution after rollback. | Switch versions and leave the original wrong charge in place. |

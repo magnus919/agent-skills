@@ -259,6 +259,7 @@
       "assertions": [
         "Requires an integrated example with correct conversion",
         "Separates local from integrated evidence",
+        "Requires rollback evidence that previously committed mapping errors were corrected downstream",
         "Holds promotion pending consumer evidence"
       ]
     }

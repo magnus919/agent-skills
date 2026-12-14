@@ -336,6 +336,7 @@
         "Distinguishes absent source reversals from transformation loss",
         "Requires local qualification before lowering audit coverage",
         "Requires acceptance of correctly routed local reversals",
+        "Includes eligible raw reversals with no output in the escape assessment",
         "Checks that misdirected reversals are detected",
         "Requires representative local evidence bounding both escapes and false quarantines within separate approved limits before reducing audits"
       ]
