@@ -321,7 +321,7 @@
       "expected_output": "Design a scoped retry investigation with an independent effect check.",
       "assertions": [
         "Requires evidence of durable commit before reply loss",
-        "Requires evidence the retry occurred after restart",
+        "Requires evidence the post-restart retry completed duplicate handling",
         "Counts distinct settled debit IDs per operation independently of the retry cache",
         "Requires detecting a planted duplicate via ledger evidence despite identical receipts",
         "Checks that the target settled exactly once by the contractual deadline",

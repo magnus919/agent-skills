@@ -18,12 +18,16 @@ Prefer generators that construct eligible states over filtering most samples awa
 
 ## Prepare evidence before interpretation
 
-Check trace integrity first. If completeness is unknown or events are missing, stop with eligibility unresolved. For a complete trace, use a deterministic check to compute eligibility. Keep the full source accessible. Supply only the trigger evidence for an ineligible history when reviewing retry safety. A measured trigger is evidence, never a feature switch. If absent, generate the missing sequence in a fixture. File clean first-attempt observations separately. For eligible histories supply the independent observations grouped by operation and preserve explicit observer failures. Check that grouping retains every relevant effect. See the [worked decision rule](ai-code-quality-gates.md) and [reproducible pilot](../evals/property-pilot.md).
+Record two conclusions independently for each run.
+
+1. **Effect.** Check the independent ledger for the full operation and window, even with a missing trace. Two confirmed settled debits for one operation refute the at-most-one guarantee regardless of cause. Preserve that finding even if the retry path is unresolved. Check controls separately.
+2. **Path.** Check trace integrity before classifying retry exposure. A measured trigger is evidence, never a switch. For the retry question alone, separate first attempts and present grouped observations only for eligible histories. Use the [decision rule](ai-code-quality-gates.md) and [pilot](../evals/property-pilot.md).
 
 ## Interpret each history
 
-Process one run at a time. First copy its run ID, actual retry evidence and ledger rows (or offline status) into one row. Never borrow a debit ID, event or verdict from another run. If trace integrity is uncertain, leave eligibility unresolved and stop. Only with a complete trace, if the required sequence is absent, write “unexercised” first, even if the ledger is offline. For an eligible retry with an offline ledger, write “unobservable” and stop settlement analysis for that row. Only then compare eligible observations against the rule. Check the final report against each source row.
+Keep each run ID with its own trace and ledger rows. Never transfer evidence across runs. For the retry path use these outcomes in order.
 
+- **Eligibility unresolved** if the trace is incomplete or its integrity unknown.
 - **Unexercised** when a complete trace establishes that the trigger did not occur. Preserve any simpler result separately. Target the missing transition next.
 - **Unobservable** when the relevant effect cannot be measured. Recover the independent evidence before drawing a conclusion.
 - **Counterexample** when an eligible history violates the rule. Preserve it even if replay is intermittent.

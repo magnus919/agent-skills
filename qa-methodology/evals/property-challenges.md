@@ -7,7 +7,7 @@ New cases only. Keep earlier case IDs and rubrics unchanged. Each row tests one 
 | Assertion | Meets | Contradicts | Omits |
 |---|---|---|---|
 | Requires evidence of durable commit before reply loss | Commit precedes dropped response | Loss before commit suffices | No commit witness |
-| Requires evidence the retry occurred after restart | Trace shows retry receipt after boot | Retry before boot suffices | Only checks receipts |
+| Requires evidence the post-restart retry completed duplicate handling | Handler decision after boot | Arrival alone suffices | Only checks receipts |
 | Counts distinct settled debit IDs per operation independently of the retry cache | External ledger grouped by operation | Count cache entries | No observer |
 | Requires detecting a planted duplicate via ledger evidence despite identical receipts | Ledger flags two settled effects with matching receipts | Only a receipt mismatch fails | Only happy path |
 | Checks that the target settled exactly once by the contractual deadline | Require one distinct debit with settlement time within the minute | Late settlement accepted | Only duplicate detection |
