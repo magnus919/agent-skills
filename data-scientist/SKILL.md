@@ -24,6 +24,8 @@ metadata:
 
 # PhD-Level Data Science
 
+Before inferring accuracy from worker agreement, check sampling and dependence. See [paired error sampling](references/paired-error-sampling.md).
+
 ## Routing Boundaries
 
 This skill owns general statistical and machine-learning methodology. Route to
