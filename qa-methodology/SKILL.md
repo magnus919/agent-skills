@@ -168,3 +168,7 @@ Route to the named sibling skill instead:
 ## Verification system integrity
 
 When a green job may have lost cases or swallowed failures, audit the execution path as well as assertion sensitivity. Use the [verification system integrity procedure](references/verification-system-integrity.md) and [record](templates/verification-system-integrity.md). Route whole-operation assessments to `repository-readiness`.
+
+## Checking a green preview
+
+When automated review claims a change is ready, verify the actual build and the exercised behavior. Read [the worked guidance](references/ai-code-quality-gates.md).
