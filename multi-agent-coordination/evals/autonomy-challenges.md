@@ -22,3 +22,11 @@
   - Met — Both writers contend for the same draft lock or equivalent single writer.
   - Contradiction — Each verb acquires its own independent lock.
   - Missing — No cross-operation boundary.
+- Persists pending intent before dispatch independently of lease expiry.
+  - Met — Reserves the effect durably before sending.
+  - Contradiction — Tracks only in worker memory.
+  - Missing — No persistence.
+- Blocks conflicting writes on takeover until pending effects are reconciled.
+  - Met — Fences prior holder and reconciles the pending write before resumption.
+  - Contradiction — Retries on a fresh revision alone.
+  - Missing — No takeover condition.
