@@ -3,7 +3,7 @@ name: qa-methodology
 description: >-
   Design and apply QA methodology for software teams: test strategy, regression testing,
   CI failure triage, test automation, quality gates and metrics, risk-based testing,
-  exploratory testing, property-based testing, test design techniques, AI code quality gates (independent
+  exploratory testing, test design techniques, AI code quality gates (independent
   verification, artifact provenance, spec-first oracles, AI-review-comment triage,
   acceptance-criteria testability for Spec-Driven Development), mutation-guided test hardening and review evidence (surviving mutants,
   weak assertions, diff-aware mutation testing), agentic eval design (dataset test design, judge-as-system-under-test,

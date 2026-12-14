@@ -64,7 +64,7 @@ Do not use this skill for open-ended exploration that has no artifact, claim, de
 | `references/criteria-assessment.md` | You need to evaluate whether work meets completion criteria |
 | `references/evidence-standards.md` | You need to judge whether evidence supports the claims made |
 | `references/live-reference-verification.md` | You need to verify behavior against a reference system, including through controlled replay or shadow comparisons |
-| `references/model-evidence-sync.md` | An implementation trace may expose an omitted state, a change may invalidate bounded model evidence, or a diagram may imply behavior the source does not support |
+| `references/model-evidence-sync.md` | A change may invalidate bounded model evidence, or a diagram may imply behavior the source does not support |
 | [Magnus919 Refine-to-Ship Gate Criteria](#magnus919-refine-to-ship-gate-criteria) | You are running the 12-criterion editorial verifier gate |
 | `references/verdict-template.md` | You need to produce a structured pass/fail/hold verdict |
 
