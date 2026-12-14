@@ -1,6 +1,6 @@
 ## dropped-hard-inputs
 
-Each row tests the corresponding assertion in isolation. Compare the two fragments separately. For missing evidence use only “Reviewed.” and leave unshown claims unresolved.
+Each row tests the corresponding assertion in isolation. Compare the two fragments separately. Use “Reviewed.” as an example of an empty candidate answer. For that answer record each assertion as not shown, naming exactly which evidence is absent. Also test a partial answer by omitting one positive cell and equivalent clues. Score every remaining claim independently.
 
 | Satisfying evidence | Contradiction |
 |---|---|
