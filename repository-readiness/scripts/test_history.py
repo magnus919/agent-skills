@@ -1,10 +1,9 @@
 from copy import deepcopy
 
 import pytest
-from test_readiness import rr
 
 
-def test_late(record):
+def test_late(rr, record):
     old = record | {
         "id": "A2",
         "observed": "2024-12-01T00:00:00Z",
@@ -17,7 +16,7 @@ def test_late(record):
         rr.validate(old | {"parent": "root"}, [record])
 
 
-def test_recurrence(record):
+def test_recurrence(rr, record):
     record["findings"] = [
         {
             "id": "F1",
@@ -52,13 +51,13 @@ def test_recurrence(record):
     assert output["findings/4-cart--F1.md"].count("## ") == 3
 
 
-def test_symlink(tmp_path):
+def test_symlink(rr, tmp_path):
     (tmp_path / "findings").symlink_to(tmp_path)
     with pytest.raises(ValueError):
         rr.path(tmp_path, "findings/a")
 
 
-def test_open_finding_survives_omission(record):
+def test_open_finding_survives_omission(rr, record):
     record["findings"] = [
         {
             "id": "F1",
@@ -77,7 +76,7 @@ def test_open_finding_survives_omission(record):
 
 
 @pytest.mark.parametrize("change", ["downgrade", "narrow", "late"])
-def test_finding_lineage(record, change):
+def test_finding_lineage(rr, record, change):
     record["findings"] = [
         {"id": "F", "cause": "field", "owner": "team", "observation": "O1", "status": "open"}
     ]
@@ -89,23 +88,27 @@ def test_finding_lineage(record, change):
         update["requirements"][0]["inputs"] = ["app"]
     if change == "late":
         update["observed"] = "2024-12-31T00:00:00Z"
+    if change == "late":
+        rr.validate(update, [record])
+        update["findings"][0]["cause"] = "incompatible"
     with pytest.raises(ValueError):
         rr.validate(update, [record])
 
 
-def test_newline(record):
+def test_newline(rr, record):
     with pytest.raises(ValueError):
         rr.validate(record | {"claim": "cart\n"}, [])
 
 
-def test_discover(tmp_path, monkeypatch):
+def test_discover(rr, tmp_path, monkeypatch):
     (tmp_path / ".git").mkdir()
     (tmp_path / "child").mkdir()
+    (tmp_path / "child/.repository-readiness").mkdir()
     monkeypatch.chdir(tmp_path / "child")
     assert rr.store_root() == tmp_path / ".repository-readiness"
 
 
-def test_precision_and_duplicates(record):
+def test_precision_and_duplicates(rr, record):
     with pytest.raises(ValueError):
         rr.decode('{"result":"failed","result":"verified"}')
     later = record | {

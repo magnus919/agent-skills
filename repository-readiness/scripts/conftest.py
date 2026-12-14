@@ -1,3 +1,6 @@
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
+
 import pytest
 
 
@@ -36,3 +39,11 @@ def record():
         "findings": [],
         "decisions": [],
     }
+
+
+@pytest.fixture(scope="session")
+def rr():
+    spec = spec_from_file_location("readiness", Path(__file__).with_name("readiness.py"))
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module

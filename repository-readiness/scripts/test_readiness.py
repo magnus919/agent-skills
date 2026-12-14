@@ -5,8 +5,6 @@ from pathlib import Path
 import pytest
 
 SCRIPT = Path(__file__).with_name("readiness.py")
-sys.path.insert(0, str(SCRIPT.parent))
-import readiness as rr  # noqa: E402
 
 
 def cli(root, *args, ok=True):
@@ -17,7 +15,7 @@ def cli(root, *args, ok=True):
     return p.stdout if ok else p.stderr
 
 
-def test_cli(tmp_path, record):
+def test_cli(rr, tmp_path, record):
     root = tmp_path / "store"
     cli(root, "init")
     assert not root.exists()
@@ -52,18 +50,20 @@ def test_cli(tmp_path, record):
         ("observed", "2025-02-31T00:00:00Z"),
     ],
 )
-def test_invalid(record, key, value):
+def test_invalid(rr, record, key, value):
     with pytest.raises(ValueError):
         rr.validate(record | {key: value}, [])
 
 
-def test_bank():
+def test_bank(
+    rr,
+):
     assert list(rr.CHECKS) == [f"{i:02}" for i in range(1, 76)]
     assert len({r["topic"] for r in rr.CHECKS.values()}) == 25
     rr.Draft202012Validator.check_schema(rr.SCHEMA.schema)
 
 
-def test_untrusted_store(tmp_path):
+def test_untrusted_store(rr, tmp_path):
     import os
 
     store = tmp_path / "store"

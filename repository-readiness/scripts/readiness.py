@@ -16,8 +16,12 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
-CHECKS = {row["id"]: row for row in json.loads((ASSETS / "checks-v1.json").read_text())}
-SCHEMA = Draft202012Validator(json.loads((ASSETS / "assessment-v1.schema.json").read_text()))
+CHECKS = {
+    row["id"]: row for row in json.loads((ASSETS / "checks-v1.json").read_text(encoding="utf8"))
+}
+SCHEMA = Draft202012Validator(
+    json.loads((ASSETS / "assessment-v1.schema.json").read_text(encoding="utf8"))
+)
 CONFIG = {"schema_version": 1, "policy": "local-v1", "required": []}
 
 
@@ -95,17 +99,43 @@ def validate(record, previous):
         (r for r in prior if stamp(r["observed"]) < stamp(record["observed"])),
         key=lambda r: stamp(r["observed"]),
     )
+    # Revalidate succeeding finding events when inserting an older observation.
+    original = record
+    validate_findings(record, prior)
+    if record["findings"]:
+        for later in sorted(previous, key=lambda r: stamp(r["observed"])):
+            if later["claim"] == record["claim"] and stamp(later["observed"]) > stamp(
+                record["observed"]
+            ):
+                prior.append(record)
+                validate_findings(later, prior)
+                record = later
+    record = original
+    for d in unique(record["decisions"]).values():
+        require(set(d["evidence"]) <= observations.keys(), "unknown decision evidence")
+        require(
+            stamp(record["observed"]) <= stamp(d["time"]) <= stamp(record["ingested"]),
+            "decision outside evidence window",
+        )
+        require(stamp(d["expiry"]) > stamp(d["time"]), "invalid decision window")
+
+
+def validate_findings(record, prior):
+    requirements = unique(record["requirements"])
+    observations = unique(record["observations"])
     findings = {f["id"]: f for r in prior for f in r["findings"]}
     for fid, f in unique(record["findings"]).items():
         require(f["observation"] in observations, "missing finding evidence")
-        require(
-            not any(
-                stamp(r["observed"]) > stamp(record["observed"]) and fid in unique(r["findings"])
-                for r in previous
-                if r["claim"] == record["claim"]
-            ),
-            "late finding conflicts with subsequent history",
-        )
+        if f["status"] == "open":
+            require(
+                observations[f["observation"]]["result"] != "verified",
+                "verified result cannot open a finding",
+            )
+        if f["status"] == "pending":
+            require(
+                fid in findings and findings[fid]["status"] != "resolved",
+                "pending without open finding",
+            )
         if fid in findings:
             prior_row = next(r for r in reversed(prior) if fid in unique(r["findings"]))
             old = unique(prior_row["observations"])[findings[fid]["observation"]]["requirement"]
@@ -161,16 +191,19 @@ def validate(record, previous):
             )
             require(v["counterexample"] != v["replay"], "distinct replay required")
             references = []
+            fallback = None
             for earlier in reversed(prior):
                 event = unique(earlier["findings"]).get(fid)
                 if event:
                     if event["status"] == "resolved":
                         break
                     evidence = unique(earlier["observations"])[event["observation"]]
+                    if event["status"] == "open" and fallback is None:
+                        fallback = evidence["reference"]
                     if evidence["result"] == "failed":
                         references.append(evidence["reference"])
             require(
-                v["counterexample"] == (references or [old_obs["reference"]])[0],
+                v["counterexample"] == (references or [fallback])[0],
                 "wrong prior evidence",
             )
             require(
@@ -179,13 +212,6 @@ def validate(record, previous):
             )
             require(v["verifier"] != f["mitigation"]["author"], "self verification")
             require(observations[f["observation"]]["result"] == "verified", "replay has not passed")
-    for d in unique(record["decisions"]).values():
-        require(set(d["evidence"]) <= observations.keys(), "unknown decision evidence")
-        require(
-            stamp(record["observed"]) <= stamp(d["time"]) <= stamp(record["ingested"]),
-            "decision outside evidence window",
-        )
-        require(stamp(d["expiry"]) > stamp(d["time"]), "invalid decision window")
 
 
 def decode(text):
@@ -236,7 +262,10 @@ def load(root):
         and isinstance(config["policy"], str)
         and config["policy"].strip()
         and isinstance(config["required"], list)
-        and all(isinstance(c, str) and c in CHECKS for c in config["required"]),
+        and all(
+            isinstance(c, str) and (c in CHECKS or re.fullmatch(r"local-[A-Za-z0-9_.-]{1,74}", c))
+            for c in config["required"]
+        ),
         "invalid configuration",
     )
     folder = path(root, "assessments")
@@ -322,11 +351,19 @@ def status(config, records, changed=(), now=None):
     claims = {claim: summary(r, config, changed, now) for claim, r in latest(records).items()}
     events = {}
     for row in sorted(records, key=lambda r: stamp(r["observed"])):
+        required = {r["id"] for r in row["requirements"] if r["class"] == "mandatory"}
+        for (claim, fid), (stage, _kind, key) in list(events.items()):
+            if claim == row["claim"] and stage != "resolved" and key in required:
+                events[claim, fid] = (stage, "mandatory", key)
         for f in row["findings"]:
             req = unique(row["observations"])[f["observation"]]["requirement"]
+            kind = unique(row["requirements"])[req]["class"]
+            old = events.get((row["claim"], f["id"]))
+            if old and old[0] != "resolved" and old[1] == "mandatory":
+                kind = "mandatory"
             events[row["claim"], f["id"]] = (
                 f["status"],
-                unique(row["requirements"])[req]["class"],
+                kind,
                 req,
             )
     for (claim, fid), (stage, kind, key) in events.items():
@@ -356,14 +393,13 @@ def compare(a, b):
         return {o["requirement"]: o["result"] for o in row["observations"]}
 
     left, right = outcomes(a), outcomes(b)
+    first, second = unique(a["observations"]), unique(b["observations"])
     return {
         "rule_changed": a["rule"] != b["rule"] or a["policy"] != b["policy"],
         "scope_changed": unique(a["requirements"]) != unique(b["requirements"]),
         "inputs_changed": changes("inputs"),
         "evidence_changed": sorted(
-            k
-            for k in unique(a["observations"]).keys() | unique(b["observations"]).keys()
-            if unique(a["observations"]).get(k) != unique(b["observations"]).get(k)
+            k for k in first.keys() | second.keys() if first.get(k) != second.get(k)
         ),
         "observations": {
             k: [left.get(k), right.get(k)]
@@ -507,7 +543,7 @@ def run(args):
         for name, content in views(config, rows).items():
             item = path(root, name)
             require(
-                item.exists() and item.read_text() == content,
+                item.exists() and item.read_text(encoding="utf8") == content,
                 "verify store and regenerate projections",
             )
     state = status(config, rows, args.changed)
@@ -523,7 +559,7 @@ def run(args):
         for name, content in expected.items():
             dest = path(root, name)
             require(
-                dest.exists() and dest.read_text() == content,
+                dest.exists() and dest.read_text(encoding="utf8") == content,
                 "views changed, verify store before regenerating",
             )
         require(args.file, "record requires --file")
@@ -543,7 +579,7 @@ def run(args):
     drift = []
     for name, content in outputs.items():
         dest = path(root, name)
-        if not dest.exists() or dest.read_text() != content:
+        if not dest.exists() or dest.read_text(encoding="utf8") != content:
             drift.append(name)
             if args.apply:
                 write(dest, content)
