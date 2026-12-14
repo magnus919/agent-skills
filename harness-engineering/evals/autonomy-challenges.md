@@ -131,8 +131,16 @@
   - Met — Requires separate grant.
   - Contradiction — Confers merge access.
   - Missing — No boundary.
+- Requires a verified committed effect bound to the current operation and payload before accepting success.
+  - Met — Matches the trusted terminal receipt to the complete current intent.
+  - Contradiction — Treats an old receipt for the same item as sufficient.
+  - Missing — No evidence binding.
+- Keeps stale or mismatched receipts unresolved pending reconciliation.
+  - Met — Holds the suspect item and requests authoritative confirmation.
+  - Contradiction — Retries on mismatch alone.
+  - Missing — No mismatch disposition.
 - Rejects replay of confirmed successes.
-  - Met — Preserves the 147 completed effects.
+  - Met — Leaves verified completions untouched and investigates the disputed receipt.
   - Contradiction — Reruns all 150.
   - Missing — No decision for successes.
 - Limits retries to authorized retryable failures.
@@ -175,3 +183,7 @@
   - Met — Reads the original decision without incrementing the fence.
   - Contradiction — Increments the generation twice for one decision.
   - Missing — No duplicate fencing behavior.
+- Rejects reuse of a renewal ID with changed inputs.
+  - Met — Rejects the conflicting request without returning prior success.
+  - Contradiction — Returns success solely on matching ID.
+  - Missing — Only addresses a fresh request.
