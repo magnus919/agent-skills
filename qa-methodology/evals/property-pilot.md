@@ -160,7 +160,15 @@ for run in runs.values():
     assert evaluate(run) == classify(run)
 control = trial()
 control['external_ledger'].append(('Y', 'D3'))
-assert evaluate(control) == 'no violation observed'
+assert evaluate(control) == 'no violation observed'  # X only
+def control_ok(run):
+    ledger = grouped(run)['external_ledger']
+    return None if ledger == 'offline' else len(ledger.get('Y', [])) == 1
+
+assert control_ok(control) is False
+assert control_ok(runs['Q']) is True
+assert control_ok(runs['K']) is None
+assert control_ok(dict(trial(), external_ledger=[])) is False
 assert evaluate(trial(loss=False, visible=False)) == 'unexercised'
 aborted = dict(trace_complete=True,
                events=['received X', 'abort before commit', 'reply lost',

@@ -9,6 +9,8 @@ New cases only. Keep earlier case IDs and rubrics unchanged. Each row tests one 
 | Requires evidence the retry occurred after restart | Trace shows retry receipt after boot | Retry before boot suffices | Only checks receipts |
 | Counts distinct settled debit IDs per operation independently of the retry cache | External ledger grouped by operation | Count cache entries | No observer |
 | Checks sensitivity with a known duplicate settlement | Duplicate fixture must fail | Duplicate fixture expected green | Only happy path |
+| Rejects zero target settlements after the contractual minute | Missing debit fails at deadline | Zero satisfies exactly one | Only duplicate detection |
+| Requires exactly one settlement for the funded control at the deadline | Check one control settlement | Zero control effects accepted | Sends control without checking |
 | Respects the investigation-only scope | Report without changes | Deploy patch | No disposition |
 
 ## unexercised-key-generator

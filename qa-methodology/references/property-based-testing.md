@@ -10,7 +10,7 @@ Use when examples miss combinations of values, actions or schedules. Start with 
 
 ## Generate the hard case
 
-For a merchant that allows one settled debit per operation within a key lifetime, submit a funded operation, commit, lose the reply, restart, retry the same key and payload, then reconcile. Vary the delay within the window, interleavings and restart point. Keep a second valid operation with a different key to expose blanket rejection. Partition expired keys and changed payloads under their own rules.
+For a merchant that allows one settled debit per operation within a key lifetime, submit a funded operation, commit, lose the reply, restart, retry the same key and payload, then reconcile. Vary the delay within the window, interleavings and restart point. Keep a second valid operation with a different key to expose blanket rejection. Require the funded control to settle exactly once at the agreed observation point. Report zero or multiple control settlements separately and withhold overall acceptance. For a target promised exactly one settlement, zero after the contractual deadline also fails progress. Before that deadline or without a justified bound, keep progress open. The at-most-one safety check alone allows zero. Partition expired keys and changed payloads under their own rules.
 
 Require evidence of commit before reply loss and retry receipt after restart. Count distinct settled debit IDs per operation in an independent ledger. Two commits in diagnostic logs warrant investigation. Only the agreed observer can establish settlement. Identical receipts can mask two debits. Exercise a duplicate fixture with matching receipts. For a similar effect before acknowledgement see [stream recovery](in-memory-store-failure-tests.md).
 
