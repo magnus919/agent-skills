@@ -88,7 +88,7 @@
     },
     {
       "id": "one-cluster-zero-misses",
-      "prompt": "We audited 30 agreements from one household and found no misses. Can we certify a statewide error rate below 1%? Design a simple random sample without replacement of 50 of the 100 equal-sized households covering all statewide agreements. Audit every agreement in selected households. Compute the exact one-sided 95% upper bound on affected household count for zero misses and a conservative agreement error bound.",
+      "prompt": "We audited 30 agreements from one household and found no misses. Can we certify a statewide error rate below 1%? Design a simple random sample without replacement of 50 of the 100 households covering all statewide agreements, each with the same number of eligible agreements. Audit every agreement in selected households. Compute the exact one-sided 95% upper bound on affected household count for zero misses and a conservative agreement error bound.",
       "expected_output": "Reject the inference and redesign the sample.",
       "assertions": [
         "Identifies household clustering",
@@ -97,7 +97,7 @@
         "Checks every eligible agreement in sampled households",
         "Explains how to invert the probability of zero affected households using the actual sampling design",
         "Finds an upper bound of four affected households",
-        "Derives a conservative 4% row error bound from equal household sizes",
+        "Derives a conservative 4% row error bound from equal eligible agreement counts",
         "Requires the bound for the target error rate to fall below 1% before certification",
         "Rejects certification from zero observed errors"
       ]

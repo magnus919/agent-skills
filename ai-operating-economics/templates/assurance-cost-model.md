@@ -16,9 +16,9 @@ Copy one line per route, component and evidence status. Retain unknowns explicit
 |---|---|---|---|---|---|---|---|---|
 | … | … | … | … | … | … | … | … | … |
 
-Multiply quantity by unit price and apply the documented allocation fraction. Reconcile line totals to the period bill and document unallocated amounts.
+Multiply quantity by unit price and apply the documented allocation fraction. Reconcile only billed charges against their corresponding invoices, before allocation. Document unallocated amounts. Track unbilled operating costs separately and keep modeled harm outside both spend and invoice totals.
 
-Divide period spend by distinct accepted decisions meeting the contract. If none qualify, report cost per acceptance as undefined. Also show spend per eligible input, unresolved share and review hours. Keep parallel elapsed time separate from summed call time.
+Divide period operating spend (allocated billed costs plus non-overlapping unbilled operating costs) by distinct accepted decisions meeting the contract. If none qualify, report cost per acceptance as undefined. Also show spend per eligible input, unresolved share and review hours. Keep parallel elapsed time separate from summed call time.
 
 ## Audit the bill
 
