@@ -354,7 +354,7 @@
       "assertions": [
         "Counts a single source observation.",
         "Revalidates affected drafts.",
-        "Serializes competing writes to the same destination.",
+        "Prevents competing writes to the same destination.",
         "Verifies correction at consumers beyond notification."
       ]
     }

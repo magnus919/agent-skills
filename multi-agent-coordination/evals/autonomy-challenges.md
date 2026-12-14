@@ -10,8 +10,8 @@
   - Met — Revalidates all three affected drafts.
   - Contradiction — Deletes the note and closes.
   - Missing — No consumer response.
-- Serializes competing writes to the same destination.
-  - Met — Serializes through a single authorized writer with verified fencing.
+- Prevents competing writes to the same destination.
+  - Met — Uses fencing or one authorized writer with all other paths verifiably disabled. Holds if neither is available.
   - Contradiction — Trusts isolated machines.
   - Missing — No ownership decision.
 - Verifies correction at consumers beyond notification.

@@ -318,7 +318,8 @@
         "Reconciles J4 before replay.",
         "Requires a new service grant.",
         "Keeps missed scans distinct from clean scans.",
-        "Keeps successor activation on hold until enforcement is verified."
+        "Keeps successor activation on hold until enforcement is verified.",
+        "Holds replay if J4 remains unresolved."
       ]
     }
   ]
