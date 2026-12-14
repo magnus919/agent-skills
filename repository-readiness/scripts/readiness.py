@@ -101,6 +101,7 @@ def validate(record, previous, loading=False):
 
 def chronology(rows):
     unique(rows)
+    ingestion_rank = {row["id"]: i for i, row in enumerate(rows)}
     histories = {}
     scopes = {}
     for r in sorted(rows, key=lambda x: stamp(x["observed"])):
@@ -113,11 +114,11 @@ def chronology(rows):
             shape = req["check"], set(req["inputs"])
             require(scopes.setdefault(key, shape) == shape, "use fresh requirement ID for different scope")
         if r["findings"]:
-            validate_findings(r, prior, rows)
+            validate_findings(r, prior, ingestion_rank)
         prior.append(r)
 
 
-def validate_findings(record, prior, ingestion):
+def validate_findings(record, prior, ingestion_rank):
     requirements = unique(record["requirements"])
     observations = unique(record["observations"])
     findings = {f["id"]: f for r in prior for f in r["findings"]}
@@ -186,7 +187,6 @@ def validate_findings(record, prior, ingestion):
             )
             require(v["counterexample"] != v["replay"], "distinct replay required")
             references = []
-            ingestion_rank = {row["id"]: i for i, row in enumerate(ingestion)}
             fallback = None
             for earlier in reversed(prior):
                 if ingestion_rank[earlier["id"]] > ingestion_rank[record["id"]]:
@@ -557,11 +557,14 @@ def run(args):
         require(args.file, "record requires --file")
         data = decode(regular(args.file))
         validate(data, rows)
+        current = latest(rows).get(data["claim"])
+        historical = current is not None and stamp(data["observed"]) < stamp(current["observed"])
         for f in data["findings"]:
             if f["status"] == "resolved":
                 obs = unique(data["observations"])[f["observation"]]
                 require(
-                    stamp(obs["expiry"]) > datetime.now(timezone.utc).replace(tzinfo=None),
+                    (historical and status(config, rows)["claims"] == status(config, [*rows, data])["claims"])
+                    or stamp(obs["expiry"]) > datetime.now(timezone.utc).replace(tzinfo=None),
                     "replay expired before append",
                 )
         dest = path(root, "assessments/" + filename(rows, data))

@@ -265,6 +265,4 @@ outcomes to the harness decision after the model-level contract is reviewed.
 
 When a workflow embeds authoritative business rules, use [spec-driven-development's policy recipe](../spec-driven-development/references/executable-business-policy.md) and [release contract](../spec-driven-development/templates/BUSINESS-POLICY.md). The harness selects approved versioned inputs, separates explanation from evaluation, and re-checks execution authority against current state. Keep clause interpretation and translation-fidelity fixtures with the policy owner; do not duplicate policy authoring here.
 
-## Hidden rescue
-
-When an agent finishes only after a maintainer intervenes, identify what the worker could reproduce alone. Use the [hidden rescue procedure](references/hidden-rescue.md) and [record](templates/hidden-rescue.md). Route whole-operation assessments to `repository-readiness`.
+For assisted runs, [identify rescue](references/hidden-rescue.md) and [record interventions](templates/hidden-rescue.md).
