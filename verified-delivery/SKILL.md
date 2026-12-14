@@ -221,3 +221,7 @@ user explicitly granted.
 |-----------|-------------|
 | `references/interruption-handoff.md` | You are recording, locating, validating, or reconciling an interruption handoff — field schema, durability rules, and worked examples |
 | `references/merge-queue-delivery.md` | The protected merge path enqueues a PR, its candidate changes, or a queued merge is interrupted |
+
+## When policy changes in queue
+
+For stale approval or uncertain merge effects, compare the trusted decision inputs before replay. Read [the worked guidance](references/merge-queue-delivery.md).

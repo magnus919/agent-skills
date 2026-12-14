@@ -23,7 +23,7 @@ observe results, recover, and finish with evidence. Scaffolding is one entry poi
 existing harnesses may need fewer files, better tools, or removal of stale rules.
 Default to the smallest change that addresses an observed failure.
 
-For a **software factory**, start with the accepted outcome. Use [factory design](references/software-factory.md) for signal recovery, renewal, roles, artifact flow, integrated acceptance, authorized delivery and feedback. The director coordinates work. The harness controls execution. Route business design to operational-design and ai-operating-economics.
+For a **software factory**, start with the accepted outcome. Use [factory design](references/software-factory.md) for signal recovery, grant renewal, batch receipts, roles, artifact flow, integrated acceptance, authorized delivery and feedback. The director coordinates work. The harness controls execution. Route business design to operational-design and ai-operating-economics.
 
 For bounded optimization of a recurring transformation, freeze the failure criteria and qualify reuse. See [validated pipeline segment](templates/validated-pipeline-segment.md).
 
@@ -266,3 +266,5 @@ outcomes to the harness decision after the model-level contract is reviewed.
 ## Business-policy boundary
 
 When a workflow embeds authoritative business rules, use [spec-driven-development's policy recipe](../spec-driven-development/references/executable-business-policy.md) and [release contract](../spec-driven-development/templates/BUSINESS-POLICY.md). The harness selects approved versioned inputs, separates explanation from evaluation, and re-checks execution authority against current state. Keep clause interpretation and translation-fidelity fixtures with the policy owner; do not duplicate policy authoring here.
+
+For assisted runs, [identify rescue](references/hidden-rescue.md) and [record interventions](templates/hidden-rescue.md).

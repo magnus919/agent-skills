@@ -164,3 +164,11 @@ Route to the named sibling skill instead:
 - **CI triage complete when:** failure is classified (flake vs real, env vs code), root cause is localized, and a fix or escalation path is identified.
 - **Gate review complete when:** every acceptance criterion maps to a verification method, the verifier is independent of the implementer, and evidence is attached.
 - **Bounded escalation:** stop after three non-converging diagnostic passes and report the evidence collected so far.
+
+## Verification system integrity
+
+When a green job may have lost cases or swallowed failures, audit the execution path as well as assertion sensitivity. Use the [verification system integrity procedure](references/verification-system-integrity.md) and [record](templates/verification-system-integrity.md). Route whole-operation assessments to `repository-readiness`.
+
+## Checking a green preview
+
+When automated review claims a change is ready, verify the actual build and the exercised behavior. Read [the worked guidance](references/ai-code-quality-gates.md).
