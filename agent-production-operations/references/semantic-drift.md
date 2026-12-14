@@ -19,7 +19,7 @@ Buffer incoming events durably. Fence old source sessions and reject delayed ack
 
 Trace committed effects and dependent decisions through that boundary. Under separate repair authority, correct or compensate them and rebuild compatible state from verified evidence.
 
-Bind each repair to a stable, sink-enforced unique identity for the original effect and authorized correction. In isolated rehearsal crash after compensation commits but before recording completion. Cold restart and retry, requiring independent history of exactly one intended adjustment per repair and no repeated dependent effects. Resolve ambiguous results by receipt before proceeding.
+Bind each repair to a stable, sink-enforced unique identity for the original effect and authorized correction. Commit identity and adjustment atomically. In isolation inject crashes before commit and between any separate persistence steps in either order. Require all or nothing after restart and exactly one correct effect after retry. Also crash after compensation commits but before recording completion. Cold restart and retry, requiring independent history of exactly one intended adjustment per repair and no repeated dependent effects. Resolve ambiguous results by receipt before proceeding.
 
 Before processing buffered events, independently reconcile sink history and restored state against the source roster for coverage, amount, currency, attribution and multiplicity. Require owner acceptance of repairs. Only then replay pending events in order under a fresh epoch with compatible bindings and deduplication. Repeat reconciliation including new arrivals before resuming publication.
 
@@ -37,4 +37,4 @@ Within each slice divide missed required interventions by all independently conf
 
 Measure proposed coverage and end-to-end delay including unresolved cases against their own approved limits on the same shadow cohort. Assess each rate against its own limit with uncertainty.
 
-Require adequate support and uncertainty bounds within the predeclared limits for every consequential slice. An empty source window cannot qualify the missing class. If evidence is sparse, retain review or quarantine that class. Record the approved coverage, expiry and triggers for restoring full checks.
+Require adequate support and uncertainty bounds within the predeclared limits for every consequential slice. An empty source window cannot qualify the missing class. If evidence is sparse retain full review for the entire population. Identify affected classes independently from raw sources before transformation, including dropped or relabeled events. Record the approved coverage, expiry and triggers for restoring full checks.
