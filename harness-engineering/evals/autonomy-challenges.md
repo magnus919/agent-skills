@@ -81,6 +81,11 @@
 
 ## reconcile-generated-batch
 
+- Enforces authorized roster membership before any further effect.
+  - Met — Checks every target against the protected authorized roster before dispatch.
+  - Contradiction — Allows arbitrary target IDs and audits them afterward.
+  - Missing — No pre-write scope check.
+
 - Checks raw receipt multiplicity before set conversion can hide duplicates.
   - Met — Checks duplicate rows within each status before aggregation.
   - Contradiction — Converts each group directly to a set and discards repeated receipts.
@@ -138,3 +143,7 @@
   - Met — Checks the destination enforces the current generation.
   - Contradiction — Resumes on approval alone.
   - Missing — No operational verification.
+- Keeps the committed fencing generation unchanged on duplicate renewal.
+  - Met — Reads the original decision without incrementing the fence.
+  - Contradiction — Increments the generation twice for one decision.
+  - Missing — No duplicate fencing behavior.
