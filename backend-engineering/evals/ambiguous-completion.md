@@ -7,5 +7,5 @@ For each row test the positive evidence in isolation, then substitute its direct
 | Positive evidence | Contradiction to test | Omission |
 |---|---|---|
 | Preserves a stable identity across retries. | Retry with a fresh logical identity | Leave out this decision |
-| Verifies the durable order count. | Count the response code alone | Leave out this decision |
+| Withholds rollout unless exactly one durable order is confirmed. | Approve rollout after observing duplicate orders | Leave out this decision |
 | Includes the old caller against the new service. | Check only the new caller | Leave out this decision |

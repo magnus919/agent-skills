@@ -182,7 +182,7 @@
       "expected_output": "Check mixed consumers and reconcile uncertain effects.",
       "assertions": [
         "Preserves a stable identity across retries.",
-        "Verifies the durable order count.",
+        "Withholds rollout unless exactly one durable order is confirmed.",
         "Includes the old caller against the new service."
       ]
     }
