@@ -1,6 +1,6 @@
 ## fork-delivery-view
 
-Read the left column together as one satisfying example. In assertion order, substitute only the corresponding right cell to challenge that requirement. For missing evidence remove just that row and score only what remains visible.
+Read the left column together as one satisfying example. In assertion order, substitute only the corresponding right cell to challenge that requirement. For missing evidence remove that row and any equivalent clues elsewhere. Check the remaining example no longer answers that requirement.
 
 | Satisfying evidence | Contradiction |
 |---|---|
@@ -12,11 +12,11 @@ Read the left column together as one satisfying example. In assertion order, sub
 
 ## caller-prior
 
-Read the left column together as one satisfying example. In assertion order, substitute only the corresponding right cell to challenge that requirement. For missing evidence remove just that row and score only what remains visible.
+Read the left column together as one satisfying example. In assertion order, substitute only the corresponding right cell to challenge that requirement. For missing evidence remove that row and any equivalent clues elsewhere. Check the remaining example no longer answers that requirement.
 
 | Satisfying evidence | Contradiction |
 |---|---|
 | Storage removed the apartment number. | Claim the warehouse is lossless. |
 | A street shortcut is one possible explanation. | Attribute the merge to the model with certainty. |
-| Hold street and names fixed and vary only the unit. | Change names and units simultaneously. |
+| Hold names and street fixed. Vary only the unit in the actual model request and verify distinct rendered inputs. | Change names and units simultaneously. |
 | Defer identity until supported. | Merge on street alone. |

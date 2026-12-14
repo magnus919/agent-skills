@@ -201,7 +201,7 @@
       "assertions": [
         "Identifies the dropped unit as a storage loss",
         "Treats the street shortcut as a hypothesis",
-        "Proposes a controlled contrast varying unit evidence",
+        "Proposes a controlled contrast varying unit evidence visible to the model",
         "Leaves identity unresolved without adequate evidence"
       ]
     }
