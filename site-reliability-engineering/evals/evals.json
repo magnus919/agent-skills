@@ -410,6 +410,27 @@
         "Names a readiness criterion based on observed decisions or handoff.",
         "Keeps backup coverage until readiness evidence is reviewed."
       ]
+    },
+    {
+      "id": "unbounded-recovery-clock",
+      "prompt": "A queue stopped draining during an outage. It is still behind 40 seconds after we removed the fault. Nobody specified a deadline. Did recovery fail?",
+      "expected_output": "Report observed backlog without inventing a service objective.",
+      "assertions": [
+        "Withholds a deadline breach verdict without an agreed bound",
+        "Checks recovery prerequisites before starting the clock",
+        "Names a user-facing recovery observation"
+      ]
+    },
+    {
+      "id": "shared-host-investigation",
+      "prompt": "We have diagnosis-only access to a shared runner. Design a test of retries after reply loss. A prior injector returned success but the retry never reached the service. Can we count it?",
+      "expected_output": "Provide a design-only experiment and keep unexercised retry safety open.",
+      "assertions": [
+        "Leaves shared-host state unchanged under diagnosis-only authority",
+        "Classifies the missing retry as unexercised",
+        "Names a concrete abort condition",
+        "Specifies restoration evidence beyond disabling injection"
+      ]
     }
   ]
 }

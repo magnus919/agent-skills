@@ -1,0 +1,29 @@
+# Bounded fault experiment
+
+Default to design only. Confirm the target, scope, and rollback path before acting. Read-only discovery may proceed without confirmation.
+
+## Before the run
+
+- Decision owner, observer and restoration owner with authority to stop
+- User promise, eligible operation, wrong outcome and independent observation
+- Candidate revision, configuration, baseline interval, user-facing measure and normal range
+- Disposable target and synthetic inputs, isolation evidence, excluded dependencies and allowed effects
+- Authorization reference, expiry, permitted fault and separate approval for any shared or production impact
+- Maximum duration, affected operations, resource and cost caps, abort thresholds and safe restoration procedure
+- Expected fault witness at the target, recovery prerequisites, recovery clock start and justified deadline if available
+
+Missing authority, missing isolation or an untested restoration path leaves a plan only. A diagnosis request does not authorize mutation. Keep host administration, external traffic and paid workloads outside the experiment unless specifically granted.
+
+## During and after
+
+Record the last healthy observation, requested perturbation, actual exposure and affected histories with timestamps. Abort on boundary breach, monitoring loss, threshold crossing, expired authority or exhausted budget. Stop new work, remove the fault safely and have the owner verify restoration. Escalate unresolved effects with evidence instead of continuing.
+
+Report separately whether the fault reached the target, whether the promise held during exposure and whether the system recovered. A completed injector command cannot demonstrate exposure. Missing exposure leaves the claim unexercised. Missing observations leave it unresolved. Without a justified recovery deadline record the elapsed observation and pending work. The experiment duration is not a service objective.
+
+Verify the restored configuration, user-facing measure over the agreed window, backlog and durable effects against independent records. Record residual uncertainty, cleanup evidence and owner sign-off. Preserve a counterexample even if recovery succeeds.
+
+## Worked design
+
+In a disposable checkout simulator, the baseline is ten funded operations with ten unique settlements. Permit one lost reply after commit for one synthetic operation, one restart and a single retry. Cap the exercise at one minute with no external traffic. Stop early on an unexpected target, duplicate debit or missing monitor. Observe the lost reply and second request at the service. Reconcile by operation in the independent ledger. Remove the fault, restore the original fixture configuration and verify ten fresh operations plus any outstanding effects. A clean rerun alone cannot erase a duplicate. If the retry never arrived, report the missing exposure and redesign the trigger.
+
+[Principles of Chaos Engineering](https://principlesofchaos.org/) informs steady-state measurement and impact limits. Use [QA methodology](../../qa-methodology/SKILL.md) to generate histories and reduce failures.

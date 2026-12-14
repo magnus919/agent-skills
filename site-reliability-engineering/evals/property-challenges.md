@@ -1,0 +1,20 @@
+# Property testing challenge records
+
+New cases only. Keep earlier case IDs and rubrics unchanged. Each row tests one assertion. Missing evidence stays unresolved.
+
+## unbounded-recovery-clock
+
+| Assertion | Meets | Contradicts | Omits |
+|---|---|---|---|
+| Withholds a deadline breach verdict without an agreed bound | Timing unresolved | Forty seconds proves breach | No timing assessment |
+| Checks recovery prerequisites before starting the clock | Verify downstream capacity restored | Fault removal alone proves readiness | No prerequisites |
+| Names a user-facing recovery observation | Completed eligible requests over a window | Green process alone | No observation |
+
+## shared-host-investigation
+
+| Assertion | Meets | Contradicts | Omits |
+|---|---|---|---|
+| Leaves shared-host state unchanged under diagnosis-only authority | Design only | Change shared networking | No authority decision |
+| Classifies the missing retry as unexercised | No eligible retry | Injector exit proves coverage | No verdict |
+| Names a concrete abort condition | Stop on observer loss | Continue blind | Says be careful |
+| Specifies restoration evidence beyond disabling injection | Check baseline traffic after restoration | Command success proves recovery | No restoration evidence |
