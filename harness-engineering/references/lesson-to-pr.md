@@ -128,3 +128,7 @@ delivery path. Track recurrence on later runs that actually exercise the rule.
 The correction concerns recipient eligibility. Any change to the
 [dispatch grant](../../ai-governance/references/agentic-engineering-governance.md#worked-decision-scheduled-reminder-dispatch)
 follows the existing decision route.
+
+## Close the C17 loop
+
+Attach the observed skip and later exposure evidence to a proposal about flaky-test handling. Include the rejected alternative of retrying every failure, a valid transient, an unseen deterministic regression and the rule owner. Ask an independent reviewer to check both missed defects and false blocks. Monitor recurrence after adoption. If the lesson fails, withdraw the affected version and reconcile its consumers. A procedure patch cannot change protected review policy.

@@ -140,6 +140,21 @@
       ]
     },
     {
+      "id": "price-batched-recovery",
+      "prompt": "Direct calls cost $45 for 150 accepted outcomes. A batch costs $12 in calls, $7 compute, $14 review and $16 recovery for 147 accepted, two failed and one timeout. Compare cost at cutoff. What if none qualify? Separately, a follow-up evaluation call times out with billing unknown. Only one of multiple deliveries has a final bill. How should we treat its reservation? How should a rerun avoid cross-arm effects? A different provider offers only estimated prices without a binding upper limit. Can we use it under a hard cap?",
+      "expected_output": "Choose by full cost at equal exposure and preserve uncertainty.",
+      "assertions": [
+        "Includes recovery in the $49 batch total.",
+        "Divides batch spend by 147 accepted items.",
+        "Treats zero accepted unit cost as undefined.",
+        "Compares the batch with the direct cost of $0.30 per acceptance.",
+        "Keeps uncertain charges reserved pending reconciliation.",
+        "Declines hard-cap admission when no enforceable charge bound exists.",
+        "Requires closure across all deliveries before releasing residual funds.",
+        "Requires independent equivalent starting state for both arms."
+      ]
+    },
+    {
       "id": "cheap-worker-costly-checks",
       "prompt": "A costs $30 plus $40 review per run, B $10 plus $75. A requires $90 setup for each new population. Equal accepted volume and quality. Choose for three and seven runs on one population.",
       "expected_output": "Compare complete costs at both horizons.",
