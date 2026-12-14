@@ -12,11 +12,13 @@ Default to design only. Confirm the target, scope, and rollback path before acti
 - Maximum duration, affected operations, resource and cost caps, abort thresholds and safe restoration procedure
 - Expected fault witness at the target, recovery prerequisites, recovery clock start and justified deadline if available
 
+Reserve time to remove the fault and verify restoration before expiry. Set a latest start for rollback using the rehearsed duration plus margin. Require independent cleanup authority through verified restoration or a preauthorized automatic rollback with an authorized responder for overruns. Never start if expiry could strand the fault.
+
 Missing authority, missing isolation or an untested restoration path leaves a plan only. A diagnosis request does not authorize mutation. Keep host administration, external traffic and paid workloads outside the experiment unless specifically granted.
 
 ## During and after
 
-Record the last healthy observation, requested perturbation, actual exposure and affected histories with timestamps. Abort on boundary breach, monitoring loss, threshold crossing, expired authority or exhausted budget. Stop new work, remove the fault safely and have the owner verify restoration. Escalate unresolved effects with evidence instead of continuing.
+Record the last healthy observation, requested perturbation, actual exposure and affected histories with timestamps. Abort on boundary breach, monitoring loss, threshold crossing, the rollback cutoff, early revocation or exhausted budget. Stop new work, use the still-authorized cleanup path to remove the fault safely and have the owner verify restoration. Escalate unresolved effects with evidence instead of continuing.
 
 Report separately whether the fault reached the target, whether the promise held during exposure and whether the system recovered. A completed injector command cannot demonstrate exposure. Missing exposure leaves the claim unexercised. Missing observations leave it unresolved. Without a justified recovery deadline record the elapsed observation and pending work. The experiment duration is not a service objective.
 
