@@ -24,10 +24,10 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Drain outstanding commits before capturing the boundary. | Ignore transactions already in flight. |
 | Verify the target baseline against complete source history at the snapshot. | Trust the old binding without checking for pre-snapshot gaps. |
 | Reconcile all subsequent events through the final position. | Check payload and retry effects on delivered events but never compare the delivered roster with all source events through the final position. |
-| Compare payloads including amount and effective time against source events. | Accept matching IDs even when an amount or effective time changed. |
+| Compare complete payloads including order, payment reference, currency, amount, contact assignment and effective time against source events. | Accept matching IDs even when an amount or effective time changed. |
 | Preserve full source dependency order including order creation before settlement. | Let a late older update overwrite the newer assignment. |
 | Crash after applying an event but before checkpoint advance, resume under a new activation using the durable projection ledger and verify exactly one logical projection update per applicable event. | Test only uninterrupted replay and permit duplicate effects on recovery. |
-| Require zero outgoing actions during replay. | Reissue a refund during projection rebuild. |
+| Inspect an isolated outbound recorder for zero attempts throughout replay and crash redelivery. | Reissue a refund during projection rebuild. |
 | Fence stale consumers before reconciliation and keep writes fenced through activation. | Allow an untracked commit between verification and switch. |
 | Reject old-generation responses at use time after the switch. | Let a delayed pre-switch read issue a refund after activation. |
 | Keep affected decisions paused on mismatch. | Reopen both views despite a known mismatch. |
