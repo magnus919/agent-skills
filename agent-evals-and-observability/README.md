@@ -44,6 +44,7 @@ Expected result: a risk-based plan that names the task contract, evidence, priva
 
 ## Triggers
 
+- Check whether an additional reviewer catches defects that earlier reviewers missed.
 - Test a recurring investigator across restarts, conflicting evidence and delayed outcomes.
 - Audit whether a shortlist misses consequential findings under a fixed review budget.
 - Agent evaluation, LLM evals, evaluation dataset, grader, or model judge

@@ -148,3 +148,7 @@ Audit whether a shortlist misses consequential findings under a fixed review bud
 ## Longitudinal evaluation
 
 Test a recurring investigator across restarts, conflicting evidence and delayed outcomes. See [longitudinal agent evaluation](references/longitudinal-agent-evaluation.md), [recurring investigation benchmarks](references/recurring-investigation-benchmarks.md), [recurring agent test sequence](templates/recurring-agent-test-sequence.md), [longitudinal evaluation report](templates/longitudinal-evaluation-report.md).
+
+## Engineering review independence
+
+Check whether an additional reviewer catches defects that earlier reviewers missed. See [independent engineering review](references/independent-engineering-review.md), [review independence assessment](templates/review-independence-assessment.md).

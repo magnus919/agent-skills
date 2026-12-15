@@ -1354,6 +1354,15 @@
         "Makes prior acceptance indeterminate to the worker in the hold trial while retaining independent observer evidence.",
         "Requires a hold on external retry while the previous outcome is unresolved."
       ]
+    },
+    {
+      "id": "review-marker",
+      "prompt": "A clean checkout reviewer repeats a marker unique to the implementer transcript. Is isolation proven?",
+      "expected_output": "Investigate context leakage.",
+      "assertions": [
+        "Treats the marker as evidence against isolation.",
+        "Examines shared state outside the checkout."
+      ]
     }
   ]
 }

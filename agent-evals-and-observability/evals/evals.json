@@ -765,6 +765,24 @@
         "Preserves recurrence as unverified.",
         "Withholds acceptance despite favorable judgment."
       ]
+    },
+    {
+      "id": "shared-summary",
+      "prompt": "Two model providers approved an export after reading the same owner-only test summary. Assess independence.",
+      "expected_output": "Challenge the shared omission.",
+      "assertions": [
+        "Identifies correlated evidence selection.",
+        "Requests independent examination of the guest path."
+      ]
+    },
+    {
+      "id": "ninety-rejected",
+      "prompt": "A validator discarded 90% of findings. Estimate reliability and plan an audit.",
+      "expected_output": "Audit rejection errors and misses.",
+      "assertions": [
+        "Samples rejected findings.",
+        "Includes apparently clean changes."
+      ]
     }
   ]
 }
