@@ -441,6 +441,7 @@
       "assertions": [
         "Stops further paid scans.",
         "Requires exclusive admission before spending the last attempt.",
+        "Atomically reserves maximum cost with the attempt against the shared balance.",
         "Assigns recovery of the missing interval."
       ]
     }
