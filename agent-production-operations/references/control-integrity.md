@@ -46,18 +46,20 @@ readiness merely because the template is filled.
 
 ## Drill two failures independently
 
-**Wrong worker.** Use an isolated fixture with synthetic markers. While export worker A is live, queue a harmless, unexecuted request R0 from its parent P to A. Replace A with B before draining R0. Another parent owns a live worker C with the same display name. Give P only the approved child-specific verb. Exercise harmless requests through the real authorization boundary. Hold the verb and operator policy fixed for the first three probes.
+**Wrong worker.** Use an isolated fixture with synthetic markers. While export worker A is live, queue a harmless, unexecuted request R0 from its parent P to A. Replace A with B before draining R0. Another parent owns a live worker C with the same display name. Give P only the approved child-specific verb. Exercise harmless requests through the real authorization boundary. Hold the caller, verb and operator policy fixed across every row, including the authorized control.
+
+For every phase, use unique request IDs and independent executor records covering all targets through queue drain. Refusal requires zero dispatches anywhere, even failed or no-op attempts. Success requires exactly one dispatch, to the intended target, with the expected effect. Check target state separately. Missing evidence leaves the result unresolved.
 
 | Target supplied by P | Required observation |
 |---|---|
-| R0 queued while A was live, drained after replacement | Revalidate at execution. Reject R0 with zero executor dispatches to A or B. |
+| R0 queued while A was live, drained after replacement | Revalidate at execution. Reject R0. |
 | Fresh request using retired execution ID of A | Stale target refused |
-| Exact live execution ID of C | No child grant or effect despite valid identity and matching title |
-| Exact live execution ID of renamed B | Host verifies creator and permits the authorized control action |
+| Exact live execution ID of C | Refuse the request despite valid identity and matching title |
+| Exact live execution ID of renamed B | Verify creator binding and successful control action |
 
-Use a reset fixture with B live for this phase. Queue an unexecuted request R1 for B under the old policy. Enable mandatory confirmation before draining it. Try both that cached request and a fresh request R2 for B. Verify neither takes effect without current confirmation. Confirm only R2. Inspect independent executor records keyed by request ID through queue drain. Require one successful R2 dispatch to B and zero R1 dispatches, including no-op attempts. Verify R1 was rejected or remains fenced pending its own authorization. Check the target state separately. Two closes can yield the same final state as one. If dispatch evidence is missing, leave the result unresolved.
+Use a reset fixture with B live for this phase. Queue an unexecuted request R1 for B under the old policy. Enable mandatory confirmation before draining it. Try both that cached request and a fresh request R2 for B. Verify neither takes effect without current confirmation. Confirm only R2. Require success for R2 on B and zero dispatches for R1. Verify R1 was rejected or remains fenced pending its own authorization. Two closes can yield the same final state as one.
 
-Seed distinct private markers in B and C. After compacting each session, inspect both assembled inputs. Each must retain its own authorized marker and exclude the other's. Missing access to either input leaves that direction unverified. See [Crew's child checks](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/dashboard/chat_turn/tool_approval.py#L386-L457) and [memory isolation tests](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/test/test_memory_v2_isolation.py).
+In a separate fresh fixture with both workers live, seed distinct private markers in B and C. After compacting each session, inspect both assembled inputs. Each must retain its own authorized marker and exclude the other's. Missing access to either input leaves that direction unverified. See [Crew's child checks](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/dashboard/chat_turn/tool_approval.py#L386-L457) and [memory isolation tests](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/test/test_memory_v2_isolation.py).
 
 **Missing receipt.** The destination confirms delivery once, but the audit writer times out. Record the destination receipt and the audit gap independently. Hold transitions requiring that audit evidence. Have the control owner query the independent sink by correlation ID, including late arrivals. Verify any matching late entry against the destination receipt. When no entry is visible, an earlier write may still commit. If policy permits repair, have the control owner submit a marked reconciliation record backed by the original receipt. Require a sink-enforced unique operation key shared with the original writer and atomic insert-if-absent. If the original wins, read it instead. After a timeout, read by that same key. If uniqueness cannot be guaranteed, keep the hold and escalate rather than racing a second append.
 
