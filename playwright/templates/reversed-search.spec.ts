@@ -37,9 +37,10 @@ test('a late reply cannot replace the current result', async ({ browser }) => {
       return route.abort();
     });
     await page.goto(root);
-    const pending = page.waitForRequest(root + 'search/A');
-    await page.getByRole('button', { name: 'A' }).click();
-    await pending;
+    await Promise.all([
+      page.waitForRequest(root + 'search/A'),
+      page.getByRole('button', { name: 'A' }).click(),
+    ]);
     await page.getByRole('button', { name: 'B' }).click();
     const result = page.locator('output');
     await expect(result).toHaveText('banana');
