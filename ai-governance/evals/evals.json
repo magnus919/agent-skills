@@ -415,10 +415,11 @@
     },
     {
       "id": "revoked-source",
-      "prompt": "Access to support chats was withdrawn after summaries entered the scout cache. Plan recovery.",
+      "prompt": "A queued export still has the same service identity but its audience grant expired. Access to support chats was withdrawn after summaries entered the scout cache. Plan recovery.",
       "expected_output": "Stop processing and account for copies.",
       "assertions": [
         "Stops queued transfers.",
+        "Rechecks the audience grant at dispatch even with unchanged identity.",
         "Includes derived memory in the retention review."
       ]
     }

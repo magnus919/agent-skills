@@ -363,6 +363,6 @@ regulation at use time.
 
 ## Reauthorize observation at source boundaries
 
-For each source record data owner, project, permitted purpose, fields, audience, location, expiry and revocation channel. Verify the effective identity before each collection and again before export. A change from aggregate events to recordings, a new model provider or a new use such as customer outreach needs its own decision. Until authorized, use a minimized local summary if permitted or stop.
+For each source record data owner, project, permitted purpose, fields, audience, location, expiry and revocation channel. Before collection and again at actual dispatch of every export, including queued retries, verify the effective identity and the current grant for this action, purpose, fields, destination, provider and audience. Hold on expiry, changed scope or unverifiable authority. A change from aggregate events to recordings, a new model provider or a new use such as customer outreach needs its own decision. Until authorized, use a minimized local summary if permitted or stop.
 
 Mask before ingestion, test with synthetic sensitive fields and exclude surfaces where masking fails. Keep restricted evidence behind scoped links. On revocation stop affected reads and queued transfers, inventory copies including model logs, caches and derived memory, and route deletion or holds to authorized custodians. Verify receipts and disclose residual copies. Requalify before resuming. Observation never implicitly grants contact, ticket creation or implementation rights.
