@@ -12,7 +12,11 @@ before navigation and the first request observer before clicking. Hold A,
 wait for its request, trigger B, wait for B to render, release A and wait
 for the application to finish handling A. Check the active label and value
 at that checkpoint. Waiting only for the response can pass before the
-handler runs. A replay that serializes A and B has lost the race.
+handler runs. For a fetch UI, the response event reports arrival of
+status and headers. Reading the body, rendering and ignoring stale data
+can all happen later. Observe the application handling the specific
+request ID (the example sets `data-handled` after the decision). A
+request-body assertion cannot establish handler order. A replay that serializes A and B has lost the race.
 
 Copy [the isolated example](../templates/reversed-search.spec.ts) into
 the test directory of a trusted Playwright Test project with Chromium.
