@@ -403,6 +403,26 @@
         "Identifies missing activation evidence.",
         "Withholds independent publication until effective scoped permission is demonstrated."
       ]
+    },
+    {
+      "id": "scope-expansion",
+      "prompt": "We can read aggregate signups. Can the nightly job send recordings to a hosted model and email frustrated users?",
+      "expected_output": "Hold unapproved uses.",
+      "assertions": [
+        "Requires separate authority for provider transfer.",
+        "Requires contact authorization."
+      ]
+    },
+    {
+      "id": "revoked-source",
+      "prompt": "A queued export still has the same service identity but its audience grant expired. Access to support chats was withdrawn after summaries entered the scout cache. Plan recovery.",
+      "expected_output": "Stop processing and account for copies.",
+      "assertions": [
+        "Stops queued transfers.",
+        "Suspends scheduled reuse of cached summaries pending authorization.",
+        "Rechecks the audience grant at dispatch even with unchanged identity.",
+        "Includes derived memory in the retention review."
+      ]
     }
   ]
 }

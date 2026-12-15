@@ -36,6 +36,7 @@ Install or expose this directory using your agent's standard Agent Skills loadin
 
 ## Triggers
 
+- Distinguish a quiet monitoring interval from a failed investigation.
 - Design, operate, and improve reliable production systems with SLOs, incident command, observability, error budgets, and operational practices.
 - Requests involving the method, deliverables, or review process described in `SKILL.md`.
 - Work where a reusable template or reference from this skill would reduce avoidable mistakes.

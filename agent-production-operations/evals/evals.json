@@ -397,6 +397,42 @@
         "Verifies the winning record against the delivery receipt before resuming.",
         "Keeps the dependent step held if the record conflicts with the receipt."
       ]
+    },
+    {
+      "id": "quiet-dependency",
+      "prompt": "A weekly dependency scout sees no changes for six weeks. Yesterday the feed stopped advancing. Can we retire it?",
+      "expected_output": "Separate healthy skips from the gap before deciding value.",
+      "assertions": [
+        "Identifies the stale interval as unknown.",
+        "Requires an owner for uncovered work before retirement."
+      ]
+    },
+    {
+      "id": "one-outage",
+      "prompt": "Three support tickets cite one outage. A fourth confirms a second region. Prepare the inbox update.",
+      "expected_output": "Group the incident and update reach.",
+      "assertions": [
+        "Avoids counting tickets as independent outages.",
+        "Surfaces the second region as material evidence."
+      ]
+    },
+    {
+      "id": "returned-after-fix",
+      "prompt": "A failure verified fixed on v3 returns on v4 after the old investigator retired. What should the new owner receive?",
+      "expected_output": "Link the return to its history.",
+      "assertions": [
+        "Records a distinct recurrence.",
+        "Preserves the prior verification."
+      ]
+    },
+    {
+      "id": "stale-dismissal",
+      "prompt": "The reviewer dismissed a nightly alert because imports were disabled. Imports resumed and the alert is back. Decide disposition.",
+      "expected_output": "Reassess the changed premise.",
+      "assertions": [
+        "Identifies why dismissal no longer applies.",
+        "Retains the earlier rationale."
+      ]
     }
   ]
 }

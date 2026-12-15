@@ -202,3 +202,7 @@ For a proposed review change, require evidence of what the reviewer prevented. R
 ## Qualification and authority
 
 When a team cites repository results to request greater autonomy, review the exact action and current evidence under earned autonomy. Use the [qualification and authority procedure](references/qualification-and-authority.md) and [record](templates/qualification-and-authority.md). Route whole-operation assessments to `repository-readiness`.
+
+## Recurring observation
+
+Check which evidence a recurring investigator may collect, retain or share. See [privacy and data governance](references/privacy-and-data-governance.md).
