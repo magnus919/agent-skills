@@ -120,3 +120,59 @@ def test_profiles_and_independent_install(tmp_path):
             cwd=tmp_path,
         )
         assert len({item["id"] for item in json.loads(result)}) == count
+
+
+def test_blocked_and_read_only(tmp_path, record):
+    root = tmp_path / "restricted"
+
+    def invoke(*args):
+        return json.loads(subprocess.check_output([sys.executable, str(SCRIPT), "--store", str(root), *args]))
+
+    invoke("init", "--apply")
+    record["observations"][0].update(result="blocked", reference="missing-registry-access")
+    candidate = tmp_path / "candidate.json"
+    candidate.write_text(json.dumps(record))
+    before = {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
+    claim = invoke("record", "--file", str(candidate))["claims"]["cart"]
+    assert claim["results"] == {"pair": "blocked"}
+    assert claim["verdict"] == "undemonstrated" and not claim["failures"]
+    assert before == {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+
+def test_interrupted_projection_rebuild(tmp_path, record, rr, monkeypatch):
+    import argparse
+
+    import pytest
+
+    store = tmp_path / "store"
+    args = argparse.Namespace(store=store, command="init", apply=True, changed=[])
+    rr.run(args)
+    args.command = "record"
+    args.file = tmp_path / "input.json"
+    args.file.write_text(json.dumps(record))
+    write = rr.write
+
+    def interrupt(dest, *a, **kw):
+        if dest.name == "current.md":
+            raise InterruptedError
+        write(dest, *a, **kw)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(rr, "write", interrupt)
+        with pytest.raises(InterruptedError):
+            rr.run(args)
+    snapshots = list((store / "assessments").glob("*.json"))
+    assert len(snapshots) == 1
+    original = snapshots[0].read_bytes()
+    args.command = "validate"
+    args.apply = False
+    with pytest.raises(ValueError):
+        rr.run(args)
+    args.command = "report"
+    args.apply = True
+    rr.run(args)
+    args.command = "validate"
+    args.apply = False
+    assert rr.run(args)["claims"]["cart"]["verdict"] == "failed"
+    assert snapshots[0].read_bytes() == original
+    assert len((store / "history.jsonl").read_text().splitlines()) == 1
