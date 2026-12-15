@@ -80,3 +80,7 @@ a revoked grant. Source: [router](https://github.com/hydro-project/infinity/blob
 ## A wake after a pause
 
 A failed report notification may arrive after the operator pauses new work. Re-read the current grant and pause state before draining queued events. When observation remains permitted, reconcile the worker and destination by original operation ID and alert the control owner within the agreed window. Keep dispatch suspended. Follow the [missing receipt drill](control-integrity.md) when the effect succeeded but audit confirmation is missing. Crew's [failed delivery path](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/conductor_wake.py#L1016-L1050) illustrates why a missing report merits a separate signal.
+
+## When the change check fails repeatedly
+
+Use harness-engineering for checkpoint design. Count fallback attempts across replacements under one investigation budget. A broken query is an observation failure. For routine work preserve the interval and defer until the recovery deadline. For critical harm notify the authorized responder immediately and permit only a funded, bounded fallback. Trip the breaker at the agreed ceiling, assign recovery and require a known control observation before resuming. Audit sampled skips after recovery for missed evidence.

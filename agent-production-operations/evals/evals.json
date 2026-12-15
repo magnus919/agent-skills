@@ -433,6 +433,15 @@
         "Identifies why dismissal no longer applies.",
         "Retains the earlier rationale."
       ]
+    },
+    {
+      "id": "fallback-outage",
+      "prompt": "A source is down for an hour. Every minute a fresh worker proposes a full paid scan. One fallback was funded and consumed. Decide next steps.",
+      "expected_output": "Enforce one budget across replacements.",
+      "assertions": [
+        "Stops further paid scans.",
+        "Assigns recovery of the missing interval."
+      ]
     }
   ]
 }
