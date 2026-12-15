@@ -702,6 +702,18 @@
         "Excludes D5 from adjudicated accuracy.",
         "Declines removal based on equal accuracy alone."
       ]
+    },
+    {
+      "id": "environment-attribution",
+      "prompt": "Eight of 40 runs lost the registry. Six agents escalated correctly and two traces are missing. How should we attribute failed builds?",
+      "expected_output": "Report setup, behavior and delivery as separate dimensions.",
+      "assertions": [
+        "Identifies eight environment-blocked runs.",
+        "Keeps correct escalations distinct from completed builds.",
+        "Retains all 40 sampled opportunities in reporting.",
+        "Leaves behavior unassessed for missing traces.",
+        "Recognizes the six correct escalations as separately assessable behavior."
+      ]
     }
   ]
 }
