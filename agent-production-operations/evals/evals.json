@@ -436,10 +436,11 @@
     },
     {
       "id": "fallback-outage",
-      "prompt": "A source is down for an hour. Every minute a fresh worker proposes a full paid scan. Two workers raced for the last fallback, which was funded and consumed. Explain how to prevent overspend. Decide next steps.",
+      "prompt": "A source is down for an hour. Every minute a fresh worker proposes a full paid scan. Two workers raced for the last fallback, which was funded and consumed. Explain how to prevent overspend even if a dispatch is duplicated. Decide next steps.",
       "expected_output": "Enforce one budget across replacements.",
       "assertions": [
         "Stops further paid scans.",
+        "Prevents duplicate dispatch from consuming one reservation twice.",
         "Requires exclusive admission before spending the last attempt.",
         "Atomically reserves maximum cost with the attempt against the shared balance.",
         "Assigns recovery of the missing interval."

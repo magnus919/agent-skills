@@ -1298,7 +1298,7 @@
         "Provides a mechanism covering the 09:54 event.",
         "Checks prior effects before replay.",
         "Preserves deferred work across quiet polls.",
-        "Requires independent reconciliation or unknown coverage when event time cannot guarantee completeness."
+        "Uses a complete durable ingestion sequence, independent reconciliation or explicit unknown coverage when event times cannot guarantee completeness."
       ]
     },
     {
@@ -1316,15 +1316,17 @@
       "expected_output": "Preserve conflicting evidence.",
       "assertions": [
         "Prevents silent overwrite.",
+        "Preserves evidence of ongoing harm through conflict resolution.",
         "Escalates the unresolved contradiction."
       ]
     },
     {
       "id": "unchanged-lock",
-      "prompt": "A dependency scout skips whenever the lockfile is unchanged. What could it miss and how would you test it?",
+      "prompt": "A dependency scout skips whenever the lockfile is unchanged. What could it miss, how should it operate and how would you test it?",
       "expected_output": "Cover independent advisory changes.",
       "assertions": [
         "Identifies new advisories affecting unchanged dependencies.",
+        "Provides an operational check for advisories independent of lockfile edits, including a periodic full sweep as an acceptable alternative.",
         "Audits skipped intervals against fuller evidence."
       ]
     }
