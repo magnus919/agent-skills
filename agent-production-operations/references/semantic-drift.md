@@ -33,6 +33,8 @@ Run the proposed lower coverage policy in shadow alongside the current policy on
 
 Measure escapes and false quarantines under the proposed policy on a representative independently labeled local sample drawn from the eligible raw roster. Join to accepted and quarantined outputs by the complete event key, retaining unmatched inputs. First reconcile the complete source and output rosters in both directions. Block on any orphan output, such as a fabricated reversal ID, even if the sampled rates pass. Report silent loss separately as missing required dispositions divided by all eligible events requiring a disposition. Any loss blocks reduction regardless of the other rates. Block reduction on unresolved gaps or duplicate dispositions.
 
+For every sampled event compare actual shadow disposition, signed amount, currency, destination account, order and payer with independently adjudicated expectations from source evidence. A wrong posting requires intervention even under a valid event key. Count any such unblocked error as an escape and block reduction on any hard invariant violation or unresolved label.
+
 Within each slice divide missed required interventions by all independently confirmed required interventions. Divide wrongful quarantines by all cases independently judged safe to pass. A zero denominator is unassessed. Account for sampling weights and cluster dependence.
 
 Measure proposed coverage and end-to-end delay including unresolved cases against their own approved limits on the same shadow cohort. Treat unfinished durations as lower bounds. Count overdue cases as breaches and hold reduction while any duration remains unresolved. Assess each rate against its own limit with uncertainty.
