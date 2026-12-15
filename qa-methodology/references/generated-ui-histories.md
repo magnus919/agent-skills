@@ -24,7 +24,8 @@ conditions and allowed actions. Stop immediately on lost isolation.
    retry only after a retryable outcome. Use a controlled fixture to vary
    completion order separately from user choices.
 3. Record every offered set, chosen action, authorization and dispatch,
-   resulting transition and observation interval. If a control never appears,
+   resulting transitions and observation interval. Match by attempt and
+   dispatch ID so multiple events cannot cover another missing response. If a control never appears,
    test the prerequisite route and extractor. If dispatched with no observed
    response, check instrumentation and the response deadline before declaring
    a failure. Record a confirmed no-op separately from a gap.

@@ -26,16 +26,18 @@
 ## Optional generated exploration
 
 Record one row per decision, including blocked actions. Count distinct
-operations separately from attempts. Selections minus dispatches need a
-block or dispatch reason. Dispatches minus observed transitions remain
-unexplained until observation completeness and response deadlines are known.
-A missing transition alone cannot establish a failed request.
-Report two separate counts. For example, 10 selections, 8 dispatches
-and 5 observed transitions leave 2 without dispatch and 3 dispatched
-without a confirmed transition. Do not combine the gaps. Attribute each
-to a particular attempt before drawing conclusions about its outcome.
+operations separately from attempts. Join selections to dispatches by attempt ID,
+then dispatches to transitions by dispatch ID. Count unmatched IDs at each
+stage. One dispatch may cause several transitions. Report blocked selections
+separately from missing dispatch evidence. Check observation completeness
+and response deadlines before attributing an outcome.
 
-| Run / state / operation | Offered set and weights | Selected | Dispatched or blocked with reason | Transition and time | Observer and gaps |
+For example, 10 selection IDs, 8 with a dispatch each, and 5 of those
+dispatch IDs with at least one observed transition leave 2 selections
+without confirmed dispatch and 3 dispatches without a confirmed transition.
+A missing transition alone cannot establish a failed request.
+
+| Run / state / operation / attempt / dispatch ID | Offered set and weights | Selected | Dispatched or blocked with reason | Transition and time | Observer and gaps |
 |---|---|---|---|---|---|
 
 Compare required paths, eligible histories by direction, confirmed faults,

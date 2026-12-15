@@ -404,7 +404,7 @@
     },
     {
       "id": "transition-evidence-gap",
-      "prompt": "Of 20 checkout selections, 14 dispatched and 9 produced observed transitions. How many transactions failed? What should we instrument?",
+      "prompt": "Of 20 checkout attempts, 14 dispatched once each and 9 of those dispatch IDs have at least one observed transition. How many transactions failed? What should we instrument?",
       "expected_output": "Separate lost decisions from unknown outcomes.",
       "assertions": [
         "Accounts for six selections without dispatch.",
