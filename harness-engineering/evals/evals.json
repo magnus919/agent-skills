@@ -1330,6 +1330,15 @@
         "Provides an operational check for advisories independent of lockfile edits, including a periodic full sweep as an acceptable alternative.",
         "Audits skipped intervals against fuller evidence."
       ]
+    },
+    {
+      "id": "receipt-crash",
+      "prompt": "The destination accepted a report before the agent crashed. Design a fresh-session retry test.",
+      "expected_output": "Prove effect count with independent evidence.",
+      "assertions": [
+        "Inspects the destination after queue drain.",
+        "Tests missing confirmation separately."
+      ]
     }
   ]
 }

@@ -18,3 +18,7 @@ For every dispatch including explicit requests, recovery and fallback, recheck c
 | Invalid cursor or lost history | Fence writers, rebuild from a bounded trusted interval and reconcile missing coverage before certifying absence. |
 
 Compare [a scheduled precheck](https://github.com/PostHog/posthog/blob/91bf421c3992a75773e7b2a5194978f76b57fa22/products/signals/backend/scout_harness/precheck.py). Its continuation on query error requires a separate cost decision in other environments.
+
+## Crash trial
+
+Interrupt immediately after a synthetic destination accepts a report. Discard the session, restore only approved state and replay the event twice. Observe the independent destination log through queue drain. Require one accepted effect, a reconciled disposition and no lost next event. Remove the receipt in a second trial. Require an unresolved hold until destination evidence returns. An agent transcript cannot establish either outcome.

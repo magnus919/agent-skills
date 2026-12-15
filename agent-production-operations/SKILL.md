@@ -321,3 +321,7 @@ Define when a scheduled investigator should report a change, stay quiet or retir
 ## Failed preliminary checks
 
 Bound fallback spending when a scheduled source check fails. See [event driven operations](references/event-driven-operations.md).
+
+## Recovery drills
+
+Challenge a recurring investigator with damaged or missing decision history. See [scheduled investigations](references/scheduled-investigations.md).
