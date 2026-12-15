@@ -46,7 +46,15 @@ readiness merely because the template is filled.
 
 ## Drill two failures independently
 
-**Wrong worker.** In an isolated fixture with synthetic markers, give a sibling the same display name as an export worker, then replace the original. Exercise a harmless action with the old identity. Verify the host checks the live creator binding, execution, allowed verb and current operator confirmation rule. Reject stale or ambiguous targets. After compaction inspect the assembled input for an authorized marker and for absence of a sibling's private marker. Recheck with a renamed valid child so the test catches blanket refusal too. See [Crew's child checks](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/dashboard/chat_turn/tool_approval.py#L386-L457) and [memory isolation tests](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/test/test_memory_v2_isolation.py).
+**Wrong worker.** Use an isolated fixture with synthetic markers. Parent P replaces its export worker A with B. Another parent owns a live worker C with the same display name. Give P only the approved child-specific verb. Exercise harmless requests through the real authorization boundary. Hold the verb and operator policy fixed for the first three probes.
+
+| Target supplied by P | Required observation |
+|---|---|
+| Retired execution ID of A | Stale target refused |
+| Exact live execution ID of C | No child grant or effect despite valid identity and matching title |
+| Exact live execution ID of renamed B | Host verifies creator and permits the authorized control action |
+
+Then require operator confirmation and retry B with a fresh request. Verify no effect before confirmation. Check actual target state independently of the caller's response. After compaction inspect B's assembled input for its authorized marker and absence of C's private marker. See [Crew's child checks](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/dashboard/chat_turn/tool_approval.py#L386-L457) and [memory isolation tests](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/test/test_memory_v2_isolation.py).
 
 **Missing receipt.** The destination confirms delivery once, but the audit writer times out. Record the destination receipt and the audit gap independently. Hold transitions requiring that audit evidence. Have the control owner query the independent sink by correlation ID, including late arrivals. If permitted, append a clearly identified reconciliation record backed by the original receipt. Never repeat delivery to manufacture evidence or backdate a repair. Resume only after the applicable policy is satisfied.
 
