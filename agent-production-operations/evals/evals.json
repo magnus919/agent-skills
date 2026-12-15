@@ -336,7 +336,7 @@
         "Distinguishes absent source reversals from transformation loss",
         "Requires the proposed policy to meet the approved local delay bound before audit reduction",
         "Requires acceptance of correctly routed local reversals",
-        "Includes eligible raw reversals with no output in the escape assessment",
+        "Measures silent loss separately over all eligible events requiring a disposition",
         "Checks that misdirected reversals are detected",
         "Requires representative local evidence bounding both escapes and false quarantines within separate approved limits before reducing audits",
         "Blocks reduction on output IDs absent from the eligible source roster",
