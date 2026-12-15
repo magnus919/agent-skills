@@ -11,3 +11,7 @@ Exercise elevated errors and missing telemetry independently. Neither may expand
 Record the observed scope, unresolved questions and smallest retest. Use repository-readiness for a combined operation verdict. If unavailable, return the bounded finding directly. Use only approved disposable fixtures for exercises. Where execution is unavailable distinguish a proposed test from observed behavior.
 
 Adapted from Magnus Hedemark, *Repository Readiness for Autonomous Software Engineering*, expanded edition 2 (2026).
+
+## Same commit, different package
+
+A candidate passed the export journey. Rebuilding with a stable version stamp changed its digest. Retain source review for the unchanged revision. Bind a fresh build receipt to the stable digest, verify provenance and signing, install through the consumer upgrade path and rerun affected export checks on those bytes before promotion. Verify the destination digest after publication. If promoting identical bytes instead, verify the embedded version is acceptable for that channel. Crew's [stable release workflow](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/.github/workflows/release.yml#L343-L430) illustrates this choice.

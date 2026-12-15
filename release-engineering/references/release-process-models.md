@@ -232,3 +232,15 @@ Any of these persisting is a process-model defect, not a personnel problem — t
 - [Chromium — Release Process](https://www.chromium.org/developers/release-process/)
 - [Ubuntu Project Docs — Release Team Freezes](https://documentation.ubuntu.com/project/release-team/freezes/)
 - [SAFe — Agile Release Train](https://scaledagileframework.com/agile-release-train/)
+
+## Reconstruct readiness at merge
+
+An export fix has head H on base B. Its queue tree Q includes another change. Keep the review on H, integration checks on Q and actual landed commit L distinct. Verify which tree landed. Record any bypass actor, reason and scope from authoritative evidence. A pending status alone cannot identify who authorized an exception.
+
+| UTC | Evidence | Interpretation |
+|---|---|---|
+| 12:01 | H pending, Q green | Integration succeeded for Q. The PR decision remains open. |
+| 12:02 | L lands | Record pending on H at merge and investigate policy compliance. Reconcile L once. |
+| 12:03 | H green | Update current status. Preserve the earlier decision record. |
+
+Use trusted event order at the cutoff. When conflicting events share a timestamp, seek a reliable sequence or report ambiguity. Missing history stays unknown. Crew's [audit selector](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/scripts/audit_bypass_merge.py#L44-L74) excludes late results but keeps the first equal-time entry. Reversing input can change that answer. See also the [queue checks](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/.github/workflows/merge-queue-readiness.yml#L310-L384).

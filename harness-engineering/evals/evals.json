@@ -1278,6 +1278,17 @@
         "Records the first attempt as failed.",
         "Preserves the 17 minutes of human intervention."
       ]
+    },
+    {
+      "id": "unknown-head-green",
+      "prompt": "CI says the export checks passed. Both reads of the head failed and the result contains no revision. We require reviewed H on B. Later a trusted run names H on B, the target is unchanged and all required checks and approvals are complete. I authorized queue entry only. What happens at each step?",
+      "expected_output": "Separate observed success from its attribution and advance only the permitted transition once proven.",
+      "assertions": [
+        "Records the first success as unattributed.",
+        "Withholds initial acceptance of H.",
+        "Allows queue entry on the later complete evidence.",
+        "Limits the authorized action to queue entry."
+      ]
     }
   ]
 }

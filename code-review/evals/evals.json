@@ -160,6 +160,27 @@
         "Compares decisions on both revisions.",
         "Requires downstream plugin migration evidence."
       ]
+    },
+    {
+      "id": "rebuttal-scope",
+      "prompt": "The interactive export handler moved files but every path into it still checks entitlement. A scheduled job calls the same serializer directly without that guard and exports restricted references. The bot later returns clean on identical code. Reconcile the previous interactive rebuttal and the new report.",
+      "expected_output": "Apply the rebuttal only to the path it covers and retain the independent blocker.",
+      "assertions": [
+        "Recognizes the moved interactive instance as covered by the surviving guard.",
+        "Identifies the scheduled path as an independent entitlement defect.",
+        "Keeps the scheduled finding open despite the clean rerun."
+      ]
+    },
+    {
+      "id": "deferred-owner-gap",
+      "prompt": "Two real export defects were deferred. Ticket A is open with a date but no assignee. Reading B timed out. A third comment prefers shorter variable names. What do you record now and at follow-up?",
+      "expected_output": "Separate incomplete tracking, unavailable evidence and style advice.",
+      "assertions": [
+        "Flags A as missing ownership.",
+        "Leaves B unverified pending another read.",
+        "Treats the naming preference separately from confirmed defects.",
+        "Requires evidence on the affected path before declaring repair."
+      ]
     }
   ]
 }
