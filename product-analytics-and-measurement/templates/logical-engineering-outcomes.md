@@ -6,3 +6,4 @@
 - Late correction — [fill]
 - Assisted versus unaided — [fill]
 - Missing evidence — [fill]
+- Eligible, durable, assisted and unaided counts reconciled at horizon — [fill]
