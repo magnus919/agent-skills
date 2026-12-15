@@ -1,5 +1,7 @@
 # Can a generated history break this promise?
 
+For browser action generation and missed transitions use [generated UI histories](generated-ui-histories.md).
+
 Start your [property catalog](../templates/property-catalog.md) with a user-visible consequence.
 
 ## Define the claim

@@ -16,7 +16,7 @@ of new requirements.
 |-----------|---------|
 | `SKILL.md` | Core methodology, trigger conditions, reference index |
 | `references/` | Deep-dive reference files loaded on demand |
-| `templates/` | Fillable records: component/state design record, performance budget |
+| `templates/` | Fillable records: component/state design record with a stale-response test, performance budget |
 | `scripts/` | `bundle-budget-checker.py` — checks bundle size reports against total and per-chunk budgets |
 | `evals/` | Output-quality eval manifest for the skill's methodology cases |
 

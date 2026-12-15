@@ -15,3 +15,12 @@ Repeat per promise. Keep the ID stable when merging equivalent candidates and re
 | Environment | Revision, configuration, fixture, authority, limits and restoration owner |
 | Coverage | Generated, discarded, eligible, observed and missing counts by scenario |
 | Decision | Scoped verdict, evidence links, open questions and next owner |
+
+## Optional overlapping UI operations
+
+Track each operation separately. Completion of one cannot settle another.
+An indicator absent in two snapshots may have appeared between them.
+State whether the contract requires it even on fast completion.
+
+| Request / attempt | Trigger | Allowed interruption | Deadline and source | Terminal evidence | Sampling gaps and open obligations |
+|---|---|---|---|---|---|

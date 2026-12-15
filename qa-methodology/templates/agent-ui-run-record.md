@@ -22,3 +22,17 @@
 - Wall-time distribution / model calls/tokens / billed cost or unknown:
 - Cache recording and handoff costs / simulation limits:
 - Criterion verdict owner: verification-methodology; outstanding blockers:
+
+## Optional generated exploration
+
+Record one row per decision, including blocked actions. Count distinct
+operations separately from attempts. Selections minus dispatches need a
+block or dispatch reason. Dispatches minus observed transitions remain
+unexplained until observation completeness and response deadlines are known.
+A missing transition alone cannot establish a failed request.
+
+| Run / state / operation | Offered set and weights | Selected | Dispatched or blocked with reason | Transition and time | Observer and gaps |
+|---|---|---|---|---|---|
+
+Compare required paths, eligible histories by direction, confirmed faults,
+false alarms, seeds and actual costs under matched limits. Next missing step:

@@ -44,7 +44,14 @@ Sketch the component decomposition:
 | `[fill: data]` | `[fill: endpoint]` | `[fill: key]` | `[fill: when it refetches]` | `[fill: loading/error/empty/success]` |
 
 - Optimistic updates: `[fill: which mutations update the cache optimistically and the rollback plan]`
-- Race handling: `[fill: how stale responses and rapid re-fetches are handled]`
+- Race handling: record request generations and capture each render against fixture-owned results. For a stale flash, use the reversed schedule below. A serialized run cannot expose this race.
+
+| Schedule | Expected observation | Actual and gaps |
+|---|---|---|
+| Start A, start B while A is pending, finish B, then finish A | Reject even a single captured frame of A shown as current B, regardless of later recovery | |
+| Permitted stale control | Only if allowed, show A explicitly labeled as previous while B loads | |
+| A finishes before B starts | Both succeed in sequence, no overlap credit | |
+| Cancellation or failure | Identify the surviving intent and permitted fallback | |
 
 ## Error and Loading UX
 
