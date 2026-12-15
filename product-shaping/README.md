@@ -43,6 +43,8 @@ eleven; and stop a review/fix spiral at round three instead of round nine.
 
 ## Triggers
 
+- Choose the smallest intervention that helps a customer complete a demonstrated job.
+
 Load this skill when:
 
 - A raw idea, feature request, or "redesign/improve X" request needs to become a

@@ -139,3 +139,7 @@ Verify state recovery after a crash between publication and acknowledgment. See 
 ## Independent workspaces
 
 Test whether a validator can discover omissions without inheriting the implementation transcript. See [workflow delivery](workflow-delivery.md).
+
+## Integration evidence
+
+Check a multi-change feature against its actual combined deployment. See [workflow delivery](workflow-delivery.md).

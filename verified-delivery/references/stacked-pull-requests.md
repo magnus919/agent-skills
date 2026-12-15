@@ -41,3 +41,9 @@ does not involve the changed behavior.
 
 See [Git's patch ID documentation](https://git-scm.com/docs/git-patch-id) and
 [GitHub's base-branch guidance](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/changing-the-base-branch-of-a-pull-request).
+
+## Carry the original job across a stack
+
+Example: A adds an optional field with an old-client contract test. B depends on A and exposes an opted-in control. C verifies the combined customer journey on the landed versions. Record dependencies, acceptance evidence, recovery owner and rollout state per slice. Recheck each changed base and integration tree. Verify deployed artifact identity through release-engineering. Preserve the original outcome handoff across the stack.
+
+If B is cancelled after A ships, verify old clients remain usable and record the residual supported interface. If B fails after rollout, disable exposure through the authorized owner before considering removal of A. Inventory actual consumers and persisted data first. Stop for a forward repair decision if reversal could destroy data. Green component PRs leave the combined journey open until directly verified.
