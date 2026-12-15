@@ -43,6 +43,7 @@ An export repair has three measured worker credits, one review credit and one su
 | Earlier worker has no meter | 10 | Unmetered. Recover the missing observation before relying on headroom |
 | Older history omitted or damaged | 10 | Incomplete. Restore or rescan the full interval |
 | Either gap, with five already measured | 5 | Exhausted. Stop further spending |
+| Reconciled total confirmed at five | 5 | Still exhausted. Reconciliation does not renew the allowance |
 
 Additional usage can only increase this lower bound. A positive arithmetic difference on incomplete inputs cannot authorize a retry. If progress warrants more funding, ask the budget owner with the attempt history and next decision. Repeated failures without progress call for diagnosis. Park external waits when safe. A recorded request does not raise the cap.
 

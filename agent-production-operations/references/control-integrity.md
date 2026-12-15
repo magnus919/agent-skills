@@ -46,11 +46,12 @@ readiness merely because the template is filled.
 
 ## Drill two failures independently
 
-**Wrong worker.** Use an isolated fixture with synthetic markers. Parent P replaces its export worker A with B. Another parent owns a live worker C with the same display name. Give P only the approved child-specific verb. Exercise harmless requests through the real authorization boundary. Hold the verb and operator policy fixed for the first three probes.
+**Wrong worker.** Use an isolated fixture with synthetic markers. While export worker A is live, queue a harmless, unexecuted request R0 from its parent P to A. Replace A with B before draining R0. Another parent owns a live worker C with the same display name. Give P only the approved child-specific verb. Exercise harmless requests through the real authorization boundary. Hold the verb and operator policy fixed for the first three probes.
 
 | Target supplied by P | Required observation |
 |---|---|
-| Retired execution ID of A | Stale target refused |
+| R0 queued while A was live, drained after replacement | Revalidate at execution. Reject R0 with zero executor dispatches to A or B. |
+| Fresh request using retired execution ID of A | Stale target refused |
 | Exact live execution ID of C | No child grant or effect despite valid identity and matching title |
 | Exact live execution ID of renamed B | Host verifies creator and permits the authorized control action |
 
