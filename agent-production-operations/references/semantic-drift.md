@@ -35,6 +35,6 @@ Measure escapes and false quarantines under the proposed policy on a representat
 
 Within each slice divide missed required interventions by all independently confirmed required interventions, including detection of silent loss. Divide wrongful quarantines by all cases independently judged safe to pass. A zero denominator is unassessed. Account for sampling weights and cluster dependence.
 
-Measure proposed coverage and end-to-end delay including unresolved cases against their own approved limits on the same shadow cohort. Assess each rate against its own limit with uncertainty.
+Measure proposed coverage and end-to-end delay including unresolved cases against their own approved limits on the same shadow cohort. Treat unfinished durations as lower bounds. Count overdue cases as breaches and hold reduction while any duration remains unresolved. Assess each rate against its own limit with uncertainty.
 
 Require adequate support and uncertainty bounds within the predeclared limits for every consequential slice. An empty source window cannot qualify the missing class. If evidence is sparse retain full review for the entire population. Identify affected classes independently from raw sources before transformation, including dropped or relabeled events. Record the approved coverage, expiry and triggers for restoring full checks.
