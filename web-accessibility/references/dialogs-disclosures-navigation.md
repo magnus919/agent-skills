@@ -1,5 +1,12 @@
 # Dialogs, Disclosures, and Navigation
 
+Use the [keyboard history](../assets/modal-focus-history.md) for nested
+modals. Close the inner dialog and verify focus returns inside the still
+open outer dialog through the next Tab. Repeat with the original launcher
+removed during refresh. After outer close, verify the agreed successor.
+As a negative control, make inner dismissal close both dialogs in a test
+fixture and confirm the check detects the escape.
+
 ## Modal Dialogs
 
 Prefer `<dialog>` with `showModal()` when it is supported by the target environment; otherwise implement the equivalent behavior deliberately and test it. A modal needs an accessible name, a visible close path, focus inside while open, unavailable/inert background content, and logical focus restoration.

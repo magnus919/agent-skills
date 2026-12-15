@@ -5,6 +5,10 @@
 Intercept browser traffic with `page.route()` to make E2E tests hermetic,
 deterministic, and fast — and to assert on what the app actually sent.
 
+For an out-of-order response, [hold the first reply](08-response-order.md)
+until the newer result renders. Check the application decision for the
+older request before reading the screen. A response event alone is too early.
+
 ## The route API
 
 ```ts

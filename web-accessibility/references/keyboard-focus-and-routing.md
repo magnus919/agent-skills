@@ -1,5 +1,12 @@
 # Keyboard, Focus, and Route Changes
 
+Use the [keyboard history](../assets/modal-focus-history.md) for nested
+modals. Close the inner dialog and verify focus returns inside the still
+open outer dialog through the next Tab. Repeat with the original launcher
+removed during refresh. After outer close, verify the agreed successor.
+As a negative control, make inner dismissal close both dialogs in a test
+fixture and confirm the check detects the escape.
+
 Keyboard behavior is a user-flow contract, not a `keydown` handler. Document how focus enters, operates within, exits, and recovers from every interactive state.
 
 ## Baseline

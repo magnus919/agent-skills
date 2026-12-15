@@ -12,6 +12,7 @@ It gives your agent a framework-neutral way to choose native controls, define cu
 
 | Path | What it provides |
 |---|---|
+| [Keyboard history](assets/modal-focus-history.md) | Test nested dialogs when a refresh removes the original launcher. |
 | `SKILL.md` | Workflow, decision rules, routing, and reference guide. |
 | `references/source-index.md` | Primary sources with status, version, URL, and decision use. |
 | `references/` | Focused guidance for semantics, focus, forms, widgets, adaptive UI, testing, routing, and outcome probes. |

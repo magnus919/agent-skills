@@ -111,6 +111,18 @@
         "Identifies the CI trace as the passing retry.",
         "Gives a recording configuration retaining the original failed attempt."
       ]
+    },
+    {
+      "id": "late-response-regression",
+      "prompt": "Reduce a flaky autocomplete trace with two overlapping requests to a stable mocked Playwright regression. Explain the evidence limits. A response wait alone sometimes passes before the UI updates.",
+      "expected_output": "Preserve concurrency and wait for application processing.",
+      "assertions": [
+        "Holds the first response while starting the second request.",
+        "Releases the first response after the newer result renders.",
+        "Identifies an observable signal of the older handler finishing beyond network events.",
+        "Checks that the newer result remains current after the older handler completes.",
+        "Limits conclusions to behavior exercised by the mock."
+      ]
     }
   ]
 }

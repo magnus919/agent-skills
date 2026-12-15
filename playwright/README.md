@@ -13,11 +13,11 @@ The bundled `pwrun` script makes the toolchain legible without any Node setup: i
 | Directory | Purpose |
 |---|---|
 | `SKILL.md` | Agent-facing operating loop: authoring, selectors, network mocking, parallel workers, CI, scraping, accessibility snapshots, headed debugging |
-| `references/` | Eight dated references: e2e authoring, selectors, network interception/mocking, parallel/sharding, CI, scraping/headless, accessibility + debugging, source index |
+| `references/` | Nine references including response ordering, e2e authoring, selectors, network interception/mocking, parallel/sharding, CI, scraping/headless, accessibility + debugging, source index |
 | `scripts/pwrun` | Smoke harness with `--json`: `doctor` (toolchain), `inventory` (suite shape), `report` (JSON-report triage), `smoke` (delegated run) |
 | `tests/` | Deterministic harness tests, a sample Playwright JSON report fixture, and an optional local-server browser integration test |
-| `templates/` | Copy-in test-suite scaffold: `playwright.config.ts`, `example.spec.ts`, `accessibility.spec.ts` |
-| `evals/evals.json` | Output-quality evals (schema v1, 7 cases) spanning authoring, scraping, smoke targeting, debugging, and frontend test implementation |
+| `templates/` | Copy-in test-suite scaffold: `playwright.config.ts`, `example.spec.ts`, `accessibility.spec.ts`, [reversed search regression](templates/reversed-search.spec.ts) |
+| `evals/evals.json` | Output-quality evals (schema v1) spanning authoring, scraping, smoke targeting, debugging, and frontend test implementation |
 
 ## Quick Start
 
