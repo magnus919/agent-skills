@@ -67,10 +67,16 @@ When a test fails or a locator matches nothing:
    ```
    Generate starter tests, then harden the emitted selectors into user-facing
    locators (`02-selectors.md`).
-5. **Traces** are the evidence record: with `trace: 'on-first-retry'` (or
-   `--trace on`), every failed run produces a trace you can open in the Trace
-   Viewer — network, DOM snapshots, console, and the failing action, frame by
-   frame. This is the primary artifact to attach to a bug report.
+5. **Identify the recorded attempt.** With zero retries, `on-first-retry`
+   produces no trace. With retries it records only retry 1, even if that
+   retry passes. A clean retry leaves the original failure unexplained.
+   To keep the original failed attempt, configure `trace: 'retain-on-failure'`
+   before a scoped investigation. It records every attempt and keeps the
+   failed ones. A later rerun cannot recover missing evidence.
+   Match each archive to the run, test, project and retry index (0 is the
+   original). Inspect network, DOM snapshots and console privately. Restrict
+   access and expiry because traces can include credentials and page data.
+   See [recording modes](https://playwright.dev/docs/test-use-options#recording-options).
 
 ## Debugging checklist
 

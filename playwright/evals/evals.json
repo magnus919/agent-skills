@@ -101,6 +101,16 @@
       "files": [
         "fixtures/catalog-with-extraneous-text.html"
       ]
+    },
+    {
+      "id": "identify-traced-attempt",
+      "prompt": "With on-first-retry, local retries are zero and CI passed on its first retry. What evidence exists and how do we retain the original failure next time?",
+      "expected_output": "Attribute each trace to its actual attempt.",
+      "assertions": [
+        "Reports no local trace under these settings.",
+        "Identifies the CI trace as the passing retry.",
+        "Gives a recording configuration retaining the original failed attempt."
+      ]
     }
   ]
 }

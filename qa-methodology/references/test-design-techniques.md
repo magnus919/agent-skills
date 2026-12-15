@@ -97,7 +97,7 @@ Model the system as states + transitions. Test every valid transition and verify
 | Invalid: pay cancelled | Cancelled → Paid (attempt) | Reject; state unchanged |
 | Return path | Delivered → Returned | Return processed |
 
-**Coverage criteria:** at minimum, cover every state (0-switch) and every transition (1-switch). For critical workflows, cover 2-switch (pairs of consecutive transitions).
+**Coverage criteria:** visit every reachable state, including isolated initial states. Track state coverage separately. Cover every valid transition (0-switch) and, for critical workflows, every feasible consecutive pair (1-switch). Three successive transitions are 2-switch ([ISTQB syllabus](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TA_Syllabus_v3.1.2.pdf#page=30)). Count distinct observed paths against the feasible paths of the same length. Document exclusions. A → B and B → C in separate runs cover both edges but give no evidence for the continuous pair A → B → C.
 
 ## Pairwise (Combinatorial) Testing
 
@@ -198,7 +198,7 @@ These techniques apply at any test level (unit, integration, E2E). The following
 
 ## Exit Condition
 
-You are done applying this reference when: (1) each testable input or behavior is assigned a primary technique, (2) boundary values are tested for all numeric/ordered inputs, (3) stateful workflows have transition coverage (at least 1-switch), and (4) configuration matrices use pairwise reduction rather than exhaustive enumeration.
+You are done applying this reference when: (1) each testable input or behavior is assigned a primary technique, (2) boundary values are tested for all numeric/ordered inputs, (3) stateful workflows cover all reachable states and individual transitions and critical workflows also cover feasible consecutive pairs, and (4) configuration matrices use pairwise reduction rather than exhaustive enumeration.
 
 ## Composition Links
 

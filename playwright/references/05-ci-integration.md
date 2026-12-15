@@ -39,8 +39,8 @@ jobs:
    - Cache the browser download: `~/.cache/ms-playwright` (Linux),
      `~/Library/Caches/ms-playwright` (macOS), `%USERPROFILE%\AppData\Local\ms-playwright` (Windows).
    - Cache `node_modules` via the setup-node `cache: npm` option.
-3. **Retry flaky tests on CI only**, with traces on retry so failures are
-   debuggable:
+3. **Retry flaky tests on CI only**, recording only the first retry by default.
+   Use `retain-on-failure` when the original failure matters.
 
    ```ts
    retries: process.env.CI ? 2 : 0,
@@ -87,8 +87,9 @@ Merge reports from all shards with `playwright merge-reports` (see
 
 1. `scripts/pwrun report --report <json> --json` — get the failing specs and
    messages.
-2. Download the trace artifact (`trace.zip`) and open it in the Trace Viewer
-   to see the failing action, network, and console.
+2. Match the trace to its attempt before opening Trace Viewer. If only a
+   passing retry was captured, report the missing original trace. See
+   [attempt identification](07-accessibility-and-debugging.md).
 3. Classify: environment (missing dep/browser), selector (see
    `02-selectors.md`), timing (webServer readiness, `webServer.timeout`),
    or app regression (real bug — the test did its job).
