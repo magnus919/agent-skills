@@ -280,6 +280,18 @@
         "Passes the analyzer execution criterion using the first component status.",
         "Limits the pass to the requested execution claim."
       ]
+    },
+    {
+      "id": "real-browser-fake-service",
+      "prompt": "A recording shows a user toggling reference columns, reopening settings and downloading in real Chromium. A stub always returns a CSV with that column. Does this prove our service persists the preference and exports correctly? Specify the smallest follow-up.",
+      "expected_output": "Credit only the observed UI path and ask for service-bound persistence and download evidence.",
+      "assertions": [
+        "Credits the observed browser interaction.",
+        "Leaves service persistence unverified.",
+        "Identifies the static CSV as insufficient evidence of service behavior.",
+        "Requests a fresh-session check against the target service.",
+        "Compares actual service exports with the option on and off."
+      ]
     }
   ]
 }
