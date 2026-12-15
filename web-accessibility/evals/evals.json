@@ -54,9 +54,10 @@
     },
     {
       "id": "nested-refresh-focus",
-      "prompt": "An editor launches a child dialog. Refresh removes the editor launcher. Give a keyboard history and a fault that should fail it.",
+      "prompt": "An editor launches a child dialog. After child dismissal a refresh removes the editor launcher. Give a keyboard history through editor dismissal, a fault that should fail it and remaining manual checks.",
       "expected_output": "Verify both levels of restoration through dynamic changes.",
       "assertions": [
+        "Specifies keyboard actions to dismiss each modal in sequence.",
         "Checks focus inside the surviving editor after child dismissal.",
         "Identifies a logical successor when the original launcher disappears.",
         "Includes a negative control exposing escaped focus.",
