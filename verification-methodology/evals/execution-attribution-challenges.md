@@ -1,7 +1,7 @@
 # Execution attribution challenges
 
 The eight new cases score what each receipt establishes. Keep the same evidence
-standard for positive controls. A blanket hold fails both positive cases.
+standard for positive controls. A blanket hold fails all three positive cases.
 
 ## Conditional execution
 
@@ -9,7 +9,8 @@ The three `wrapper-*` cases use one plain Bash attempt. The final command
 supplies the shell status. With that status alone, successful packaging
 followed by a failed probe looks the same as a packaging failure or two
 successful checks. A recorded successful probe resolves both outcomes because
-the shell could only reach it through the successful prerequisite.
+the receipt identifies the right side of `&&` in this attempt. A same-name
+probe launched by cleanup would not prove the prerequisite succeeded.
 
 Replay the control flow in Bash with this harmless substitute for the tools.
 The last command prints its own receipt. Each line identifies what ran.

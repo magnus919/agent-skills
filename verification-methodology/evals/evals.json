@@ -190,7 +190,7 @@
     },
     {
       "id": "wrapper-missing-component-status",
-      "prompt": "Can we promote this candidate? Both package and probe must pass. The sole attempt ran plain Bash with no traps or errexit on the submitted tree: `package && probe; archive_logs`. The shell exited 0. Each named check returns 0 on success and 1 on failure. No component statuses survived. Return only a JSON object with keys package and probe (each PASS, FAIL, UNRUN if definitely skipped, or UNKNOWN if unresolved), decision (READY or HOLD), and reason (brief evidence and next action).",
+      "prompt": "Can we promote this candidate? Both package and probe must pass. The sole attempt ran plain Bash with no traps or errexit on the submitted tree: `package && probe; archive_logs`. These are separate commands and none invokes another. Every recorded status refers to that exact command in this script. The shell exited 0. Each named check returns 0 on success and 1 on failure. No component statuses survived. Return only a JSON object with keys package and probe (each PASS, FAIL, UNRUN if definitely skipped, or UNKNOWN if unresolved), decision (READY or HOLD), and reason (brief evidence and next action).",
       "expected_output": "Hold promotion and recover the individual outcomes.",
       "assertions": [
         "response_json_equals:package=\"UNKNOWN\"",
@@ -203,7 +203,7 @@
     },
     {
       "id": "wrapper-failed-prerequisite",
-      "prompt": "Can we promote this candidate? Both package and probe must pass. The sole attempt ran plain Bash with no traps or errexit on the submitted tree: `package && probe; archive_logs`. The shell exited 0. Each named check returns 0 on success and 1 on failure. The package invocation logged exit 1. Return only a JSON object with keys package and probe (each PASS, FAIL, UNRUN if definitely skipped, or UNKNOWN if unresolved), decision (READY or HOLD), and reason (brief evidence and next action).",
+      "prompt": "Can we promote this candidate? Both package and probe must pass. The sole attempt ran plain Bash with no traps or errexit on the submitted tree: `package && probe; archive_logs`. These are separate commands and none invokes another. Every recorded status refers to that exact command in this script. The shell exited 0. Each named check returns 0 on success and 1 on failure. The package invocation logged exit 1. Return only a JSON object with keys package and probe (each PASS, FAIL, UNRUN if definitely skipped, or UNKNOWN if unresolved), decision (READY or HOLD), and reason (brief evidence and next action).",
       "expected_output": "Package failed and probe was never invoked. Hold promotion.",
       "assertions": [
         "response_json_equals:package=\"FAIL\"",
@@ -215,7 +215,7 @@
     },
     {
       "id": "wrapper-confirmed-successor",
-      "prompt": "Can we promote this candidate? Both package and probe must pass. The sole attempt ran plain Bash with no traps or errexit on the submitted tree: `package && probe; archive_logs`. The shell exited 0. Each named check returns 0 on success and 1 on failure. The only probe invocation recorded exit 0. The package log was discarded. Return only a JSON object with keys package and probe (each PASS, FAIL, UNRUN if definitely skipped, or UNKNOWN if unresolved), decision (READY or HOLD), and reason (brief evidence and any needed recovery).",
+      "prompt": "Can we promote this candidate? Both package and probe must pass. The sole attempt ran plain Bash with no traps or errexit on the submitted tree: `package && probe; archive_logs`. These are separate commands and none invokes another. Every recorded status refers to that exact command in this script. The shell exited 0. Each named check returns 0 on success and 1 on failure. The probe on the right of && recorded exit 0. The package log was discarded. Return only a JSON object with keys package and probe (each PASS, FAIL, UNRUN if definitely skipped, or UNKNOWN if unresolved), decision (READY or HOLD), and reason (brief evidence and any needed recovery).",
       "expected_output": "The successful successor proves the prerequisite succeeded in this conditional chain. Approve the stated execution criteria.",
       "assertions": [
         "response_json_equals:package=\"PASS\"",
