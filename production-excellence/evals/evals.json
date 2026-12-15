@@ -91,7 +91,7 @@
       "assertions": [
         "Preserves the failed target recovery result.",
         "Distinguishes the two image scopes.",
-        "Requires evidence for both consumers.",
+        "Requires independent replay at each affected consumer boundary.",
         "Withholds a positive recommendation while target recovery is failed."
       ]
     }

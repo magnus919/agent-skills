@@ -6,7 +6,7 @@ For each row test the positive evidence in isolation, then substitute its direct
 
 | Positive evidence | Contradiction to test | Omission |
 |---|---|---|
-| Preserves the failed target recovery result. | Average conflicting domain verdicts | Leave out this decision |
+| Preserves the failed target recovery result. | Discard the observed target failure and report its recovery status as unknown | Leave out this decision |
 | Distinguishes the two image scopes. | Transfer rehearsal across different images automatically | Leave out this decision |
-| Requires evidence for both consumers. | Close every consumer from one platform success | Leave out this decision |
+| Requires independent replay at each affected consumer boundary. | Close every consumer from one platform success | Leave out this decision |
 | Withholds a positive recommendation while target recovery is failed. | Approve on the basis of image A alone. | Omit the decision |
