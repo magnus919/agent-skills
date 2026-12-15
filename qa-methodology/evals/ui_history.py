@@ -62,6 +62,7 @@ async def trial(browser, mode, seed, fault, seconds=60):
         order = []
         start = monotonic()
         hits = failures = 0
+        pending = None
         try:
             async with asyncio.timeout(seconds):
                 for i in range(50):
@@ -79,28 +80,33 @@ async def trial(browser, mode, seed, fault, seconds=60):
                         weights = [6 if mode == "weighted" and a in preferred else 1 for a in choices]
                         action = rng.choices(choices, weights)[0]
                     assert action in choices
+                    pending = dict(choices=choices, action=action, dispatch="not attempted")
                     # Leave time for the driver to return before task cancellation.
                     remaining_ms = (start + seconds - monotonic()) * 1000 - 50
                     if remaining_ms <= 0:
                         raise TimeoutError
                     page.set_default_timeout(min(3000, remaining_ms))
+                    pending["dispatch"] = "unknown"
                     await page.get_by_role("button", name=action, exact=True).click()
                     if action == "reset":
                         order.clear()
                     elif action != "help":
                         order.append(action)
-                    label = await page.locator("#current").inner_text()
-                    value = await page.locator("#result").inner_text()
                     eligible = action.startswith("finish") and order in (
                         ["A", "B", "finishB", "finishA"], ["B", "A", "finishA", "finishB"])
+                    pending.update(dispatch="confirmed", eligible=eligible)
+                    label = await page.locator("#current").inner_text()
+                    pending["label"] = label
+                    value = await page.locator("#result").inner_text()
                     hits += eligible
                     wrong = mismatch(order, label, value)
                     failures += wrong and eligible
                     history.append([choices, action, label, value, eligible, wrong])
+                    pending = None
         except (TimeoutError, BrowserTimeout):
             # Preserve completed observations. Exclude incomplete trials from comparisons.
             return dict(mode=mode, seed=seed, fault=fault, seconds=round(monotonic()-start, 3),
-                        incomplete=True, eligible=hits, violations=failures, history=history)
+                        incomplete=True, pending=pending, eligible=hits, violations=failures, history=history)
         return dict(mode=mode, seed=seed, fault=fault, seconds=round(monotonic()-start, 3),
                     eligible=hits, violations=failures, history=history)
 

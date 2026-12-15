@@ -51,6 +51,7 @@ Sketch the component decomposition:
 | Start the older request, start the newer request while the older is pending, render the newer result first, then release the older reply | Reject even one captured frame of the older result shown as current, regardless of later recovery | |
 | Permitted stale control | Only if allowed, show the older result explicitly labeled as previous while the newer request loads | |
 | A finishes before B starts | Both succeed in sequence, no overlap credit | |
+| Rapid refetch A₁ → B → A₂, then A₁ replies last | Document how the view rejects A₁ by generation even though its query matches A₂. Specify cancellation, deduplication and cache policy. | |
 | Cancellation or failure | Identify the surviving intent and permitted fallback | |
 
 ## Error and Loading UX

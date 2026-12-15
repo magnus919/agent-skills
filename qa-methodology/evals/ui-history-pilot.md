@@ -17,7 +17,11 @@ overwrite the newer result. The observer derives the expected label and fruit fr
 sequence independently of the page. Startup checks include a joint rollback
 of both fields and a cleared result. An async timeout interrupts the action
 loop, preserves completed observations and stops comparison. Setup and
-cleanup are outside that budget.
+cleanup are outside that budget. An incomplete record keeps the pending
+choice, dispatch status and any observed label separately. A confirmed
+click can establish schedule eligibility without establishing its result.
+Counts include only fully observed steps. Never infer failed dispatch from
+a click timeout.
 
 ## Local observation, 14 December 2026
 
