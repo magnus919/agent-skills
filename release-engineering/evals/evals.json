@@ -12,5 +12,20 @@
     "Measures discarded CI work in the proposed experiment.",
     "Measures ready-to-merge latency in the proposed experiment."
   ]
+},
+    {
+      "id": "publication-continuity",
+      "prompt": "The registry timed out after accepting v7. A rebuild has the same version but another digest. Canary telemetry is missing. Can we retry and expand?",
+      "expected_output": "Hold expansion and reconcile the original publication.",
+      "assertions": [
+        "Distinguishes rebuilt bytes from the approved artifact.",
+        "Requires independent destination readback before retry.",
+        "Holds expansion during telemetry loss.",
+        "Rejects publishing the changed digest under the existing approval.",
+        "Avoids duplicate publication when target contents match the approved digest.",
+        "Treats stale absence as inconclusive.",
+        "Requires destination-enforced idempotency before retry."
+      ]
+    }
+  ]
 }
-]}

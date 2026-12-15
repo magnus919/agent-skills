@@ -96,6 +96,16 @@
         "Compares one proposal, independent proposals and full deliberation under a common budget including judging and synthesis.",
         "Reports the order reversal as unstable and leaves the choice unresolved on that evidence."
       ]
+    },
+    {
+      "id": "one-ledger-many-votes",
+      "prompt": "Four panelists recommend the same policy based on summaries of one generated ledger with disputed reversal signs. Is the evidence independent?",
+      "expected_output": "Keep the factual dispute open pending independent reconstruction.",
+      "assertions": [
+        "Groups the summaries under a common origin",
+        "Requests independent source reconstruction",
+        "Preserves the unresolved sign convention"
+      ]
     }
   ]
 }

@@ -29,6 +29,8 @@ gate each lifecycle stage, and how the organization reports and audits that post
 teaches an agent to reason about and operate that system: it is a methodology skill, not a tool
 manual and not legal or security advice.
 
+When an inferred link is repurposed, reassess authority and correction obligations. See [governance operating model](references/governance-operating-model.md).
+
 ## Scope: What This Skill Owns
 
 | You own | You don't own |
@@ -196,3 +198,7 @@ Do not load this skill for work that belongs to a neighbor methodology or to exe
 ## Removing one human checkpoint
 
 For a proposed review change, require evidence of what the reviewer prevented. Read [the worked guidance](references/earned-autonomy.md).
+
+## Qualification and authority
+
+When a team cites repository results to request greater autonomy, review the exact action and current evidence under earned autonomy. Use the [qualification and authority procedure](references/qualification-and-authority.md) and [record](templates/qualification-and-authority.md). Route whole-operation assessments to `repository-readiness`.

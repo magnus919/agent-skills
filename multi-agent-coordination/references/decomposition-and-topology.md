@@ -53,6 +53,31 @@ integration owner checks actual invoice → export behavior on the combined
 revision. If semantics change, invalidate dependent outputs and acceptance
 receipts; do not average their green checks.
 
+### Check the combined change
+
+At the split, record what each worker assumes at its starting revision, who
+relies on it, and what must remain true across all changes. Before accepting
+the combined revision, compare those assumptions with pending changes in both
+directions. A new consumer may exist only on another branch.
+
+- **Hidden dependency.** A changes `timeout()` from seconds to milliseconds.
+  B adds `sleep(timeout())` expecting seconds. B's stub returns 3. Hold the
+  combination and run the real producer and consumer together on the candidate.
+  For a specified three-second delay, record the argument to `sleep`. Passing
+  3000 fails even if both branches passed separately. Require 3 before acceptance.
+- **Harmless overlap.** If A only fixes a comment, confirm the accepted unit
+  and behavior are unchanged. Record why prior evidence still applies and keep
+  ordinary candidate checks. File overlap alone need not trigger rework.
+- **Shared constraint.** Two responders each stand down in separate records,
+  each counting on the other to remain available. Require at least one on duty.
+  Recheck the roster after the first change and hold the second until another
+  responder is on duty.
+
+If a dependency is unclear, mark impact unknown and hold affected acceptance.
+Check the authoritative contract or ask its owner. Continue work with evidence
+of independence. For changes in flight, use
+[factory steering](../../harness-engineering/references/factory-steering.md).
+
 ## When to recombine
 
 Measure clarification loops, repeated interface edits, integration time and
