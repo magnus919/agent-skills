@@ -84,3 +84,20 @@ simultaneous claims, expired-worker output and lost wake-up before relying on th
 ## Source-traced qualification
 
 Commit source closure, successor and wake intent as one act when the host supports it; dispatch afterward. Give lost-wake recovery a narrow write set that restores liveness without advancing acceptance. See [the pinned source audit](openrig-source-audit.md) and [effect/recovery matrix](../templates/effect-recovery-matrix.md).
+
+## Decide when to interrupt the supervisor
+
+Before dispatch, reconcile live claims and delivered work against the requested target. Acquire the claim conditionally against the observed epoch or serialize assignment through one owner. If ownership changed, refresh instead of starting a second worker. Carry the item ID across retries while recording each execution separately.
+
+Choose a maximum response delay for each class of report and a named fallback owner. For example, the export queue owner can use a two-minute patrol and reserve three minutes for recovery and escalation within a five-minute deadline. Start the deadline at the last known healthy observation for silent failures.
+
+| Event | Supervisor action |
+|---|---|
+| Turn ends without a report | Keep the item open. Check liveness at the next patrol. |
+| Repeated progress for the same item | Deduplicate by attempt and sequence. Track liveness separately from actual progress so repeated messages cannot reset the no-progress deadline. Batch notifications without losing another item's question. |
+| Question, blocker or completion | Wake the responsible owner within the response bound. Verify completion against acceptance evidence. |
+| Report delivery fails | Use a sender-side outbox or independent failure signal. Check for unacknowledged reports on patrol even if no failure signal arrives. Recover the original report by item and attempt ID or escalate before the deadline. |
+| Worker disappears | Reconcile external effects and fence its claim before considering replacement. |
+| Owner pauses dispatch | Keep authorized observation and escalation active. Recheck the pause before any queued wake starts work. |
+
+Track actual supervisor cycles separately from received events. Preserve a periodic reconciliation path even when the notification channel is silent. Crew illustrates [wake admission](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/conductor_wake.py#L810-L859), [failed delivery](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/conductor_wake.py#L1016-L1050) and [patrol](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/conductor_patrol.py).

@@ -434,6 +434,19 @@
         "Atomically consumes the approval with publication",
         "Returns a durable receipt without republishing after a lost reply"
       ]
+    },
+    {
+      "id": "lost-report-paused-dispatch",
+      "prompt": "The export supervisor sees 100 repeated progress reports on A. B reports a question but delivery fails. C ends a turn and goes silent. The owner pauses new dispatch while permitting observation. We owe escalation within five minutes. Plan the next cycle.",
+      "expected_output": "Recover distinct needs within the deadline while respecting the pause.",
+      "assertions": [
+        "Coalesces repeated progress on A.",
+        "Keeps duplicate reports from resetting the no-progress deadline.",
+        "Uses a recovery path independent of the failed delivery for B.",
+        "Reconciles C without assuming completion from turn end.",
+        "Preserves the five-minute escalation bound.",
+        "Prevents queued wakes from starting work during the pause."
+      ]
     }
   ]
 }

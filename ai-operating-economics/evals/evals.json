@@ -167,6 +167,19 @@
         "Finds A cheaper by $15 at seven runs",
         "Identifies six runs as break-even"
       ]
+    },
+    {
+      "id": "retry-meter-gap",
+      "prompt": "A replacement export worker used three credits, review one and supervision one. The retired worker has no meter. Compare a ten-credit cap with a five-credit cap. What changes if all records are later confirmed complete at five total, with no reservations?",
+      "expected_output": "Use known spend as a lower bound and separate headroom from authorization.",
+      "assertions": [
+        "Accounts for five known credits including review and supervision.",
+        "Leaves available headroom unknown under ten while the earlier meter is missing.",
+        "Stops spending under the five-credit cap despite incomplete records.",
+        "Identifies five credits of headroom under ten after complete reconciliation.",
+        "Keeps the unchanged five-credit cap exhausted when reconciliation confirms five spent.",
+        "Keeps any budget increase subject to the budget owner's authority."
+      ]
     }
   ]
 }

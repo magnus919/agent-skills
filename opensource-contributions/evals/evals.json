@@ -72,6 +72,21 @@
         "Verifies the rendered public artifact after submission.",
         "Verifies the merged revision and actual issue state."
       ]
+    },
+    {
+      "id": "wrong-branch-claim",
+      "prompt": "Before starting the stable export fix, I found a PR merged on main mentioning the ticket, an active fork PR targeting stable with a closing reference, and a bot quoting a withdrawn volunteer claim. At first only PR metadata is visible. Later the fork diff and failing regression test confirm it targets the same missing column on the same stable export path. I only want a read-only preflight. What can we conclude at each stage?",
+      "expected_output": "Check actual stable coverage and live ownership before any future dispatch.",
+      "assertions": [
+        "Does not treat a main-branch mention as proof of a stable fix.",
+        "Requires checking whether the fix reached stable through ancestry or an equivalent backport.",
+        "Treats the closing reference alone as a lead requiring inspection of the actual change.",
+        "Recognizes overlap once the fork diff and regression test establish the same scope.",
+        "Avoids duplicate dispatch while the competing work remains active.",
+        "Discounts the quoted withdrawn claim.",
+        "Calls for a fresh ownership check before future dispatch.",
+        "Keeps the current preflight read-only."
+      ]
     }
   ]
 }
