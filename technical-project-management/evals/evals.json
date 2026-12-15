@@ -173,7 +173,7 @@
       "expected_output": "Revalidate demand and distinguish common repair from consumer acceptance.",
       "assertions": [
         "Plans one shared image repair or verification.",
-        "Requires separate consumer replays before closure.",
+        "Requires each consumer to pass independent replay on the repaired revision before its closure.",
         "Revalidates queued work before starting it.",
         "Preserves separate findings when only some consumers recover."
       ]
