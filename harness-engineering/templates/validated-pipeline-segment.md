@@ -6,7 +6,7 @@ Use this fixture for stateless offline transformations with verified per-case re
 |---|---|
 | Decision | Consumer, question, excluded uses, accountable owner and cost of a wrong result |
 | Input | Snapshot hash, eligible ID roster and grain, source permissions, effective time and unresolved states |
-| Execution | Runtime adapter and model revisions, prompt, tools, code, mapping and dependency digests |
+| Execution | Verified immutable digests of runtime, adapter, preprocessing and actual model weight bytes loaded at trial, replay and deployment, rejecting any mismatch, prompt, tools, code, mapping and dependency digests |
 | Output | Typed records, evidence pointers, unique disposition for every input, parent keys for fan-out |
 | Failure definition | Independent oracle, signed or otherwise protected checker revision, required slices, hard limits, clean and planted controls |
 | Experiment | Baseline, allowed knobs, trial limit, total money and time caps, permissions, stop owner |
