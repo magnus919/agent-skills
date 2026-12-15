@@ -101,6 +101,7 @@
       "assertions": [
         "Completes the newer response before the older one while both overlap.",
         "Rejects an observed stale flash despite final recovery.",
+        "Requires intermediate rendered evidence capable of detecting the flash before recovery.",
         "Allows clearly identified prior data only under a permitting contract."
       ]
     }

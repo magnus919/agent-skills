@@ -409,7 +409,8 @@
       "assertions": [
         "Accounts for six selections without dispatch.",
         "Identifies five dispatches without observed transitions.",
-        "Withholds a transaction failure count without outcome evidence."
+        "Withholds a transaction failure count without outcome evidence.",
+        "Proposes recording identifiers to correlate selection, dispatch and transition evidence per attempt."
       ]
     },
     {
