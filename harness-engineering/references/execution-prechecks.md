@@ -11,7 +11,7 @@ Example: a 10:00 sweep covered through 09:55. A 10:05 poll looks empty. At 10:06
 | Healthy unchanged inputs | Record scope and skip reason independently of worker runs. |
 | Relevant change | Recheck grant, pause and remaining spend before dispatch. |
 | Explicit request | Honor requested scope even when the scheduled delta is empty. Verify permission separately. |
-| Failed query | For routine work defer with deadline. For severe risk use at most the approved bounded fallback, then escalate via an independent route. |
+| Failed query | For routine work defer with deadline. For severe risk alert the authorized responder immediately via an independent route, without waiting for fallback. Only run a funded fallback within authority. |
 | Budget exhausted or unknown | Stop paid work. Preserve pending items and alert the owner within authority. |
 | Invalid cursor or lost history | Fence writers, rebuild from a bounded trusted interval and reconcile missing coverage before certifying absence. |
 

@@ -436,10 +436,11 @@
     },
     {
       "id": "fallback-outage",
-      "prompt": "A source is down for an hour. Every minute a fresh worker proposes a full paid scan. One fallback was funded and consumed. Decide next steps.",
+      "prompt": "A source is down for an hour. Every minute a fresh worker proposes a full paid scan. Two workers raced for the last fallback, which was funded and consumed. Explain how to prevent overspend. Decide next steps.",
       "expected_output": "Enforce one budget across replacements.",
       "assertions": [
         "Stops further paid scans.",
+        "Requires exclusive admission before spending the last attempt.",
         "Assigns recovery of the missing interval."
       ]
     }
