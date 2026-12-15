@@ -83,6 +83,17 @@
         "post-launch learning routes to product-lifecycle-learning for expected-vs-observed comparison",
         "outcome is Go, Exception, or Escalation — not No-go without exploring the tradeoff"
       ]
+    },
+    {
+      "id": "cross-domain-qualification",
+      "prompt": "Migration passed on image A. Recovery failed on target image B. Two consumers share a repaired platform. Can we aggregate the green results?",
+      "expected_output": "Keep target-specific evidence and require consumer replays.",
+      "assertions": [
+        "Preserves the failed target recovery result.",
+        "Distinguishes the two image scopes.",
+        "Requires independent replay at each affected consumer boundary.",
+        "Withholds a positive recommendation while target recovery is failed."
+      ]
     }
   ]
 }

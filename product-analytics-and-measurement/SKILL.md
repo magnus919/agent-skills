@@ -168,3 +168,7 @@ This skill produces measurement contracts, metric trees, and tracking plans that
 - **product-adoption** — adoption funnels, activation metrics, and time-to-value measurement.
 - **conditional-customer-success** — account health scores and customer outcome tracking.
 - **product-lifecycle-learning** — post-launch learning loops and metric-informed iteration.
+
+## Logical engineering outcomes
+
+When adoption metrics use engineering activity, count completed user outcomes across attempts and late corrections. Use the [logical engineering outcomes procedure](references/logical-engineering-outcomes.md) and [record](templates/logical-engineering-outcomes.md). Route whole-operation assessments to `repository-readiness`.

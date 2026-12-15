@@ -172,3 +172,7 @@ See [AGENTS.md](AGENTS.md) for agent-specific loading notes.
 | [references/gates.md](references/gates.md) | Running the gate model — go/no-go/defer/exception/escalation |
 | [references/handoff-record.md](references/handoff-record.md) | Producing the operational handoff record and post-launch learning path |
 | [manifest.yaml](manifest.yaml) | Machine-readable composition contract (schema v1): purpose, audience, stages, included skills, prerequisites, outputs, handoffs, conflicts, and eval suite; consumed by the lifecycle capability matrix |
+
+## Cross domain qualification
+
+When composing an operational recommendation, join specialist evidence on the actual change and deployment sequence. Use the [cross domain qualification procedure](references/cross-domain-qualification.md) and [record](templates/cross-domain-qualification.md). Route whole-operation assessments to `repository-readiness`.

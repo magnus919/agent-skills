@@ -176,3 +176,7 @@ entry — there is no single number that summarizes readiness.
 | API contract design and versioning | [api-design-and-evolution](../api-design-and-evolution/SKILL.md) |
 | Statistical analysis, experimental design | [data-scientist](../data-scientist/SKILL.md) |
 | Full production-operations lifecycle | production-excellence bundle (prose reference — routes to a future bundle composing production-readiness, migration-engineering, resilience-and-recovery, capacity-and-cost-engineering, and incident-learning) |
+
+## Engineering evidence intake
+
+When a launch packet cites repository qualification, check its applicability to the proposed production effect. Use the [engineering evidence intake procedure](references/engineering-evidence-intake.md) and [record](templates/engineering-evidence-intake.md). Route whole-operation assessments to `repository-readiness`.
