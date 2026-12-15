@@ -1,6 +1,6 @@
 # Reusable transformation record
 
-Use this fixture for offline transformations with local dependencies and locally hosted model weights only. A remote API, mutable hosted model or network dependency requires separate provider qualification and cannot be promoted from this record. Recorded responses support interface tests only. Fill once per candidate. A passing segment establishes only its own contract. Qualify the composed path separately.
+Use this fixture for stateless offline transformations with verified per-case reset in deployment and local dependencies and locally hosted model weights only. A persistent runtime requires separate state-preserving sequence replay. A remote API, mutable hosted model or network dependency requires separate provider qualification and cannot be promoted from this record. Recorded responses support interface tests only. Fill once per candidate. A passing segment establishes only its own contract. Qualify the composed path separately.
 
 | Field | Evidence to bind |
 |---|---|
