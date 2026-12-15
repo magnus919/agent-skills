@@ -76,3 +76,7 @@ and store-check errors are processed fail-open. These lifecycle choices are not
 a security revocation guarantee. Enforce current grants independently before
 consequential dispatch, and test store failure and user-triggered resume under
 a revoked grant. Source: [router](https://github.com/hydro-project/infinity/blob/1abc6fcff1f186124f924b56aa92c3a3684c90c5/crates/infinity-agent-core/src/system/local/router.rs).
+
+## A wake after a pause
+
+A failed report notification may arrive after the operator pauses new work. Re-read the current grant and pause state before draining queued events. When observation remains permitted, reconcile the worker and destination by original operation ID and alert the control owner within the agreed window. Keep dispatch suspended. Follow the [missing receipt drill](control-integrity.md) when the effect succeeded but audit confirmation is missing. Crew's [failed delivery path](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/conductor_wake.py#L1016-L1050) illustrates why a missing report merits a separate signal.

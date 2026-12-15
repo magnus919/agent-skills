@@ -357,6 +357,30 @@
         "Requires receipt reconciliation before retry.",
         "Holds the affected retry while authority or qualification remains unresolved."
       ]
+    },
+    {
+      "id": "sibling-session",
+      "prompt": "An export worker was replaced. A sibling now shares its old title. The parent has a cached close request for the retired worker and operators now require confirmation. How do we test targeting and private context after compaction?",
+      "expected_output": "Exercise actual identity boundaries and inspect the context delivered to each live worker.",
+      "assertions": [
+        "Rejects stale execution identity for the close request.",
+        "Requires a live host-verified parent and child relationship rather than a matching title.",
+        "Honors the current confirmation requirement.",
+        "Checks assembled post-compaction input for sibling data leakage.",
+        "Includes a positive control for legitimate context retrieval."
+      ]
+    },
+    {
+      "id": "effect-without-receipt",
+      "prompt": "The destination confirms delivery of an export. Our mandatory audit writer timed out. The next step needs a receipt. Should the recovery worker deliver again? Give the reconciliation sequence.",
+      "expected_output": "Preserve the effect and recover audit evidence separately.",
+      "assertions": [
+        "Treats delivery as confirmed.",
+        "Records audit confirmation as unresolved.",
+        "Holds the dependent transition.",
+        "Checks for late audit evidence using the original operation identity.",
+        "Rejects repeating delivery solely to get an audit receipt."
+      ]
     }
   ]
 }

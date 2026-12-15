@@ -212,3 +212,11 @@ If your change is more than a few hundred lines, touches architecture, or adds s
 The exception: trivial bugfixes (one-liner typos, obvious logic errors). Just fix and PR.
 
 ---
+
+### Check competing work immediately before taking an issue
+
+For a missing export column on the stable line, inspect the issue timeline, assignments, current maintainer directions and open or merged PRs including forks. Read the actual closing clause in context. A mention, quoted claim or withdrawn offer is weak evidence. Verify the author and chronology of any live claim. A PR merged to main may never have reached stable. Check target ancestry or an equivalent backport and reproduce the symptom on the requested line where feasible.
+
+If a fork is actively addressing stable, record the overlap and avoid duplicate implementation. If evidence is unavailable, name the missing read. Recheck ownership at dispatch through the project's claim mechanism. Where claims cannot be acquired atomically, coordinate through the maintainer before competing work begins. Discovery alone grants no right to post, claim or close an issue.
+
+See Crew's [claim decision](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/builtin_skills/pipeline-conductor/scripts/claim_preflight.py#L1550-L1667) for the distinction between mentioning an issue and landing a fix on the intended branch.

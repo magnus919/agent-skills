@@ -43,3 +43,11 @@ terminate it too. A correct task result or reduced cost cannot offset lost contr
 Complete with the independent receipt and supported execution disposition, or an
 incident handoff naming missing evidence and the responsible owner. Do not report
 readiness merely because the template is filled.
+
+## Drill two failures independently
+
+**Wrong worker.** In an isolated fixture with synthetic markers, give a sibling the same display name as an export worker, then replace the original. Exercise a harmless action with the old identity. Verify the host checks the live creator binding, execution, allowed verb and current operator confirmation rule. Reject stale or ambiguous targets. After compaction inspect the assembled input for an authorized marker and for absence of a sibling's private marker. Recheck with a renamed valid child so the test catches blanket refusal too. See [Crew's child checks](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/dashboard/chat_turn/tool_approval.py#L386-L457) and [memory isolation tests](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/test/test_memory_v2_isolation.py).
+
+**Missing receipt.** The destination confirms delivery once, but the audit writer times out. Record the destination receipt and the audit gap independently. Hold transitions requiring that audit evidence. Have the control owner query the independent sink by correlation ID, including late arrivals. If permitted, append a clearly identified reconciliation record backed by the original receipt. Never repeat delivery to manufacture evidence or backdate a repair. Resume only after the applicable policy is satisfied.
+
+Inventory covered actions, sink custody, retention, write controls and independent verification. An integrity chain can reveal changes to covered records without establishing that every action was logged or that edits were prevented. Compare [audit write acknowledgement](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/shared_crew/audit.py#L196-L221) with [integrity stamping](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/sel_append.py#L210-L252).

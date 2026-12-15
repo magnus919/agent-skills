@@ -30,3 +30,20 @@ Illustrative ledger at cutoff, assuming each confirmed success also passed indep
 The batch has two failed items and one timeout. Reconcile every uncertain effect, including partial failures, at the destination using the original operation key. A negative lookup alone cannot rule out late commits. Hold while uncertain. Retry only after proving non-application and excluding late effects, under current authority and verified duplicate protection. Preserve confirmed effects. If another accepted result appears later, update both cost and denominator for the next horizon. Report common-success costs on paired items separately when item-level allocation exists. These totals cannot supply that comparison. If nothing is accepted, report spend and zero outcomes with unit cost undefined.
 
 Compare serial, fixed-stage and adaptive assignment at the same reviewer capacity. Record queue age, duplicates and delayed fixes. For example, 160 completed attempts with 140 accepted by the deadline lose to 150 attempts with 147 accepted at equal spend. Charge displaced work separately only when it represents additional opportunity cost beyond booked labor.
+
+## Decide whether a replacement worker can spend
+
+Keep one item ID across replacements. Reconcile distinct usage records for the original worker, retries, review and supervision over the same horizon. Allocate shared costs once. Check that each meter covers the entire attempt interval. One usage row does not establish completeness. Track abandoned work in the portfolio even if it produces no accepted item. Record reservations separately so concurrent work cannot consume the same headroom.
+
+An export repair has three measured worker credits, one review credit and one supervisor credit. Assume nonnegative spend and no outstanding reservations.
+
+| Records | Authorized credits | Conclusion |
+|---|---:|---|
+| Complete for all attempts | 10 | Five remain under this cap, subject to current authority |
+| Earlier worker has no meter | 10 | Unmetered. Recover the missing observation before relying on headroom |
+| Older history omitted or damaged | 10 | Incomplete. Restore or rescan the full interval |
+| Either gap, with five already measured | 5 | Exhausted. Stop further spending |
+
+Additional usage can only increase this lower bound. A positive arithmetic difference on incomplete inputs cannot authorize a retry. If progress warrants more funding, ask the budget owner with the attempt history and next decision. Repeated failures without progress call for diagnosis. Park external waits when safe. A recorded request does not raise the cap.
+
+Crew's [usage rollup](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/builtin_skills/pipeline-conductor/scripts/credit_spend.py#L145-L175) distinguishes these outcomes. Its [pipeline instructions](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/builtin_skills/pipeline-conductor/SKILL.md#L372-L393) describe possible responses. Enforce actual spend limits at the resource boundary.
