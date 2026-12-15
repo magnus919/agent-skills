@@ -1,5 +1,55 @@
 # Changelog
 
+## [0.11.0](https://github.com/magnus919/agent-skills/compare/v0.10.0...v0.11.0) (2026-12-15)
+
+### Upgrade
+
+* If you installed `meshcore-packet-capture`, install `meshcore` and update skill references in your agent configuration. The standalone publisher command remains `meshcore-packet-capture`. ([#941](https://github.com/magnus919/agent-skills/pull/941))
+* See the updated Hermes instructions for installing individual skills and checking which ones your agent can find. ([#920](https://github.com/magnus919/agent-skills/pull/920))
+
+### Five new skills
+
+* **Repository Readiness** helps you find where a new contributor or coding agent needs help. Repeat the same tasks after improvements and use the results in launch decisions. ([#1008](https://github.com/magnus919/agent-skills/pull/1008), [#1010](https://github.com/magnus919/agent-skills/pull/1010), [#1023](https://github.com/magnus919/agent-skills/pull/1023), [#1024](https://github.com/magnus919/agent-skills/pull/1024))
+* **Agile** helps teams choose delivery practices and coach through problems with planning and feedback. ([#985](https://github.com/magnus919/agent-skills/pull/985), [#986](https://github.com/magnus919/agent-skills/pull/986))
+* **Ontology Engineering** helps you define shared terms, check relationships offline, and use the vocabulary in search and capability maps. ([#993](https://github.com/magnus919/agent-skills/pull/993), [#997](https://github.com/magnus919/agent-skills/pull/997))
+* **Mosquitto** helps you deploy an MQTT broker and diagnose certificate, access control, and message delivery problems. ([#948](https://github.com/magnus919/agent-skills/pull/948))
+* **Houseplants** helps you choose plants for your space, diagnose problems, and propagate healthy plants. ([#947](https://github.com/magnus919/agent-skills/pull/947))
+
+### Operations and local information
+
+* Plan a PostgreSQL 19 cutover, check authentication and application compatibility, and test query performance and recovery before switching traffic. ([#930](https://github.com/magnus919/agent-skills/pull/930), [#936](https://github.com/magnus919/agent-skills/pull/936), [#937](https://github.com/magnus919/agent-skills/pull/937), [#938](https://github.com/magnus919/agent-skills/pull/938))
+* Follow setup and recovery guidance for openHop, check KeyMind Cascade repeater policies, and monitor MeshCore with CoreScope. ([#940](https://github.com/magnus919/agent-skills/pull/940), [#965](https://github.com/magnus919/agent-skills/pull/965), [#968](https://github.com/magnus919/agent-skills/pull/968), [#977](https://github.com/magnus919/agent-skills/pull/977), [#978](https://github.com/magnus919/agent-skills/pull/978))
+* Find Raleigh and Wake County records through official sources. Raleigh searches now follow ArcGIS pagination, handle empty meeting calendars, and correct civic event dates. ([#963](https://github.com/magnus919/agent-skills/pull/963), [#960](https://github.com/magnus919/agent-skills/pull/960), [#962](https://github.com/magnus919/agent-skills/pull/962), [#959](https://github.com/magnus919/agent-skills/pull/959), [#961](https://github.com/magnus919/agent-skills/pull/961), [#925](https://github.com/magnus919/agent-skills/pull/925), [#964](https://github.com/magnus919/agent-skills/pull/964))
+* Measure reliability as customers experience it, investigate AI workload failures, and check whether the on-call team can recover a shared service. ([#942](https://github.com/magnus919/agent-skills/pull/942), [#943](https://github.com/magnus919/agent-skills/pull/943), [#944](https://github.com/magnus919/agent-skills/pull/944), [#945](https://github.com/magnus919/agent-skills/pull/945), [#946](https://github.com/magnus919/agent-skills/pull/946))
+* Trace disputed assumptions and distinguish new search results from repeated attempts. ([#1012](https://github.com/magnus919/agent-skills/pull/1012), [#1014](https://github.com/magnus919/agent-skills/pull/1014))
+* Separate a missing retry from a lost response. Check for late effects, verify recovery deadlines, and limit fault experiments to the intended scope. ([#1011](https://github.com/magnus919/agent-skills/pull/1011), [#1013](https://github.com/magnus919/agent-skills/pull/1013), [#1017](https://github.com/magnus919/agent-skills/pull/1017))
+
+### Working with agents
+
+* Compare proposals blind, test whether collaboration improves the result, and keep constraints intact as work passes between agents. ([#893](https://github.com/magnus919/agent-skills/pull/893), [#919](https://github.com/magnus919/agent-skills/pull/919), [#922](https://github.com/magnus919/agent-skills/pull/922), [#1009](https://github.com/magnus919/agent-skills/pull/1009))
+* Separate background activity from interruptions, resume work after an approval delay, and check who can authorize actions in shared conversations. Vercel Eve guidance also covers Slack interactions and sandbox startup. ([#904](https://github.com/magnus919/agent-skills/pull/904), [#905](https://github.com/magnus919/agent-skills/pull/905), [#979](https://github.com/magnus919/agent-skills/pull/979), [#980](https://github.com/magnus919/agent-skills/pull/980), [#981](https://github.com/magnus919/agent-skills/pull/981))
+* Review permissions and credentials, limit which project files an agent reads, and check what happens when someone leaves or withdraws a shared preference. ([#914](https://github.com/magnus919/agent-skills/pull/914), [#921](https://github.com/magnus919/agent-skills/pull/921), [#950](https://github.com/magnus919/agent-skills/pull/950), [#971](https://github.com/magnus919/agent-skills/pull/971), [#995](https://github.com/magnus919/agent-skills/pull/995))
+* Trace answers back to live sources, diagnose missing evidence, and compare accuracy and cost before changing sources. ([#903](https://github.com/magnus919/agent-skills/pull/903), [#989](https://github.com/magnus919/agent-skills/pull/989), [#990](https://github.com/magnus919/agent-skills/pull/990), [#991](https://github.com/magnus919/agent-skills/pull/991), [#996](https://github.com/magnus919/agent-skills/pull/996), [#901](https://github.com/magnus919/agent-skills/pull/901))
+* Verify that scheduled workflows deliver their results to the intended recipient. ([#967](https://github.com/magnus919/agent-skills/pull/967))
+* Check analytics answers against independent queries and retrieved records. Follow a synthetic refund through OpenTelemetry to see whether the result reached its destination. ([#927](https://github.com/magnus919/agent-skills/pull/927), [#928](https://github.com/magnus919/agent-skills/pull/928), [#929](https://github.com/magnus919/agent-skills/pull/929), [#972](https://github.com/magnus919/agent-skills/pull/972))
+* Test successive coding changes against protected cases, isolate changes to the agent harness, and compare assisted work with an independent draft before removing a review step. Includes Gemini Decisions and guidance on dynamic CLI choices. ([#894](https://github.com/magnus919/agent-skills/pull/894), [#975](https://github.com/magnus919/agent-skills/pull/975), [#987](https://github.com/magnus919/agent-skills/pull/987), [#988](https://github.com/magnus919/agent-skills/pull/988), [#998](https://github.com/magnus919/agent-skills/pull/998), [#1000](https://github.com/magnus919/agent-skills/pull/1000))
+* Turn recurring corrections into tests, compare how agents recover context, and check that work carries over to another workspace. ([#932](https://github.com/magnus919/agent-skills/pull/932), [#933](https://github.com/magnus919/agent-skills/pull/933), [#934](https://github.com/magnus919/agent-skills/pull/934), [#1016](https://github.com/magnus919/agent-skills/pull/1016))
+
+### Engineering and product decisions
+
+* Check dependencies and consumer compatibility before merging several changes. Verify separately when users can access the result. ([#899](https://github.com/magnus919/agent-skills/pull/899), [#902](https://github.com/magnus919/agent-skills/pull/902), [#976](https://github.com/magnus919/agent-skills/pull/976), [#1015](https://github.com/magnus919/agent-skills/pull/1015), [#1019](https://github.com/magnus919/agent-skills/pull/1019), [#1022](https://github.com/magnus919/agent-skills/pull/1022))
+* Include review time, retries, and deadlines in cost estimates. Identify which steps can be reused and which still need specialist review. ([#931](https://github.com/magnus919/agent-skills/pull/931), [#1004](https://github.com/magnus919/agent-skills/pull/1004), [#1005](https://github.com/magnus919/agent-skills/pull/1005), [#1018](https://github.com/magnus919/agent-skills/pull/1018))
+* Recheck delivery, data handling, and recovery as systems change. Use recurring failures to focus the next review. ([#1001](https://github.com/magnus919/agent-skills/pull/1001), [#1020](https://github.com/magnus919/agent-skills/pull/1020), [#1021](https://github.com/magnus919/agent-skills/pull/1021))
+* Trace changes in definitions across reports and test whether reviewers catch data that looks valid but has changed meaning. ([#1002](https://github.com/magnus919/agent-skills/pull/1002), [#1003](https://github.com/magnus919/agent-skills/pull/1003), [#1006](https://github.com/magnus919/agent-skills/pull/1006))
+* Find the architecture workflow in the catalog, verify interfaces across platforms, and check editable documents after changes. EPUB edits now preserve XML namespaces (fixes [#895](https://github.com/magnus919/agent-skills/issues/895)). ([#915](https://github.com/magnus919/agent-skills/pull/915), [#924](https://github.com/magnus919/agent-skills/pull/924), [#935](https://github.com/magnus919/agent-skills/pull/935), [#897](https://github.com/magnus919/agent-skills/pull/897))
+* Evaluate when an agent can help with a sales decision and where a person should review the evidence. ([#926](https://github.com/magnus919/agent-skills/pull/926))
+
+### Catalog maintenance
+
+* Updated skill authoring guidance, piloted routing and security checks, and moved Droid review and validation to Nous. ([#918](https://github.com/magnus919/agent-skills/pull/918), [#951](https://github.com/magnus919/agent-skills/pull/951), [#982](https://github.com/magnus919/agent-skills/pull/982), [#994](https://github.com/magnus919/agent-skills/pull/994), [#999](https://github.com/magnus919/agent-skills/pull/999))
+* Documented findings on agent identity and engineering practices. ([#900](https://github.com/magnus919/agent-skills/pull/900), [#966](https://github.com/magnus919/agent-skills/pull/966))
+* Updated minimum versions of Loguru, Ruff, and PyYAML. ([#843](https://github.com/magnus919/agent-skills/pull/843), [#865](https://github.com/magnus919/agent-skills/pull/865), [#866](https://github.com/magnus919/agent-skills/pull/866))
+
 ## [0.10.0](https://github.com/magnus919/agent-skills/compare/v0.9.0...v0.10.0) (2026-11-27)
 
 
