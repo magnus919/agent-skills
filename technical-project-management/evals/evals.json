@@ -166,6 +166,17 @@
       "assertions": [
         "The response routes team-level retrospective facilitation to the agile skill."
       ]
+    },
+    {
+      "id": "readiness-repair-backlog",
+      "prompt": "Three teams reported the same missing image months ago. The fix merged yesterday. Only the first team has successfully replayed its task. Can we close all tickets and start the next item?",
+      "expected_output": "Revalidate demand and distinguish common repair from consumer acceptance.",
+      "assertions": [
+        "Plans one shared image repair or verification.",
+        "Requires each consumer to pass independent replay on the repaired revision before its closure.",
+        "Revalidates queued work before starting it.",
+        "Preserves separate findings when only some consumers recover."
+      ]
     }
   ]
 }

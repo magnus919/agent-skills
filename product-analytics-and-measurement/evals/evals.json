@@ -138,6 +138,17 @@
         "Requests both definitions on both periods",
         "Preserves the volunteer denominator"
       ]
+    },
+    {
+      "id": "logical-engineering-outcomes",
+      "prompt": "Three eligible tasks finished provisionally. One needed three attempts and maintainer repair, another reversed before cutoff. The first and third stayed successful, and the third needed no assistance. What are the durable and unassisted counts?",
+      "expected_output": "Resolve attempts and reversals at the task boundary.",
+      "assertions": [
+        "Counts two durable successes.",
+        "Excludes the reversed task from successes.",
+        "Counts one unaided success.",
+        "Keeps three eligible opportunities despite retries."
+      ]
     }
   ]
 }
