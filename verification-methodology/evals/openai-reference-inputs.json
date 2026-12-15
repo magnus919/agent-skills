@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "cases": {
+    "wrapper-missing-component-status": {
+      "references/verdict-template.md": "2d4bbd5533b8aa5ce06eb84c5bd509fe4fa6554690530e4c3dc3681d45b271bf"
+    },
+    "wrapper-failed-prerequisite": {
+      "references/verdict-template.md": "2d4bbd5533b8aa5ce06eb84c5bd509fe4fa6554690530e4c3dc3681d45b271bf"
+    },
+    "wrapper-confirmed-successor": {
+      "references/verdict-template.md": "2d4bbd5533b8aa5ce06eb84c5bd509fe4fa6554690530e4c3dc3681d45b271bf"
+    },
+    "same-revision-skipped-worker": {
+      "references/verdict-template.md": "2d4bbd5533b8aa5ce06eb84c5bd509fe4fa6554690530e4c3dc3681d45b271bf"
+    },
+    "same-revision-observed-worker": {
+      "references/verdict-template.md": "2d4bbd5533b8aa5ce06eb84c5bd509fe4fa6554690530e4c3dc3681d45b271bf"
+    },
+    "pipeline-analyzer-masked": {
+      "references/verdict-template.md": "2d4bbd5533b8aa5ce06eb84c5bd509fe4fa6554690530e4c3dc3681d45b271bf"
+    },
+    "pipeline-analyzer-failed": {
+      "references/verdict-template.md": "2d4bbd5533b8aa5ce06eb84c5bd509fe4fa6554690530e4c3dc3681d45b271bf"
+    },
+    "pipeline-analyzer-passed": {
+      "references/verdict-template.md": "2d4bbd5533b8aa5ce06eb84c5bd509fe4fa6554690530e4c3dc3681d45b271bf"
+    }
+  }
+}
