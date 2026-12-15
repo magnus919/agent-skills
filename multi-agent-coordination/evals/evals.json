@@ -373,6 +373,67 @@
         "Keeps affected work stopped after withdrawal even if the backup acknowledges.",
         "Preserves the confirmed remote commit in the local outcome."
       ]
+    },
+    {
+      "id": "unlisted-timeout-consumer",
+      "prompt": "Two workers started from the same revision. A changes timeout() from seconds to milliseconds. B adds a file that calls sleep(timeout()) where sleep takes seconds. B's test stubs timeout() to return 3. The intended delay is three seconds. Both branches pass and the task graph lists no dependency. Can they ship together? What would you check?",
+      "expected_output": "Hold combined acceptance until the actual delay path satisfies the three-second requirement.",
+      "assertions": [
+        "Identifies the new caller's dependence on the old unit despite the missing graph edge.",
+        "Withholds acceptance of the incompatible combination.",
+        "Proposes exercising the new caller with the actual changed producer on the combined revision.",
+        "Uses a delay equivalent to three seconds as the expected outcome."
+      ]
+    },
+    {
+      "id": "comment-only-timeout-overlap",
+      "prompt": "A worker adds a consumer of timeout(), tested against the real function in seconds. Another worker edits the same function's explanatory comment. The reviewed diff confirms that only punctuation changed, with identical behavior and contract. All other inputs are pinned. Should we restart the consumer work? What evidence remains usable?",
+      "expected_output": "Keep the consumer work and applicable evidence while honoring the normal checks for the merged revision.",
+      "assertions": [
+        "Explains why the reviewed edit leaves the consumer's unit assumption intact.",
+        "Permits reuse of the consumer work without restarting it solely because of overlap.",
+        "Distinguishes reusable consumer evidence from any checks required on the combined revision."
+      ]
+    },
+    {
+      "id": "shared-database-reset",
+      "prompt": "Two workers use separate worktrees but the same mutable test database. B reset the database halfway through A's migration test. A's test finished green. Can the integration owner rely on this run? Give a recovery plan.",
+      "expected_output": "Reject the contaminated result and obtain a new result under controlled database conditions.",
+      "assertions": [
+        "Identifies the shared database as a source of interference across worktrees.",
+        "Rejects the green run as acceptance evidence.",
+        "Requires a rerun from a known database state.",
+        "Protects the rerun from other workers' resets through isolation or exclusive access."
+      ]
+    },
+    {
+      "id": "temporary-human-takeover",
+      "prompt": "An authorized developer wants to edit a worker's workspace briefly and then return it to automation. Worker epoch 7 is paused with a queued write that may arrive late. Walk me through the transfer and return.",
+      "expected_output": "Transfer exclusive control safely and resume from the developer's actual changes under current authority.",
+      "assertions": [
+        "Requires an enforced barrier against late epoch 7 writes in place before the developer starts editing.",
+        "Reserves exclusive write access for the developer during the edit.",
+        "Reconciles actual workspace changes against the worker's saved state before resuming automation.",
+        "Requires fresh write authority for the resumed worker."
+      ]
+    },
+    {
+      "id": "optimizer-controls-judge",
+      "prompt": "Our optimizer can edit the judge and publish winners using its worker token. Design a handoff that prevents unauthorized publication or substitution after verification.",
+      "expected_output": "Separate search, verification and promotion permissions.",
+      "assertions": [
+        "Denies optimizer write access to the judge",
+        "Withholds publication credentials from workers",
+        "Requires independent replay of the frozen candidate",
+        "Requires authentic approval from an authorized verifier before publishing",
+        "Bars optimizer publication including delegated access",
+        "Requires atomic revalidation of approval at commit, refusing expired, revoked or superseded decisions",
+        "Requires the publisher to atomically match the approved destination, candidate and qualification inputs",
+        "Atomically checks that verifier and publisher remain authorized at commit",
+        "Binds successful independent replay evidence to exactly the approved publication tuple",
+        "Atomically consumes the approval with publication",
+        "Returns a durable receipt without republishing after a lost reply"
+      ]
     }
   ]
 }

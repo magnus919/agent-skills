@@ -216,6 +216,58 @@
         "Routes disputed identity examples to ontology-engineering.",
         "Keeps the data product decision with data architecture."
       ]
+    },
+    {
+      "id": "contact-payer-projections",
+      "prompt": "A caller change silently redirects historical refunds. Design the shared customer model for read-only dispatch and refund projections. How do you test that each chooses the right person when contact details change?",
+      "expected_output": "Preserve event history and test both views.",
+      "assertions": [
+        "Separates contact events from payment events",
+        "Uses historical payment evidence for refunds",
+        "Tests that the refund projection still returns the original payer after only the contact changes",
+        "Tests that dispatch selects the contact effective at delivery despite a later edit"
+      ]
+    },
+    {
+      "id": "projection-recovery-boundary",
+      "prompt": "Restore previous read-only dispatch and refund projections from one ordered source log after cutover. Payments, reversals and contact edits continue. Reads can be delayed and acknowledged writes can still be queued. Design the recovery test including crash replay, external effects, activation, freshness, failure handling and a queued refund decision crossing the switch into a separate executor. Cover lost acknowledgments and two distinct equal requests both within and exceeding the available balance in separate tests.",
+      "expected_output": "Reconcile the entire history and queued work, then verify both restored views under a fresh activation before serving.",
+      "assertions": [
+        "Provides a rollback binding",
+        "Replays post-cutover payment events",
+        "Replays post-cutover contact updates",
+        "Checks restored dispatch before resuming against independently derived source expectations",
+        "Checks restored refunds before resuming against independently derived source expectations",
+        "Tests that full reversal removes refund eligibility",
+        "Tests a full reversal after reservation but before submission and verifies no provider submission occurs",
+        "Accounts for in-flight commits at the rollback boundary",
+        "Reconciles the target baseline with complete source history before replay",
+        "Verifies complete event replay through the final cutover position",
+        "Checks complete semantic payloads including order, payment reference, amount, currency, contact assignment and effective time against source",
+        "Preserves source ordering semantics when projecting replayed events",
+        "Independently observes destination changes to verify exactly one logical projection update per applicable event after a crash between projection commit and checkpoint advance followed by redelivery",
+        "Verifies no direct or deferred executable effects including dormant queue and outbox commands during replay and crash redelivery",
+        "Exercises isolated activation with no provider attempts or new durable queue or outbox commands",
+        "Prevents writes from escaping verification during the handoff",
+        "Prevents stale in-flight reads from producing decisions after the switch",
+        "Rejects a queued decision from an earlier activation at execution even if its source version is unchanged",
+        "Traces the same accepted request ID after stale rejection through fresh evaluation to a reconciled disposition",
+        "Requires atomic revalidation of active generation, eligibility, source version and pending writes at the consequential commitment",
+        "Reuses the external operation key for the same refund across retries and switches",
+        "Tests distinct provider keys for two eligible equal-value refunds on one payment",
+        "Verifies each of two eligible 30-unit refunds against 100 settles exactly once after retry, totaling 60",
+        "Requires verified provider deduplication for concurrent and delayed retries or blocks unsafe resubmission",
+        "Tests provider acceptance followed by lost acknowledgment and resumption of the same request after activation changes with one provider acceptance that settles and no pending duplicate",
+        "Reconciles provider evidence on lost acknowledgment before deciding whether to retry",
+        "Holds uncertain provider outcomes instead of issuing another payment",
+        "Tests overlapping requests with atomic balance reservation and verifies combined outstanding and consumed amounts stay within available funds throughout, with one successful settlement and one insufficient-funds rejection for two eligible requests of 70 against 100 under normal operation",
+        "Holds affected decisions if verification fails",
+        "Reconciles acknowledged queued writes outside the snapshot",
+        "Pauses affected reads until acknowledged queued changes are resolved",
+        "Uses a fresh activation generation or equivalent protection against reuse of stale responses",
+        "Atomically publishes the verified binding with its generation so readers cannot mix them",
+        "Requires current reads to account for committed changes after activation"
+      ]
     }
   ]
 }

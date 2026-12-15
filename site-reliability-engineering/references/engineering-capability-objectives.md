@@ -1,6 +1,6 @@
 # Engineering capability objectives
 
-Start at an independent intake record. Include eligible work that was abandoned or never started. Count distinct logical opportunities and deduplicate attempts. Publish counts, window, missing intake and rescue rate separately from drills. With zero eligible events report no estimate. For sparse windows lengthen observation and retain raw counts.
+Start at an independent intake record. Include eligible work that was abandoned or never started. Score only eligible opportunities whose agreed deadlines fall in the closed reporting window. Carry later deadlines forward as pending without consuming budget. Report missing deadlines separately as unknown. Count distinct logical opportunities and deduplicate attempts. Publish counts, window, missing intake and rescue rate separately from drills. With zero eligible events report no estimate. For sparse windows lengthen observation and retain raw counts.
 
 Use separate indicators for accepted unassisted delivery by deadline and timely acknowledged escalation among opportunities requiring escalation. One correct stop can miss delivery and meet escalation. Track escapes, downstream load and review effort beside speed.
 

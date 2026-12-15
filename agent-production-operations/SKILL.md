@@ -26,6 +26,8 @@ The bundle does **not** build agents, design evaluations, run release pipelines,
 or own infrastructure. It composes those concerns from existing specialist
 skills and owns only the runtime control decisions between them.
 
+For healthy counts but disappearing classes or changing signs, compare raw and processed cohorts. See [semantic drift](references/semantic-drift.md).
+
 ## Teams across harnesses
 
 Use [multi-agent-coordination](../multi-agent-coordination/SKILL.md) for team design

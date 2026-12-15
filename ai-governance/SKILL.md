@@ -29,6 +29,8 @@ gate each lifecycle stage, and how the organization reports and audits that post
 teaches an agent to reason about and operate that system: it is a methodology skill, not a tool
 manual and not legal or security advice.
 
+When an inferred link is repurposed, reassess authority and correction obligations. See [governance operating model](references/governance-operating-model.md).
+
 ## Scope: What This Skill Owns
 
 | You own | You don't own |

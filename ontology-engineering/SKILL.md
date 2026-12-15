@@ -15,6 +15,10 @@ license: MIT
 
 Start with the decision that two people or systems might make differently. Find a realistic example on which their interpretations disagree. Show what would settle it. Answer a bounded question directly. Run the full lifecycle only for a project that needs it.
 
+For a temporary decision model, record reuse, promotion and retirement conditions. See [decision ontology](templates/decision-ontology.md).
+
+When an AI mapping silently substitutes roles, compare source, storage, decision and model assumptions. See [four schema assessment](references/four-schema-assessment.md).
+
 ## When not to use
 
 - For architecture or product ownership use `data-architect`. For ingestion, storage, joins or publishing pipelines use `data-engineering`. Bring disputed identity, meaning and semantic acceptance back here.
