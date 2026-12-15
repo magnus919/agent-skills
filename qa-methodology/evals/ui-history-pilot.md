@@ -1,7 +1,8 @@
 # Can directed exploration find a missing response order?
 
 Run `python3 evals/ui_history.py > runs.jsonl` from this skill in an existing
-Python 3.11+ environment with Playwright and its cached Chromium. The synthetic
+Python 3.11+ environment with the optional dependency in `evals/requirements.txt`
+and its cached Chromium. The synthetic
 page has no backend. Each fresh offline context permits only local actions.
 Finish buttons stand in for a scheduler. The observer reads text after
 each step. It cannot detect a frame that has already disappeared.
