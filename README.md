@@ -640,7 +640,7 @@ Administer and troubleshoot remote Linux, FreeBSD, NetBSD, OpenBSD, and macOS ho
 
 ### [repository-readiness](repository-readiness/SKILL.md)
 
-Assess which engineering tasks a contributor or coding agent can perform across repositories, identify missing evidence and independently verify repairs.
+Assess which engineering tasks a contributor or coding agent can perform across repositories, identify missing evidence and independently verify repairs. See the [75 checks and qualification results](docs/repository-readiness-qualification.md).
 
 ### [research-and-vault](research-and-vault/SKILL.md)
 

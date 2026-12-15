@@ -192,6 +192,15 @@
       ]
     },
     {
+      "id": "delegate-qualified-operation",
+      "title": "Review delegated engineering scope",
+      "applies": "Before recommending delegation of a cross-repository operation.",
+      "evidence": "Qualified revision set, accountable decision and effective limits for the exact effect.",
+      "after": ["qualify-repository"],
+      "owner": "ai-governance",
+      "support": ["repository-readiness"]
+    },
+    {
       "id": "fixtures",
       "title": "Prepare acceptance fixtures",
       "applies": "When the change needs fixtures and the relevant acceptance contract is stable.",
