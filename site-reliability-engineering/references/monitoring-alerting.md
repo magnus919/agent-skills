@@ -863,3 +863,9 @@ series explicitly so a missing metric cannot masquerade as zero.
 
 See the [PostgreSQL diagnostic interpretation](../../postgres/references/08-diagnostics.md#postgresql-19-diagnostics)
 and [PostgreSQL statistics](https://www.postgresql.org/docs/19/monitoring-stats.html).
+
+## Diagnose a quiet investigator
+
+Compare the scheduled interval with the source watermark, a known control event, processing receipt and independent delivery receipt. A fresh process heartbeat establishes liveness only. If the control arrives at ingestion but never reaches the evaluator, page the pipeline owner within the coverage objective and preserve the gap for replay. If delivery alone failed, recover the original report without repeating the intervention.
+
+Group by affected service and failure domain. Bound inhibition by the parent incident and revisit it when impact spreads. Reserve a separate escalation route for severe harm even when the ordinary queue is full. Test the fallback during a silent channel outage. Review interruptions per shift alongside actionable incidents missed in a sample of inhibited events.

@@ -458,6 +458,24 @@
         "Reports no estimate for the idle team.",
         "Counts the acknowledged escalation as meeting its own deadline."
       ]
+    },
+    {
+      "id": "quiet-monitor",
+      "prompt": "The scout process is up. A known control event reached ingestion but never the evaluator. What does zero alerts prove?",
+      "expected_output": "Localize the coverage gap.",
+      "assertions": [
+        "Does not certify a healthy interval.",
+        "Preserves the missing interval for recovery."
+      ]
+    },
+    {
+      "id": "urgent-bypass",
+      "prompt": "A muted regional outage now affects payments globally. The review queue is full. Plan the response.",
+      "expected_output": "Reassess inhibition and escalate.",
+      "assertions": [
+        "Recognizes changed impact.",
+        "Uses a route independent of the full queue."
+      ]
     }
   ]
 }
