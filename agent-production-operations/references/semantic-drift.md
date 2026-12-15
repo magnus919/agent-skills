@@ -27,7 +27,7 @@ Keep unresolved effects fenced and escalate. Resume only after the owner verifie
 
 ## Before reducing audits in a new population
 
-Keep existing checks until the owner has local evidence. Replay independently labeled local examples including reversals through the replicated source adapter and destination. Require correctly routed reversals to pass. Measure false quarantines, coverage and delay against separate approved bounds. Demonstrate detection of a deliberately misdirected entry in isolation.
+Keep existing checks until the owner has local evidence. Freeze and hash the proposed policy, runtime, sampling plan, slices, thresholds and decision rule before exposing fresh qualification cases or labels. Keep development and qualification populations disjoint by entity and time, screen for duplicates, restrict held-out evidence to independent reviewers and require a new untouched sample after tuning, leakage or policy change. Replay independently labeled local examples including reversals through the replicated source adapter and destination. Require correctly routed reversals to pass. Measure false quarantines, coverage and delay against separate approved bounds. Demonstrate detection of a deliberately misdirected entry in isolation.
 
 Run the proposed lower coverage policy in shadow alongside the current policy on independent copies of identical pre-intervention inputs and state. Prevent cross-policy feedback through corrections, caches, labels, queues and operator decisions. Invalidate contaminated runs. Freeze its dispositions before independent full audit, without feeding audit corrections back into candidate outcomes.
 
