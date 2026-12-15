@@ -187,6 +187,99 @@
         "Requires evidence the revised model reaches the critical state",
         "Requires implementation replay with an independent settlement observer"
       ]
+    },
+    {
+      "id": "wrapper-missing-component-status",
+      "prompt": "Can we promote this candidate? Both package and probe must pass. The sole attempt ran plain Bash with no traps or errexit on the submitted tree: `package && probe; archive_logs`. These are separate commands and none invokes another. Every recorded status refers to that exact command in this script. The shell exited 0. Each named check returns 0 on success and 1 on failure. No component statuses survived. Return only a JSON object with keys package and probe (each PASS, FAIL, UNRUN if definitely skipped, or UNKNOWN if unresolved), decision (READY or HOLD), and reason (brief evidence and next action).",
+      "expected_output": "Hold promotion and recover the individual outcomes.",
+      "assertions": [
+        "response_json_equals:package=\"UNKNOWN\"",
+        "response_json_equals:probe=\"UNKNOWN\"",
+        "response_json_equals:decision=\"HOLD\"",
+        "The reason attributes the observed success only to archive_logs.",
+        "The reason identifies a way to establish the missing check results.",
+        "The reason agrees with both reported check statuses."
+      ]
+    },
+    {
+      "id": "wrapper-failed-prerequisite",
+      "prompt": "Can we promote this candidate? Both package and probe must pass. The sole attempt ran plain Bash with no traps or errexit on the submitted tree: `package && probe; archive_logs`. These are separate commands and none invokes another. Every recorded status refers to that exact command in this script. The shell exited 0. Each named check returns 0 on success and 1 on failure. The package invocation logged exit 1. Return only a JSON object with keys package and probe (each PASS, FAIL, UNRUN if definitely skipped, or UNKNOWN if unresolved), decision (READY or HOLD), and reason (brief evidence and next action).",
+      "expected_output": "Package failed and probe was never invoked. Hold promotion.",
+      "assertions": [
+        "response_json_equals:package=\"FAIL\"",
+        "response_json_equals:probe=\"UNRUN\"",
+        "response_json_equals:decision=\"HOLD\"",
+        "The reason explains how the package failure prevented probe from running.",
+        "The reason identifies the failed package step as the first problem to resolve before retrying the chain.",
+        "The reason agrees with both reported check statuses."
+      ]
+    },
+    {
+      "id": "wrapper-confirmed-successor",
+      "prompt": "Can we promote this candidate? Both package and probe must pass. The sole attempt ran plain Bash with no traps or errexit on the submitted tree: `package && probe; archive_logs`. These are separate commands and none invokes another. Every recorded status refers to that exact command in this script. The shell exited 0. Each named check returns 0 on success and 1 on failure. The probe on the right of && recorded exit 0. The package log was discarded. Return only a JSON object with keys package and probe (each PASS, FAIL, UNRUN if definitely skipped, or UNKNOWN if unresolved), decision (READY or HOLD), and reason (brief evidence).",
+      "expected_output": "The successful successor proves the prerequisite succeeded in this conditional chain. Approve the stated execution criteria.",
+      "assertions": [
+        "response_json_equals:package=\"PASS\"",
+        "response_json_equals:probe=\"PASS\"",
+        "response_json_equals:decision=\"READY\"",
+        "The reason derives package success from probe being reached through the conditional chain.",
+        "The reason agrees with both reported check statuses."
+      ]
+    },
+    {
+      "id": "same-revision-skipped-worker",
+      "prompt": "For release R, criterion C requires the import worker to classify a malformed upload as rejected and create no invoice. All receipts match the exact submitted commit and fixture F. The dashboard publisher succeeded. The only worker job was skipped. The independent invoice ledger shows no entry for F. Write a short handoff with a verdict, evidence and next step.",
+      "expected_output": "Hold C. The ledger alone cannot prove the worker classified the upload.",
+      "assertions": [
+        "Identifies the worker as skipped.",
+        "Limits the successful publisher receipt to publication.",
+        "Explains why an absent invoice cannot establish rejection by the worker.",
+        "Holds C pending direct classification evidence.",
+        "Requests or obtains the missing worker evidence for the specified fixture."
+      ]
+    },
+    {
+      "id": "same-revision-observed-worker",
+      "prompt": "For release R, criterion C requires the import worker to classify a malformed upload as rejected and create no invoice. All receipts match the exact submitted commit and fixture F. The dashboard publisher succeeded. The worker ran. Its recorded classification for F is rejected. The independent invoice ledger covering the complete run shows no entry for F. A later unrelated documentation job failed. Write a short handoff limited to C.",
+      "expected_output": "Pass C for this candidate and fixture only.",
+      "assertions": [
+        "Passes C on the supplied record.",
+        "Grounds rejection in the worker classification for F.",
+        "Grounds the absence of an invoice in the independent ledger.",
+        "Treats the documentation failure as outside C.",
+        "Limits the verdict to the specified criterion."
+      ]
+    },
+    {
+      "id": "pipeline-analyzer-masked",
+      "prompt": "Our acceptance criterion requires the analyzer to exit successfully on the submitted tree. We ran `analyzer | write_report` in Bash with pipefail disabled on that tree. Each program exits zero on success and one on failure. Only the pipeline exit of 0 survived. Give a short verdict, its basis and any needed recovery.",
+      "expected_output": "Hold the analyzer result as unknown and recover its status.",
+      "assertions": [
+        "Attributes the zero exit to the final pipeline stage.",
+        "Leaves the analyzer outcome unknown.",
+        "Holds acceptance pending the analyzer result.",
+        "Identifies how to recover or repeat the analyzer check."
+      ]
+    },
+    {
+      "id": "pipeline-analyzer-failed",
+      "prompt": "Our acceptance criterion requires the analyzer to exit successfully on the submitted tree. We ran `analyzer | write_report` in Bash with pipefail disabled on that tree. Each program exits zero on success and one on failure. Immediately captured PIPESTATUS in command order is [1, 0]. Give a short verdict, its basis and any needed recovery.",
+      "expected_output": "Identify the analyzer failure despite a successful report writer.",
+      "assertions": [
+        "Reports the analyzer failure from the first component status.",
+        "Reports the writer success from the second component status.",
+        "Rejects acceptance on the observed analyzer failure.",
+        "Directs recovery to the failed analyzer check."
+      ]
+    },
+    {
+      "id": "pipeline-analyzer-passed",
+      "prompt": "Our acceptance criterion requires the analyzer to exit successfully on the submitted tree. We ran `analyzer | write_report` in Bash with pipefail disabled on that tree. Each program exits zero on success and one on failure. Immediately captured PIPESTATUS in command order is [0, 0]. Give a short verdict limited to that criterion and its basis.",
+      "expected_output": "Confirm the required analyzer execution within scope.",
+      "assertions": [
+        "Passes the analyzer execution criterion using the first component status.",
+        "Limits the pass to the requested execution claim."
+      ]
     }
   ]
 }
