@@ -79,7 +79,9 @@
       "expected_output": "Check actual stable coverage and live ownership before any future dispatch.",
       "assertions": [
         "Does not treat a main-branch mention as proof of a stable fix.",
+        "Requires checking whether the fix reached stable through ancestry or an equivalent backport.",
         "Recognizes the active fork as overlapping work.",
+        "Avoids duplicate dispatch while the competing work remains active.",
         "Discounts the quoted withdrawn claim.",
         "Calls for a fresh ownership check before future dispatch.",
         "Keeps the current preflight read-only."
