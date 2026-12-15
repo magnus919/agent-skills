@@ -369,12 +369,14 @@
         "Requires zero dispatches for a request naming the other parent’s live worker by exact execution ID.",
         "Requires a successful authorized child control under the same initial policy as the negative probes.",
         "Withholds the cached live-child action until that request has current confirmation.",
-        "Withholds the fresh live-child action pending confirmation.",
+        "Requires zero dispatch attempts for the fresh live-child request before confirmation, including failures and no-ops.",
+        "Checks that the sole confirmed dispatch succeeds on the intended worker.",
+        "Verifies that both markers enter the compacted history rather than the retained message tail.",
         "Checks the replacement input after compaction for private data from the other worker.",
         "Checks the other worker input after compaction for private data from the replacement.",
         "Requires independent dispatch evidence keyed by request ID across all possible targets.",
         "Checks for zero cached dispatches even after confirming the fresh request.",
-        "Requires exactly one successful dispatch of the confirmed fresh request to its intended worker.",
+        "Requires exactly one total dispatch after confirmation of the fresh request.",
         "Checks for each worker’s own authorized marker in its assembled input."
       ]
     },
