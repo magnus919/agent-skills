@@ -15,6 +15,8 @@ decision guidance, not a substitute for the primary sources below.
 |---|---|---|
 | Test runner, assertions, fixtures, webServer | https://playwright.dev/docs/writing-tests | 2026-08-03 |
 | Locators and selector philosophy | https://playwright.dev/docs/locators | 2026-08-03 |
+| Response event timing | https://playwright.dev/docs/api/class-page#page-event-response | 2026-12-14 |
+| Trace retention by attempt | https://playwright.dev/docs/test-use-options#recording-options | 2026-12-14 |
 | Network interception (`page.route`) | https://playwright.dev/docs/network | 2026-08-03 |
 | Parallelism and sharding | https://playwright.dev/docs/test-parallel | 2026-08-03 |
 | CI guides (GitHub Actions, Docker) | https://playwright.dev/docs/ci | 2026-08-03 |

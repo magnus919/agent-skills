@@ -106,7 +106,8 @@ For `smoke`, `--config` is forwarded to Playwright. The target URL precedence is
 |---|---|
 | Writing or structuring specs, fixtures, page objects | `references/01-e2e-authoring.md` |
 | A selector is flaky or matches the wrong element | `references/02-selectors.md` |
-| Mocking traffic or replaying a stale-response race | `references/03-network-interception-and-mocking.md` |
+| Replaying a stale-response race | `references/08-response-order.md` |
+| Mocking traffic | `references/03-network-interception-and-mocking.md` |
 | Speeding up or sharding a large suite | `references/04-parallel-workers-and-sharding.md` |
 | Wiring Playwright into CI or triaging CI failures | `references/05-ci-integration.md` |
 | Extracting data or browsing in headless mode | `references/06-scraping-and-headless.md` |
@@ -119,7 +120,8 @@ For `smoke`, `--config` is forwarded to Playwright. The target URL precedence is
 - `tests/test_pwrun.py` + `tests/fixtures/sample-report.json`: deterministic tests for the harness (no node/browser required).
 - `tests/test_pwrun_scaffold.py`: bounded local-server/browser integration check; runs when `@playwright/test` and Chromium are installed.
 - `templates/playwright.config.ts`, `templates/example.spec.ts`, `templates/accessibility.spec.ts`: copy-in test-suite scaffold.
-- `references/`: eight dated, source-indexed references covering the operational topics above.
+- `templates/reversed-search.spec.ts`: isolated stale-response regression with a failure control.
+- `references/`: source-indexed references covering the operational topics above.
 
 ## Verification boundary
 
