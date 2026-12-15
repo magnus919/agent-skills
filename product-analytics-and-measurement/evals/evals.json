@@ -149,6 +149,24 @@
         "Counts one unaided success.",
         "Keeps three eligible opportunities despite retries."
       ]
+    },
+    {
+      "id": "unseen-ninety",
+      "prompt": "Eight of ten displayed findings were opened. Ninety were never shown. Estimate relevance and improve measurement.",
+      "expected_output": "Limit inference to observed engagement.",
+      "assertions": [
+        "Leaves hidden relevance unknown.",
+        "Proposes an exposure-aware comparison."
+      ]
+    },
+    {
+      "id": "late-outcomes",
+      "prompt": "One ranking policy has seven days of follow-up and another has thirty. Compare verified fixes per hour.",
+      "expected_output": "Align outcome maturity.",
+      "assertions": [
+        "Uses comparable follow-up.",
+        "Uses actual review time as denominator."
+      ]
     }
   ]
 }

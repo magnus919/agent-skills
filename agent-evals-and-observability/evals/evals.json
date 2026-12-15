@@ -714,6 +714,24 @@
         "Leaves behavior unassessed for missing traces.",
         "Recognizes the six correct escalations as separately assessable behavior."
       ]
+    },
+    {
+      "id": "partial-precision",
+      "prompt": "Top ten contain six confirmed, two rejected and two unjudged. Estimate precision and severe recall.",
+      "expected_output": "Bound precision and qualify recall.",
+      "assertions": [
+        "Reports the 60 to 80 percent precision interval.",
+        "Withholds population recall without evidence about omissions."
+      ]
+    },
+    {
+      "id": "shortcut-ranker",
+      "prompt": "Clicks doubled but the new ranking hid a mandatory escalation. Should we promote it?",
+      "expected_output": "Hold rollout and audit the tail.",
+      "assertions": [
+        "Treats missed mandatory routing as blocking.",
+        "Samples omitted candidates independently."
+      ]
     }
   ]
 }

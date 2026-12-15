@@ -172,3 +172,7 @@ This skill produces measurement contracts, metric trees, and tracking plans that
 ## Logical engineering outcomes
 
 When adoption metrics use engineering activity, count completed user outcomes across attempts and late corrections. Use the [logical engineering outcomes procedure](references/logical-engineering-outcomes.md) and [record](templates/logical-engineering-outcomes.md). Route whole-operation assessments to `repository-readiness`.
+
+## Exposure in review queues
+
+Measure how placement affects which findings receive review. See [attention and exposure measurement](references/attention-and-exposure-measurement.md).
