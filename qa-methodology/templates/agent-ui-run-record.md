@@ -30,6 +30,10 @@ operations separately from attempts. Selections minus dispatches need a
 block or dispatch reason. Dispatches minus observed transitions remain
 unexplained until observation completeness and response deadlines are known.
 A missing transition alone cannot establish a failed request.
+Report two separate counts. For example, 10 selections, 8 dispatches
+and 5 observed transitions leave 2 without dispatch and 3 dispatched
+without a confirmed transition. Do not combine the gaps. Attribute each
+to a particular attempt before drawing conclusions about its outcome.
 
 | Run / state / operation | Offered set and weights | Selected | Dispatched or blocked with reason | Transition and time | Observer and gaps |
 |---|---|---|---|---|---|

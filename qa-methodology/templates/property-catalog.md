@@ -22,5 +22,11 @@ Track each operation separately. Completion of one cannot settle another.
 An indicator absent in two snapshots may have appeared between them.
 State whether the contract requires it even on fast completion.
 
+Decision example: if only the first job has a receipt, report the second
+job as unknown. A missing receipt alone provides no evidence of a defect.
+If snapshots bracket both jobs, report indicator visibility between them
+as unknown. Require an event or frame record before alleging a missing
+indicator.
+
 | Request / attempt | Trigger | Allowed interruption | Deadline and source | Terminal evidence | Sampling gaps and open obligations |
 |---|---|---|---|---|---|

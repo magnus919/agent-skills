@@ -5,7 +5,9 @@ assigning blame. A Cancel button offered 40 times and selected zero times
 indicates selection starvation. Try a bounded targeted run with that choice
 favored. Undo selected twice but blocked before dispatch needs a check of
 the guard, focus or overlay. More selection weight cannot remove a guard.
-Preserve intended restrictions. Neither observation proves a product bug.
+Keep the dominant Help action at or below its baseline weight. Increase
+only the starved choice. Leave intended policy blocks in place and exclude
+forbidden actions from later draws. Neither observation proves a product bug.
 
 ## Construct a bounded loop
 

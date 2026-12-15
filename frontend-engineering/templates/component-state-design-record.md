@@ -48,8 +48,8 @@ Sketch the component decomposition:
 
 | Schedule | Expected observation | Actual and gaps |
 |---|---|---|
-| Start A, start B while A is pending, finish B, then finish A | Reject even a single captured frame of A shown as current B, regardless of later recovery | |
-| Permitted stale control | Only if allowed, show A explicitly labeled as previous while B loads | |
+| Start the older request, start the newer request while the older is pending, render the newer result first, then release the older reply | Reject even one captured frame of the older result shown as current, regardless of later recovery | |
+| Permitted stale control | Only if allowed, show the older result explicitly labeled as previous while the newer request loads | |
 | A finishes before B starts | Both succeed in sequence, no overlap credit | |
 | Cancellation or failure | Identify the surviving intent and permitted fallback | |
 

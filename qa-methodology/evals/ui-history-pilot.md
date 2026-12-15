@@ -36,3 +36,28 @@ To audit, group JSON lines by fault and mode. Each history row records
 choices, action, label, value, eligibility and mismatch. Sum eligible rows
 separately from detection counts. Inspect the original sequence before
 reducing. A mismatch outside the target history warrants separate review.
+
+## Guidance checks
+
+Local screen with llama-cli, Gemma 3 12B IT Q4_K_M, context 4096, seed
+7637, four threads, temperature zero, single turn, 320 generated tokens.
+Supply one reference (first 6500 characters) as guidance and ask for a
+direct answer under 100 words. Compare the earlier property guide or
+corresponding template at a0232784 with the generated UI guide or revised
+template. These are selected excerpts, not automatic routing tests.
+
+On initial transfer questions the model favored an already dominant
+action, inferred a fault from missing evidence and proposed the wrong
+response order. The revised advice names the starved action, separates
+missing evidence from failure and orders replies by age. Fresh paired
+questions reviewed with arm labels hidden produced these observations.
+
+| Challenge | Earlier answer | Revised answer |
+|---|---|---|
+| Dominant View, unselected Retry, correctly blocked Purge | Targeted Retry with an attempt cap | Targeted Retry and kept policy blocks, but omitted a numeric cap |
+| 30 selections, 22 dispatches, 19 transitions | Correct counts, unclear verdict basis | Linked gaps to observation and deadlines, but misstated a subtraction despite correct counts |
+| Overlapping downloads, only first receipted, two snapshots | Assumed likely second success | Kept both second completion and intervening badge visibility unknown |
+| Account switch with transient overwrite | Completed older first | Rendered newer first and rejected a late overwrite |
+
+Treat these as diagnostic examples. Keep the numeric budget and check
+arithmetic independently. No model verdict qualifies an actual product.
