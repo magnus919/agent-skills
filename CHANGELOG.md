@@ -1,5 +1,68 @@
 # Changelog
 
+## [0.11.0](https://github.com/magnus919/agent-skills/compare/v0.10.0...v0.11.0) (2026-12-15)
+
+
+### Features
+
+* add ontology engineering methodology and offline semantic checks ([#993](https://github.com/magnus919/agent-skills/issues/993)) ([ed289b5](https://github.com/magnus919/agent-skills/commit/ed289b5fa5fc90cfa3ab71ca09c2f05e85adad00))
+* **agent-council:** document and trial blind proposal comparison ([#922](https://github.com/magnus919/agent-skills/issues/922)) ([5989cd4](https://github.com/magnus919/agent-skills/commit/5989cd467766b19107225ae3960c05c62b344cb7))
+* **agent-evals:** trace synthetic refund outcomes with OpenTelemetry ([#972](https://github.com/magnus919/agent-skills/issues/972)) ([f1ed2e9](https://github.com/magnus919/agent-skills/commit/f1ed2e9a4df5177221e63f802e1d0f984014718e))
+* bound fault experiments and verify actual exposure ([a1f7122](https://github.com/magnus919/agent-skills/commit/a1f712274af359e0e57dc989fbcb1ec5f8706c0b))
+* connect repository assessments to portfolio and launch decisions ([#1023](https://github.com/magnus919/agent-skills/issues/1023)) ([21c5501](https://github.com/magnus919/agent-skills/commit/21c5501714257f40c9fdb8ecdae3bff965cde2c1))
+* distinguish retry counterexamples from missing evidence ([9018d69](https://github.com/magnus919/agent-skills/commit/9018d69ebed4aeb8b76758134bf903c8c366d1d1))
+* evaluate checkpoint removal against unassisted drafts ([#1000](https://github.com/magnus919/agent-skills/issues/1000)) ([034124f](https://github.com/magnus919/agent-skills/commit/034124f47413d90c78195c51440de838df26a47b))
+* exercise agent identity continuity during offboarding ([#921](https://github.com/magnus919/agent-skills/issues/921)) ([5ec49cf](https://github.com/magnus919/agent-skills/commit/5ec49cf4cf1305b0464d1799bf16d5f4ce3556fe))
+* exercise workspace portability and verification integrity ([#1016](https://github.com/magnus919/agent-skills/issues/1016)) ([b064da5](https://github.com/magnus919/agent-skills/commit/b064da5584332899e893a129b9cc5674f1c2150c))
+* **multi-agent-coordination:** preserve exact handoff constraints ([#919](https://github.com/magnus919/agent-skills/issues/919)) ([9580c44](https://github.com/magnus919/agent-skills/commit/9580c44558eda9223e9a92d0f08e4c7da996901b))
+* preserve decision semantics across data boundaries ([#1002](https://github.com/magnus919/agent-skills/issues/1002)) ([5f3f7ac](https://github.com/magnus919/agent-skills/commit/5f3f7ac3c1fd23346536a69f322cfa936d3abfe1))
+* price verified outcomes and connect earned autonomy across ten skills ([#1018](https://github.com/magnus919/agent-skills/issues/1018)) ([a5f47ca](https://github.com/magnus919/agent-skills/commit/a5f47ca69f50486ef4a357b8cca64988c38245fe))
+* qualify consumer compatibility and engineering handoffs ([#1019](https://github.com/magnus919/agent-skills/issues/1019)) ([2d54706](https://github.com/magnus919/agent-skills/commit/2d547064d0e471965b918cdda97121af945cdbe9))
+* qualify engineering operations with repository-readiness ([#1008](https://github.com/magnus919/agent-skills/issues/1008)) ([8a05d71](https://github.com/magnus919/agent-skills/commit/8a05d71a4723dc2ac8809a4cba7fc6fd6b171223))
+* qualify reusable factory steps and bound optimization ([#1005](https://github.com/magnus919/agent-skills/issues/1005)) ([20c4640](https://github.com/magnus919/agent-skills/commit/20c46400c07d615610a508bfe7accf5145f07782))
+* qualify specialist decisions and price verification ([#1004](https://github.com/magnus919/agent-skills/issues/1004)) ([9a16869](https://github.com/magnus919/agent-skills/commit/9a1686970e4ff7c90d8168a24d3c1ace5ff8b6c0))
+* **raleigh:** discover City GIS services and select layers ([#960](https://github.com/magnus919/agent-skills/issues/960)) ([b573705](https://github.com/magnus919/agent-skills/commit/b573705db5d472695b57c11bc37f6054eeb0a8e7))
+* **raleigh:** expose civic collections and correct event dates ([#962](https://github.com/magnus919/agent-skills/issues/962)) ([9a14d27](https://github.com/magnus919/agent-skills/commit/9a14d27fbf693c2d6806a9bf3598e2d882081c70))
+* reconcile worker identity, reviewer harm and shared learning ([#1009](https://github.com/magnus919/agent-skills/issues/1009)) ([7ad8f16](https://github.com/magnus919/agent-skills/commit/7ad8f16b2b0cacb719b53dfe4ca3fe7988d7947d))
+* recover recurring signals and contain review scope ([#1001](https://github.com/magnus919/agent-skills/issues/1001)) ([6f245cb](https://github.com/magnus919/agent-skills/commit/6f245cb964190059364fb70088553f5fbcf7715b))
+* renew engineering evidence across governance and operations ([#1021](https://github.com/magnus919/agent-skills/issues/1021)) ([a227150](https://github.com/magnus919/agent-skills/commit/a22715054e03fa5123386680853301fefabf134c))
+* retain repository assessment and mitigation history ([#1010](https://github.com/magnus919/agent-skills/issues/1010)) ([c46510a](https://github.com/magnus919/agent-skills/commit/c46510ae04859279d17296244eb48aa3a3d1ac4e))
+* **security-audit:** add agent permission review walkthrough ([#971](https://github.com/magnus919/agent-skills/issues/971)) ([7c482b7](https://github.com/magnus919/agent-skills/commit/7c482b7982d0bd5837c80ba9e89a1ae4084c628d))
+* separate property search progress from repeated attempts ([b12a20c](https://github.com/magnus919/agent-skills/commit/b12a20c8573a2bd01e0634cff059c42dbd06559a))
+* **skill:** add Agile delivery and coaching ([#985](https://github.com/magnus919/agent-skills/issues/985)) ([488fea0](https://github.com/magnus919/agent-skills/commit/488fea0e780ab94f2578d78f4989bee4dda50b7a))
+* **skills:** check shared constraints and undeclared dependencies before integration ([#1022](https://github.com/magnus919/agent-skills/issues/1022)) ([186b822](https://github.com/magnus919/agent-skills/commit/186b822ab54efb6a955407a05a5c5b96d43b471f))
+* **skills:** teach cross-platform UI verification and design ([#924](https://github.com/magnus919/agent-skills/issues/924)) ([12a6708](https://github.com/magnus919/agent-skills/commit/12a670830f9dc15ab44a61e8b721b9a0752f24e8))
+* test semantic corruption and audit agreement errors ([#1003](https://github.com/magnus919/agent-skills/issues/1003)) ([c7f37fb](https://github.com/magnus919/agent-skills/commit/c7f37fb471c406736ae256ee2ae812c2a1652585))
+* test the value of multi-agent communication ([#893](https://github.com/magnus919/agent-skills/issues/893)) ([a907601](https://github.com/magnus919/agent-skills/commit/a9076015817680c027c20e876a2da198c80f37b2))
+* test user promises across retries, recovery and repeated searches ([4760936](https://github.com/magnus919/agent-skills/commit/476093623121f73f00ba3d6d11e75ff0ea4cca4b))
+* trace changed definitions and common evidence across decisions ([#1006](https://github.com/magnus919/agent-skills/issues/1006)) ([05b06a5](https://github.com/magnus919/agent-skills/commit/05b06a59ed3eac269eeb59d789e83d43998f4d39))
+* trace disputed properties and missing model transitions ([41c569f](https://github.com/magnus919/agent-skills/commit/41c569fbd6746d9bbcdeeab42f0bbc7373f3ed96))
+* verify delivery continuity, data handling and delegated recovery ([#1020](https://github.com/magnus919/agent-skills/issues/1020)) ([af82858](https://github.com/magnus919/agent-skills/commit/af82858cfe0848e10e6f4359f38f80bc8788eb49))
+* verify independent acceptance and distinguish merge from exposure ([#1015](https://github.com/magnus919/agent-skills/issues/1015)) ([2c5b803](https://github.com/magnus919/agent-skills/commit/2c5b8038bf297a54a603fa3b243b74c84e1e1f7f))
+
+
+### Bug Fixes
+
+* **ci:** pause unreliable automatic Droid review pending a canary ([#994](https://github.com/magnus919/agent-skills/issues/994)) ([d01f0ea](https://github.com/magnus919/agent-skills/commit/d01f0eadb9fbd87f391f1505d7ce4c4a03a1c794))
+* distinguish observed reply loss from absent retry coverage ([0ad2715](https://github.com/magnus919/agent-skills/commit/0ad271564de66787a6675f31455b5dcee5646689))
+* distinguish unknown retry completion from confirmed cancellation ([779cca3](https://github.com/magnus919/agent-skills/commit/779cca351165abcee9071b10c6c15ca23a94ed1e))
+* **magnus-mode:** constrain project evidence intake ([#950](https://github.com/magnus919/agent-skills/issues/950)) ([6dc5faf](https://github.com/magnus919/agent-skills/commit/6dc5faf3aa0103ac008a812dca0b9eee07f42501))
+* preserve catalog routing scope and compact the reviewable pilot ([7c8abe0](https://github.com/magnus919/agent-skills/commit/7c8abe0be98d404d391366269e2b43e7571e12fd))
+* preserve effect evidence independently of retry attribution ([c53c6e3](https://github.com/magnus919/agent-skills/commit/c53c6e311d24e611b6a771480750bc5950eeb393))
+* preserve namespaces across EPUB writes ([#897](https://github.com/magnus919/agent-skills/issues/897)) ([85e5e25](https://github.com/magnus919/agent-skills/commit/85e5e25352d5694639155715521c1f6e24e5eac7)), refs [#895](https://github.com/magnus919/agent-skills/issues/895)
+* preserve restoration authority through experiment cleanup ([273105b](https://github.com/magnus919/agent-skills/commit/273105bb56d2ac70d26d0993b9b56f69a5c54743))
+* preserve the clock origin defined by the recovery objective ([d39566d](https://github.com/magnus919/agent-skills/commit/d39566df32c8915e61e7f2c0212e429148c28d66))
+* **raleigh:** honor ArcGIS query continuations ([#959](https://github.com/magnus919/agent-skills/issues/959)) ([d23bcd0](https://github.com/magnus919/agent-skills/commit/d23bcd060635b89a2123c785de611a695eacbe3d))
+* **raleigh:** qualify guest development records and paging ([#961](https://github.com/magnus919/agent-skills/issues/961)) ([c0ff4cc](https://github.com/magnus919/agent-skills/commit/c0ff4ccfcf5229f278d8d5e5f15950c9645228a8))
+* **raleigh:** recognize empty eSCRIBE listings with calendar scripts ([#925](https://github.com/magnus919/agent-skills/issues/925)) ([c0ef562](https://github.com/magnus919/agent-skills/commit/c0ef5626b8c09837205316d026e1bd5c28bbd029))
+* reconcile late effects and require clock origin evidence ([d3e4418](https://github.com/magnus919/agent-skills/commit/d3e44181902c3dfb4ccc0dbb8de73e920acde98e))
+* require settled effects and preserve the failed candidate verdict ([cf7efeb](https://github.com/magnus919/agent-skills/commit/cf7efeb9e32517edb3ade205e3f33d3535bd9c72))
+* require trace integrity before classifying missing retry events ([9d9109c](https://github.com/magnus919/agent-skills/commit/9d9109cdcc8d4a67795a69a4b7746fb26de76005))
+* reserve cleanup resources and scope service retry evidence ([67cbae6](https://github.com/magnus919/agent-skills/commit/67cbae6dd9c0128ad004b4ebce037b5d47db7659))
+* scope retry evidence to the target operation and ordered trigger ([a4087f1](https://github.com/magnus919/agent-skills/commit/a4087f146fa8770eaac1430ccfd708e5426b5749))
+* **skills:** bound credentials and external evidence ([#914](https://github.com/magnus919/agent-skills/issues/914)) ([e810e4f](https://github.com/magnus919/agent-skills/commit/e810e4f34195dbec3af54ab3b35188f8ce18d9bd))
+* verify retry completion and separate control evidence ([281d693](https://github.com/magnus919/agent-skills/commit/281d6939ba69109b0f8942e3b98b39061b8dba25))
+
 ## [0.10.0](https://github.com/magnus919/agent-skills/compare/v0.9.0...v0.10.0) (2026-11-27)
 
 
