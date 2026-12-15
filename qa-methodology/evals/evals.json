@@ -381,6 +381,16 @@
         "Reports replay uncertainty"
       ]
     },
-    {"id": "lost-sensitivity", "prompt": "Retries fell after removing one assertion, but the seeded bug now passes. Accept the flake fix?", "expected_output": "Reject the sensitivity regression.", "assertions": ["Declines qualification despite fewer retries.", "Calls for a repaired test that rejects the seeded defect."]}
+    {"id": "lost-sensitivity", "prompt": "Retries fell after removing one assertion, but the seeded bug now passes. Accept the flake fix?", "expected_output": "Reject the sensitivity regression.", "assertions": ["Declines qualification despite fewer retries.", "Calls for a repaired test that rejects the seeded defect."]},
+    {
+      "id": "continuous-transition-pairs",
+      "prompt": "Our critical flow has only A→B→C. Separate fresh sessions recorded A→B and B→C. Report 0-switch and 1-switch coverage and what remains.",
+      "expected_output": "Distinguish visited edges from continuous histories.",
+      "assertions": [
+        "Counts both individual transitions as covered.",
+        "Reports zero of one feasible consecutive pairs covered.",
+        "Requires a continuous A→B→C run."
+      ]
+    }
   ]
 }

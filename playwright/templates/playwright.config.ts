@@ -30,7 +30,7 @@ export default defineConfig({
   ],
   use: {
     baseURL, // --url via pwrun > PW_SMOKE_URL > BASE_URL > scaffold default
-    trace: 'on-first-retry', // capture a trace when a test fails on retry
+    trace: 'on-first-retry', // retry 1 only, even on success. No trace with zero retries.
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
   },

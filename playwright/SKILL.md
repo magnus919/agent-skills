@@ -32,7 +32,7 @@ Use this skill to drive a real browser with Playwright: author end-to-end tests,
 3. **Mock at the boundary.** Stub external HTTP at `page.route()` — never by patching in-page code. Mock the dependency under test's edges, never the code under test itself; a test that mocks what it claims to verify proves nothing.
 4. **Parallelize deliberately.** Playwright gives every test an isolated browser context. Tune `workers` and sharding to the machine and suite, and never let tests share mutable state through globals.
 5. **Verify at the boundary.** A green test is only as strong as its assertions. Assert on user-visible outcomes (visible text, URL, enabled/disabled state), not on implementation details.
-6. **Keep evidence bounded.** Capture traces, screenshots, and video on failure only; summarize JSON reports instead of dumping them; never paste full HTML dumps or session cookies into chat.
+6. **Keep evidence bounded.** Limit recording to failure investigation and scoped retries; summarize JSON reports instead of dumping them; never paste full HTML dumps or session cookies into chat.
 
 ## The pwrun script
 
@@ -78,7 +78,7 @@ For `smoke`, `--config` is forwarded to Playwright. The target URL precedence is
 ## CI integration
 
 - Install browsers and OS deps on the runner (`npx playwright@1.62.1 install --with-deps`), pin the Playwright version, and cache `~/.cache/ms-playwright`.
-- Configure `webServer`, `retries` (retry flaky tests on CI only), and `trace: 'on-first-retry'` so failures are debuggable. Report with `html`/`json`/`github` and upload artifacts on failure.
+- Configure `webServer`, `retries` (retry flaky tests on CI only), and `trace: 'on-first-retry'` for retry 1 only. Use `retain-on-failure` to preserve original failures. Report with `html`/`json`/`github` and upload artifacts on failure.
 - Triage CI failures from the JSON report with `scripts/pwrun report --json` — it summarizes stats, failing specs, and error messages without opening a browser. Full CI recipes: `references/05-ci-integration.md`.
 
 ## Scraping and headless browsing
