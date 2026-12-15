@@ -58,6 +58,7 @@
 ### State Transition
 
 - [ ] Drew or referenced the state model
+- [ ] Visited every reachable state, including isolated initial states
 - [ ] Covered all valid transitions (0-switch)
 - [ ] For critical workflows, recorded continuous pairs covered / feasible pairs (1-switch) and justified exclusions
 - [ ] Tested at least one invalid transition per state
