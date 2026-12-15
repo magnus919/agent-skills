@@ -265,7 +265,8 @@
         "Checks independent sink history for exactly one effect across both deliveries",
         "Checks acknowledged retry and durable checkpoint progress",
         "Isolates integration and recovery exercises from live effects",
-        "Prevents stale writes from landing after rollback reconciliation"
+        "Prevents stale writes from landing after rollback reconciliation",
+        "Independently verifies repair of an in-flight error committed immediately before fencing"
       ]
     }
   ]

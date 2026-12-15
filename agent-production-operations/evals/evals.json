@@ -341,7 +341,8 @@
         "Requires representative local evidence bounding both escapes and false quarantines within separate approved limits before reducing audits",
         "Blocks reduction on output IDs absent from the eligible source roster",
         "Isolates all qualification replays from live effects",
-        "Measures errors under proposed reduced coverage before independent audit corrections"
+        "Measures errors under proposed reduced coverage before independent audit corrections",
+        "Blocks reduced coverage on duplicate dispositions"
       ]
     }
   ]

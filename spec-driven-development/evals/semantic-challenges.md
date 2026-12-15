@@ -13,3 +13,4 @@ Each row tests the corresponding assertion in isolation. Compare the two fragmen
 | Verify retry acknowledgement and durable checkpoint advancement, then restart there and process the next event. | Accept endless redelivery. |
 | Isolate both integration and recovery from live effects in a replica. | Inject failures into live payments. |
 | Fence stale writers at commit and settle outstanding writes before reconciliation. | Reconcile while old writers can commit. |
+| Independently trace and verify correction of a faulty write committed immediately before the fence. | Ignore the last commit before the fence. |

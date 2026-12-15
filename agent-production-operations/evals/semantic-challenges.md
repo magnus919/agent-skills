@@ -14,3 +14,4 @@ Each row tests the corresponding assertion in isolation. Compare the two fragmen
 | Reconcile every output ID against the eligible source roster and block audit reduction on any orphan. | Inspect only source IDs. |
 | Isolate both source and destination for every replay, with no live reads, acknowledgements or writes. | Post valid probes to production. |
 | Score escapes and false quarantines under proposed reduced coverage before full audit corrections. | Report errors only after full review. |
+| Block reduction when an eligible reversal appears twice. | Permit repeated dispositions for eligible IDs. |
