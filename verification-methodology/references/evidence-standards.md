@@ -139,3 +139,15 @@ Inspired by Lauren Tan's pstack [Create a verification skill](https://github.com
 and [Maintain a verification skill](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/maintain-verification-skill/SKILL.md).
 [Rob Shocks' walkthrough](https://youtu.be/lUhXa8GiXns?t=375) illustrates the
 skills-manager coverage failure; it does not establish full test coverage.
+
+## Worked example: a real browser and a simulated service
+
+A screen recording shows a user saving the reference-column option, reopening settings and clicking Download. The trace identifies a fixture server returning a static CSV. Split the acceptance record by claim.
+
+| Claim | What to credit | What would close the gap |
+|---|---|---|
+| The control is reachable | Visible interaction in this browser build | Repeat on any other required client |
+| The setting persisted in the service | Only the displayed state on reopen | Read back the setting in a fresh session against the target service |
+| The export obeys the setting | The inspected file demonstrates fixture output | Bind each download to the actual service revision and inspect headers and expected rows with the option on and off |
+
+An unchanged header in both runs contradicts the requested toggle behavior if the real service produced both files. With only fixture files, the service claim remains untested. Keep a required integration decision open even when the UI exercise succeeds. This distinction applies to setups like Crew's [browser exercise with a fake backend](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/.github/workflows/gui-user-test.yml#L1-L28).

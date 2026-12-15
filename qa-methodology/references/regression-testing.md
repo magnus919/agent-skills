@@ -110,3 +110,24 @@ Track flake rate (flaky outcomes / total runs). Sustain at < 2%; above that, inv
 ---
 
 *Sources: Ekstazi (Gligoric et al.), Launchable (launchableinc.com), DORA State of DevOps Reports, Predić et al. arXiv:2106.13891 (2021).*
+
+## Replay a policy change in both directions
+
+Freeze approved outcomes and representative inputs before looking at the patch. Include an ordinary permitted action and a prohibited action that must stay unchanged. A model can suggest missing journeys. Have a policy owner establish the intended outcome independently. Replay the same identities, data, settings and actions against the actual baseline and candidate decision functions in isolation on each required platform. Capture revisions, observed decisions and resulting artifacts. A guessed outcome is an unexecuted case.
+
+Illustrative export review after restricting shared downloads with a reference column:
+
+| Case | Before | After | Required | Decision |
+|---|---|---|---|---|
+| External recipient, restricted column | Allow | Deny | Deny | Intended tightening |
+| Owner downloading own records | Allow | Deny | Allow | Regression in legitimate use |
+| Guest in a private workspace | Deny | Allow | Deny | New unauthorized access |
+| Ordinary member, option off | Allow | Allow | Allow | Preserved control |
+| Suspended member | Deny | Deny | Deny | Preserved control |
+| Owner on required mobile client | Allow | Unrun | Allow | Coverage open |
+
+Inspect unchanged decisions too. Both revisions might violate the contract. Then exercise the actual download path on each required platform against both revisions in a controlled environment. Record the policy verdict separately from the delivery outcome. Start with an empty destination and verify the observer can detect an allowed control download. For each required denial, check the response for exported content and the destination for a delivered file through completion, including deferred delivery. A deny verdict followed by delivered data is a regression. If the path or observer is unavailable, leave delivery unverified.
+
+For a successful export, inspect the rows and header after reopening settings. Retain confirmed misses as regression fixtures. Re-run the affected matrix after correction and keep release evidence incomplete while a required platform is unmeasured.
+
+Crew's [differential classifier](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/scripts/deny_diff.py#L686-L725) compares both directions. Its [scope review](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/.github/workflows/security-scope-review.yml#L2181-L2248) focuses on new refusals. The export example generalizes that technique.

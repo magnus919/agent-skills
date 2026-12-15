@@ -112,3 +112,7 @@ failed/blocked cases to verification-methodology for the criterion verdict.
 - [Action caching](https://docs.stagehand.dev/v3/best-practices/caching): reuse action results; QA must still verify current effects.
 - [Solved-issue correctness study](https://arxiv.org/html/2503.15223v2): passing selected tests can miss incorrect patches; its coding benchmark does not estimate UI-agent error rates.
 - [UTBoost](https://arxiv.org/html/2506.09289v1): strengthens coding-agent evaluation with additional tests; motivates fault challenge design, not a claim about UI performance.
+
+## Separate the browser from the service under test
+
+A browser can render a real export control while a fixture supplies every download. Record which component handled the action. Capture the visible transition and downloaded bytes, then identify who produced those bytes. A fixture that always returns the expected reference column cannot demonstrate that the service honored the saved setting. Replay with an authorized test account against the target service, including option off, before claiming integration coverage. Crew's [GUI workflow](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/.github/workflows/gui-user-test.yml#L1-L28) illustrates a real browser paired with a simulated backend.
