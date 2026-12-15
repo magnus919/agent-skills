@@ -2,6 +2,8 @@
 
 Start with one decision a named person can make. For a dependency review, ask whether a changed dependency affects a supported path. Compare a scheduled sweep (catches missed notifications), an event trigger (low delay) and a hybrid (events plus a periodic reconciliation). Pick the cheapest cadence inside the decision deadline. Use the scout operating contract before enabling any schedule.
 
+Before any discovery read, establish the authorized project, identity, purpose and allowed fields from the current grant. If ambiguous, stop before accessing data and ask the source owner. The confirmation exception below applies only to reads already inside that verified scope.
+
 Confirm the target, scope, and rollback path before acting. Read-only discovery may proceed without confirmation.
 
 1. Verify the current observation grant, project, purpose and permitted fields with the source owner. Require a fresh source, complete interval coverage and traceable evidence that a known control traversed ingestion and was processed correctly by the evaluator for this interval. Check required delivery independently. Missing processing or delivery evidence is a coverage failure even with healthy ingestion. A healthy empty interval can end quietly. A missing source, stale feed or failed control leaves coverage unknown. Preserve the last covered boundary and notify the fallback owner by the agreed deadline.
