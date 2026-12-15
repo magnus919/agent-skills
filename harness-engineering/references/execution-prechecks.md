@@ -14,7 +14,7 @@ For every dispatch including explicit requests, recovery and fallback, recheck c
 | Relevant change | Recheck grant, pause and remaining spend before dispatch. |
 | Explicit request | Honor requested scope even when the scheduled delta is empty. Verify permission separately. |
 | Failed query | For routine work defer with deadline. For severe risk alert the authorized responder immediately via an independent route, without waiting for fallback. Only run a funded fallback within authority. |
-| Budget exhausted or unknown | Stop paid work. Preserve pending items and alert the owner within authority. |
+| Budget exhausted or unknown | Stop new commitments. A zero unreserved balance does not cancel an existing valid funded reservation. Verify its binding, remaining amount and one-time consumption under current authority at execution. Hold if funding is uncertain. Preserve pending items and alert the owner within authority. |
 | Invalid cursor or lost history | Fence writers, rebuild from a bounded trusted interval and reconcile missing coverage before certifying absence. |
 
 Compare [a scheduled precheck](https://github.com/PostHog/posthog/blob/91bf421c3992a75773e7b2a5194978f76b57fa22/products/signals/backend/scout_harness/precheck.py). Its continuation on query error requires a separate cost decision in other environments.
