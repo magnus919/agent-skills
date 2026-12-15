@@ -391,6 +391,37 @@
         "Reports zero of one feasible consecutive pairs covered.",
         "Requires a continuous A→B→C run."
       ]
+    },
+    {
+      "id": "selection-or-dispatch",
+      "prompt": "Help dominates. Edit was offered repeatedly but never chosen. Delete was chosen but blocked by policy. What should change in the next isolated trial?",
+      "expected_output": "Identify the stage that needs attention for each control.",
+      "assertions": [
+        "Diagnoses Edit selection starvation.",
+        "Proposes bounded targeting of Edit.",
+        "Preserves the Delete restriction."
+      ]
+    },
+    {
+      "id": "transition-evidence-gap",
+      "prompt": "A complete dispatch log covers 20 distinct checkout selections. Each can dispatch at most once. Exactly 14 selections dispatched. Only 9 distinct dispatch IDs have an observed transition. Quantify both gaps. How many transactions definitely failed? What should we instrument?",
+      "expected_output": "Separate lost decisions from unknown outcomes.",
+      "assertions": [
+        "Accounts for six selections without dispatch.",
+        "Identifies five dispatches without observed transitions.",
+        "Withholds a transaction failure count without outcome evidence.",
+        "Proposes recording identifiers to correlate selection, dispatch and transition evidence per attempt."
+      ]
+    },
+    {
+      "id": "overlap-indicator",
+      "prompt": "Jobs A and B overlap. A finished. The progress badge was absent before and after. What does that prove about B and the badge?",
+      "expected_output": "Track obligations and observation gaps.",
+      "assertions": [
+        "Leaves B unresolved.",
+        "Allows a badge appearance between observations.",
+        "Requests a visibility requirement before treating absence as a defect."
+      ]
     }
   ]
 }

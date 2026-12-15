@@ -94,7 +94,7 @@ ignore_errors = true
 cc_min = "B"
 
 [tool.deptry]
-requirements_files = ["requirements-dev.txt", "youtube-thumbnail/requirements.txt", "pydanticai/evals/requirements.txt", "ontology-engineering/requirements.txt"]
+requirements_files = ["requirements-dev.txt", "youtube-thumbnail/requirements.txt", "pydanticai/evals/requirements.txt", "qa-methodology/evals/requirements.txt", "ontology-engineering/requirements.txt"]
 known_first_party = ["supervise", "thumbnail_preflight", "llama_batch", "compare_task_runs", "tabpfn_check", "audit_sequence_windows", "audit_text_outcomes", "nli_score_contract", "epub_writer", "skill_security_scan", "ontology_io", "droid_nous_review"]
 package_module_name_map = { Pillow = ["PIL"], "pydantic-ai-slim" = ["pydantic_ai"] }
 extend_exclude = [

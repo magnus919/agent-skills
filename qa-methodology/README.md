@@ -16,6 +16,7 @@ Design Valkey/Redis failure tests with independent oracles for acknowledged writ
 
 | Directory | Contents |
 |-----------|----------|
+| [Browser exploration](references/generated-ui-histories.md) | Find skipped workflows and reproduce stale results with an optional [offline Chromium exercise](evals/ui-history-pilot.md). |
 | [Property-based testing](references/property-based-testing.md) | Turn a user promise into generated tests with a [catalog](templates/property-catalog.md) and a [failure report](templates/counterexample-report.md). |
 | `references/in-memory-store-failure-tests.md` | Design Valkey/Redis failure tests with independent oracles for acknowledged writes, duplicate effects, memory pressure and migration boundaries. |
 | `references/` | Focused guides, including: test-strategy, test-automation, quality-gates-and-metrics, regression-testing, test-data-management, performance-testing, security-testing, ci-failure-triage, test-debugging, risk-based-testing, exploratory-testing, test-design-techniques, qa-career-levels, sdet-engineering, ai-code-quality-gates, agentic-eval-design, ai-test-artifact-evidence, agent-ui-navigation, holdout-scenarios |

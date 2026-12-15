@@ -1,5 +1,7 @@
 # Agent-driven UI navigation with independent oracles
 
+For browser action generation and missed transitions use [generated UI histories](generated-ui-histories.md).
+
 Use when comparing fixed navigation, live agent navigation, or verified-action
 replay. This reference owns QA design. Tool skills own execution;
 [verification-methodology](../../verification-methodology/SKILL.md) owns evidence

@@ -28,3 +28,25 @@
 | Invalidation | On mutation success, optimistic update, or manual refetch |
 | Deduplication | Identical in-flight queries share a single request |
 | Garbage collection | Unused cache entries evicted after configurable TTL |
+
+## Which response owns the screen?
+
+For a [component design record](../templates/component-state-design-record.md),
+identify the active request by generation as well as query. A → B → A
+can reuse a query with a different generation. Record what a user may see
+while pending and after error. Keep cache population distinct from authority
+to update the active view. See [React's response ordering example](https://react.dev/reference/react/useEffect#fetching-data-with-effects).
+
+| Schedule | Check |
+|---|---|
+| A finishes before B starts | Clean control, no overlap credit |
+| A pending, B finishes, then A is ignored | B stays current through A handling |
+| A briefly replaces B then B returns | Fail on witnessed stale content presented as current |
+| A canceled before late handling | Verify cancellation separately and exercise the late handler elsewhere |
+| Only final B survives in the capture | Leave transient correctness unresolved |
+| B fails while A succeeds | Require the agreed fallback. Label older data explicitly when allowed. Escalate an unspecified policy. |
+
+Correlate render observations and captured frames with request IDs. A DOM
+write alone cannot prove a visible flash. Exercise stale errors as well as
+stale successes. A late error must not clear a newer successful view unless
+the product contract requires that behavior.

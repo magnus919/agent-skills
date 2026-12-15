@@ -93,6 +93,17 @@
         "Includes review or rework effort when discussing total cost.",
         "Does not claim measured equivalence or savings without a run."
       ]
+    },
+    {
+      "id": "transient-stale-filter",
+      "prompt": "A stale search result flashes as current then disappears. Design a race test and a permitted stale control.",
+      "expected_output": "Catch transient mislabeling during overlapping searches.",
+      "assertions": [
+        "Completes the newer response before the older one while both overlap.",
+        "Rejects an observed stale flash despite final recovery.",
+        "Requires intermediate rendered evidence capable of detecting the flash before recovery.",
+        "Allows clearly identified prior data only under a permitting contract."
+      ]
     }
   ]
 }

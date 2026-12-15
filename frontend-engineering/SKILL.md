@@ -21,7 +21,7 @@ Frontend engineering is the craft of building the user-facing layer of applicati
 | You own | You don't own |
 |---------|--------------|
 | Component implementation — UI component composition, props/state interfaces, rendering patterns, lifecycle | User journeys, wireframes, accessibility standards, interaction design — that's the product-design-and-ux |
-| State management — client-side state architecture, data fetching patterns, caching, optimistic updates | API contract design — that's the api-design-and-evolution |
+| State management — client-side state architecture, data fetching patterns, caching, optimistic updates, out-of-order responses | API contract design — that's the api-design-and-evolution |
 | API integration — frontend-to-backend data flow, auth flows (OAuth, JWT), real-time updates | Test strategy and automation — that's [qa-methodology](../qa-methodology/SKILL.md) |
 | Responsive design implementation — layout systems, breakpoints, cross-device testing | Visual identity and brand guidelines — that's the brand-designer |
 | Client-side performance — bundle optimization, lazy loading, Core Web Vitals, render optimization | Editorial content and copy — owned by the content and marketing team, outside this skill's scope |

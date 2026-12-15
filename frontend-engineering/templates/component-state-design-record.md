@@ -44,7 +44,15 @@ Sketch the component decomposition:
 | `[fill: data]` | `[fill: endpoint]` | `[fill: key]` | `[fill: when it refetches]` | `[fill: loading/error/empty/success]` |
 
 - Optimistic updates: `[fill: which mutations update the cache optimistically and the rollback plan]`
-- Race handling: `[fill: how stale responses and rapid re-fetches are handled]`
+- Race handling: record request generations and capture each render against fixture-owned results. For a stale flash, use the reversed schedule below. A serialized run cannot expose this race.
+
+| Schedule | Expected observation | Actual and gaps |
+|---|---|---|
+| Start the older request, start the newer request while the older is pending, render the newer result first, then release the older reply | Reject even one captured frame of the older result shown as current, regardless of later recovery | |
+| Permitted stale control | Only if allowed, show the older result explicitly labeled as previous while the newer request loads | |
+| A finishes before B starts | Both succeed in sequence, no overlap credit | |
+| Rapid refetch A₁ → B → A₂, then A₁ replies last | Document how the view rejects A₁ by generation even though its query matches A₂. Specify cancellation, deduplication and cache policy. | |
+| Cancellation or failure | Identify the surviving intent and permitted fallback | |
 
 ## Error and Loading UX
 
