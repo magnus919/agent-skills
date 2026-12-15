@@ -19,11 +19,15 @@ request-body assertion cannot establish handler order. A replay that serializes 
 
 Copy [the isolated example](../templates/reversed-search.spec.ts) into
 the test directory of a trusted Playwright Test project with Chromium.
-Run from the project root with the installed runner.
+Run from the project root with the installed runner. These commands assume
+a project named `chromium`. Substitute the actual Chromium project name
+from the config. For a standalone Chromium-only suite without named
+projects, omit the project flag. Use fresh output directories for each
+investigation because the runner clears its output directory on startup.
 
 ```sh
-STALE_FIXTURE=1 npx --no-install playwright test reversed-search.spec.ts --workers=1 --trace=retain-on-failure
-STALE_FIXTURE=0 npx --no-install playwright test reversed-search.spec.ts --workers=1
+STALE_FIXTURE=1 npx --no-install playwright test reversed-search.spec.ts --project=chromium --workers=1 --retries=0 --trace=retain-on-failure --output=results-stale
+STALE_FIXTURE=0 npx --no-install playwright test reversed-search.spec.ts --project=chromium --workers=1 --retries=0 --output=results-fixed
 ```
 
 The first run must fail on apple under B instead of banana. A timeout or
