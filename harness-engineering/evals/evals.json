@@ -1292,11 +1292,13 @@
     },
     {
       "id": "late-observation",
-      "prompt": "A sweep covers 09:55, the next poll is empty and an event stamped 09:54 arrives at 10:06. Design resumption.",
+      "prompt": "A sweep covers 09:55, the next poll is empty and an event stamped 09:54 arrives at 10:06. Design resumption if lateness has no bound and the previous dispatch was deferred.",
       "expected_output": "Recover late evidence without duplicate effects.",
       "assertions": [
         "Provides a mechanism covering the 09:54 event.",
-        "Checks prior effects before replay."
+        "Checks prior effects before replay.",
+        "Preserves deferred work across quiet polls.",
+        "Requires independent reconciliation or unknown coverage when event time cannot guarantee completeness."
       ]
     },
     {
