@@ -1,0 +1,14 @@
+# Adjudicate intervention evidence
+
+Use the verified-delivery handoff. Compare the same job, affected versions, cohort mix and opportunity denominator. Test coverage and guardrails before interpreting the headline metric. Mark missing instrumentation, immature windows and disabled paths inconclusive. Record concurrent releases, seasonality and selection changes. Improvement during rollout may warrant continued observation while causal attribution remains uncertain.
+
+| Evidence | Learning decision |
+|---|---|
+| Comparable improvement, stable guardrails | Record supported scope, residual uncertainty and later durability checkpoint. |
+| Primary improves but completion collapses | Withhold success. Escalate possible displacement of harm to the recovery owner. |
+| Same mechanism persists through deployment | Keep the original finding open. Challenge the original diagnosis or implementation coverage. |
+| Documented recovery followed by same failure on a later revision | Create a linked recurrence. Compare intervening changes before calling it a regression. |
+| Similar symptom on a different mechanism | Link a separate investigation. |
+| Reporting artifact | Repair measurement and restate affected windows with history preserved. |
+
+At the deadline send the retained learning record to the responsible owner. Require review before closure. Revisit decisions when the population, mechanism or measurement changes.

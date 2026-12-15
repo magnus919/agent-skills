@@ -476,6 +476,15 @@
         "Recognizes changed impact.",
         "Uses a route independent of the full queue."
       ]
+    },
+    {
+      "id": "blind-interval",
+      "prompt": "Traffic continues after a repair but the telemetry control disappears. What does zero errors establish?",
+      "expected_output": "Identify an observability gap.",
+      "assertions": [
+        "Preserves the blind interval.",
+        "Escalates measurement failure."
+      ]
     }
   ]
 }

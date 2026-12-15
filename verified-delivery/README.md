@@ -28,6 +28,7 @@ If the session is interrupted before the delivery boundary, re-enter and simply 
 
 ## Triggers
 
+- Hand off a deployed change for evidence that the affected customer journey improved.
 - A user grants an end-to-end delivery directive for a specific change (implement → PR → merge → post-merge verification).
 - A delivery was interrupted by tool-call limits, context exhaustion, worker loss, or a session end, and work is re-entered.
 - A session is about to end while an authorized delivery still has gated steps outstanding.

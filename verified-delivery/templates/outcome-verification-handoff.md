@@ -1,0 +1,9 @@
+# Outcome verification handoff
+
+- Problem ID, supported path, population, mechanism and contrary evidence
+- Baseline counts, expected effect, threshold, required exposure and horizon
+- Diff / test run and coverage / landed revision / deployment digest and rollout
+- Eligible exposures, telemetry checks, observed outcomes and guardrails
+- Confounders, attribution limits, recurrence and recovery criteria
+- Technical status / outcome status / evidence gaps
+- Authorized next action, responsible owner, acceptance receipt or unclaimed handoff, review deadline and escalation

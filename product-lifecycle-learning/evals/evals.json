@@ -94,6 +94,24 @@
         "Routes the observed issues to their distinct accountable owners.",
         "Keeps the recurrence finding open pending comparable exposure and an explicit review."
       ]
+    },
+    {
+      "id": "verified-return",
+      "prompt": "A v2 repair had two healthy comparable windows. The same failure appears on v3 after an instrumentation change. How do we classify it?",
+      "expected_output": "Check measurement before confirming recurrence.",
+      "assertions": [
+        "Tests for reporting artifacts.",
+        "Links a confirmed return to the prior repair."
+      ]
+    },
+    {
+      "id": "guardrail-collapse",
+      "prompt": "Checkout errors fell after release but completed orders halved. Record the decision.",
+      "expected_output": "Investigate displaced harm.",
+      "assertions": [
+        "Withholds unconditional success.",
+        "Routes harm to a recovery owner."
+      ]
     }
   ]
 }
