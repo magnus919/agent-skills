@@ -206,3 +206,7 @@ When a team cites repository results to request greater autonomy, review the exa
 ## Recurring observation
 
 Check which evidence a recurring investigator may collect, retain or share. See [privacy and data governance](references/privacy-and-data-governance.md).
+
+## Behavioral evidence
+
+Review recording permissions before a behavioral investigation. See [privacy and data governance](references/privacy-and-data-governance.md).

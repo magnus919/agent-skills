@@ -34,6 +34,7 @@ Define the task flow, recovery states, interface contract, and observable accept
 
 ## Triggers
 
+- Diagnose misleading click traces across input methods and client states.
 - Product design, UX design, interaction design, information architecture, or navigation model.
 - Task flows, user flows, state models, recovery paths, or interface behavior.
 - Interaction contracts, responsive/reflow behavior, usability-study plans, or UX engineering handoffs.

@@ -423,6 +423,15 @@
         "Rechecks the audience grant at dispatch even with unchanged identity.",
         "Includes derived memory in the retention review."
       ]
+    },
+    {
+      "id": "replay-mask",
+      "prompt": "A consented replay includes unmasked free text. Can we attach it to an external issue and contact the user?",
+      "expected_output": "Contain exposure and check separate grants.",
+      "assertions": [
+        "Withholds the unmasked attachment.",
+        "Checks contact authority independently."
+      ]
     }
   ]
 }

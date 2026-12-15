@@ -132,3 +132,7 @@ Load this skill when:
 ## Portability
 
 This skill is intentionally host-neutral. It requires no profile system, output format, scripts, or external services. Load references and templates directly by path using the host agent's normal file-loading mechanism.
+
+## Testing observed friction
+
+Choose a test that distinguishes a hidden control from delayed feedback. See [behavioral hypothesis validation](references/behavioral-hypothesis-validation.md).

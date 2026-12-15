@@ -183,6 +183,24 @@
         "Distinguishes a member from a linked guest using two observable cases.",
         "Keeps expired-link behavior open pending its owner decision."
       ]
+    },
+    {
+      "id": "card-clicks",
+      "prompt": "One person clicks a silent onboarding card repeatedly in four recordings. Should we build a shortcut?",
+      "expected_output": "Investigate the job before selecting a solution.",
+      "assertions": [
+        "Treats the four recordings as one person.",
+        "Proposes a test distinguishing at least two causes."
+      ]
+    },
+    {
+      "id": "support-duplicates",
+      "prompt": "Five tickets quote the same request copied from one thread. A workaround already exists. Prepare discovery next steps.",
+      "expected_output": "Check independent demand and workaround fit.",
+      "assertions": [
+        "Recognizes the shared source.",
+        "Tests the workaround against the user job."
+      ]
     }
   ]
 }
