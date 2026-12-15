@@ -192,7 +192,7 @@
     },
     {
       "id": "filter-break-even",
-      "prompt": "A filter saves $50 before missed defects. Each miss costs $1,000. Incremental miss chance ranges from 1 to 8 percentage points. Should we expand?",
+      "prompt": "A filter saves $50 per sweep before missed defects. Each sweep has one binary opportunity with a $1,000 loss on a miss. Incremental miss chance ranges from 1 to 8 percentage points. Should we expand?",
       "expected_output": "Show uncertainty around break-even.",
       "assertions": [
         "Identifies a five percentage point break-even increase.",
