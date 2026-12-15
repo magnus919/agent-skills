@@ -4,5 +4,5 @@
 - Observation identity, source time, arrival sequence and applicable versions
 - Decision, rationale, author, editor, grant reference and expiry
 - Premise to retest, conflicts, prior revision and superseding record
-- Before dispatch persist original operation ID, destination, payload revision, attempt IDs, key policy, idempotency keys and expected generation
+- Before dispatch persist original operation ID, exclusive claim and fencing generation, destination, payload revision, attempt IDs, key policy, idempotency keys and expected generation
 - Journal status, destination receipt or unresolved effect, recovery deadline and owner
