@@ -22,6 +22,8 @@ metadata:
 
 Spawn a panel of expert agents to debate any question. The council runs a structured protocol — compose, premortem, position, cross-examination (iterative), synthesis — and produces a decision landscape with convergence diagnostics.
 
+When unanimous advice rests on one derived artifact, check evidence independence. See [convergence](references/convergence.md).
+
 ## When to Use
 
 Invoke the council when any of these apply:

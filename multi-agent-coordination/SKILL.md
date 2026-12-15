@@ -25,6 +25,8 @@ mechanics; this skill supplies the cross-agent contract those harnesses must uph
 Existing factory material in harness-engineering remains usable through explicit
 handoffs; do not create a competing scheduler, task database or authority registry.
 
+When builders, workers and optimizers share a pipeline, separate authority for changing the checks. See [optimization authority](references/optimization-authority.md).
+
 ## Authority and first move
 
 Confirm the target, scope, and rollback path before acting. Read-only discovery may proceed without confirmation.
@@ -173,3 +175,7 @@ agents, proofs or rules to manufacture progress.
 ## Shared findings after reassignment
 
 When inherited advice shapes several decisions, trace the original observation and affected consumers. Read [the worked guidance](references/shared-knowledge.md).
+
+## Interrupted delegation
+
+When delegated work loses acknowledgement or permission, trace the next effect across queued and running workers. Use the [interrupted delegation procedure](references/interrupted-delegation.md) and [record](templates/interrupted-delegation.md). Route whole-operation assessments to `repository-readiness`.

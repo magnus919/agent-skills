@@ -18,10 +18,9 @@ metadata:
 
 # Harness Engineering
 
-Engineer the system around the model so an agent can start, act within authority,
-observe results, recover, and finish with evidence. Scaffolding is one entry point;
-existing harnesses may need fewer files, better tools, or removal of stale rules.
-Default to the smallest change that addresses an observed failure.
+Build for authorized action, observation, recovery and evidence of completion.
+Start with the smallest change that fixes an observed failure. Consider simpler
+tools or removing stale rules before adding scaffolding.
 
 For a **software factory**, start with the accepted outcome. Use [factory design](references/software-factory.md) for signal recovery, grant renewal, batch receipts, roles, artifact flow, integrated acceptance, authorized delivery and feedback. The director coordinates work. The harness controls execution. Route business design to operational-design and ai-operating-economics.
 
@@ -29,8 +28,7 @@ For a **software factory**, start with the accepted outcome. Use [factory design
 
 For decomposition, topology, team ownership, distributed context and collective
 failure diagnosis, load [multi-agent-coordination](../multi-agent-coordination/SKILL.md).
-This skill owns the runtime implementation of those contracts. Existing software
-factory references remain available for production flow and steering.
+Implement those contracts here. Use factory references for steering and flow.
 
 When compaction or local scope expansion loses intent, reconstruct the accepted
 task → parent outcome → project purpose chain from current source versions.
@@ -152,7 +150,7 @@ for worked examples and mode-specific exit artifacts.
 | Find task-relevant tools and operate on large result sets | [Tool discovery and bulk results](references/tool-discovery-and-bulk-results.md) | [Bulk result contract](templates/bulk-result-contract.json), [tool contract](templates/tool-contract.json) |
 | Actual runtime journey and trace-to-action loop | [Observability feedback](references/observability-and-feedback.md) | [Observability plan](templates/observability-plan.md) |
 | Optional, privacy-bounded intervention event detail | [Observability and feedback](references/observability-and-feedback.md#optional-typed-intervention-detail), [script contract](references/script-contract.md) | Aggregate-only run record by default; add detail only for the stated question |
-| Verify completion or tune a frozen-model harness | [Verification](references/verification-and-improvement.md), [harness search](references/harness-search.md) | [Experiment](templates/experiment.md), [run record](templates/run-record.json) |
+| Verify completion or tune a frozen-model harness | [Verification](references/verification-and-improvement.md), [harness search](references/harness-search.md) | [Bounded pipeline optimization](templates/validated-pipeline-segment.md), [experiment](templates/experiment.md), [run record](templates/run-record.json) |
 | Research agent has citations but material support is uncertain | [Evidence sufficiency checkpoint](references/research-evidence-checkpoint.md) | Reviewed claim links, unresolved gaps, and bounded follow-up |
 | Workflow-specific harness versus a generalist with skills | [DeerFlow case study](references/deerflow-case-study.md) | Code/model boundary, evidence gate, and failure/replay tests |
 | Repeated work, graphs, concurrent ownership | [Loops/coordination](references/loops-and-coordination.md) | [Loop contract](templates/loop-contract.md), [graph](templates/graph.json) |

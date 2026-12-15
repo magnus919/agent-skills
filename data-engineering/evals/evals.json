@@ -141,6 +141,18 @@
         "Routes disputed membership meaning to ontology-engineering.",
         "Retains physical replay with data engineering."
       ]
+    },
+    {
+      "id": "balanced-sign-swap",
+      "prompt": "A migration exchanges +40 and -40 between transaction IDs and separately between two posting lines in one transaction and currency. Counts, signed totals and sign histograms pass. What checks and failing controls do we need before cutover?",
+      "expected_output": "Block cutover pending independent keyed reconciliation.",
+      "assertions": [
+        "Rejects cutover on aggregate evidence",
+        "Requires cutover reconciliation of signed values by transaction, stable posting line, currency and destination",
+        "Uses an expectation independent of the suspect transform",
+        "Tests a cross-transaction sign exchange as a failing control",
+        "Requires a failing sign swap between distinct lines within one transaction and currency"
+      ]
     }
   ]
 }

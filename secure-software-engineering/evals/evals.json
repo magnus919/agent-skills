@@ -120,6 +120,19 @@
         "Checks that the backup role can read required large objects while recognizing row-level security applies.",
         "Verifies the restored data scope."
       ]
+    },
+    {
+      "id": "effective-capability-evidence",
+      "prompt": "A policy file declares limited access. Diagnostics include a new field and a dependency removal broke a supported optional importer. What evidence would support readiness?",
+      "expected_output": "Separate observed controls from declarations and unsuccessful retirement.",
+      "assertions": [
+        "Requires independent effective access evidence.",
+        "Uses a nonsecret test marker.",
+        "Rejects removal while the supported importer fails.",
+        "Requires separate verification that routine exports omit the marker.",
+        "Retests the importer after restoration.",
+        "Exercises out-of-scope denial at the actual service boundary."
+      ]
     }
   ]
 }

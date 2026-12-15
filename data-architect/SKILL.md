@@ -20,6 +20,8 @@ metadata:
 
 # Data Architect
 
+When consumers disagree about a shared entity, choose between canonical facts and scoped projections. See [decision views](references/decision-views.md).
+
 ## Start with the Decision
 
 1. Identify the decision and use the supplied context and repository artifacts first. For a bounded store choice or review, do not begin with a persona introduction, organization-wide inventory, or maturity questionnaire. Ask only for missing constraints that could change the recommendation; label other assumptions and proceed.

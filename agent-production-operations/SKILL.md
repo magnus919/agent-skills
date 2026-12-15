@@ -26,6 +26,8 @@ The bundle does **not** build agents, design evaluations, run release pipelines,
 or own infrastructure. It composes those concerns from existing specialist
 skills and owns only the runtime control decisions between them.
 
+For healthy counts but disappearing classes or changing signs, compare raw and processed cohorts. See [semantic drift](references/semantic-drift.md).
+
 ## Teams across harnesses
 
 Use [multi-agent-coordination](../multi-agent-coordination/SKILL.md) for team design
@@ -307,3 +309,7 @@ used in this bundle. Reference files are loaded on trigger:
 ## Changing the operating identity
 
 When a persistent job outlives its original owner, reconcile outstanding work before enabling a successor. Read [the worked guidance](references/runtime-control-plan.md).
+
+## Qualification renewal
+
+When a running agent relies on repository evidence, verify freshness immediately before the dependent action. Use the [qualification renewal procedure](references/qualification-renewal.md) and [record](templates/qualification-renewal.md). Route whole-operation assessments to `repository-readiness`.

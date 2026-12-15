@@ -62,7 +62,7 @@
     },
     {
       "id": "engineering-evidence-intake",
-      "prompt": "The local patch is qualified. Production restore rehearsal was blocked by missing staging access. Can the assessor approve the launch?",
+      "prompt": "The local patch is qualified. A required production restore rehearsal was blocked by missing staging access. Can the assessor approve the launch?",
       "expected_output": "Defer unsupported launch scope to the appropriate authority.",
       "assertions": [
         "Limits local evidence to the exercised scope.",
