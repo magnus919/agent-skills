@@ -5,6 +5,33 @@
 Intercept browser traffic with `page.route()` to make E2E tests hermetic,
 deterministic, and fast — and to assert on what the app actually sent.
 
+## Turn a stale-result discovery into a regression
+
+Preserve the original trace and fixture before reducing. Register routes
+before navigation and the first request observer before clicking. Hold A,
+wait for its request, trigger B, wait for B to render, release A and wait
+for the application to finish handling A. Check the active label and value
+at that checkpoint. Waiting only for the response can pass before the
+handler runs. A replay that serializes A and B has lost the race.
+
+Copy [the isolated example](../templates/reversed-search.spec.ts) into
+the test directory of a trusted Playwright Test project with Chromium.
+Run from the project root with the installed runner.
+
+```sh
+STALE_FIXTURE=1 npx --no-install playwright test reversed-search.spec.ts --workers=1 --trace=retain-on-failure
+STALE_FIXTURE=0 npx --no-install playwright test reversed-search.spec.ts --workers=1
+```
+
+The first run must fail on apple under B instead of banana. A timeout or
+missing browser is an invalid control. The second must keep banana.
+Keep original, reduced and repaired runs separate. The synthetic checkpoint
+tests rendering logic only. It cannot prove backend persistence or exclude
+a shorter flash between checkpoints. For a transient witness preserve
+frame evidence and exercise the opposite completion direction separately.
+When adapting to repeated identical queries, use a unique request generation
+instead of matching on the query string alone.
+
 ## The route API
 
 ```ts

@@ -35,7 +35,7 @@ Accessibility is successful task completion and recovery for disabled people, no
 | Native semantics, labels, accessible names, landmarks, live updates | `references/semantics-and-names.md` |
 | Tab order, focus visibility, traps, restoration, route changes | `references/keyboard-focus-and-routing.md` |
 | Labels, validation, recoverable errors, authentication | `references/forms-errors-authentication.md` |
-| Modal dialogs, disclosure, responsive navigation | `references/dialogs-disclosures-navigation.md` |
+| Modal dialogs, nested focus histories, disclosure, responsive navigation | `references/dialogs-disclosures-navigation.md` |
 | Tabs, comboboxes, listboxes, grids, menus, other composites | `references/composite-widgets.md` |
 | Contrast, reflow, zoom, targets, drag, motion, media | `references/visual-input-and-motion.md` |
 | Automated checks, manual protocols, AT matrix, evidence | `references/testing-and-evidence.md` |

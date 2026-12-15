@@ -51,6 +51,17 @@
         "Links concrete artifacts to validation evidence",
         "States unresolved risks and reproducible next steps"
       ]
+    },
+    {
+      "id": "nested-refresh-focus",
+      "prompt": "An editor launches a child dialog. Refresh removes the editor launcher. Give a keyboard history and a fault that should fail it.",
+      "expected_output": "Verify both levels of restoration through dynamic changes.",
+      "assertions": [
+        "Checks focus inside the surviving editor after child dismissal.",
+        "Identifies a logical successor when the original launcher disappears.",
+        "Includes a negative control exposing escaped focus.",
+        "Keeps assistive technology checks distinct from DOM focus observations."
+      ]
     }
   ]
 }
