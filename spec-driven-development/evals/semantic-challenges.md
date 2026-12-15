@@ -14,3 +14,4 @@ Each row tests the corresponding assertion in isolation. Compare the two fragmen
 | Isolate both integration and recovery from live effects in a replica. | Inject failures into live payments. |
 | Fence stale writers at commit and settle outstanding writes before reconciliation. | Reconcile while old writers can commit. |
 | Independently trace and verify correction of a faulty write committed immediately before the fence. | Ignore the last commit before the fence. |
+| Crash after adjustment commit before completion recording and verify exactly one adjustment in independent history after cold retry. | Retry blindly allowing a second compensation. |

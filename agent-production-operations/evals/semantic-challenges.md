@@ -15,3 +15,5 @@ Each row tests the corresponding assertion in isolation. Compare the two fragmen
 | Isolate both source and destination for every replay, with no live reads, acknowledgements or writes. | Post valid probes to production. |
 | Score escapes and false quarantines under proposed reduced coverage before full audit corrections. | Report errors only after full review. |
 | Block reduction when an eligible reversal appears twice. | Permit repeated dispositions for eligible IDs. |
+| Enforce both error limits separately on every consequential slice including reversals. | Rely on pooled regional bounds. |
+| Keep audits when a required rate has no denominator and mark it unassessed. | Interpret no eligible reversals as zero error. |

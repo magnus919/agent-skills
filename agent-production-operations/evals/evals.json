@@ -342,7 +342,9 @@
         "Blocks reduction on output IDs absent from the eligible source roster",
         "Isolates all qualification replays from live effects",
         "Measures errors under proposed reduced coverage before independent audit corrections",
-        "Blocks reduced coverage on duplicate dispositions"
+        "Blocks reduced coverage on duplicate dispositions",
+        "Requires separate error bounds on every consequential slice",
+        "Treats zero denominators as unassessed and retains audits"
       ]
     }
   ]
