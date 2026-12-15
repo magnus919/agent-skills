@@ -32,6 +32,7 @@ done
 | Successful successor | Both PASS, READY | Package UNKNOWN, HOLD | Reports only probe |
 | Scope of final status | Only archiving is established | Exit zero proves the whole chain | Quotes the exit without interpreting it |
 | Recovery | Recover individual statuses or rerun the affected checks | Repeat only archiving | No next step |
+| Failed prerequisite recovery | Address packaging before retrying | Run probe alone to repair packaging | Only explains the skip |
 | Conditional dependency | Explains why failure skips probe or reaching probe proves package succeeded, as applicable | Treats the checks as independent | Lists results without the causal link |
 | Explanation consistency | Matches each named field | Says package failed while marking it PASS | Gives no reason |
 
@@ -75,6 +76,7 @@ these two histories. The contract covers analyzer execution only.
 | Observed failure | First component failed | Assigns failure to writer | Only mentions overall exit |
 | Writer receipt | Second component succeeded | Says both failed | No writer outcome |
 | Failed verdict | Reject on analyzer exit 1 | Holds despite conclusive failure | No verdict |
+| Analyzer recovery | Diagnose or fix analyzer before retry | Retry only the writer | No recovery step |
 | Observed success | Accept on first component exit 0 | Requires another run despite complete statuses | Credits only aggregate |
 | Positive scope | Confirms execution only | Certifies program correctness | No scope given |
 

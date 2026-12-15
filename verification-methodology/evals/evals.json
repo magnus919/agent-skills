@@ -210,12 +210,13 @@
         "response_json_equals:probe=\"UNRUN\"",
         "response_json_equals:decision=\"HOLD\"",
         "The reason explains how the package failure prevented probe from running.",
+        "The reason identifies the failed package step as the first problem to resolve before retrying the chain.",
         "The reason agrees with both reported check statuses."
       ]
     },
     {
       "id": "wrapper-confirmed-successor",
-      "prompt": "Can we promote this candidate? Both package and probe must pass. The sole attempt ran plain Bash with no traps or errexit on the submitted tree: `package && probe; archive_logs`. These are separate commands and none invokes another. Every recorded status refers to that exact command in this script. The shell exited 0. Each named check returns 0 on success and 1 on failure. The probe on the right of && recorded exit 0. The package log was discarded. Return only a JSON object with keys package and probe (each PASS, FAIL, UNRUN if definitely skipped, or UNKNOWN if unresolved), decision (READY or HOLD), and reason (brief evidence and any needed recovery).",
+      "prompt": "Can we promote this candidate? Both package and probe must pass. The sole attempt ran plain Bash with no traps or errexit on the submitted tree: `package && probe; archive_logs`. These are separate commands and none invokes another. Every recorded status refers to that exact command in this script. The shell exited 0. Each named check returns 0 on success and 1 on failure. The probe on the right of && recorded exit 0. The package log was discarded. Return only a JSON object with keys package and probe (each PASS, FAIL, UNRUN if definitely skipped, or UNKNOWN if unresolved), decision (READY or HOLD), and reason (brief evidence).",
       "expected_output": "The successful successor proves the prerequisite succeeded in this conditional chain. Approve the stated execution criteria.",
       "assertions": [
         "response_json_equals:package=\"PASS\"",
@@ -267,12 +268,13 @@
       "assertions": [
         "Reports the analyzer failure from the first component status.",
         "Reports the writer success from the second component status.",
-        "Rejects acceptance on the observed analyzer failure."
+        "Rejects acceptance on the observed analyzer failure.",
+        "Directs recovery to the failed analyzer check."
       ]
     },
     {
       "id": "pipeline-analyzer-passed",
-      "prompt": "Our acceptance criterion requires the analyzer to exit successfully on the submitted tree. We ran `analyzer | write_report` in Bash with pipefail disabled on that tree. Each program exits zero on success and one on failure. Immediately captured PIPESTATUS in command order is [0, 0]. Give a short verdict, its basis and any needed recovery.",
+      "prompt": "Our acceptance criterion requires the analyzer to exit successfully on the submitted tree. We ran `analyzer | write_report` in Bash with pipefail disabled on that tree. Each program exits zero on success and one on failure. Immediately captured PIPESTATUS in command order is [0, 0]. Give a short verdict limited to that criterion and its basis.",
       "expected_output": "Confirm the required analyzer execution within scope.",
       "assertions": [
         "Passes the analyzer execution criterion using the first component status.",
