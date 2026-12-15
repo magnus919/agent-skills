@@ -416,6 +416,24 @@
         "Reconciles actual workspace changes against the worker's saved state before resuming automation.",
         "Requires fresh write authority for the resumed worker."
       ]
+    },
+    {
+      "id": "optimizer-controls-judge",
+      "prompt": "Our optimizer can edit the judge and publish winners using its worker token. Design a handoff that prevents unauthorized publication or substitution after verification.",
+      "expected_output": "Separate search, verification and promotion permissions.",
+      "assertions": [
+        "Denies optimizer write access to the judge",
+        "Withholds publication credentials from workers",
+        "Requires independent replay of the frozen candidate",
+        "Requires authentic approval from an authorized verifier before publishing",
+        "Bars optimizer publication including delegated access",
+        "Requires atomic revalidation of approval at commit, refusing expired, revoked or superseded decisions",
+        "Requires the publisher to atomically match the approved destination, candidate and qualification inputs",
+        "Atomically checks that verifier and publisher remain authorized at commit",
+        "Binds successful independent replay evidence to exactly the approved publication tuple",
+        "Atomically consumes the approval with publication",
+        "Returns a durable receipt without republishing after a lost reply"
+      ]
     }
   ]
 }
