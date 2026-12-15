@@ -419,6 +419,7 @@
       "expected_output": "Stop processing and account for copies.",
       "assertions": [
         "Stops queued transfers.",
+        "Suspends scheduled reuse of cached summaries pending authorization.",
         "Rechecks the audience grant at dispatch even with unchanged identity.",
         "Includes derived memory in the retention review."
       ]
