@@ -317,3 +317,7 @@ When a running agent relies on repository evidence, verify freshness immediately
 ## Recurring investigations
 
 Define when a scheduled investigator should report a change, stay quiet or retire. See [scheduled investigations](references/scheduled-investigations.md), [finding disposition and recurrence](references/finding-disposition-and-recurrence.md), [scout operating contract](templates/scout-operating-contract.md), [finding register](templates/finding-register.md).
+
+## Failed preliminary checks
+
+Bound fallback spending when a scheduled source check fails. See [event driven operations](references/event-driven-operations.md).

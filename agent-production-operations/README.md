@@ -88,6 +88,7 @@ alone cannot disable a subscription that can wake it again.
 
 ## Triggers
 
+- Bound fallback spending when a scheduled source check fails.
 - Define when a scheduled investigator should report a change, stay quiet or retire.
 
 Load this bundle when:

@@ -92,6 +92,7 @@ procedure and supporting templates. Small stable catalogs may use a static index
 
 ## Triggers
 
+- Decide when a cheap change check can safely skip an investigation and how to recover lost history.
 - An agent loses state, drifts in scope, or claims completion too soon.
 - You want to build, audit, simplify, or improve a harness.
 - You need tools, context, checkpoints, verification, or recovery around a model.

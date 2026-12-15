@@ -127,3 +127,7 @@ A necessary product decision or scoped denial remains visible. A lower raw
 intervention count with an escaped defect does not show improvement.
 Use the existing [trajectory review](../../agent-evals-and-observability/references/trajectory-review.md)
 detail and privacy contract for instrumented comparisons.
+
+## Skipping scheduled work
+
+Decide when a cheap change check can safely skip an investigation and how to recover lost history. See [execution prechecks](execution-prechecks.md), [investigative memory](investigative-memory.md), [execution precheck contract](../templates/execution-precheck-contract.md), [investigative memory record](../templates/investigative-memory-record.md).
