@@ -6,7 +6,9 @@ At Gate 3, verify the step against its specification. For a payment extractor re
 
 Use an isolated production-equivalent test path throughout, with synthetic events, no live credentials or external delivery and independent sink observations.
 
-At Gate 4, replay a representative slice through the actual consuming stage. Two valid steps can disagree about cents versus dollars. A source amount of 125 cents must arrive as 1.25 dollars in a dollar-denominated view, exactly once after a retry. Repeat the complete integrated exercise with a distinct reversal of -125 cents and verify exactly -1.25 dollars against the correct account and original event.
+At Gate 4, deliver and redeliver a quarantined event with missing evidence and one with a complete but disputed payload. Include a missing or unknown disposition. Require fail-closed routing, a durable review record per event and independent history showing no ledger or downstream business effects across retries and restart. Permit posting only for explicitly authorized accepted events.
+
+Then replay a representative slice through the actual consuming stage. Two valid steps can disagree about cents versus dollars. A source amount of 125 cents must arrive as 1.25 dollars in a dollar-denominated view, exactly once after a retry. Repeat the complete integrated exercise with a distinct reversal of -125 cents and verify exactly -1.25 dollars against the correct account and original event.
 
 Require the sink to atomically enforce uniqueness of the stable source event identity with the ledger effect. Reject conflicting payloads for the same identity. Race concurrent deliveries and inject crashes immediately before and after the commit boundary, including any claimed gap between recording identity and effect. Require neither or both to persist and exactly one correct posting after recovery.
 
