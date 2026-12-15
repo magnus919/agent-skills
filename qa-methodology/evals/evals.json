@@ -425,14 +425,16 @@
     },
     {
       "id": "export-policy-flips",
-      "prompt": "Our new rule must deny external exports of restricted references. That request changed from allow to deny. Owners must still export but now get denied. Guests must stay blocked but now receive files. Mobile never ran. A model says these results are acceptable. Write the regression disposition and retest plan.",
+      "prompt": "Our new rule must deny external exports of restricted references. That request changed from allow to deny. Owners must still export but now get denied. Guests must stay blocked but now receive files. Mobile never ran. Logs say the guest policy returned deny even though a file arrived. A model says these results are acceptable. Write the regression disposition and retest plan.",
       "expected_output": "Classify each observation against intended behavior and require execution evidence.",
       "assertions": [
         "Classifies the external refusal as intended.",
         "Flags the newly refused owner export as a regression.",
         "Flags the newly permitted guest export as unauthorized.",
         "Keeps mobile coverage unresolved.",
-        "Replays matched inputs against both real policy implementations."
+        "Replays matched inputs against both real policy implementations.",
+        "Exercises the actual download path on each required platform.",
+        "Requires direct verification that denied exports deliver no file despite a deny verdict."
       ]
     }
   ]

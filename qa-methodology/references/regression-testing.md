@@ -126,6 +126,8 @@ Illustrative export review after restricting shared downloads with a reference c
 | Suspended member | Deny | Deny | Deny | Preserved control |
 | Owner on required mobile client | Allow | Unrun | Allow | Coverage open |
 
-Inspect unchanged decisions too. Both revisions might violate the contract. For a denial, verify no file was delivered. For a successful export, inspect the rows and header after reopening settings. Retain confirmed misses as regression fixtures. Re-run the affected matrix after correction and keep release evidence incomplete while a required platform is unmeasured.
+Inspect unchanged decisions too. Both revisions might violate the contract. Then exercise the actual download path on each required platform against both revisions in a controlled environment. Record the policy verdict separately from the delivery outcome. Start with an empty destination and verify the observer can detect an allowed control download. For each required denial, check the response for exported content and the destination for a delivered file through completion, including deferred delivery. A deny verdict followed by delivered data is a regression. If the path or observer is unavailable, leave delivery unverified.
+
+For a successful export, inspect the rows and header after reopening settings. Retain confirmed misses as regression fixtures. Re-run the affected matrix after correction and keep release evidence incomplete while a required platform is unmeasured.
 
 Crew's [differential classifier](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/scripts/deny_diff.py#L686-L725) compares both directions. Its [scope review](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/.github/workflows/security-scope-review.yml#L2181-L2248) focuses on new refusals. The export example generalizes that technique.
