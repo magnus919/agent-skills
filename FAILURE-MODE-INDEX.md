@@ -4,6 +4,7 @@ Use this index when the work is blocked by a recognizable failure pattern rather
 
 | Failure mode | Signals | Load |
 |---|---|---|
+| A green build still needs a maintainer to finish the task | Hidden setup, omitted consumer checks or expired qualification | [repository-readiness](repository-readiness/SKILL.md) |
 | The premise may be wrong | A plausible explanation has not been checked against source or live output | [systematic-debugging](systematic-debugging/SKILL.md) |
 | A tool or API may be missing | You are about to build a workaround without checking the native capability | [agent-skills](agent-skills/SKILL.md), then the domain skill |
 | Work keeps escalating | Two materially different approaches failed | [systematic-debugging](systematic-debugging/SKILL.md) |

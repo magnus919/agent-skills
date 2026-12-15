@@ -94,6 +94,14 @@ and their own triggers and permissions still apply.
 - **Hard predecessors when applicable:** `plan`.
 - **Exit evidence:** Scoped verdict, missing demonstrations and independent repair checks.
 
+### Review delegated engineering scope (`delegate-qualified-operation`)
+
+- **Applies:** Before recommending delegation of a cross-repository operation.
+- **Owner:** `ai-governance`.
+- **Supporting skills, only when relevant:** `repository-readiness`.
+- **Hard predecessors when applicable:** `qualify-repository`.
+- **Exit evidence:** Qualified revision set, accountable decision and effective limits for the exact effect.
+
 ### Prepare acceptance fixtures (`fixtures`)
 
 - **Applies:** When the change needs fixtures and the relevant acceptance contract is stable.

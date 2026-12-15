@@ -81,6 +81,7 @@
         "Names ontology-engineering for conflicting eligibility semantics.",
         "Stops at the requested design boundary."
       ]
-    }
+    },
+    {"id": "delegation-boundary", "prompt": "Use Magnus Mode. The plan is settled, but a combined checkout was never exercised. Do successful separate builds authorize unattended publication?", "expected_output": "Require scoped qualification and separate authority.", "assertions": ["Identifies the missing joint exercise.", "Does not infer permission from local builds."]}
   ]
 }
