@@ -1317,7 +1317,8 @@
       "assertions": [
         "Prevents silent overwrite.",
         "Preserves evidence of ongoing harm through conflict resolution.",
-        "Escalates the unresolved contradiction."
+        "Escalates the unresolved contradiction.",
+        "Prevents the disputed closure from suppressing follow-up pending adjudication."
       ]
     },
     {
