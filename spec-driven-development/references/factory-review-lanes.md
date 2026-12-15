@@ -132,3 +132,11 @@ For each finding, name the contract revision, observed behavior, evidence owner 
 | Reviewer prefers replacing the test framework | Route separately for prioritization. Do not consume the current repair budget. |
 
 Retain independent engineering objections when behavior passes. When review exhausts the time or attempt limit, return the unresolved evidence to the decision owner. Neither a new reviewer nor a revised plan resets the limit.
+
+## Subtract work introduced during repair
+
+Freeze the original example and compare the first reviewed diff with today's. Map each added mechanism to the finding that motivated it. When fixes keep touching the same area, ask what would fail if each addition disappeared. Compare deleting it, replacing it with a smaller change, retaining it for a demonstrated constraint or restarting from a known revision within the grant.
+
+For the reference-column export, a new preference framework creates migration and caching failures. Try the existing setting reader in isolation. If it restores the requested column, remove the unnecessary machinery. Preserve the old-client default even when the new path passes. Save, reopen and export with the option on and off, then replay the old-client failure. Record the residual risk and remaining budget. Stop at the original limit if any required proof is missing.
+
+Crew's [recurrence detector](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/builtin_skills/kirocrew-dev/kirocrew-prepare-pr/scripts/pr_findings.py#L180-L315) triggers a [retrospective](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/builtin_skills/kirocrew-dev/kirocrew-prepare-pr/references/round-retrospective.md). Choose thresholds for the local repair budget.

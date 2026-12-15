@@ -26,6 +26,28 @@
         "Treats stale absence as inconclusive.",
         "Requires destination-enforced idempotency before retry."
       ]
+    },
+    {
+      "id": "late-readiness",
+      "prompt": "The queue tree passed. PR readiness was pending at 12:01, merge landed at 12:02 and PR success arrived at 12:03. Another merge has conflicting statuses at the same instant with no ordering key. Audit both and recommend action.",
+      "expected_output": "Reconcile actual effects and reconstruct the historical status without retroactive approval.",
+      "assertions": [
+        "Records pending PR readiness at the first merge despite queue success.",
+        "Identifies the later green as current evidence only.",
+        "Leaves the equal-time conflict unresolved without trustworthy ordering.",
+        "Reconciles the landed result without repeating the merge."
+      ]
+    },
+    {
+      "id": "rebuilt-candidate",
+      "prompt": "Our tested RC exported the right columns. The stable build from the same commit has a different digest after version stamping. What evidence carries over and what do we need before and after publication?",
+      "expected_output": "Keep source evidence and qualify the stable package independently.",
+      "assertions": [
+        "Retains applicable unchanged source review.",
+        "Requires provenance for the new digest.",
+        "Exercises the export journey on the installed stable build.",
+        "Checks the digest at the publication destination."
+      ]
     }
   ]
 }

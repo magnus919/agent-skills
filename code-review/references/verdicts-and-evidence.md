@@ -168,3 +168,9 @@ unacceptable, which is often the trigger for revisiting the decision.
 - An approval that outlived the revision it approved.
 - "Approved with comments" used to avoid blocking a real defect.
 - A record with no evidence, written after the fact to satisfy a process.
+
+## Follow a deferred defect past merge
+
+Distinguish an optional preference from a confirmed defect whose risk an authorized owner accepts temporarily. For the latter, retain the finding, affected revision, risk decision, open follow-up, assignee, review date and verification needed for closure. If the ticket lacks an owner, return that gap to the decision owner. If the tracker cannot be read, retry within budget or report verification pending. An outage supplies no evidence that the ticket is missing.
+
+At the review date, verify the repair on the affected path or obtain an explicit renewed risk decision. A closed ticket alone cannot demonstrate a fix. Keep release blockers open until policy allows disposition. Crew separates [tracking checks](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/.github/scripts/release_record.py#L205-L228) from an [overdue audit](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/.github/workflows/deferred-findings-audit.yml#L72-L96). Neither establishes correctness.

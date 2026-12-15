@@ -152,3 +152,11 @@ The AI pre-review brief template is a working starting point.
   checked.
 - Do not credit model review toward a review-quorum requirement without saying so
   in the record.
+
+## Reconcile a new review with an earlier ruling
+
+For each candidate, reconstruct the triggering input, reachable path and observable consequence. Actively seek a guard, caller constraint or test that would disprove it. Preserve material uncertainty when you cannot establish reachability. Keep a short history keyed by the violated promise and instance, with revision, counterevidence, decision owner, rationale and conditions for reopening.
+
+Suppose a reviewer dismissed a missing reference-column check because every interactive download passed through an entitlement guard. The handler moved. Trace the guard again before suppressing the duplicate. A scheduled export that reaches the serializer directly is a separate finding even if the flagged line is identical. Reopen the original if its guard changed. A clean rerun on unchanged code supplies no disposition for a previously evidenced blocker.
+
+Compare Crew's [falsification pass](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/.github/review-prompts/gpt-falsification-mandate.md) and [prior ruling instructions](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/.github/review-prompts/gpt-round-convergence.md). These are review prompts. Verify the path independently before adopting a verdict.

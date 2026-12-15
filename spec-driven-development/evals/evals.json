@@ -269,6 +269,17 @@
         "Independently verifies repair of an in-flight error committed immediately before fencing",
         "Verifies exactly one compensation after a crash between adjustment commit and completion record"
       ]
+    },
+    {
+      "id": "repair-created-scope",
+      "prompt": "One attempt remains to fix an optional export column missing after reopening. A new settings framework introduced migration and cache failures. Older clients without the field also crash. The existing reader supports defaults. Plan the last attempt.",
+      "expected_output": "Reduce self-created scope while protecting the original and compatibility requirements.",
+      "assertions": [
+        "Evaluates removing the new framework in favor of the existing reader.",
+        "Retests the requested column after reopening.",
+        "Checks the older client without the field.",
+        "Stops at the original attempt limit if proof remains incomplete."
+      ]
     }
   ]
 }

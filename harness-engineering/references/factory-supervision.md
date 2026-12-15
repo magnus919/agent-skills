@@ -94,3 +94,17 @@ Motivation: Cole Medin's [manager agent, 15:32](https://www.youtube.com/watch?v=
 and [protected files, 16:35](https://www.youtube.com/watch?v=GQatuTWSRqY&t=995s),
 16 October 2026. His account reports practical benefit; the recovery and enforcement
 procedure here is catalog synthesis, not a reproduced benchmark or a deployed runtime.
+
+## When green checks have no identifiable revision
+
+A supervisor deciding whether to advance an export fix needs two facts. What did CI observe? Which candidate did it observe? Keep them separate in the existing work record.
+
+| Observation | Decision for an exact-revision gate |
+|---|---|
+| CI reports success but both reads of the PR head fail | Retain the reported success as unattributed. Hold acceptance and request the check producer's immutable run record. |
+| Head changes during the read | Discard the inferred association. Retrieve evidence for the new head. Matching reads alone cannot rule out an intervening change. |
+| Trusted run names reviewed head H and required base B, with applicable checks complete | Credit those checks to H on B. Advance only the authorized step once other prerequisites are satisfied. |
+
+Record the requested transition, producer, run ID, applicability and exclusions, observation time, decision time and owner. Keep open findings and scoped exceptions alongside the result. Recheck current head and target before publishing. Use a conditional transition where supported. If an unexpected merge already landed, reconcile its actual tree and historical decision before any further action. Never repeat a completed merge.
+
+The [Crew acceptance function](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/builtin_skills/goal-conductor/scripts/accept_eval.py#L735-L784) can return a pass with unknown head. The stricter attribution rule above applies when the decision requires a specific revision.
