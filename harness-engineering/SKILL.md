@@ -264,7 +264,3 @@ outcomes to the harness decision after the model-level contract is reviewed.
 When a workflow embeds authoritative business rules, use [spec-driven-development's policy recipe](../spec-driven-development/references/executable-business-policy.md) and [release contract](../spec-driven-development/templates/BUSINESS-POLICY.md). The harness selects approved versioned inputs, separates explanation from evaluation, and re-checks execution authority against current state. Keep clause interpretation and translation-fidelity fixtures with the policy owner; do not duplicate policy authoring here.
 
 For assisted runs, [identify rescue](references/hidden-rescue.md) and [record interventions](templates/hidden-rescue.md).
-
-## Skipping scheduled work
-
-Decide when a cheap change check can safely skip an investigation and how to recover lost history. See [execution prechecks](references/execution-prechecks.md), [investigative memory](references/investigative-memory.md), [execution precheck contract](templates/execution-precheck-contract.md), [investigative memory record](templates/investigative-memory-record.md).
