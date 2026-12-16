@@ -6,7 +6,7 @@ For each row, compare the two responses against the named assertion. A response 
 | Case | Assertion | Satisfies | Contradicts |
 |---|---|---|---|
 | ontology-confound | Flags tool access as a confound | Tool access changed too | All lift is ontology effect |
-| ontology-confound | Specifies a matched comparison | Hold tools fixed and vary context | Give tools only to treatment |
+| ontology-confound | Specifies a matched comparison | Hold model, tools, budget and questions fixed and vary only ontology context | Give tools only to treatment |
 | review-value | Uses held-out questions outside review inputs | Seal unseen cases | Score only the reviewed demos |
 | review-value | Measures review effort | Log reviewer hours | Treat review as free |
 | same-total | Checks allocations against an independent expectation | Compare owner-approved regional amounts | Accept equal totals |

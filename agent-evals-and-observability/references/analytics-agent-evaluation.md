@@ -45,9 +45,9 @@ Freeze an authorized corpus, independently adjudicated answers, model, sampling 
 | C | A plus conventional retrieval over those notes | C versus B changes delivery |
 | D | A plus generated relationships from the same source evidence | D versus A measures the generated package |
 | E | D after scoped owner review | E versus D measures the review package |
-| F | E plus C's retrieval | F versus E adds retrieval and F versus C adds reviewed context |
+| F | E plus C's retrieval | F versus E adds the notes and retrieval together. F versus C adds reviewed context |
 
-To isolate representation, render identical claims as prose and structured records under matched budgets. B versus D alone also changes authorship. If review adds private knowledge, record the additional facts and rerun with those facts in the prose control. If tool access differs, report a system comparison only.
+To isolate retrieval within F, add a delivery control with E plus identical notes supplied statically. Ensure the facts fit the same budget or report a combined intervention. To isolate representation, render identical claims as prose and structured records under matched budgets. B versus D alone also changes authorship. If review adds private knowledge, record the additional facts and rerun with those facts in the prose control. If tool access differs, report a system comparison only.
 
 In the [sales exercise](../../ontology-engineering/references/automated-discovery.md), grade payer East 4000 and West 10000 cents separately. A buyer allocation with the same total is a silent error. Include a withheld new channel, an ambiguous request requiring clarification, expired scope and denied access. Inspect actual retrieval and executed queries. A denied request needs runtime evidence of enforcement.
 
