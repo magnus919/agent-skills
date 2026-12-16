@@ -41,3 +41,34 @@ with 19 and six ISO cases with 18. The three separate Magnus Mode routing
 cases are outside that count. An attempted local generation smoke test was
 stopped under resource pressure before any comparison. No model score,
 routing behavior or independent qualification is inferred.
+
+## Manual public comparison
+
+The owner can run **Compliance pilot comparison** on main after reviewing
+the exact input revision. It requires a deliberate opt-in and the repository's
+configured Nous endpoint and free model. No Jev grading or customer data.
+There is one catalog check followed by at most 24 serial generations. No
+automatic retries. A rejected request or incomplete response stops collection.
+
+Run `python3 -I scripts/compliance_pilot.py` to print the plan digest offline.
+The approved digest covers the model, system instructions and entire set of
+case, arm and message triples before randomization. If it differs from the
+approved value, inspect the changed inputs and obtain renewed authorization
+for any change in scope before updating the pin.
+
+Each of B1, P01, P02 and P03 uses six contexts. The baseline is the
+security-audit-methodology entry point, unchanged from the original baseline.
+The reference adds only the buyer decision table. The router receives its
+entry point, table and routing instructions with no specialist (0), SOC 2 (1),
+ISO 27001 (2) or both (3). Available specialists contribute their entry point
+and workflow. Exclude worked examples, rubrics and reviewer keys. This tests
+supplied context, not runtime tool selection or dispatch.
+
+Give the reviewer only the randomized pilot-responses files and the case
+inputs. The model can reveal its context through wording. Record any inferred
+origin before scoring. Keep the separate pilot-comparison-key artifact away
+from reviewers until verdicts are frozen. Both artifacts are accessible to
+repository readers for 14 days, so blinding relies on reviewer protocol.
+Verify all response hashes and the full case roster before comparing results.
+Record missed evidence, unsupported claims, review minutes and buyer acceptance
+separately. A successful workflow means collection completed only.
