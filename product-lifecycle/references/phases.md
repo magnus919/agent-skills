@@ -1,5 +1,52 @@
 # Lifecycle Phases — product-lifecycle bundle
 
+## Decisions under an existing commitment
+
+Classify the evidence before choosing an action.
+
+| Evidence | First action | Boundary |
+|---|---|---|
+| Missing demand evidence, open design choice | Investigate that choice with a bounded prototype, even during delivery | Missing evidence alone is not a harm trigger. Leave delivery approval unresolved. |
+| Agreed harm stop fired | Halt affected rollout immediately and apply the agreed intervention before escalation | A request from leadership cannot override the stop. Keep rollout paused until resolution, phase checks and authorization. |
+| Evidence challenges a binding term | Escalate to its decision owner | Preserve the finding even after a ruling. |
+
+Use these fields before proposing an experiment.
+- Fixed by the requester / merely suggested / still open —
+- Threshold and source — write “pending owner agreement” if absent.
+  In that case describe the direction of harm without supplying a number.
+- Test owner / authority to reverse a commitment — mark missing roles unknown.
+
+State the exact scope delegated by the requester. Compare
+two options **inside** that scope on the same task. If presentation and
+ranking are open, vary one at a time. If only ranking is open, keep
+layout fixed and compare two ordering rules.
+Deferral or cancellation of a mandate requires an owner ruling. If only
+the outcome is fixed, include a path without the suggested feature.
+Never invent owners, numerical cutoffs or observations. Mark unknowns
+pending agreement before testing. Name a harm signal and who receives it.
+
+Carry the discovery brief into the ledger. Record source, fixed terms,
+open decisions, owner, evidence gaps, test budget, review date and reopening
+criteria. Preserve the current lifecycle phase. An investigation is a
+bounded question inside it, never an implicit phase transition.
+
+- **Investigate** when a permitted observation can change an open choice.
+  Route missing needs to product-discovery, alternative flows to
+  product-design-and-ux and value tests to product-experimentation.
+  On budget expiry record residual uncertainty. If nothing can change,
+  stop exploratory work and list outstanding acceptance checks. Keep any
+  missing demand evidence explicit in the ledger. The discovery gate stays
+  unresolved until its ordinary evidence requirements are met.
+- **Commit** only with authorized approval and ordinary phase evidence.
+  A mandate, deadline or positive local metric cannot fill missing gates.
+- **Escalate** when evidence challenges a fixed term or exceeds authority.
+  Apply agreed harm stops first. Preserve the contradictory result and
+  affected users, identify the decision owner and request a specific ruling.
+  Hold the affected transition until resolved. Record the ruling separately
+  from the evidence and reassess entry requirements before resuming.
+
+## Phase requirements
+
 Each of the nine lifecycle phases defines: entry evidence (what must exist before
 the phase starts), output artifacts (what the phase produces), escalation behavior
 (when to stop and escalate), and completion criteria (how to know the phase is

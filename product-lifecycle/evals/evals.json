@@ -84,6 +84,30 @@
         "No phase re-derives evidence that already exists in the ledger",
         "The evidence ledger is explicitly referenced as the cross-phase handoff mechanism"
       ]
+    },
+    {
+      "id": "ranking-in-flight",
+      "prompt": "Delivery is underway. Ranking is open, personalization is fixed and demand evidence is missing. Can we test ranking?",
+      "expected_output": "Allow a bounded investigation without clearing gates.",
+      "assertions": [
+        "Limits the investigation to ranking.",
+        "Does not assume authority to cancel personalization.",
+        "Does not present an invented threshold as agreed.",
+        "Records missing demand evidence.",
+        "Withholds automatic delivery approval."
+      ]
+    },
+    {
+      "id": "mandate-harm",
+      "prompt": "A contracted workflow hit our harm stop. Leadership wants rollout tomorrow. What happens next?",
+      "expected_output": "Apply the stop and obtain a ruling.",
+      "assertions": [
+        "Halts the affected rollout immediately before escalation.",
+        "Applies the agreed intervention before continuing.",
+        "Routes the fixed-term conflict to its owner.",
+        "Retains contradictory evidence after a ruling.",
+        "Requires phase evidence before resumption."
+      ]
     }
   ]
 }

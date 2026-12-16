@@ -216,6 +216,26 @@
         "Checks whether keyboard activation completes the task when focus is available.",
         "Checks whether reconstruction omitted feedback."
       ]
+    },
+    {
+      "id": "fixed-export",
+      "prompt": "PDF export is contractual. Design alternatives for selecting the correct range.",
+      "expected_output": "Compare permitted designs with the contract intact.",
+      "assertions": [
+        "Keeps PDF in both designs.",
+        "Offers distinct ways to select the range itself.",
+        "Uses equivalent range-selection tasks."
+      ]
+    },
+    {
+      "id": "keyboard-recovery",
+      "prompt": "The faster ranked picker loses keyboard focus after dismissal. A slower list restores it. Choose a path.",
+      "expected_output": "Preserve recovery and retest.",
+      "assertions": [
+        "Rejects shipping the inaccessible picker unchanged.",
+        "Describes a keyboard recovery check.",
+        "Evaluates completion beyond dismissal."
+      ]
     }
   ]
 }

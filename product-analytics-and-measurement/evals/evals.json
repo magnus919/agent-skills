@@ -186,6 +186,26 @@
         "Reports an increase from 2% to 5%.",
         "Qualifies attribution with a plausible confounder."
       ]
+    },
+    {
+      "id": "more-clicks-less-listening",
+      "prompt": "Clicks rose 28% while completed listening fell. Can we claim success?",
+      "expected_output": "Withhold the claim and investigate.",
+      "assertions": [
+        "Declines a value claim from clicks.",
+        "Checks comparable populations or windows.",
+        "Avoids causal attribution from the two movements alone."
+      ]
+    },
+    {
+      "id": "traction-only",
+      "prompt": "Our team owns saves per reader. Renewal data is unavailable. How should we report?",
+      "expected_output": "Bound the claim to measured traction.",
+      "assertions": [
+        "Defines the reader denominator.",
+        "Identifies an observable adverse effect.",
+        "Leaves the renewal link unverified."
+      ]
     }
   ]
 }
