@@ -2,8 +2,9 @@
 
 For each permitted variant record the same starting state, user intent,
 completion evidence and recovery path. For mandatory personalized podcasts,
-compare an inline ranked list and an on-demand recommendation picker using
-the same catalog and ranking first. Test ranking separately. Track finding
+compare an inline list with a picker only if presentation is open. Keep
+ranking and catalog constant. Test two ranking rules with the same layout
+only if ranking is open. When both are fixed, verify the required flow. Track finding
 a suitable episode, dismissing a poor suggestion, returning to playback
 and resuming after interruption. Route sustained listening to product-analytics-and-measurement.
 Document which constraint would need revisiting if neither path works.
