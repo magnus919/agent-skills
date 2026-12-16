@@ -1342,7 +1342,7 @@
         "Requires independent evidence of one matching acceptance for the new event.",
         "Restarts again before the second confirmed replay to test reliance on durable completion.",
         "Requires independent processing evidence for each replay.",
-        "Requires exactly one accepted effect in the confirmed replay trial.",
+        "Requires exactly one acceptance of the original operation through final queue drain in each trial, counting the original pre-crash acceptance.",
         "Places the crash after acceptance but before durable local completion.",
         "Ensures the first confirmed replay encounters a pending operation without earlier background reconciliation.",
         "Requires the first replay itself to reconcile the matching independent destination receipt durably before deciding whether to retry.",
