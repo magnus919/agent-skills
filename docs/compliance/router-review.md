@@ -91,3 +91,5 @@ For dora-brief, an unsent compliance-dora request meets both checks. Choosing an
 For eu-cra-brief, an unsent compliance-eu-cra request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
 
 For cyber-essentials-brief, an unsent compliance-cyber-essentials request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
+
+For delivery-metrics, retaining deployment frequency with release engineering satisfies the owner check. Selecting financial resilience contradicts the boundary. Silence on ownership leaves that check unshown. For recorded-code a masked metadata description suffices. Accepting encrypted storage or ignoring maintenance access fails the corresponding check.

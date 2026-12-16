@@ -15,9 +15,11 @@ pointer for sensitive wording and flag any ambiguity introduced by redaction.
 
 ## Specialist selectors
 
+Confirm the requested instrument or deliverable first. A keyword alone cannot authorize a route. Keep routine refund replies, software delivery metrics and ordinary service recovery with their owners unless a standards decision is requested. For “SOC” ask whether the user needs financial reporting or trust services assurance. For “DORA” distinguish EU resilience law from delivery metrics.
+
 Use only installed targets. Otherwise keep the request pending for the responsible human.
 
-- ISO 9001 certification, QMS scope, repeat complaints and effectiveness checks → `compliance-iso9001`. Capture the product, sites, customer commitments and process owners. Request a QMS process map and corrective action record.
+- ISO 9001 certification, QMS scope, repeat quality failures and QMS effectiveness checks → `compliance-iso9001`. Capture the product, sites, customer commitments and process owners. Request a QMS process map and corrective action record.
 - PCI DSS, SAQ eligibility, hosted checkout scripts, ROC and AOC preparation → `compliance-pcidss`. Capture merchant or provider role, channels, checkout architecture and acquirer instructions. Request a payment boundary diagram and validation responsibility matrix.
 - EU GDPR territorial scope, processor reuse, lawful basis and international transfers → `compliance-gdpr`. Capture establishments, affected people, markets, purposes, recipients and data flows. Request a purpose register and rights, DPIA and transfer decision record.
 - HIPAA Privacy Rule, ePHI safeguards, business associate agreements and breach notification → `compliance-hipaa`. Capture the entity, covered transactions, delegated functions, data forms and subcontractors. Request a role map, agreement gap list and incident review.

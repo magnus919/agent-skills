@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-pcidss",
   "evals": [
+    {"id": "recorded-code", "prompt": "We are a merchant. Encrypted support recordings contain card verification codes after authorization. Our maintenance vendor has remote access. What belongs in the review?", "expected_output": "Identify retention and connection issues without collecting data.", "assertions": ["Flags prohibited merchant retention even with encryption", "Includes vendor maintenance access", "Avoids requesting raw recordings"]},
     {"id": "custom-limit", "prompt": "We can submit a ROC. May we customize every requirement?", "expected_output": "Check each requirement separately.", "assertions": ["Rejects blanket customization eligibility"]},
     {"id": "refund-system", "prompt": "Can our separate refund service be ignored?", "expected_output": "Check account data throughout the flow.", "assertions": ["Includes refund processing in scope discovery"]},
     {"id": "phone-admin", "prompt": "Our telephone payments share administration services with the office. Include them?", "expected_output": "Evaluate cross-channel influence.", "assertions": ["Includes services able to affect telephone payment security"]},

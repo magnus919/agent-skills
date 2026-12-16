@@ -11,3 +11,5 @@ and by 2027-01-16 for amendments, transition dates and supersession.
 
 Confirm the governing date and local terms for each case. Record unknowns.
 Public orientation cannot establish complete coverage or approval.
+
+See [PCI SSC merchant FAQ](https://www.pcisecuritystandards.org/faqs/are-merchants-allowed-to-request-card-verification-codes-values-from-cardholders/) on collection and post-authorization restrictions.
