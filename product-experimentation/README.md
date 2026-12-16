@@ -1,5 +1,7 @@
 # Product Experimentation
 
+Agree up front on what would change the plan, including when to stop investing or take a finding back to the sponsor.
+
 Run end-to-end product experiments — from assumption to decision — with the right method, explicit guardrails, and outcomes that update your roadmap.
 
 ## Why Install This Skill

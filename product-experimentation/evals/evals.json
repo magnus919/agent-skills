@@ -18,6 +18,27 @@
         "Withholds general rollout pending investigation.",
         "Separates navigation from feedback effects."
       ]
+    },
+    {
+      "id": "sponsor-override",
+      "prompt": "Our agreed stop condition fired but the sponsor wants a win. Write the readout.",
+      "expected_output": "Apply the rule and escalate the disagreement.",
+      "assertions": [
+        "Preserves the adverse finding.",
+        "Applies the agreed stop.",
+        "Identifies who must resolve the override request."
+      ]
+    },
+    {
+      "id": "qualitative-value",
+      "prompt": "We can manually curate podcasts for a few listeners. How can we learn whether they value this before automating?",
+      "expected_output": "Design a small behavioral value test.",
+      "assertions": [
+        "Identifies voluntary behavior beyond usability.",
+        "Specifies what result would stop investment.",
+        "Defines a disposition for inconclusive evidence.",
+        "Does not require a statistical A/B test."
+      ]
     }
   ]
 }

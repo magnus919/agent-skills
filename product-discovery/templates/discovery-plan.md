@@ -1,5 +1,7 @@
 # Discovery Plan: [Project Name]
 
+For constrained work, attach the [brief](constrained-discovery-brief.md) and limit interviews to decisions that can change. Record excluded questions and their owners.
+
 ## Stakeholder Map
 
 | Name/Role | Type (Knowledge/Authority/Affected/Implementation) | Priority | Interviewed? |

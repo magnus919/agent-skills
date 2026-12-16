@@ -1,6 +1,6 @@
 # Readout and Learning Entry
 
-Document the outcome of a product experiment and what changed as a result. Every experiment must produce at least one concrete change — otherwise the experiment was not worth running.
+Document the outcome of a product experiment and what changed as a result. Link the assumption ID, evidence and pre-agreed rule to the actual disposition and owner. Document deviations. Inconclusive evidence cannot confer approval. Apply the pre-agreed action, including no-ship at a deadline, without changing the evidence classification.
 
 ## Experiment Reference
 
@@ -20,15 +20,17 @@ Document the outcome of a product experiment and what changed as a result. Every
 - **Guardrail status:** (all passed / failures listed below)
 - **Qualitative observations:**
 
-## Decision
+## Decision (after the experiment)
 
-- **Decision:** (ship / no-ship / inconclusive)
+- **Finding:** (supporting / contradictory / inconclusive, with guardrail status)
+- **Action and scope:** (record all applicable actions such as revise ranking, stop, escalate a fixed term or collect more evidence)
+- **Rollout decision, if in scope:** (ship / no-ship / hold for evidence)
 - **Decision owner:**
 - **Rationale:** (include which criteria were weighted and why)
 
 ## Decision Impact
 
-Record at least one concrete change. If nothing changed, state why and whether the experiment was worth running.
+Record any decision or learning update, including a hold. If nothing changed, state why and whether the experiment was worth running.
 
 | Impact type | Description | Where recorded |
 |-------------|-------------|----------------|

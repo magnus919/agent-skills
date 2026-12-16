@@ -1,5 +1,7 @@
 # Product Methodology — Prioritize, Decide, Specify, Communicate
 
+Work backwards from a proposed feature to see which customer needs and business benefits still need evidence.
+
 Translate validated evidence into prioritized backlogs, documented decisions, actionable specifications, and audience-specific stakeholder communications.
 
 ## Why Install This Skill
