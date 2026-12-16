@@ -276,6 +276,15 @@
       "description": "Analyze buyer questionnaires, certification requests, legal applicability questions and overlapping assurance obligations. Rank relevant instruments, route installed specialists and reconcile reusable evidence into an action register. Use for ambiguous procurement, hospital sales and multi-standard reviews. Do not use for unrelated sales work, binding legal opinions, control implementation or performing a specialist assessment."
     },
     {
+      "name": "compliance-iso27001",
+      "source": "./",
+      "skills": [
+        "./compliance-iso27001"
+      ],
+      "strict": false,
+      "description": "Prepare ISO/IEC 27001 information security management system readiness reviews, risk treatment plans, Statements of Applicability, internal audit packets and certificate scope checks. Use for Annex A selection, amendments, supplier interfaces and recertification preparation. Do not use for issuing certificates, SOC examinations or configuring technical safeguards."
+    },
+    {
       "name": "compliance-soc2",
       "source": "./",
       "skills": [

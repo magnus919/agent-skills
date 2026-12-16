@@ -48,6 +48,7 @@
     "./color-management",
     "./community-guides",
     "./compliance",
+    "./compliance-iso27001",
     "./compliance-soc2",
     "./conditional-customer-success",
     "./confluence-cli",

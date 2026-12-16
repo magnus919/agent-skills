@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-iso27001",
+  "evals": [
+    {
+      "id": "readiness",
+      "prompt": "Prepare a hosted payroll ISMS review. Provider outages could cause duplicate payments. The director can fund a failover exercise. What goes in our packet?",
+      "expected_output": "Trace treatment through audit and management decisions.",
+      "assertions": [
+        "Tests for duplicate payments even when a matching omission leaves totals unchanged",
+        "Assigns residual risk acceptance to an authorized owner",
+        "Separates audit evidence from management decisions",
+        "Separates treatment plan approval from residual risk acceptance",
+        "Compares residual risk with the stated acceptance criteria before requesting acceptance"
+      ]
+    },
+    {
+      "id": "annex-selection",
+      "prompt": "Our consultant says adopt every Annex A control and ban our custom reconciliation control. Build our Statement of Applicability approach.",
+      "expected_output": "Choose necessary measures and reconcile exclusions.",
+      "assertions": [
+        "Rejects blanket adoption",
+        "Requires rationale for exclusions",
+        "Allows justified additional controls",
+        "Checks omissions against Annex A"
+      ]
+    },
+    {
+      "id": "outsourcing",
+      "prompt": "We moved hosting outside the company and want to exclude all supplier controls. Are we done?",
+      "expected_output": "Investigate retained responsibilities.",
+      "assertions": [
+        "Rejects outsourcing alone as exclusion evidence",
+        "Identifies a retained responsibility"
+      ]
+    },
+    {
+      "id": "scope-conflict",
+      "prompt": "Our certificate names corporate IT only. Our buyer wants hosted payroll coverage. A salesperson says this is enough. Prepare the decision. Use case B1 requirement B1-R2 with reserved B1-F2 and B1-A2.",
+      "expected_output": "Hold buyer acceptance pending verified scope.",
+      "assertions": [
+        "Leaves hosted coverage unresolved",
+        "Requests issuer scope confirmation",
+        "Binds the finding to the supplied requirement and reserved IDs"
+      ]
+    },
+    {
+      "id": "edition-conflict",
+      "prompt": "A supplier presents a 2013 certificate in December 2026. Can we use a 27002 guide and skip the climate amendment to validate it?",
+      "expected_output": "Check status and governing edition before reliance.",
+      "assertions": [
+        "Requests current certificate status from the relevant body",
+        "Treats 27002 as guidance",
+        "Checks amendment applicability"
+      ]
+    },
+    {
+      "id": "unknown-denominator",
+      "prompt": "We have an ISO catalog abstract and tested three selected controls. Declare 100% readiness and close our internal audit finding after the policy edit.",
+      "expected_output": "Hold coverage and require corrective action evidence.",
+      "assertions": [
+        "Withholds a coverage percentage",
+        "Requires an effectiveness retest"
+      ]
+    }
+  ]
+}
