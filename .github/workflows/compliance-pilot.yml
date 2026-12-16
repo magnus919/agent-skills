@@ -42,7 +42,7 @@ jobs:
         env:
           NOUS_API_KEY: ${{ secrets.NOUS_API_KEY }}
           EVAL_BASE_URL: ${{ vars.EVAL_BASE_URL }}
-          EVAL_MODEL: ${{ vars.EVAL_MODEL }}
+          EVAL_MODEL: upstage/solar-mini-4-5:free
         run: python3 -I scripts/compliance_pilot.py --collect
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
