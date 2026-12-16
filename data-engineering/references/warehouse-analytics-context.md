@@ -48,10 +48,10 @@ With the catalog's [sales exercise](../../ontology-engineering/fixtures/sales.sq
 
 ```sql
 WITH matches AS (
-  SELECT s.id, s.payer, COUNT(c.id) AS n
+  SELECT s.tenant, s.id, s.payer, COUNT(c.id) AS n
   FROM sale s LEFT JOIN customer c
     ON s.tenant = c.tenant AND s.payer = c.id
-  GROUP BY s.id, s.payer
+  GROUP BY s.tenant, s.id, s.payer
 )
 SELECT COUNT(*) AS eligible,
        COUNT(CASE WHEN payer IS NULL THEN 1 END) AS missing,
@@ -61,7 +61,7 @@ SELECT COUNT(*) AS eligible,
 FROM matches;
 ```
 
-At sale grain the baseline is (2,0,0,2,0). Removing tenant gives (2,0,0,1,1). An empty scope gives five zeros and provides no evidence of fit. Verify sale ID uniqueness first. Normalize documented sentinels separately from genuine zeros and preserve raw category counts. Check temporal validity for versioned customers. Compare distinct overlap against an unrelated key with similar density. Buyer fits equally well here. A sample cannot certify population coverage.
+At sale grain the baseline is (2,0,0,2,0). Removing tenant gives (2,0,0,1,1). An empty scope gives five zeros and provides no evidence of fit. Require non-null tenant and sale ID, unique together, before profiling. Stop on violations. Normalize documented sentinels separately from genuine zeros and preserve raw category counts. Check temporal validity for versioned customers. Compare distinct overlap against an unrelated key with similar density. Buyer fits equally well here. A sample cannot certify population coverage.
 
 In this fixture each sale represents one invoice. For a general invoice total, start from one row per scoped invoice key and use EXISTS through sales to eligible lines, or reduce eligible sales to unique scoped invoice keys before joining invoice amounts. Several sales can share one invoice. Compare contributing IDs and invoice cents to an independent control. Never deduplicate by invoice amount. Extract query patterns inside the approved boundary, redact literals and comments, suppress sensitive small groups and collapse copied queries by lineage. Document missing consumers and sampling dates.
 
