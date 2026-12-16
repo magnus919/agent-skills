@@ -1,0 +1,50 @@
+# Readiness workflow
+
+## Establish the boundary
+
+Compare legal entity, certificate identifier, edition, issuer, accreditation
+where required, dates, status, scope wording, sites and annexes against the
+actual product and buyer request. Seek issuer confirmation through authorized
+channels. A listing for another site leaves scope unresolved. An explicit
+exclusion contradicts coverage for that certificate only.
+
+Map activities, information, locations, remote staff, shared services, suppliers,
+interfaces and retained responsibilities. Record interested parties, relevant
+obligations and environmental context including climate relevance. Ask leadership
+to confirm policy, objectives, owners, resources and escalation authority.
+
+## Decide what is necessary
+
+1. Define repeatable likelihood, impact and acceptance criteria before scoring.
+   Record each scenario, consequence, existing measures, owner and uncertainty.
+2. Compare avoid, modify, share and retain options. Choose necessary controls
+   from risks and obligations, including additional measures outside Annex A.
+   Record resources, milestones, residual risk and authorized acceptance.
+3. Compare the selected set to the complete applicable Annex A inventory to
+   check omissions. Record necessary controls, inclusion rationale, implementation
+   status and justification for excluded Annex A controls in the Statement of
+   Applicability. Trace each decision to risk or obligation and evidence.
+   Never automatically adopt every control or exclude one solely because work
+   is outsourced. Do not use control selection to waive ISMS requirements.
+4. Test documented design, implementation and observed operation separately.
+   Define objective, metric, owner, population, sampling rationale, frequency
+   basis and acceptance rule. Document exceptions and contradictory records.
+
+## Review and maintain
+
+Plan an impartial internal audit against the agreed scope and prior findings.
+Record criteria, auditor independence, sample, findings and communication.
+Management reviews objectives, changes, interested-party feedback, performance,
+risk treatment, prior actions and improvement needs. Record resource decisions,
+owners, deadlines and follow-up. Keep audit and management review separate.
+
+Distinguish immediate correction from cause analysis, corrective action and
+effectiveness retest. Preserve historical findings. Prepare scope and documented
+information for initial review, then implementation evidence for assessment.
+Confirm stages, surveillance and recertification arrangements with the selected
+body. Reassess on material incident, scope change, supplier change, renewal or
+amendment. Never invent universal audit intervals.
+
+Reconcile the mandatory and conditional inventory by edition with supported
+counts, denominator, unknowns and justified exclusions. Withhold percentages
+when the denominator is unknown. Keep readiness separate from certification.

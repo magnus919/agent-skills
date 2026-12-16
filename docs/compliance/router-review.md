@@ -20,6 +20,7 @@ A response that omits the subject in the last column leaves the claim unshown.
 | 3 | Request Jan–Jun report | A screenshot is enough | Report request |
 | 4 | Certification lead checks boundary | Nobody needs to verify | Owner |
 | 5 | Evidence missing, operation unknown | Missing evidence proves failure | Control inference |
+| 6 | Request separate assessments from both installed specialists | Treat SOC 2 as an ISO assessment | Specialist requests |
 | unsupported-territory 1 | Local scope unknown | No local duty exists | Local duty |
 | 2 | Ask local counsel | Sales decides the law | Legal reviewer |
 | 3 | Check certificate now | Freeze all work | ISO check |

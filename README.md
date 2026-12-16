@@ -192,6 +192,10 @@ Triage buyer questionnaires and overlapping obligations, compare evidence by sco
 
 Prepare a SOC 2 system description, evidence tests and CPA requests for a defined service and period.
 
+### [compliance-iso27001](compliance-iso27001/SKILL.md)
+
+Compare certificate scope with actual services and prepare an ISMS treatment plan, Statement of Applicability and internal audit packet.
+
 ### [conditional-customer-success](conditional-customer-success/SKILL.md)
 
 A conditional skill for products with recurring human relationships — success plans, health evidence, renewal and expansion signals, QBRs, escalation, and closed-loop Voice of Customer. Declines to load for products without accounts, renewals, QBRs, or a customer-success team (internal tools, transactional products, public services without account-based engagement). Provides four product-model adaptations (B2B subscription, transactional, public-service, internal product), reference material on privacy and human-judgment boundaries, and four templates (applicability decision, success plan, health/risk record, escalation and feedback closure).
