@@ -135,3 +135,7 @@ Decide when a cheap change check can safely skip an investigation and how to rec
 ## Restart testing
 
 Verify state recovery after a crash between publication and acknowledgment. See [execution prechecks](execution-prechecks.md).
+
+## Independent workspaces
+
+Test whether a validator can discover omissions without inheriting the implementation transcript. See [workflow delivery](workflow-delivery.md).

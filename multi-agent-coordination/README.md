@@ -42,6 +42,7 @@ stale intent and blocked work. The helper never launches agents or changes a fle
 
 ## Triggers
 
+- Separate review recommendations from permission to modify or merge a change.
 - Designing a team that spans multiple agent sessions or harnesses.
 - Choosing between sequential work, delegation and peer collaboration.
 - Diagnosing lost handoffs, scope drift, endless checking or shared-memory errors.

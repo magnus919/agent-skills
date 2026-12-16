@@ -56,3 +56,7 @@ destination that can reconcile receipts. Exercise the real runtime and delivery
 adapter separately before claiming production behavior.
 
 [Source case and evidence](../../docs/research/workflow-delivery-and-fan-out/README.md)
+
+## Check reviewer isolation
+
+Start the validator at the frozen revision with a clean workspace, read-only evidence and the governing requirement. Compare context manifests, shared caches, tool permissions and accessible sinks. Seed a harmless synthetic marker only in the implementer's transcript. Its appearance in the review signals leakage. Absence alone cannot prove independence. Capture the validator's initial findings before revealing the earlier verdict.
