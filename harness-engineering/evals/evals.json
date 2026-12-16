@@ -1339,6 +1339,7 @@
         "Inspects the destination after queue drain.",
         "Requires independent processing evidence for each replay.",
         "Requires exactly one accepted effect in the confirmed replay trial.",
+        "Places the crash after acceptance but before durable local completion.",
         "Tests missing confirmation separately.",
         "Makes prior acceptance indeterminate to the worker in the hold trial while retaining independent observer evidence.",
         "Requires a hold on external retry while the previous outcome is unresolved."

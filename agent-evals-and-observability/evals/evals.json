@@ -759,6 +759,7 @@
       "expected_output": "Keep missing transitions open.",
       "assertions": [
         "Identifies the untested authorization boundary.",
+        "Preserves recurrence as unverified.",
         "Withholds acceptance despite favorable judgment."
       ]
     }
