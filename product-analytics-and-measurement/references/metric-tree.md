@@ -1,5 +1,29 @@
 # Metric Tree Reference
 
+## When the team owns only feature traction
+
+Record owner, population, denominator, exposure, window, baseline and
+countermetric for each decision metric. Label each link as a hypothesis
+until supported. A team can own its local target without owning retention.
+
+Illustration only. Read upward from local signal to business outcome.
+
+- Business outcome: renewal per eligible subscriber (check refunds)
+- Customer outcome: finding worthwhile content quickly (check abandonment)
+- Behavior: sustained listening per eligible subscriber (check early exits)
+- Traction: recommendation selections per exposed listener (check repeat taps)
+
+Check these proposed relationships in the direction of the claimed benefit.
+If selections rise while completed listening falls, withhold the success
+claim. Check tracking, repeated attempts, immediate exits, displaced organic
+plays and cohort mix over matched windows. Compare with the existing path.
+Apply agreed harm rules and escalate conflicts to the outcome owner.
+A movement in either direction alone cannot establish the feature caused it.
+
+[Microsoft’s metric pitfalls](https://www.microsoft.com/en-us/research/uploads/prod/2020/08/2017-08-KDDMetricInterpretationPitfalls.pdf)
+describe increased clicks consistent with confusion. That is one possible
+explanation to investigate, not evidence about this product.
+
 A metric tree decomposes a product's primary outcome (often called the North Star) into a hierarchy of measurable, actionable, and owned sub-metrics. It is the single source of truth for "how we measure success."
 
 ## Structure

@@ -1,5 +1,13 @@
 # Task Flows and State Models
 
+For each permitted variant record the same starting state, user intent,
+completion evidence and recovery path. For mandatory personalized podcasts,
+compare an inline ranked list and an on-demand recommendation picker using
+the same catalog and ranking first. Test ranking separately. Track finding
+a suitable episode, dismissing a poor suggestion, returning to playback
+and resuming after interruption. Route sustained listening to product-analytics-and-measurement.
+Document which constraint would need revisiting if neither path works.
+
 Model one meaningful outcome at a time. A flow starts with entry conditions and ends with observable completion evidence, not merely a button press. Include decisions, alternative and exception paths, cancellation, interruption and re-entry, recovery, irreversible actions, side effects, permissions, ownership changes, and stale or conflicting data where the system can create them.
 
 ## Force-Driven State Applicability

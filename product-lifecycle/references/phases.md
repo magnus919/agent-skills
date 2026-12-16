@@ -1,5 +1,25 @@
 # Lifecycle Phases — product-lifecycle bundle
 
+## Decisions under an existing commitment
+
+Carry the discovery brief into the ledger. Record source, fixed terms,
+open decisions, owner, evidence gaps, test budget, review date and reopening
+criteria. Preserve the current lifecycle phase. An investigation is a
+bounded question inside it, never an implicit phase transition.
+
+- **Investigate** when a permitted observation can change an open choice.
+  Route missing needs to product-discovery, alternative flows to
+  product-design-and-ux and value tests to product-experimentation.
+  On budget expiry record residual uncertainty. If nothing can change,
+  skip discovery and list outstanding acceptance checks.
+- **Commit** only with authorized approval and ordinary phase evidence.
+  A mandate, deadline or positive local metric cannot fill missing gates.
+- **Escalate** when evidence challenges a fixed term or exceeds authority.
+  Apply agreed harm stops first. Preserve the contradictory result and
+  affected users, identify the decision owner and request a specific ruling.
+  Hold the affected transition until resolved. Record the ruling separately
+  from the evidence and reassess entry requirements before resuming.
+
 Each of the nine lifecycle phases defines: entry evidence (what must exist before
 the phase starts), output artifacts (what the phase produces), escalation behavior
 (when to stop and escalate), and completion criteria (how to know the phase is

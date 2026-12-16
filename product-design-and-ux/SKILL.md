@@ -18,6 +18,8 @@ Turn validated evidence and chosen scope into observable behavior people can com
 
 ## Entry Check
 
+For a required capability, compare the remaining design choices using [interaction pattern selection](references/interaction-pattern-selection.md).
+
 Confirm the approved scope, outcome, users or roles, evidence links, constraints, measurable experience goals, and open product decisions. Record missing inputs rather than inventing them.
 
 - Need stakeholder evidence, validation, or raw research? Use [product-discovery](../product-discovery/SKILL.md).

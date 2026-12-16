@@ -27,6 +27,12 @@ step-by-step methodology. Load this umbrella when you need to navigate a product
 across multiple lifecycle phases; load individual specialist skills directly
 when you only need one phase's capability.
 
+## Partial investigations
+
+A mandate permits no phase skip. Use the [phase guide](references/phases.md)
+to distinguish investigating a remaining choice from committing to delivery
+or escalating a conflict. Preserve missing evidence in the lifecycle ledger.
+
 ## Phase routing table
 
 Each phase routes to one or more specialist skills. Entry evidence must exist

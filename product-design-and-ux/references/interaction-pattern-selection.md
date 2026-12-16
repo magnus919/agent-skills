@@ -1,5 +1,24 @@
 # Interaction Pattern Selection
 
+## Compare designs under a mandate
+
+Record the exact fixed term, evidence for it, its owner and what may vary.
+Sketch distinct approaches before critique. Keep the task, data, device,
+permissions and success criteria comparable. Counterbalance order if people
+see both. Observe completion, errors, keyboard access and recovery. A vote
+can shortlist a prototype but cannot establish usability or demand.
+
+Example only: a contract requires PDF export. Compare direct generation
+with a review-and-confirm flow. Give each person the same task of sending
+the right date range. Check the actual file, focus after a failed export
+and retry without duplicate delivery. Reject inaccessible variants even
+if faster. If both fail because recipients cannot use PDF, return the
+evidence to the contract owner. Keep PDF until a change is authorized.
+
+[Dow et al.](https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelPrototyping2010-final.pdf)
+found advantages for parallel prototypes in an ad design study. Test local
+tradeoffs instead of assuming a winner.
+
 Patterns are reusable hypotheses, not prescriptions. A familiar component can still be wrong for the task, risk, frequency, data shape, permission model, platform, or recovery requirement.
 
 ## Decision Record
