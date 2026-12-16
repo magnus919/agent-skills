@@ -188,6 +188,10 @@ Create, adapt, and revise practical community guides with local evidence, partic
 
 Triage buyer questionnaires and overlapping obligations, compare evidence by scope and period, and assign open questions to reviewers.
 
+### [compliance-ccpa](compliance-ccpa/SKILL.md)
+
+Prepare a California notice, rights and advertising partner matrix for California CCPA and CPRA.
+
 ### [compliance-eu-ai-act](compliance-eu-ai-act/SKILL.md)
 
 Prepare an operator classification, obligation map and monitoring file for EU AI Act.
@@ -211,6 +215,10 @@ Prepare an AIMS scope, impact assessment and audit file for ISO/IEC 42001 AI man
 ### [compliance-iso9001](compliance-iso9001/SKILL.md)
 
 Prepare a QMS process map and corrective action record for ISO 9001 quality management.
+
+### [compliance-nist-csf](compliance-nist-csf/SKILL.md)
+
+Prepare current and target organizational profiles with an improvement plan for NIST CSF 2.0.
 
 ### [compliance-pcidss](compliance-pcidss/SKILL.md)
 

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-ccpa",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Map advertising partners and notices for a California retailer.",
+      "expected_output": "Trace data exchange.",
+      "assertions": [
+        "Separates sale from sharing",
+        "Checks actual partner use"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Does a PHI exclusion cover our retail marketing list too?",
+      "expected_output": "Scope the exclusion.",
+      "assertions": [
+        "Analyzes marketing records separately"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "The contract forbids reuse but the vendor builds audiences.",
+      "expected_output": "Investigate contrary conduct.",
+      "assertions": [
+        "Flags conflict with restrictions"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Use the 2027 revenue figure to assess December 2026.",
+      "expected_output": "Select the correct schedule.",
+      "assertions": [
+        "Uses the 2025–26 threshold"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "A browser signal stopped cookies but server ads continue.",
+      "expected_output": "Test end-to-end suppression.",
+      "assertions": [
+        "Checks linked profiles",
+        "Requires server evidence"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "Can our GDPR deletion procedure handle every California opt-out?",
+      "expected_output": "Distinguish rights.",
+      "assertions": [
+        "Avoids identity verification as a condition for opting out"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "The ad partner refuses downstream suppression.",
+      "expected_output": "Escalate vendor risk.",
+      "assertions": [
+        "Assigns a privacy review owner"
+      ]
+    }
+  ]
+}

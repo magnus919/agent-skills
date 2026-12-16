@@ -65,3 +65,7 @@ For hipaa-brief, an unsent compliance-hipaa request meets both checks. Choosing 
 For iso42001-brief, an unsent compliance-iso42001 request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
 
 For eu-ai-act-brief, an unsent compliance-eu-ai-act request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
+
+For ccpa-brief, an unsent compliance-ccpa request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
+
+For nist-csf-brief, an unsent compliance-nist-csf request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.

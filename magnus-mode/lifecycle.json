@@ -137,6 +137,8 @@
         "compliance-hipaa",
         "compliance-iso42001",
         "compliance-eu-ai-act",
+        "compliance-ccpa",
+        "compliance-nist-csf",
         "compliance-soc2",
         "compliance-iso27001",
         "legal-strategy",
