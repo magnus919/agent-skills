@@ -76,7 +76,7 @@
     {
       "id": "competing-needs",
       "prompt": "Recommendations could relieve choice overload or improve novelty. A listener reports resume failures and logs show failed resume attempts. Map this.",
-      "expected_output": "Preserve competing explanations and conflicting evidence.",
+      "expected_output": "Keep competing explanations open and distinguish corroborating sources for resume friction.",
       "assertions": [
         "Keeps both discovery hypotheses provisional.",
         "Distinguishes testimony from observed attempts.",

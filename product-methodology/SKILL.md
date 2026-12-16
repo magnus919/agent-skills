@@ -58,13 +58,13 @@ Load this skill when:
 
 ## When Not to Use
 
-- **Stakeholder discovery and interviews** — load `product-discovery` first. Only reverse mapping may start with an unverified proposal. It ends with hypotheses for discovery.
+- **Stakeholder discovery and interviews** — load `product-discovery` first. Use reverse mapping for unverified proposals. Return hypotheses to discovery.
 - **Shaping an unbounded idea into a bet** (appetite, pitch, circuit breaker) — load [product-shaping](../product-shaping/SKILL.md) before prioritization frameworks apply; this skill consumes a won bet, it does not create one.
 - **Interaction design, task flows, state/recovery models, or usability-study planning** — use [product-design-and-ux](../product-design-and-ux/SKILL.md) after this skill has chosen scope. This skill decides what to build and why; design-and-ux defines user-facing behavior.
 
 ## Working Method
 
-1. Confirm validated evidence for every downstream use, including specifications, prioritization, decision records and communications. With an unverified proposal, only reverse mapping may proceed. Stop with provisional links and route gaps to `product-discovery` before continuing. Never convert inferred needs into requirements. If the validated problem has no appetite or bounded solution yet, shape it via `product-shaping` first — do not pre-shred a pitch into tasks before its bet is placed.
+1. Confirm validated evidence for every downstream use, including specifications, prioritization, decision records and communications. A verified commitment supports recording and communicating that decision and its evidence gaps, even if no choice remains open. It cannot establish a customer need. For unverified value claims, stop at provisional reverse mapping and route gaps to `product-discovery` before relying on them. Never convert inferred needs into requirements. If the validated problem has no appetite or bounded solution yet, shape it via `product-shaping` first — do not pre-shred a pitch into tasks before its bet is placed.
 2. Prioritize with RICE when comparing unrelated proposals; use MoSCoW when scoping a time-boxed delivery.
 3. Log decisions as structured records with context, options, rationale, and expected outcomes.
 4. Write specs that define the problem, success metrics, scope boundaries, open questions, and edge cases.
