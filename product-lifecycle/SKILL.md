@@ -29,7 +29,7 @@ when you only need one phase's capability.
 
 ## Partial investigations
 
-A mandate permits no phase skip. Use the [phase guide](references/phases.md)
+Enforce triggered harm stops before escalation. A mandate permits no phase skip. Use the [phase guide](references/phases.md)
 to distinguish investigating a remaining choice from committing to delivery
 or escalating a conflict. Preserve missing evidence in the lifecycle ledger.
 

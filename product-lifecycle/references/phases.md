@@ -2,6 +2,13 @@
 
 ## Decisions under an existing commitment
 
+**Harm stop already triggered? Halt the affected rollout immediately.**
+A leadership request or deadline cannot override a harm stop. Apply the
+agreed intervention before escalation. Keep rollout paused pending evidence
+that the harm is resolved, ordinary phase checks and authorized approval.
+Record the trigger, affected users and ruling separately. Keep the adverse
+finding even if the owner later approves a revised plan.
+
 Use these fields before proposing an experiment.
 - Fixed by the requester / merely suggested / still open —
 - Threshold and source — write “pending owner agreement” if absent.
@@ -10,7 +17,8 @@ Use these fields before proposing an experiment.
 
 State the exact scope delegated by the requester. Compare
 two options **inside** that scope on the same task. If presentation and
-ranking are open, compare two layouts with ranking held constant first.
+ranking are open, vary one at a time. If only ranking is open, keep
+layout fixed and compare two ordering rules.
 Deferral or cancellation of a mandate requires an owner ruling. If only
 the outcome is fixed, include a path without the suggested feature.
 Never invent owners, numerical cutoffs or observations. Mark unknowns
@@ -33,6 +41,8 @@ bounded question inside it, never an implicit phase transition.
   affected users, identify the decision owner and request a specific ruling.
   Hold the affected transition until resolved. Record the ruling separately
   from the evidence and reassess entry requirements before resuming.
+
+## Phase requirements
 
 Each of the nine lifecycle phases defines: entry evidence (what must exist before
 the phase starts), output artifacts (what the phase produces), escalation behavior
