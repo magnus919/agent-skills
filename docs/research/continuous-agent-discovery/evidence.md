@@ -1,0 +1,14 @@
+# Evidence and transfer limits
+
+The source question was which mechanisms in [Alex Lebedev’s presentation](https://youtu.be/bQp756z71R0) could help teams discover useful work without overwhelming reviewers. The original English automatic captions supplied topic and timing evidence. Inconsistent numerical captions and absent production denominators preclude reconstructing throughput.
+
+| Segment | Corroboration | What transfers |
+|---|---|---|
+| [Scheduled checks](https://youtu.be/bQp756z71R0?t=928) | [Precheck code](https://github.com/PostHog/posthog/blob/91bf421c3992a75773e7b2a5194978f76b57fa22/products/signals/backend/scout_harness/precheck.py) | A preliminary query can avoid launching a run. Bound fallback spending under outages. |
+| [Memory](https://youtu.be/bQp756z71R0?t=1073) | [Scout conventions](https://github.com/PostHog/posthog/blob/91bf421c3992a75773e7b2a5194978f76b57fa22/products/signals/skills/authoring-scouts/references/dedupe-and-memory.md) and [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) | Grouping, update, suppression and recurrence decisions. Test false suppression independently. |
+| [Rubrics](https://youtu.be/bQp756z71R0?t=1562) | [Trial comparison](https://github.com/PostHog/posthog/blob/91bf421c3992a75773e7b2a5194978f76b57fa22/products/signals/backend/scout_harness/trial_comparison.py) | Compare on matched inputs. An automated judgment needs independent calibration. |
+| [Ranking](https://youtu.be/bQp756z71R0?t=1703) | [Prediction targets](https://github.com/PostHog/posthog/blob/91bf421c3992a75773e7b2a5194978f76b57fa22/products/signals/backend/ranking/public_outcomes.py) and [independent research on position bias](https://arxiv.org/abs/1608.04468) | Separate exposure, opens, actions and fixes. The reported lift lacks an independently reproduced benchmark. |
+| [Replay](https://youtu.be/bQp756z71R0?t=1959) | [Feed selection](https://github.com/PostHog/posthog/blob/91bf421c3992a75773e7b2a5194978f76b57fa22/products/replay_vision/backend/highlight_rank/feed_selection.py) | Selected observations support hypotheses. Intent and prevalence need additional evidence. |
+| [Follow-up](https://youtu.be/bQp756z71R0?t=2160) and [review](https://youtu.be/bQp756z71R0?t=2836) | [Example merged contribution](https://github.com/PostHog/posthog/pull/114577) and [curated inbox](https://posthog.com/docs/self-driving/from-our-inbox) | A public merge establishes delivery in that repository. Customer benefit, review accuracy, fleet savings and the headline volume remain unverified. |
+
+The source implementation is pinned to 91bf421c. A source inspection establishes available mechanisms only. The catalog adds proposed controls for exposure, independent evaluation and operator authority. Synthetic economics and queue examples illustrate decisions without forecasting adoption results.
