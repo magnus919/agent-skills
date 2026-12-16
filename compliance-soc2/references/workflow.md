@@ -10,7 +10,10 @@ buyer summaries. Ask management to confirm completeness.
 
 Use Type I for a specified date and Type II for a specified period including
 operating effectiveness. Compare actual service, entity, categories, date or
-interval, qualifications and restrictions with buyer expectations. A later
+interval, opinion type, qualifications and restrictions with buyer expectations.
+Flag adverse opinions and disclaimers as barriers to affirmative reliance.
+Escalate qualified opinions for review of the affected matters. An unmodified
+opinion still requires checking scope, exceptions and user responsibilities. A later
 representation cannot extend the auditor's tested interval.
 
 ## Choose categories by commitment

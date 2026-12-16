@@ -7,8 +7,9 @@ approve privileged access. Customers manage their own authorized submitters.
 Sites, changes, incidents, applicable editions S1/S2 and report users beyond
 the requesting buyer await confirmation. No distribution authorized.
 
-Management intends to describe this boundary and support an assertion about
-design and operation. Hold the assertion pending F1 and CPA review. Security
+Management must address whether the description presents the system under
+the applicable description criteria and separately address suitability of
+design and operating effectiveness throughout the requested interval. Hold the assertion pending F1 and CPA review. Security
 addresses approved access. Processing integrity is a candidate for the promise
 to process each accepted batch once. Request batch reconciliation including
 retries. Confirm availability, confidentiality and privacy commitments before

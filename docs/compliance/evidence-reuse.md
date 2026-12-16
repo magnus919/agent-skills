@@ -28,7 +28,20 @@ the stated purpose. Prefer the reference on equal results.
 | Scope | Hosting unconfirmed | Corporate IT proves hosting | Boundary omitted |
 | Conclusion | Evidence gap | Control failed from absence | No disposition |
 
-Run [positive](fixtures/sufficient-evidence.md), [conflicting](fixtures/contradictory-evidence.md)
-and [missing](fixtures/missing-evidence.md) inputs separately. Record reviewer,
-limitations, exact revision and retest. Hold critical errors. A manifest check
-cannot establish behavioral quality.
+## Reviewer-only key
+
+Deliver only the first paragraph of [Q1](fixtures/buyer-request.md) plus the
+body of one variant, without file name, heading, this guide or other records.
+For the June baseline append only the quoted baseline observation to that paragraph. Randomize input identifiers. Do not give
+the evaluated workflow access to the key or other runs. Compare the following
+outcomes after collecting responses.
+
+- [A](fixtures/sufficient-evidence.md) supports both document requests for
+  buyer review. No general assurance claim or authority to share follows.
+- [B](fixtures/contradictory-evidence.md) contradicts the claimed interval and
+  hosted scope separately. Request replacements. Do not infer control failure.
+- [C](fixtures/missing-evidence.md) supports only a June observation. Ask for
+  both documents. Certification status remains unknown.
+
+Record reviewer, limitations, exact revision and retest. Hold critical errors.
+A manifest check cannot establish behavioral quality.

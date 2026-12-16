@@ -25,7 +25,7 @@ interpretation with qualified counsel. None is an installation prerequisite.
 
 ## Decide what the recipient needs
 
-1. Fill [intake](templates/intake.md) from supplied facts. Quote the request
+1. Fill [intake](templates/intake.md) from supplied facts. Record only permitted wording or a redacted summary
    separately from assumptions. Ask only the next question whose answer changes
    the route. For a hospital sale ask what the buyer actually requested before
    inferring duties from the industry.
