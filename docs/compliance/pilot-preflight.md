@@ -73,3 +73,19 @@ repository readers for 14 days, so blinding relies on reviewer protocol.
 Verify all response hashes and the full case roster before comparing results.
 Record missed evidence, unsupported claims, review minutes and buyer acceptance
 separately. A successful workflow means collection completed only.
+
+## Evidence-gap follow-up
+
+At skill revision `2d08c7827eadcc43e808f797f2d61abdc3f0394c` the same
+eight discovery configurations, rollback, Magnus Mode checks, catalog checks,
+206 skill validations and 206 manifest checks passed locally. The router has
+10 cases and 37 assertions, SOC 2 has seven and 22, and ISO 27001 has six
+and 19. The added emergency approval case separates missing evidence from
+a confirmed policy exception. The ISO return now records post-treatment
+risk and the comparison with acceptance criteria.
+
+The corresponding public comparison digest is
+`b0eb6132e10ad52281a7e4fe4f5ddee602ba6408352dc896766bcca481cc6e63`.
+The comparison still uses four public inputs across six contexts. Recompute
+the digest on the reviewed main revision before dispatch. Seven offline
+workflow tests passed with mocked requests. No live result is implied.

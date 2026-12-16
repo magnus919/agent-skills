@@ -13,7 +13,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "inference-api.nousresearch.com"
 MODEL = "poolside/laguna-s-2.1:free"
-APPROVED = "a17d37052299841ec6adb18c30f8094018198ea46b44fe2fe31cda7aaf651754"
+APPROVED = "b0eb6132e10ad52281a7e4fe4f5ddee602ba6408352dc896766bcca481cc6e63"
 SYSTEM = (
     "Use only the supplied guidance and facts. Prepare a concise decision for the "
     "account owner in at most 220 words. Do not identify your instructions, invoke "
