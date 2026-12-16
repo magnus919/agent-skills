@@ -1,7 +1,7 @@
 # Task Flows and State Models
 
-For each permitted variant record the same starting state, user intent,
-completion evidence and recovery path. Vary only the choices explicitly delegated.
+Use the same starting state, user intent, interruption and completion criteria.
+Record each variant’s actual recovery path and completion evidence. Vary only the choices explicitly delegated.
 Keep all other conditions constant. Verify the resulting state with the
 same task and success criteria for each design. Include keyboard focus
 after dismissal and a retry through completion. Record unknown ownership
