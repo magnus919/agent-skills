@@ -213,6 +213,7 @@
       "expected_output": "Prioritize input-specific diagnosis.",
       "assertions": [
         "Tests keyboard focus reachability.",
+        "Checks whether keyboard activation completes the task when focus is available.",
         "Checks whether reconstruction omitted feedback."
       ]
     }

@@ -190,6 +190,7 @@
       "expected_output": "Investigate the job before selecting a solution.",
       "assertions": [
         "Treats the four recordings as one person.",
+        "Withholds a feature commitment based solely on the clicks.",
         "Proposes a test distinguishing at least two causes."
       ]
     },

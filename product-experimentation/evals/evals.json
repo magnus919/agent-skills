@@ -15,6 +15,7 @@
       "expected_output": "Hold and distinguish mechanisms.",
       "assertions": [
         "Flags the completion guardrail.",
+        "Withholds general rollout pending investigation.",
         "Separates navigation from feedback effects."
       ]
     }
