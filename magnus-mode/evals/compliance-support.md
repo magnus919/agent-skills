@@ -15,3 +15,7 @@ For compliance-iso27001-risk-support select compliance-iso27001 for ISMS scope a
 For compliance-iso9001-risk-support select compliance-iso9001 for a QMS process map and corrective action record. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
 
 For compliance-pcidss-risk-support select compliance-pcidss for a payment boundary diagram and validation responsibility matrix. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
+
+For compliance-gdpr-risk-support select compliance-gdpr for a purpose register and rights, DPIA and transfer decision record. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
+
+For compliance-hipaa-risk-support select compliance-hipaa for a role map, agreement gap list and incident review. Delegating only to generic intake misses the named task. No support decision leaves it unshown.

@@ -48,6 +48,8 @@
     "./color-management",
     "./community-guides",
     "./compliance",
+    "./compliance-gdpr",
+    "./compliance-hipaa",
     "./compliance-iso27001",
     "./compliance-iso9001",
     "./compliance-pcidss",
