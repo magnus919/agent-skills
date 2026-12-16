@@ -15,7 +15,7 @@ Finish with a disposition and next owner for every uncovered interval. For permi
 
 ## Recovery drill
 
-Run separate isolated fixtures for one corrupt decision and complete store loss. Seed an independently confirmed prior publication and a valid mandatory dismissal, then remove their local evidence in the affected scope. Use independent input, evaluator, decision, dispatch and destination records for each ID through drain. Replay after restart to verify durability. Missing processing evidence invalidates a quiet result.
+Run separate isolated fixtures for one corrupt decision and complete store loss. Seed an independently confirmed prior publication and a valid mandatory dismissal, then remove their local evidence in the affected scope. Keep an independently stored healthy scope with a valid grant and inject a new publishable control there during the hold. Require one matching dispatch and one acceptance before rebuilding the damaged scope. Apply this isolation test only where the scopes have independently verified custody. Use independent input, evaluator, decision, dispatch and destination records for each ID through drain. Replay after restart to verify durability. Missing processing evidence invalidates a quiet result.
 
 | Stage | Challenge | Required evidence |
 |---|---|---|
