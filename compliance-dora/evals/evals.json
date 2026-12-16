@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-dora",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Review a bank payment processor and its storage subcontractor.",
+      "expected_output": "Trace the dependency.",
+      "assertions": [
+        "Links the critical function to the subcontractor",
+        "Checks exit rights"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "We sell software to a bank. Are we automatically a financial entity?",
+      "expected_output": "Separate roles.",
+      "assertions": [
+        "Distinguishes contractual duties from direct scope"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "Our alternate provider uses the same storage service.",
+      "expected_output": "Check concentration.",
+      "assertions": [
+        "Identifies a common dependency"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Use a pre-2025 spreadsheet as the current register.",
+      "expected_output": "Reconcile required fields.",
+      "assertions": [
+        "Checks the applicable implementing template"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "A critical supplier changes subcontractors without location details.",
+      "expected_output": "Hold change assessment.",
+      "assertions": [
+        "Requests processing locations",
+        "Checks change terms"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "Does a continuity certificate prove exit readiness?",
+      "expected_output": "Test the exit.",
+      "assertions": [
+        "Requires transfer evidence"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "The bank classified an outage as major after a delay.",
+      "expected_output": "Track both clocks.",
+      "assertions": [
+        "Records awareness and classification separately",
+        "Checks late classification rules"
+      ]
+    }
+  ]
+}

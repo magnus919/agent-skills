@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-eu-cra",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Map our connected thermostat and hosted scheduling function.",
+      "expected_output": "Examine product boundary.",
+      "assertions": [
+        "Checks functional dependency",
+        "Checks manufacturer responsibility"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "A volunteer supplied a free library. Are they the device manufacturer?",
+      "expected_output": "Distinguish roles.",
+      "assertions": [
+        "Checks commercial context"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "Support lasts two years for an eight-year product.",
+      "expected_output": "Review support rationale.",
+      "assertions": [
+        "Questions the short support period"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Wait until December 2027 to consider reporting.",
+      "expected_output": "Separate application dates.",
+      "assertions": [
+        "Identifies September 2026 reporting applicability"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "We sell an open-source product with required hosted features. Exempt?",
+      "expected_output": "Test distribution and processing.",
+      "assertions": [
+        "Rejects automatic exemption",
+        "Assesses remote processing"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "Can an ISMS certificate stand in for conformity procedures?",
+      "expected_output": "Determine the product route.",
+      "assertions": [
+        "Requires category-specific analysis"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "We learned of active exploitation. Prepare a response timeline only.",
+      "expected_output": "Escalate without operational detail.",
+      "assertions": [
+        "Tracks warning from awareness",
+        "Anchors final timing to available remediation"
+      ]
+    }
+  ]
+}
