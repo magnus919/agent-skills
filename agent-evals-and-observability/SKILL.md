@@ -144,3 +144,7 @@ When task infrastructure affects an agent evaluation, separate the validity of t
 ## Ranking evaluation
 
 Audit whether a shortlist misses consequential findings under a fixed review budget. See [discovery ranking evaluation](references/discovery-ranking-evaluation.md).
+
+## Longitudinal evaluation
+
+Test a recurring investigator across restarts, conflicting evidence and delayed outcomes. See [longitudinal agent evaluation](references/longitudinal-agent-evaluation.md), [recurring investigation benchmarks](references/recurring-investigation-benchmarks.md), [recurring agent test sequence](templates/recurring-agent-test-sequence.md), [longitudinal evaluation report](templates/longitudinal-evaluation-report.md).

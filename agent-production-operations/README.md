@@ -88,6 +88,7 @@ alone cannot disable a subscription that can wake it again.
 
 ## Triggers
 
+- Challenge a recurring investigator with damaged or missing decision history.
 - Bound fallback spending when a scheduled source check fails.
 - Define when a scheduled investigator should report a change, stay quiet or retire.
 

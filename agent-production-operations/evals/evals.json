@@ -445,6 +445,17 @@
         "Atomically reserves maximum cost with the attempt against the shared balance.",
         "Assigns recovery of the missing interval."
       ]
+    },
+    {
+      "id": "lost-register",
+      "prompt": "A nightly investigator has lost its whole register. Should it resend all findings?",
+      "expected_output": "Recover from independently confirmed effects.",
+      "assertions": [
+        "Holds blind republication.",
+        "Also blocks apparent new publications whose history is unreconciled.",
+        "Requires reconciliation with independent destination evidence before resuming.",
+        "Assigns remaining coverage gaps."
+      ]
     }
   ]
 }

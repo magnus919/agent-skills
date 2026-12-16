@@ -131,3 +131,7 @@ detail and privacy contract for instrumented comparisons.
 ## Skipping scheduled work
 
 Decide when a cheap change check can safely skip an investigation and how to recover lost history. See [execution prechecks](execution-prechecks.md), [investigative memory](investigative-memory.md), [execution precheck contract](../templates/execution-precheck-contract.md), [investigative memory record](../templates/investigative-memory-record.md).
+
+## Restart testing
+
+Verify state recovery after a crash between publication and acknowledgment. See [execution prechecks](execution-prechecks.md).

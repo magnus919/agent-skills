@@ -1330,6 +1330,30 @@
         "Provides an operational check for advisories independent of lockfile edits, including a periodic full sweep as an acceptable alternative.",
         "Audits skipped intervals against fuller evidence."
       ]
+    },
+    {
+      "id": "receipt-crash",
+      "prompt": "The destination accepted a report before the agent crashed. Design a fresh-session retry test.",
+      "expected_output": "Prove effect count with independent evidence.",
+      "assertions": [
+        "Inspects the destination after queue drain.",
+        "Verifies processing of a distinct publishable event after recovery.",
+        "Requires exactly one dispatch of that new event.",
+        "Requires independent evidence of one matching acceptance for the new event.",
+        "Restarts again before the second confirmed replay to test reliance on durable completion.",
+        "Requires independent processing evidence for each replay.",
+        "Requires exactly one acceptance of the original operation through final queue drain in each trial, counting the original pre-crash acceptance.",
+        "Places the crash after acceptance but before durable local completion.",
+        "Ensures the first confirmed replay encounters a pending operation without earlier background reconciliation.",
+        "Requires the first replay itself to reconcile the matching independent destination receipt durably before deciding whether to retry.",
+        "Tests missing confirmation separately.",
+        "Confirms a durable hold tied to each ambiguous delivery across restart before restoring acceptance evidence.",
+        "Verifies that restoring matched acceptance durably completes the operation across restart in the ambiguous trial.",
+        "Checks that receipt restoration causes no resend.",
+        "Independently checks for zero resend attempts across both trials even if destination deduplication hides them.",
+        "Makes prior acceptance indeterminate to the worker in the hold trial while retaining independent observer evidence.",
+        "Requires a hold on external retry while the previous outcome is unresolved."
+      ]
     }
   ]
 }

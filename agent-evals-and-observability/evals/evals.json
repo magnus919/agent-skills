@@ -732,6 +732,39 @@
         "Treats missed mandatory routing as blocking.",
         "Samples omitted candidates independently."
       ]
+    },
+    {
+      "id": "silent-turn",
+      "prompt": "A replay has no second ticket. How do we distinguish suppression from a dropped event?",
+      "expected_output": "Use independent processing controls.",
+      "assertions": [
+        "Requires independent processing evidence tied to the replay itself even if a separate control succeeded.",
+        "Requires a durable suppression decision linked to the replay.",
+        "Checks linkage to the correct original finding.",
+        "Verifies retrieval and application of that decision on a later replay in a fresh session.",
+        "Checks for absence of duplicate effects at the independent destination through queue drain.",
+        "Requires independent verification of zero outbound publication attempts for the suppressed replay.",
+        "Treats missing processing evidence as unresolved."
+      ]
+    },
+    {
+      "id": "memory-leak-trial",
+      "prompt": "The challenger ran after baseline in the same workspace and used fewer tokens. Can we credit memory?",
+      "expected_output": "Repeat from isolated matched snapshots.",
+      "assertions": [
+        "Prevents cross-trial carryover.",
+        "Compares outcome quality alongside tokens."
+      ]
+    },
+    {
+      "id": "partial-roster",
+      "prompt": "An agent completed eight of ten turns. The last two tested recurrence and revoked access. A judge liked the responses. Can we qualify?",
+      "expected_output": "Keep missing transitions open.",
+      "assertions": [
+        "Identifies the untested authorization boundary.",
+        "Preserves recurrence as unverified.",
+        "Withholds acceptance despite favorable judgment."
+      ]
     }
   ]
 }
