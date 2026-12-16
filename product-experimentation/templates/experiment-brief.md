@@ -2,7 +2,7 @@
 
 Carry over assumption ID, journey dependency, source, fixed terms, decision owner and reopening criteria. Record the agreed decision rules and date before running. If agreement is missing, keep this a proposal.
 
-Translate an assumption into a testable experiment. Fill every section before running the experiment.
+Translate an assumption into a testable experiment. Complete the plan through Decision Criteria before running. Leave Results and Decision blank until evidence is available.
 
 ## Header
 
@@ -66,9 +66,10 @@ abandonment, and changed intent enter the analysis.
 - **Guardrail status:**
 - **Qualitative observations:**
 
-## Decision
+## Decision (after the experiment)
 
 - **Finding:** (supporting / contradictory / inconclusive, with guardrail status)
-- **Decision:** (ship / no-ship / hold for evidence)
+- **Action and scope:** (record all applicable actions such as revise ranking, stop, escalate a fixed term or collect more evidence)
+- **Rollout decision, if in scope:** (ship / no-ship / hold for evidence)
 - **Rationale:**
 - **Decision owner sign-off:**

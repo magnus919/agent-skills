@@ -20,10 +20,11 @@ Document the outcome of a product experiment and what changed as a result. Link 
 - **Guardrail status:** (all passed / failures listed below)
 - **Qualitative observations:**
 
-## Decision
+## Decision (after the experiment)
 
 - **Finding:** (supporting / contradictory / inconclusive, with guardrail status)
-- **Decision:** (ship / no-ship / hold for evidence)
+- **Action and scope:** (record all applicable actions such as revise ranking, stop, escalate a fixed term or collect more evidence)
+- **Rollout decision, if in scope:** (ship / no-ship / hold for evidence)
 - **Decision owner:**
 - **Rationale:** (include which criteria were weighted and why)
 
