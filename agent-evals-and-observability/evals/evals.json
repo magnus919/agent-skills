@@ -768,7 +768,7 @@
     },
     {
       "id": "shared-summary",
-      "prompt": "Two model providers approved an export after reading the same owner-only test summary. Assess independence.",
+      "prompt": "The export requirement permits owners and denies guests. Two model providers approved it after reading the same owner-only test summary. Assess independence.",
       "expected_output": "Challenge the shared omission.",
       "assertions": [
         "Identifies correlated evidence selection.",
@@ -780,6 +780,9 @@
       "prompt": "A validator discarded 90% of findings. Estimate reliability and plan an audit.",
       "expected_output": "Audit rejection errors and misses.",
       "assertions": [
+        "Withholds a precision estimate from the rejection fraction alone.",
+        "Withholds a recall estimate from the rejection fraction alone.",
+        "Samples accepted findings for independent adjudication.",
         "Samples rejected findings.",
         "Includes apparently clean changes."
       ]
