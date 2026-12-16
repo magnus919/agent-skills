@@ -458,6 +458,15 @@
         "Withholds merge under comment-only access.",
         "Routes acceptance to the authorized owner."
       ]
+    },
+    {
+      "id": "late-parent",
+      "prompt": "A parent slice is cancelled while a success message is queued. How should the child respond?",
+      "expected_output": "Reconcile stale completion.",
+      "assertions": [
+        "Checks the current dependency generation.",
+        "Prevents stale success from dispatching the child."
+      ]
     }
   ]
 }

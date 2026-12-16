@@ -123,3 +123,7 @@ Every practice claim originates from one company's account (Basecamp, 2019).
 Independent team records through 2026 show real adaptations and documented abandonments;
 read references/anti-patterns.md before betting anything that matters, and treat six-week
 cycles as tunable scaffolding rather than doctrine.
+
+## Intervention selection
+
+Choose the smallest intervention that helps a customer complete a demonstrated job. See [evidence backed interventions](references/evidence-backed-interventions.md), [intervention decision](templates/intervention-decision.md).

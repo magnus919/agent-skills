@@ -60,3 +60,7 @@ adapter separately before claiming production behavior.
 ## Check reviewer isolation
 
 Start the validator at the frozen revision with a clean workspace, read-only evidence and the governing requirement. Compare context manifests, shared caches, tool permissions and accessible sinks. Seed a harmless synthetic marker only in the implementer's transcript. Its appearance in the review signals leakage. Absence alone cannot prove independence. Capture the validator's initial findings before revealing the earlier verdict.
+
+## Validate a composed change
+
+Record the required graph, version under test for each node, shared contract and actual integration environment. Replay the original customer job across components after dependency updates. Label fixture boundaries. If a mock served the result, preserve the narrow client evidence and leave service integration open. Bind the result to the deployed combination and forward remaining outcome questions to verified-delivery.

@@ -101,3 +101,7 @@ Choose a maximum response delay for each class of report and a named fallback ow
 | Owner pauses dispatch | Keep authorized observation and escalation active. Recheck the pause before any queued wake starts work. |
 
 Track actual supervisor cycles separately from received events. Preserve a periodic reconciliation path even when the notification channel is silent. Crew illustrates [wake admission](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/conductor_wake.py#L810-L859), [failed delivery](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/conductor_wake.py#L1016-L1050) and [patrol](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/conductor_patrol.py).
+
+## Cancel a dependency
+
+Fence new downstream claims and notify affected owners. Check queued and running attempts, landed effects, compatibility obligations and ownership of residual work. Recheck the dependency generation at dispatch and before publication. A late success from the old plan cannot reactivate cancelled work. Resume only against an approved revised graph.

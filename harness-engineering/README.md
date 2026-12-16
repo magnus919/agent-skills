@@ -92,6 +92,7 @@ procedure and supporting templates. Small stable catalogs may use a static index
 
 ## Triggers
 
+- Check a multi-change feature against its actual combined deployment.
 - Test whether a validator can discover omissions without inheriting the implementation transcript.
 - Verify state recovery after a crash between publication and acknowledgment.
 - Decide when a cheap change check can safely skip an investigation and how to recover lost history.

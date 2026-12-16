@@ -149,6 +149,15 @@
         "Preserves technical success.",
         "Reopens the underlying causal investigation."
       ]
+    },
+    {
+      "id": "partial-stack",
+      "prompt": "The optional API landed but the dependent UI was cancelled. Can we remove the field and claim feature delivery?",
+      "expected_output": "Account for partial delivery.",
+      "assertions": [
+        "Checks consumers before removal.",
+        "Leaves the combined job unaccepted."
+      ]
     }
   ]
 }

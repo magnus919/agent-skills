@@ -94,6 +94,24 @@
       "assertions": [
         "The response routes team-level Agile feedback and retrospectives to the agile skill."
       ]
+    },
+    {
+      "id": "export-setting",
+      "prompt": "Customers ask for an extra export column. A setting already exists. Shape the response.",
+      "expected_output": "Test the existing job before expanding scope.",
+      "assertions": [
+        "Checks actual output with representative permissions.",
+        "Considers discoverability if the setting works."
+      ]
+    },
+    {
+      "id": "repair-scope",
+      "prompt": "A label repair now proposes a preference framework and migration. What should proceed?",
+      "expected_output": "Trace expansion back to the original need.",
+      "assertions": [
+        "Tests a narrower alternative.",
+        "Holds migration for applicable authorization."
+      ]
     }
   ]
 }

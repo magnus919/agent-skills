@@ -1364,6 +1364,15 @@
         "Withholds an isolation claim pending investigation.",
         "Examines shared state outside the checkout."
       ]
+    },
+    {
+      "id": "mocked-integration",
+      "prompt": "All slice tests passed. A mock served the final browser journey. Report feature readiness.",
+      "expected_output": "Qualify the evidence by component.",
+      "assertions": [
+        "Preserves client evidence.",
+        "Leaves live service integration unresolved."
+      ]
     }
   ]
 }

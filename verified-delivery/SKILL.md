@@ -229,3 +229,7 @@ For stale approval or uncertain merge effects, compare the trusted decision inpu
 ## Original problem verification
 
 Hand off a deployed change for evidence that the affected customer journey improved. See [original problem verification](references/original-problem-verification.md), [outcome verification handoff](templates/outcome-verification-handoff.md).
+
+## Feature dependencies
+
+Plan safe intermediate releases for a feature spanning dependent pull requests. See [stacked pull requests](references/stacked-pull-requests.md).
