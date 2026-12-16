@@ -8,7 +8,7 @@ Before implementation bind the finding to a supported path, affected cohort, bas
 | Merged | Authoritative landed revision, distinguishing queue tree and reviewed head. |
 | Deployed | Artifact identity, rollout state and applicable environment. Reuse release-engineering for rebuilt packages. |
 | Exposed | Eligible attempts on the deployed path, including flag assignment and cohort. |
-| Observed | Healthy measurement, sufficient window and reconciled outcomes. |
+| Observed | Healthy path-specific controls, sufficient window and reconciled outcomes. Verify the affected emission path with site-reliability-engineering. |
 | Effective | Prespecified improvement with acceptable guardrails and credible alternatives considered. |
 | Durable | Comparable later window supports persistence. |
 

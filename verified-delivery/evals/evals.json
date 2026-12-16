@@ -141,7 +141,7 @@
     },
     {
       "id": "persistent-error",
-      "prompt": "All checks passed and deployment is confirmed. Comparable traffic still shows the same error rate. Close the task?",
+      "prompt": "All checks passed and deployment is confirmed. The predeclared window and exposure threshold are met. Healthy path-specific telemetry on comparable traffic still shows the same error rate, ruling out the targeted reduction. Close the task?",
       "expected_output": "Distinguish delivery from unresolved harm.",
       "assertions": [
         "Preserves technical success.",
