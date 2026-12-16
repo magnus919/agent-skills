@@ -89,3 +89,14 @@ The corresponding public comparison digest is
 The comparison still uses four public inputs across six contexts. Recompute
 the digest on the reviewed main revision before dispatch. Seven offline
 workflow tests passed with mocked requests. No live result is implied.
+
+## Category clarification
+
+The [AICPA guide excerpt](https://assets.ctfassets.net/rb9cdnjh59cm/2paxzm46AxmwDDSZGkdtFS/c01813c67d26de154898653c121a92ea/AAGSOP22E.pdf#page=29)
+uses an availability-only examination to illustrate coverage of all common
+criteria. The workflow now distinguishes these from the named categories.
+The availability-only case brings SOC 2 to eight cases and 24 assertions.
+Only the public workflow wording changed in the model inputs. The revised
+digest supersedes the earlier pin for the same 24 requests.
+
+`1e39dd3da163d15bd5d711f151c6c46cc48d768bcef3fee3462d95625d0ea9f0`
