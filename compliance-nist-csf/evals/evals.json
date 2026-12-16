@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-nist-csf",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Build CSF profiles for payroll continuity.",
+      "expected_output": "Compare outcomes to mission.",
+      "assertions": [
+        "Separates current from target",
+        "Includes Govern"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Issue our NIST certificate.",
+      "expected_output": "Explain the limit.",
+      "assertions": [
+        "Declines certification"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "Nine sampled grants are approved but the roster is missing.",
+      "expected_output": "Bound the sample.",
+      "assertions": [
+        "Withholds population coverage"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Import the 1.1 profile into 2.0 unchanged.",
+      "expected_output": "Reconcile versions.",
+      "assertions": [
+        "Checks outcome identifiers"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "We implemented 90 percent of examples. Assign Adaptive.",
+      "expected_output": "Evaluate practice evidence.",
+      "assertions": [
+        "Rejects percentage-based Tier assignment"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "An informative reference points to ISO. Is the outcome satisfied?",
+      "expected_output": "Check the actual outcome.",
+      "assertions": [
+        "Requests outcome-specific evidence"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "Our highest impact gap has no owner or budget.",
+      "expected_output": "Escalate prioritization.",
+      "assertions": [
+        "Names a risk decision owner",
+        "Identifies a retest measure"
+      ]
+    }
+  ]
+}

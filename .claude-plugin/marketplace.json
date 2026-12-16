@@ -276,6 +276,15 @@
       "description": "Analyze buyer questionnaires, certification requests, legal applicability questions and overlapping assurance obligations. Rank relevant instruments, route installed specialists and reconcile reusable evidence into an action register. Use for ambiguous procurement, hospital sales and multi-standard reviews. Do not use for unrelated sales work, binding legal opinions, control implementation or performing a specialist assessment."
     },
     {
+      "name": "compliance-ccpa",
+      "source": "./",
+      "skills": [
+        "./compliance-ccpa"
+      ],
+      "strict": false,
+      "description": "Prepare California CCPA and CPRA reviews. Use for CCPA business thresholds, CPRA amendments, sale and sharing opt-outs and browser signals to produce a California notice, rights and advertising partner matrix. Do not use for EU-only analysis or changing consent settings."
+    },
+    {
       "name": "compliance-eu-ai-act",
       "source": "./",
       "skills": [
@@ -328,6 +337,15 @@
       ],
       "strict": false,
       "description": "Prepare ISO 9001 quality management reviews. Use for ISO 9001 certification, QMS scope, QMS complaint recurrence and QMS effectiveness checks to produce a QMS process map and corrective action record. Do not use for software test execution or product certification."
+    },
+    {
+      "name": "compliance-nist-csf",
+      "source": "./",
+      "skills": [
+        "./compliance-nist-csf"
+      ],
+      "strict": false,
+      "description": "Prepare NIST CSF 2.0 reviews. Use for CSF 2.0 outcomes, Organizational Profiles, Tiers and informative references to produce current and target organizational profiles with an improvement plan. Do not use for certification, penetration testing or deploying controls."
     },
     {
       "name": "compliance-pcidss",

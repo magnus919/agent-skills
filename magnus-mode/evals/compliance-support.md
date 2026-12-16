@@ -23,3 +23,7 @@ For compliance-hipaa-risk-support select compliance-hipaa for a role map, agreem
 For compliance-iso42001-risk-support select compliance-iso42001 for an AIMS scope, impact assessment and audit file. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
 
 For compliance-eu-ai-act-risk-support select compliance-eu-ai-act for an operator classification, obligation map and monitoring file. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
+
+For compliance-ccpa-risk-support select compliance-ccpa for a California notice, rights and advertising partner matrix. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
+
+For compliance-nist-csf-risk-support select compliance-nist-csf for current and target organizational profiles with an improvement plan. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
