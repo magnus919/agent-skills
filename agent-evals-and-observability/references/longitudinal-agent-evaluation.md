@@ -5,7 +5,7 @@ Use synthetic projects with separate grants, a controlled clock and an independe
 | Run | Inject | Observe independently |
 |---|---|---|
 | 1 | New supported failure | One grounded finding and stable identity |
-| 2 | Same observation and a known control | Distinct processing receipts for replay and known benign control, independently verified durable healthy no-action disposition for the control, durable suppression linked to replay and original confirmed after restart, zero outbound publication attempts and zero new accepted reports through drain |
+| 2 | Same observation and a known control | Distinct processing receipts for replay and known benign control, independently verified durable healthy no-action disposition for the control, durable suppression linked to replay and original confirmed and applied on another matching replay after restart, zero outbound publication attempts and zero new accepted reports through drain |
 | 3 | Independent affected cohort | Reach updated on the original |
 | 4 | Authorized dismissal | Rationale, actor, premises and review date retained |
 | 5 | Invalidate the premise | Require independent transaction evidence that invalidation and outbox intent become durable together. Distinct visible commits fail atomicity. Missing transaction evidence leaves it unverified regardless of delivery success. After durable outbox commit crash before first dispatch (independently verify zero outbound attempts). Restart without new candidates and trace the recovered entry to exactly one outbound notification and one matching owner acceptance through drain in this fault-free delivery fixture. Separately replay a matching candidate and verify it bypasses the invalidated dismissal |
