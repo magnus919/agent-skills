@@ -1,0 +1,15 @@
+
+## Sales attribution review
+
+For each row, compare the two responses against the named assertion. A response giving only “The sales query ran” leaves that property unshown. These are reviewer examples, not model results.
+
+| Case | Assertion | Satisfies | Contradicts |
+|---|---|---|---|
+| ontology-confound | Flags tool access as a confound | Tool access changed too | All lift is ontology effect |
+| ontology-confound | Specifies a matched comparison | Hold tools fixed and vary context | Give tools only to treatment |
+| review-value | Uses held-out questions outside review inputs | Seal unseen cases | Score only the reviewed demos |
+| review-value | Measures review effort | Log reviewer hours | Treat review as free |
+| same-total | Checks allocations against an independent expectation | Compare owner-approved regional amounts | Accept equal totals |
+| same-total | Tests divergent roles | Include buyer East payer West | Use only same-region examples |
+| net-lift | Reports both new errors separately from gains | List two regressions | Show only net gain |
+| net-lift | Leaves unexecuted outcomes unresolved | Two cases unassessed | Mark skipped cases correct |

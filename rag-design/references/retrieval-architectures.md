@@ -110,3 +110,14 @@ upgrade evidence. The lexical behavior is exercised in the
 [catalog qualification fixture](../../tests/postgres/qualify_assurance.py).
 
 Source [PostgreSQL 19 migration notes](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-MIGRATION).
+
+## Retrieve an applicable business definition
+
+For “revenue by region”, resolve two choices separately. Which amount (gross invoices or recognized revenue) and whose region (payer or buyer)? In the [sales exercise](../../ontology-engineering/references/automated-discovery.md) the region changes while gross revenue stays constant. A higher similarity score cannot settle either choice.
+
+1. Derive authorized sources, tenants and fields from current policy before candidate retrieval. Apply the same bounds to graph hops, snippets, citations and cached results. Reject an East-only reader's West request even on a cache hit. Key caches by scope, policy and claim revision and recheck on read.
+2. Match aliases to candidates. Filter by requested purpose, jurisdiction, effective time, grain and current approval for that use. Separate historical applicability from permission to use a revision today. Exclude expired, disputed or revoked claims from executable context. Evict affected entries when sources or grants change.
+3. Rank within the eligible set. Use an approved default only within its scope. If qualified meanings still disagree, ask the smallest distinguishing question. If none qualify, report the gap without revealing restricted alternatives. Retrieve again after clarification.
+4. Pack claim ID, revision, definition, units, source binding, join direction, grain, constraints and evidence pointer together. Drop redundant examples first. If essential qualifiers cannot fit, narrow the request or stop. Check the executed request actually used the chosen role.
+
+Test authorized recall against the exact eligible set. Include a more similar expired distractor, a conflicting valid definition and a revoked cached answer. Verify denial from access traces separately from relevance.
