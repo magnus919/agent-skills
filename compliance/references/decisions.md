@@ -22,7 +22,9 @@ Both are buyer preferences for independent assurance absent a signed term.
 Use the buyer's period for the report and decision date for certificate status.
 Criteria editions and contractual duties remain unknown.
 
-- C1 access review, E1 June export, R1 report. Partial observation only.
+- R1 report against E1 June export is unverified. E1 supplies no report
+  coverage. On a separate row C1 access review against E1 has a partial
+  observation for June only.
   A supplier assurance lead should locate the actual permitted report and
   request the population, dated decisions, exceptions and remediation over
   the interval for the underlying control. Buyer reviewer checks the period.
