@@ -17,7 +17,10 @@ Get a service control objective map and user auditor handoff. Keep the evidence 
 ## Triggers
 
 - SOC 1 Type I and II reports, outsourced payroll and user entity controls
-- “Map outsourced payroll to our ledger for audit planning.”
+
+## Quick Start
+
+Ask “Map outsourced payroll to our ledger for audit planning.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 

@@ -17,7 +17,10 @@ Get an ICFR risk-control matrix and deficiency escalation record. Keep the evide
 ## Triggers
 
 - SOX 404, issuer walkthroughs, spreadsheet reviews and ICFR deficiencies
-- “Walk through a revenue close using a spreadsheet.”
+
+## Quick Start
+
+Ask “Walk through a revenue close using a spreadsheet.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 

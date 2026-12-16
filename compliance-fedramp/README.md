@@ -17,7 +17,10 @@ Get a certification path decision, package inventory and monitoring plan. Keep t
 ## Triggers
 
 - FedRAMP Marketplace scope, Rev5, 20x and agency cloud authorization
-- “Prepare a review of a cloud records service for an agency.”
+
+## Quick Start
+
+Ask “Prepare a review of a cloud records service for an agency.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 
