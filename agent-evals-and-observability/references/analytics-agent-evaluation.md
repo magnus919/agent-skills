@@ -33,3 +33,24 @@ For the frozen conversion example, derive Q3 eligible IDs 41–80 and on-time wi
 To test a proposed source preference, keep historical A fixed at eight successes in ten cases. B could have failed every one or succeeded every time. Without comparable observations the ordering is unidentified. Run both allowed alternatives on matched sandbox cases with independent answers, or justify logged action support and the estimator before replay. Keep unsupported cases visible. [Li et al.](https://arxiv.org/abs/1003.5956) analyze replay under a particular collection policy.
 
 Use the [lesson validation packet](lesson-validation.md) to reserve an unseen release and second consumer. Compare raw schema, reviewed directory and typed relationships using equal facts for the latter two. [OntologyBench, Table 8](https://arxiv.org/html/2612.10226v1) compares reviewed context with raw files and generated context. It does not isolate the value of relationships over equally curated documentation.
+
+## Measure the contribution of ontology discovery
+
+Freeze an authorized corpus, independently adjudicated answers, model, sampling settings, interface, budgets, reset procedure and paired question IDs. Keep held-out questions and variants out of logs used for discovery, reviewer examples and retrieval indexes. Use the same context delivery path for static arms and the same retrieval service for C and F. Disable cross-arm memory. Record truncation and actual spend.
+
+| Arm | Input | Contrast |
+|---|---|---|
+| A | Schema | Minimal baseline |
+| B | A plus curated notes | B versus A measures documentation |
+| C | A plus conventional retrieval over those notes | C versus B changes delivery |
+| D | A plus generated relationships from the same source evidence | D versus A measures the generated package |
+| E | D after scoped owner review | E versus D measures the review package |
+| F | E plus C's retrieval | F versus E adds the notes and retrieval together. F versus C adds reviewed context |
+
+To isolate retrieval within F, add a delivery control with E plus identical notes supplied statically. Ensure the facts fit the same budget or report a combined intervention. To isolate representation, render identical claims as prose and structured records under matched budgets. B versus D alone also changes authorship. If review adds private knowledge, record the additional facts and rerun with those facts in the prose control. If tool access differs, report a system comparison only.
+
+In the [sales exercise](../../ontology-engineering/references/automated-discovery.md), grade payer East 4000 and West 10000 cents separately. A buyer allocation with the same total is a silent error. Include a withheld new channel, an ambiguous request requiring clarification, expired scope and denied access. Inspect actual retrieval and executed queries. A denied request needs runtime evidence of enforcement.
+
+Pair every eligible question ID, including failures to finish. Use the fixed eligible count for coverage and verified resolutions per arm. Report the transition table across correct, incorrect and unavailable states. Count correct to unavailable from an attributable service failure (including a service timeout) as a service regression and the reverse as a recovery. Keep missing semantic verdicts unknown. Keep harness outages and uncertain causes in the eligible ledger as unresolved, excluded from both service regression and recovery counts. Rerun affected pairs under the same freeze after restoring the harness, preserving original traces and counting each ID once in the final analysis. Withhold overall causal conclusions while material gaps remain. Use completed pairs only for a secondary conditional accuracy analysis. Never extrapolate that subset to whole-workload lift. For each paired contrast publish eligible, attempted and unresolved counts by class. List fixed, broken, unchanged correct and unchanged incorrect IDs. Separate silent errors, unsupported requests, correct clarification, appropriate abstention and access failures. Report repeated-run variation, latency, tokens, cost per resolution, owner hours and maintenance after drift. Predeclare acceptable losses and cost with the owner. Hold promotion for unauthorized disclosure or missing required evidence.
+
+[NVIDIA's evaluation harness](https://github.com/NVIDIA/auto-ontology-eval/blob/10e956becb644fa4e20baefa9ef5e5b8f21479bf/README.md) illustrates paired execution scoring. Its schema prompt and tool-assisted SQL agent differ in capabilities. The comparison cannot isolate ontology content. The [dependency pin](https://github.com/NVIDIA/auto-ontology-eval/blob/10e956becb644fa4e20baefa9ef5e5b8f21479bf/pyproject.toml) selects library revision 8a336ad51c40dcc798fc6bb5aa725e1373563c1f. Record both revisions before reproducing results.
