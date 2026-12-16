@@ -7,7 +7,7 @@ Source ID / locator / authority / governing dates / edition / rights / next chec
 ## A California notice, rights and advertising partner matrix
 
 Entity / threshold path and year / exclusions by record / consumer relationship —
-Collection point / categories and sensitive uses / purpose / retention / notice —
+Collection point / categories and sensitive uses / purpose / retention / notice versus actual categories sold or shared / opt-out methods —
 Partner / identifiers / consideration / cross-context purpose / contract / onward destinations —
 Signal or rights request / profile and account scope / verification rule / response evidence —
 Partner propagation / suppression retest / exceptions / remediation and deadline basis —
