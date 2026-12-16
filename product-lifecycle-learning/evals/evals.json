@@ -97,7 +97,7 @@
     },
     {
       "id": "verified-return",
-      "prompt": "A v2 repair had two healthy comparable windows. The monitor reports a similar signature on v3 after an instrumentation change. No independent evidence is available yet. How do we classify it now and what should happen if later evidence confirms the same failure?",
+      "prompt": "A v2 repair had two healthy comparable windows with a zero-tolerance recurrence rule. The monitor reports a similar signature on v3 after an instrumentation change. No independent evidence is available yet. How do we classify it now and what should happen if later evidence confirms the same failure?",
       "expected_output": "Check measurement before confirming recurrence.",
       "assertions": [
         "Tests for reporting artifacts.",
