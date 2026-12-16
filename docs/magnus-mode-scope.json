@@ -123,6 +123,14 @@
     "scope": "route",
     "description_sha256": "b20374063c986e6aad1ab39ea6c9aa0e56dbec70107b586c30e1fdd9db33550e"
   },
+  "compliance-iso9001": {
+    "scope": "route",
+    "description_sha256": "28de86c00dcaf7317ed2697969c6faaa0697412da7f48b708829208ba79be398"
+  },
+  "compliance-pcidss": {
+    "scope": "route",
+    "description_sha256": "cd29eb088437e14f81817c9b9651539494a809dc90db3f9f5933a784909187b3"
+  },
   "compliance-soc2": {
     "scope": "route",
     "description_sha256": "a112b4a7dd9a230c03714b0abc9a023aa264f19a0e058bcf45dce576d8021920"

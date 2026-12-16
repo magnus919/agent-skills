@@ -192,6 +192,14 @@ Triage buyer questionnaires and overlapping obligations, compare evidence by sco
 
 Compare certificate scope with actual services and prepare an ISMS treatment plan, Statement of Applicability and internal audit packet.
 
+### [compliance-iso9001](compliance-iso9001/SKILL.md)
+
+Prepare a QMS process map and corrective action record for ISO 9001 quality management.
+
+### [compliance-pcidss](compliance-pcidss/SKILL.md)
+
+Prepare a payment boundary diagram and validation responsibility matrix for PCI DSS validation.
+
 ### [compliance-soc2](compliance-soc2/SKILL.md)
 
 Prepare a SOC 2 system description, evidence tests and CPA requests for a defined service and period.

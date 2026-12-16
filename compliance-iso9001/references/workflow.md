@@ -1,0 +1,19 @@
+# ISO 9001 quality management decisions
+
+## From order to feedback
+
+1. Compare the contracted edition, certificate scope, sites and outsourced processes with the certification body's current status and accredited scope. Obtain its written migration plan. Log the applicable amendment and audit dates. A QMS certificate does not accept an individual product.
+2. Draw order review → purchasing → receipt → production → release → delivery → feedback. At each handoff match the revision, acceptance rule, accountable person, retained record and escalation. Include supplier selection, reevaluation and incoming checks.
+3. Trace a shipped lot backwards to the purchase order and forwards to complaints. Match training to demonstrated competence. Where measurements determine release, verify instrument suitability and calibration status at use. For suspect results bound affected lots and reassess prior releases.
+
+## Correct and verify
+
+Separate containment, replacement and prevention of recurrence. Compare complaints across sites and shifts. Test the cause against records, document a process change and sample later orders against a predeclared target. Include returns and reopened tickets. Report counts and denominator, avoid trend claims from tiny samples. Take supplier performance, objective misses, internal audit results and resource requests to management review. Retain its decisions and check changes at the next audit.
+
+## Reassessment
+
+Reconcile the applicable inventory to source IDs, with reasons for exclusions.
+Show counts by status and withhold percentages for unknown denominators.
+Test each reused item against its own objective, scope, method and period.
+Reopen affected findings after changes or incidents. Preserve the initial
+observation and record new evidence, reviewer and date on retest.

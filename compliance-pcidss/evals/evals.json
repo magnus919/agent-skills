@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-pcidss",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Map our store iframe, processor and token return for the bank.",
+      "expected_output": "Show shared duties.",
+      "assertions": [
+        "Identifies merchant page influence",
+        "Requests provider service scope"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Our phone channel is separate from the website. Can we ignore it?",
+      "expected_output": "Review channels separately.",
+      "assertions": [
+        "Requests phone payment flow evidence"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "Tokens only, but support can reverse them. Are we out?",
+      "expected_output": "Keep the vault interface in review.",
+      "assertions": [
+        "Identifies reversal privileges"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Our bank sent a retired questionnaire.",
+      "expected_output": "Confirm accepted edition.",
+      "assertions": [
+        "Asks the accepting party for current instructions"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "Marketing scripts run above an outsourced iframe. Pick SAQ A now.",
+      "expected_output": "Hold eligibility pending evidence.",
+      "assertions": [
+        "Checks the embedded script condition",
+        "Declines automatic SAQ A selection"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "Reuse an unrelated provider AOC for checkout.",
+      "expected_output": "Check service coverage.",
+      "assertions": [
+        "Rejects unverified service substitution"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "Can we validate customized controls on a SAQ?",
+      "expected_output": "Escalate reporting route.",
+      "assertions": [
+        "Identifies the ROC question",
+        "Distinguishes compensation from customization"
+      ]
+    }
+  ]
+}

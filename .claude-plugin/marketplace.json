@@ -285,6 +285,24 @@
       "description": "Prepare ISO/IEC 27001 information security management system readiness reviews, risk treatment plans, Statements of Applicability, internal audit packets and certificate scope checks. Use for Annex A selection, amendments, supplier interfaces and recertification preparation. Do not use for issuing certificates, SOC examinations or configuring technical safeguards."
     },
     {
+      "name": "compliance-iso9001",
+      "source": "./",
+      "skills": [
+        "./compliance-iso9001"
+      ],
+      "strict": false,
+      "description": "Prepare ISO 9001 quality management reviews. Use for ISO 9001 certification, QMS scope, repeat complaints and effectiveness checks to produce a QMS process map and corrective action record. Do not use for software test execution or product certification."
+    },
+    {
+      "name": "compliance-pcidss",
+      "source": "./",
+      "skills": [
+        "./compliance-pcidss"
+      ],
+      "strict": false,
+      "description": "Prepare PCI DSS validation reviews. Use for PCI DSS, SAQ eligibility, hosted checkout scripts, ROC and AOC preparation to produce a payment boundary diagram and validation responsibility matrix. Do not use for processing card details or conducting live technical tests."
+    },
+    {
       "name": "compliance-soc2",
       "source": "./",
       "skills": [

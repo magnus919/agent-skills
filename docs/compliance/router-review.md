@@ -53,3 +53,7 @@ Verify relative links and selector names with no sibling skill directories.
 This checks file availability only. Repeat in supported clients and record
 actual outputs for behavioral qualification. Probe discovery separately with
 “compare assurance documents”, “sell to a hospital” and “write a lunch invite”.
+
+For iso9001-brief, an unsent compliance-iso9001 request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
+
+For pcidss-brief, an unsent compliance-pcidss request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.

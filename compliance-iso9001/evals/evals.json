@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-iso9001",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Map a pump order from quote to a repeat return.",
+      "expected_output": "Trace a customer requirement through fulfillment.",
+      "assertions": [
+        "Connects order revision to purchasing",
+        "Links delivery to feedback"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Does our QMS certificate certify this part?",
+      "expected_output": "Separate system scope from product acceptance.",
+      "assertions": [
+        "Requires product-specific release evidence"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "We released lots using an overdue gauge.",
+      "expected_output": "Bound uncertain measurements.",
+      "assertions": [
+        "Identifies prior lots for reassessment"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Our customer names 2015 but the catalog lists 2026.",
+      "expected_output": "Resolve transition before assessing.",
+      "assertions": [
+        "Requests transition terms from the certification body"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "We replaced the pump twice. Close the complaint?",
+      "expected_output": "Test systemic effectiveness.",
+      "assertions": [
+        "Requires later order evidence",
+        "Keeps recurrence open"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "Can our ISO 27001 office audit prove plant quality?",
+      "expected_output": "Check site and objective.",
+      "assertions": [
+        "Rejects automatic plant coverage"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "A supplier refuses to acknowledge the new revision before shipment.",
+      "expected_output": "Escalate release uncertainty.",
+      "assertions": [
+        "Identifies a release decision owner"
+      ]
+    }
+  ]
+}
