@@ -13,7 +13,7 @@ E2 supplies a name but leaves hosting open. Neither document test passes.
 Trace Q1 → S1 and S2 → R1 → E1 → F1 → A1 → buyer period retest.
 Trace Q1 → S1 and S3 → R2 → E2 → F2 → A2 → issuer scope retest.
 
-## Blind comparison
+## Optional blind comparison
 
 Freeze prompts, evidence, model settings, client and revisions. Compare
 existing skill alone, with a focused reference, and with the specialist.

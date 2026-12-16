@@ -2,7 +2,7 @@
 
 1. Frame a decision for a named role, recipient, jurisdiction, unit, date and
    adverse outcome. Identify exclusions, signatory and review authority.
-   Seek permitted blank, accepted and rejected artifacts and practitioner accounts.
+   Build realistic synthetic positive and negative cases. Use permitted examples when available.
 2. Search by identifier, predecessor and local terminology in issuer catalogs,
    official journals, national implementations, contracts and accreditation rules.
    Follow citations both ways through amendments, corrigenda and transition notices.
@@ -26,8 +26,8 @@
    scope, sites and validity. For reports inspect intended users, restrictions,
    period, qualifications and complementary responsibilities. For laws identify
    local authorities and escalation.
-7. Have a qualified independent reviewer reproduce findings from the same
-   permitted inputs. Route consequential legal readings to counsel. Log
+7. Reproduce findings from the same synthetic inputs. Record independent
+   review separately if available. Route consequential legal readings to counsel. Log
    qualifications, disagreements, versions, defects and retests. Assign a
    maintainer to check monthly and before consequential use. Preserve previous
    profiles and flag affected claims stale until rechecked after changes to
