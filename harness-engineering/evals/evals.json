@@ -1337,7 +1337,9 @@
       "expected_output": "Prove effect count with independent evidence.",
       "assertions": [
         "Inspects the destination after queue drain.",
-        "Verifies successful processing of the next distinct event after recovery.",
+        "Verifies processing of a distinct publishable event after recovery.",
+        "Requires exactly one dispatch of that new event.",
+        "Requires independent evidence of one matching acceptance for the new event.",
         "Restarts again before the second confirmed replay to test reliance on durable completion.",
         "Requires independent processing evidence for each replay.",
         "Requires exactly one accepted effect in the confirmed replay trial.",
