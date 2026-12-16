@@ -17,7 +17,10 @@ Get a QMS process map and corrective action record. Keep the evidence behind eac
 ## Triggers
 
 - ISO 9001 certification, QMS scope, repeat complaints and effectiveness checks
-- “Map a pump order from quote to a repeat return.”
+
+## Quick Start
+
+Ask “Map a pump order from quote to a repeat return.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 

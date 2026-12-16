@@ -17,7 +17,10 @@ Get an operator classification, obligation map and monitoring file. Keep the evi
 ## Triggers
 
 - EU AI Act scope, high-risk systems, GPAI and substantial modifications
-- “Map a planned EU applicant ranking service for January 2028.”
+
+## Quick Start
+
+Ask “Map a planned EU applicant ranking service for January 2028.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 

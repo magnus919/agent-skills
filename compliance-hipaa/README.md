@@ -17,7 +17,10 @@ Get a role map, agreement gap list and incident review. Keep the evidence behind
 ## Triggers
 
 - HIPAA Privacy Rule, ePHI safeguards, business associate agreements and breach notification
-- “Map HIPAA responsibilities for a clinic billing electronically and its hosted intake vendor.”
+
+## Quick Start
+
+Ask “Map HIPAA responsibilities for a clinic billing electronically and its hosted intake vendor.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 

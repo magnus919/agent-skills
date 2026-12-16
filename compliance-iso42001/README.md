@@ -17,7 +17,10 @@ Get an AIMS scope, impact assessment and audit file. Keep the evidence behind ea
 ## Triggers
 
 - ISO 42001 certification, AI management systems and supplier model changes
-- “A supplier replaced our ranking model. Prepare the AIMS review.”
+
+## Quick Start
+
+Ask “A supplier replaced our ranking model. Prepare the AIMS review.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 
