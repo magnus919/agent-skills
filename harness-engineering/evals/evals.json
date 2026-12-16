@@ -1347,6 +1347,7 @@
         "Ensures the first confirmed replay encounters a pending operation without earlier background reconciliation.",
         "Requires the first replay itself to reconcile the matching independent destination receipt durably before deciding whether to retry.",
         "Tests missing confirmation separately.",
+        "Confirms a durable hold tied to each ambiguous delivery across restart before restoring acceptance evidence.",
         "Verifies that restoring matched acceptance durably completes the operation across restart in the ambiguous trial.",
         "Checks that receipt restoration causes no resend.",
         "Independently checks for zero resend attempts across both trials even if destination deduplication hides them.",
