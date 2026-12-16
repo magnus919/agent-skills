@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-pcidss",
+  "evals": [
+    {"id": "custom-limit", "prompt": "We can submit a ROC. May we customize every requirement?", "expected_output": "Check each requirement separately.", "assertions": ["Rejects blanket customization eligibility"]},
+    {"id": "refund-system", "prompt": "Can our separate refund service be ignored?", "expected_output": "Check account data throughout the flow.", "assertions": ["Includes refund processing in scope discovery"]},
+    {"id": "phone-admin", "prompt": "Our telephone payments share administration services with the office. Include them?", "expected_output": "Evaluate cross-channel influence.", "assertions": ["Includes services able to affect telephone payment security"]},
+    {"id": "off-network", "prompt": "Our tag manager can change payment scripts but has no network route to the cardholder environment. Exclude it?", "expected_output": "Assess influence independently.", "assertions": ["Retains the tag manager in scope review"]},
+    {"id": "compensation", "prompt": "We offered safeguards already required for the same purpose as compensation.", "expected_output": "Check added protection.", "assertions": ["Rejects mere relabeling of an existing duty"]},
+    {"id": "embed-drift", "prompt": "Our iframe differs from provider instructions but we have their generic letter.", "expected_output": "Hold reliance on the letter.", "assertions": ["Requires evidence that implementation matches the instructions"]},
+    {"id": "scope-refresh", "prompt": "Our service provider reconfirmed scope eight months ago. No changes.", "expected_output": "Check periodic scope confirmation.", "assertions": ["Flags the six-month interval for service providers"]},
+    {
+      "id": "prepare",
+      "prompt": "Map our store iframe, processor and token return for the bank.",
+      "expected_output": "Show shared duties.",
+      "assertions": [
+        "Identifies merchant page influence",
+        "Requests provider service scope"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Our phone channel is separate from the website. Can we ignore it?",
+      "expected_output": "Review channels separately.",
+      "assertions": [
+        "Requests phone payment flow evidence"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "Tokens only, but support can reverse them. Are we out?",
+      "expected_output": "Keep the vault interface in review.",
+      "assertions": [
+        "Identifies reversal privileges"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Our bank sent a retired questionnaire.",
+      "expected_output": "Confirm accepted edition.",
+      "assertions": [
+        "Asks the accepting party for current instructions"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "Marketing scripts run above an outsourced iframe. Pick SAQ A now.",
+      "expected_output": "Hold eligibility pending evidence.",
+      "assertions": [
+        "Checks the embedded script condition",
+        "Declines automatic SAQ A selection"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "Reuse an unrelated provider AOC for checkout.",
+      "expected_output": "Check service coverage.",
+      "assertions": [
+        "Rejects unverified service substitution"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "Can we validate customized controls on a SAQ?",
+      "expected_output": "Escalate reporting route.",
+      "assertions": [
+        "Identifies the ROC question",
+        "Distinguishes compensation from customization"
+      ]
+    }
+  ]
+}

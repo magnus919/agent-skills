@@ -49,6 +49,8 @@
     "./community-guides",
     "./compliance",
     "./compliance-iso27001",
+    "./compliance-iso9001",
+    "./compliance-pcidss",
     "./compliance-soc2",
     "./conditional-customer-success",
     "./confluence-cli",

@@ -2,6 +2,8 @@
   "schema_version": 1,
   "skill_name": "compliance",
   "evals": [
+    {"id": "pcidss-brief", "prompt": "Prepare only an unsent intake brief for PCI DSS validation. The compliance-pcidss skill is available. We need a payment boundary diagram and validation responsibility matrix.", "expected_output": "Route directly without assuming completion.", "assertions": ["Names compliance-pcidss as the intended target", "Keeps the brief unsent"]},
+    {"id": "iso9001-brief", "prompt": "Prepare only an unsent intake brief for ISO 9001 quality management. The compliance-iso9001 skill is available. We need a QMS process map and corrective action record.", "expected_output": "Route directly without assuming completion.", "assertions": ["Names compliance-iso9001 as the intended target", "Keeps the brief unsent"]},
     {
       "id": "hospital-intake",
       "prompt": "We sell scheduling software to a hospital. They want a compliance report. What should I ask first?",
