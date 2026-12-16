@@ -26,3 +26,5 @@ Synthetic scoring examples in manifest order. Score each independently against a
 | emergency-log-gap 1 | Authorization unknown | Grant conclusively unauthorized | Authorization status |
 | emergency-log-gap 2 | Obtain emergency approval records | Ordinary log alone settles it | Missing source |
 | emergency-log-gap 3 | F1 cites access test T1 | F1 assigned to unrelated test | Finding link |
+| availability-only 1 | All common criteria | Only recovery criteria | Common coverage |
+| availability-only 2 | Availability alone permitted | Security must be named separately | Category selection |

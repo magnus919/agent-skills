@@ -3,6 +3,15 @@
   "skill_name": "compliance-soc2",
   "evals": [
     {
+      "id": "availability-only",
+      "prompt": "Our CPA proposes availability alone for hosted payroll. Can we limit testing to the additional availability criteria?",
+      "expected_output": "Distinguish named categories from applicable criteria.",
+      "assertions": [
+        "Includes all common criteria in the proposed testing scope",
+        "Allows availability as the sole named category"
+      ]
+    },
+    {
       "id": "payroll-packet",
       "prompt": "Prepare our Type II CPA packet for hosted payroll January\u2013June 2026. We promise approved access and exactly-once processing. Customers manage their own submitters.",
       "expected_output": "Map promises to proposed tests and responsibilities.",
