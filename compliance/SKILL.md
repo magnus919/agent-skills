@@ -29,14 +29,16 @@ interpretation with qualified counsel. None is an installation prerequisite.
    separately from assumptions. Ask only the next question whose answer changes
    the route. For a hospital sale ask what the buyer actually requested before
    inferring duties from the industry.
-2. Apply the [decision table](references/decisions.md). Rank explicit requests
+2. Apply the [decision table](references/decisions.md). Preserve conditions and
+   distinguish alternatives from joint requirements. Rank explicit requests
    first, then independently supported obligations. Explain ranking, contrary
    facts, authority type, applicable date, uncertainty, output and owner per
    candidate. A contract may add a separate duty to a voluntary scheme.
-3. Check actual installed capabilities. If asked to route a named assessment,
-   send its scoped brief directly to that installed specialist. For multiple
-   targets fill one [handoff](templates/handoff.md) per relevant installed
-   specialist. Request a separate assessment from each using only approved
+3. For brief preparation only, keep the brief unsent. For authorized local
+   routing check actual installed capabilities. If asked to route a named assessment,
+   send its versioned [handoff](templates/handoff.md) directly to that installed specialist. Prepare one record per target and requirement, even when several
+   clauses use the same specialist. Batch records only if each retains its
+   own identifiers and reservations. Request a separate assessment from each using only approved
    pointers. Require findings, limitations and owner actions back at intake.
    If invocation is unavailable, mark the brief pending and do not claim delivery.
    With no matching specialist, prepare
@@ -47,7 +49,10 @@ interpretation with qualified counsel. None is an installation prerequisite.
    Verify recipient permissions before even recommending transfer. A provider
    artifact speaks only to its stated boundary.
 5. Merge returned results in the [action register](templates/actions.md).
-   Join by shared control and evidence ID while keeping target-specific tests.
+   Verify the authorized source of each return. Match by case, target,
+   requirement ID and test. Retain each finding even
+   without a control or evidence ID. Use shared IDs only for additional reuse
+   links between records with the same verified underlying object.
    Explain why each mapping is full, partial, conflicting or unverified. Do
    not infer equivalence or carry coverage through an intermediate mapping.
 

@@ -64,7 +64,7 @@ and their own triggers and permissions still apply.
 
 - **Applies:** Sensitive data, security, AI authority or other material risk.
 - **Owner:** `secure-software-engineering`.
-- **Supporting skills, only when relevant:** `ai-governance`, `ai-operating-economics`, `legal-strategy`, `privacy-engineering`, `security-audit-methodology`.
+- **Supporting skills, only when relevant:** `ai-governance`, `ai-operating-economics`, `compliance`, `legal-strategy`, `privacy-engineering`, `security-audit-methodology`.
 - **Hard predecessors when applicable:** `shape`, `current-state`.
 - **Exit evidence:** Scope-specific approved controls or explicitly named unresolved decisions.
 
