@@ -63,3 +63,4 @@ For each row, compare the two responses against the named assertion. A response 
 | withdraw-map | Addresses cached results | Evict affected reports | Leave caches active |
 | novel-sale | Declines silent buyer substitution | Leave payer unknown | Use buyer as payer |
 | novel-sale | Accounts for the unmatched sale | Report its amount separately | Drop the sale silently |
+| scope-revenue | Rejects applying billing approval to recognized revenue even within the approved period | Q1 billing approval excludes Q1 recognition | In Q1 the approval covers both |
