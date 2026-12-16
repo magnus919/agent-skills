@@ -112,6 +112,7 @@ Each skill's `description` field is the canonical routing contract. This conveni
 | NIS2 transposition, essential and important entities, significant incidents and reporting channels | [compliance-nis2](../compliance-nis2/SKILL.md) |
 | DORA financial entities, ICT subcontractors, major incident classification and resilience tests | [compliance-dora](../compliance-dora/SKILL.md) |
 | EU CRA product scope, remote processing, economic operators and support periods | [compliance-eu-cra](../compliance-eu-cra/SKILL.md) |
+| Cyber Essentials, Danzell, BYOD and Cyber Essentials Plus renewals | [compliance-cyber-essentials](../compliance-cyber-essentials/SKILL.md) |
 | "SOC 2 Type II", "SOC 2 examination", "subservice carve-out" | [compliance-soc2](../compliance-soc2/SKILL.md) |
 | "ISO 27001 readiness", "ISMS scope", "Statement of Applicability" | [compliance-iso27001](../compliance-iso27001/SKILL.md) |
 | "privacy engineering", "privacy requirements", "data lifecycle", "data-lifecycle record", "retention policy engineering", "deletion verification", "data residency", "consent engineering", "privacy acceptance criteria", "privacy change review", "data-flow map privacy", "PII lifecycle", "tenant isolation privacy", "privacy-by-design engineering", "agent trace privacy", "telemetry privacy", "data minimization engineering", "purpose limitation engineering" | [privacy-engineering](../privacy-engineering/SKILL.md) |

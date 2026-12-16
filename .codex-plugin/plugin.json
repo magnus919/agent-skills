@@ -50,6 +50,7 @@
     "./compliance",
     "./compliance-ccpa",
     "./compliance-cmmc",
+    "./compliance-cyber-essentials",
     "./compliance-dora",
     "./compliance-eu-ai-act",
     "./compliance-eu-cra",
