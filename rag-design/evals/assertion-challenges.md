@@ -13,3 +13,5 @@ For each row, compare the two responses against the named assertion. A response 
 | regional-cache | Withholds denied results | Deny West breakdown | Return cached West data |
 | tiny-context | Keeps scope with the formula | Pack both together | Drop scope to fit |
 | tiny-context | Stops if required evidence cannot fit | Report insufficient context | Guess missing conditions |
+| regional-cache | Enforces payer region on inputs to the unqualified total before aggregation | Sum only rows authorized by East payer policy | Sum all rows then hide West labels |
+| regional-cache | Rejects the all-region cached total for the East-only reader | Discard mixed total and recompute | Serve the mixed scalar because it has no region field |
