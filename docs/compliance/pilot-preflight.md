@@ -47,7 +47,7 @@ routing behavior or independent qualification is inferred.
 The owner can run **Compliance pilot comparison** on main after reviewing
 the exact input revision. Supply that full commit as reviewed_sha and the
 verified offline digest as approved_digest. It requires a deliberate opt-in and the repository's
-configured Nous endpoint and free model. No Jev grading or customer data.
+configured Nous endpoint and the free model pinned in the pilot workflow. No Jev grading or customer data.
 There is one catalog check followed by at most 24 serial generations. No
 automatic retries. A rejected request or incomplete response stops collection.
 
@@ -100,3 +100,22 @@ Only the public workflow wording changed in the model inputs. The revised
 digest supersedes the earlier pin for the same 24 requests.
 
 `1e39dd3da163d15bd5d711f151c6c46cc48d768bcef3fee3462d95625d0ea9f0`
+
+## First dispatch and revised model pin
+
+At `ef507ad1b70f57b5df7cf402bfbc5a94605182ad` all eight local discovery
+configurations and rollback passed again (24 cases, 80 assertions).
+[Run 49878086512](https://github.com/magnus919/agent-skills/actions/runs/49878086512)
+stopped at the authenticated catalog lookup with HTTP 403. Zero prompts
+were submitted. No comparisons or behavioral conclusions are available.
+
+On 2026-12-16 an unauthenticated GET to the
+[Nous catalog](https://inference-api.nousresearch.com/v1/models) returned
+403 without a User-Agent and 200 with the pilot identifier. The public list
+omitted `poolside/laguna-s-2.1:free` and showed zero input and output prices
+for `upstage/solar-mini-4-5:free`. The pilot now pins the latter independently
+of the general eval setting. Hold if the authenticated list omits it.
+The provider, four inputs, six contexts and generation cap are unchanged.
+The new digest supersedes previous model pins.
+
+`90ffb7438bb88620c8fa5b000996d019676146e4337f1efbedfac2e53e54e32b`
