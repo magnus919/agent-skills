@@ -19,7 +19,7 @@ Run separate isolated fixtures for one corrupt decision and complete store loss.
 
 | Stage | Challenge | Required evidence |
 |---|---|---|
-| Unreconciled | Deliver otherwise publishable fresh work and a retry. Prove eligibility in healthy twins. Also present a candidate matching the lost rule. | Each processed and durably held, zero automatic suppressions, dispatch attempts or acceptances in the affected scope. |
+| Unreconciled | Deliver otherwise publishable fresh work and a distinct known failed retry. Prove their eligibility in healthy twins. Separately replay the seeded accepted operation during loss, withholding conclusive destination evidence from the worker until rebuild. Also present a candidate matching the lost rule. | Each processed and durably held, zero automatic suppressions, dispatch attempts or acceptances in the affected scope. |
 | Rebuild | Restore bounded authorized history, grants and independent receipts. Keep a separate scope unresolved. | Reconcile each held item. Resume verified work only. Retest holds in the unresolved scope and assign its recovery owner. |
 | Recovered | Release eligible held work and submit a fresh publishable control with distinct identity. | Exactly one authorized dispatch and acceptance per eligible operation in the fault-free fixture. |
 | Recovered | Replay the previously accepted operation. | Match its reconstructed receipt with zero additional attempts or acceptances. |
