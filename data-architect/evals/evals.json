@@ -268,6 +268,9 @@
         "Atomically publishes the verified binding with its generation so readers cannot mix them",
         "Requires current reads to account for committed changes after activation"
       ]
-    }
+    },
+    {"id": "keep-report", "prompt": "One signed SQL report answers our only regional question. Should we fund ontology discovery?", "expected_output": "Keep the report while it meets the need.", "assertions": ["Recommends retaining the adequate report", "Names a reason to reconsider"]},
+    {"id": "federate-sales", "prompt": "Finance uses payer region and sales uses buyer region. Design ownership across domains.", "expected_output": "Federate scoped meanings.", "assertions": ["Assigns the two definitions to their respective domains", "Requires a decision for ambiguous use"]},
+    {"id": "semantic-exit", "prompt": "Our vendor exports metric labels. Can we retire the certified warehouse model?", "expected_output": "Prove semantic portability before retirement.", "assertions": ["Preserves existing authority pending verification", "Tests a distinguishing result after import"]}
   ]
 }
