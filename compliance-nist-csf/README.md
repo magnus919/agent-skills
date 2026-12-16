@@ -17,7 +17,10 @@ Get current and target organizational profiles with an improvement plan. Keep th
 ## Triggers
 
 - CSF 2.0 outcomes, Organizational Profiles, Tiers and informative references
-- “Build CSF profiles for payroll continuity.”
+
+## Quick Start
+
+Ask “Build CSF profiles for payroll continuity.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 

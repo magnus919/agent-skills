@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-iso42001",
   "evals": [
+    {"id": "annex-check", "prompt": "Our system list is complete. Can we finalize the Statement of Applicability?", "expected_output": "Check controls separately.", "assertions": ["Compares selected controls against Annex A"]},
     {
       "id": "prepare",
       "prompt": "A supplier replaced our ranking model. Prepare the AIMS review.",

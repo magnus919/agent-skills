@@ -17,7 +17,10 @@ Get a system security plan and objective evidence register. Keep the evidence be
 ## Triggers
 
 - NIST 800-171, controlled unclassified information, SSP and 171A assessment planning
-- “Prepare a CUI system plan for a subcontractor.”
+
+## Quick Start
+
+Ask “Prepare a CUI system plan for a subcontractor.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 

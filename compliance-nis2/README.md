@@ -17,7 +17,10 @@ Get a national scope dossier and incident decision tree. Keep the evidence behin
 ## Triggers
 
 - NIS2 transposition, essential and important entities, significant incidents and reporting channels
-- “Map two hospitals and their shared outage across Germany and Belgium.”
+
+## Quick Start
+
+Ask “Map two hospitals and their shared outage across Germany and Belgium.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 

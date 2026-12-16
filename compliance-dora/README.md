@@ -17,7 +17,10 @@ Get an ICT register, contract gap review and incident reporting plan. Keep the e
 ## Triggers
 
 - DORA financial entities, ICT subcontractors, major incident classification and resilience tests
-- “Review a bank payment processor and its storage subcontractor.”
+
+## Quick Start
+
+Ask “Review a bank payment processor and its storage subcontractor.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 

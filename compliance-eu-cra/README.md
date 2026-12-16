@@ -17,7 +17,10 @@ Get a product file, conformity route and vulnerability handling register. Keep t
 ## Triggers
 
 - EU CRA product scope, remote processing, economic operators and support periods
-- “Map our connected thermostat and hosted scheduling function.”
+
+## Quick Start
+
+Ask “Map our connected thermostat and hosted scheduling function.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 
