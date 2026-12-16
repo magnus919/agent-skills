@@ -44,6 +44,7 @@ Expected result: a risk-based plan that names the task contract, evidence, priva
 
 ## Triggers
 
+- Audit whether a shortlist misses consequential findings under a fixed review budget.
 - Agent evaluation, LLM evals, evaluation dataset, grader, or model judge
 - Monitor independence, oversight quality, detection coverage, or escalation delivery
 - Agent observability, traces, telemetry, trajectory review, or production monitoring

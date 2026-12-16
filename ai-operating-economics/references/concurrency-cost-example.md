@@ -48,3 +48,7 @@ An export repair has three measured worker credits, one review credit and one su
 Additional usage can only increase this lower bound. A positive arithmetic difference on incomplete inputs cannot authorize a retry. If progress warrants more funding, ask the budget owner with the attempt history and next decision. Repeated failures without progress call for diagnosis. Park external waits when safe. A recorded request does not raise the cap.
 
 Crew's [usage rollup](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/builtin_skills/pipeline-conductor/scripts/credit_spend.py#L145-L175) distinguishes these outcomes. Its [pipeline instructions](https://github.com/kirodotdev/KiroCrew/blob/b862eca14e7820bf16ae609dc46f2c163e572b7e/src/kiro_crew/builtin_skills/pipeline-conductor/SKILL.md#L372-L393) describe possible responses. Enforce actual spend limits at the resource boundary.
+
+## Reviewer capacity
+
+Allocate scarce review time across findings and price the consequences of missed work. See [human attention budgets](human-attention-budgets.md), [investigation economics](investigation-economics.md), [investigation cost model](../templates/investigation-cost-model.md), [attention allocation plan](../templates/attention-allocation-plan.md).

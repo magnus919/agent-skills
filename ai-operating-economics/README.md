@@ -35,6 +35,8 @@ For a durable review, ask it to use `templates/ai-initiative-evidence-record.md`
 
 ## Triggers
 
+- Allocate scarce review time across findings and price the consequences of missed work.
+
 Load this skill when you need to:
 
 - Evaluate an AI use case, pilot, agent, or automation for value realization

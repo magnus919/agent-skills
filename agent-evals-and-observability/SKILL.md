@@ -140,3 +140,7 @@ When assessing whether a checkpoint helps, count newly introduced errors alongsi
 ## Environment attribution
 
 When task infrastructure affects an agent evaluation, separate the validity of the setup, agent behavior and task completion. Use the [environment attribution procedure](references/environment-attribution.md) and [record](templates/environment-attribution.md). Route whole-operation assessments to `repository-readiness`.
+
+## Ranking evaluation
+
+Audit whether a shortlist misses consequential findings under a fixed review budget. See [discovery ranking evaluation](references/discovery-ranking-evaluation.md).

@@ -36,6 +36,8 @@ No API keys, external services, or software dependencies are required. The skill
 
 ## Triggers
 
+- Measure how placement affects which findings receive review.
+
 Load this skill when the user asks about:
 
 - Defining product metrics, North Star, success metrics, or OKR measurement

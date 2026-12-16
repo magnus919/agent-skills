@@ -180,6 +180,33 @@
         "Keeps the unchanged five-credit cap exhausted when reconciliation confirms five spent.",
         "Keeps any budget increase subject to the budget owner's authority."
       ]
+    },
+    {
+      "id": "ten-slots",
+      "prompt": "We have 500 findings and ten slots including one urgent outage. Easy fixes dominate clicks. Allocate review.",
+      "expected_output": "Protect urgent work and inspect omissions.",
+      "assertions": [
+        "Reserves capacity for independent sampling.",
+        "Routes the outage despite click history."
+      ]
+    },
+    {
+      "id": "filter-break-even",
+      "prompt": "A filter saves $50 per sweep before missed defects. Each sweep has one binary opportunity with a $1,000 loss on a miss. Incremental miss chance ranges from 1 to 8 percentage points. Should we expand?",
+      "expected_output": "Show uncertainty around break-even.",
+      "assertions": [
+        "Identifies a five percentage point break-even increase.",
+        "Recognizes plausible net loss."
+      ]
+    },
+    {
+      "id": "extra-reviewers",
+      "prompt": "A fourth reviewer costs $90, adds a day and repeats known findings. It is optional. Decide renewal.",
+      "expected_output": "Assess marginal contribution.",
+      "assertions": [
+        "Separates duplicate from incremental findings.",
+        "Includes delay in the decision."
+      ]
     }
   ]
 }
