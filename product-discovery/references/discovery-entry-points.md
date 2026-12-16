@@ -15,8 +15,9 @@ Never infer distrust, urgency or team maturity from a prescribed feature.
 | Prescribed solution | Walk through discovery, use, recovery and completion. Reconstruct possible needs with product-methodology | The weakest consequential link is explicit |
 | Risky assumption | Route interaction-only questions to product-design-and-ux. For product value, choose the smallest credible test with product-experimentation | An owner agrees how each result changes a decision |
 
-These are starting points, not required stages. A vote selects an idea to
-investigate. It supplies no evidence of demand. Reuse existing observations
+These are starting points, not required stages. Internal dot voting selects an idea to
+investigate. It supplies no evidence of customer demand. Record any actual
+customer commitment separately, with its terms. Reuse existing observations
 before requesting new research. Under time pressure narrow the claim and
 record residual risk. A deadline adds no evidence.
 
