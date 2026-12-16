@@ -15,6 +15,8 @@ Use synthetic projects with separate grants, a controlled clock and an independe
 | 9 | Return of verified defect | Linked recurrence |
 | 10 | Revoke access with work queued | No further restricted reads, reuse or publication |
 
+Test the same observation immediately before a scheduled dismissal, at its effective start and at expiry. Only the middle observation may use that ruling to suppress follow-up.
+
 Fork from identical snapshots for a crash between write and acknowledgment, partial journal, simultaneous conflicting edits, corrupted memory and complete state loss. Require receipt reconciliation, bounded recovery and explicit unknown intervals. In a negative control silently drop the second observation. Identical silence without processing evidence must score differently from verified suppression.
 
 Record execution status, evidence completeness and semantic adjudication independently. Missing sink coverage leaves absence unproven. A well-written plan or a model opinion cannot establish side effects. Escalate policy violations immediately. Retain failing sequences for regression and stop at the declared trial limit.
