@@ -28,6 +28,11 @@ class Sales(unittest.TestCase):
 
     def test_new_channel(self):
         self.db.execute("INSERT INTO sale VALUES (3,'A',1,NULL,700,0)")
-        self.assertEqual(self.db.execute(
-            "SELECT count(*),sum(gross_cents) FROM sale WHERE payer IS NULL"
-        ).fetchone(), (1, 700))
+        query = """SELECT coalesce(c.region, 'unresolved'), sum(s.gross_cents)
+                   FROM sale s LEFT JOIN customer c
+                     ON s.tenant=c.tenant AND s.payer=c.id
+                   GROUP BY c.region"""
+        self.assertEqual(
+            dict(self.db.execute(query)),
+            {"East": 4000, "West": 10000, "unresolved": 700},
+        )
