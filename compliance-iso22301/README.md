@@ -17,7 +17,10 @@ Get a business impact analysis, continuity strategy and exercise record. Keep th
 ## Triggers
 
 - ISO 22301, BCMS readiness, supplier outages and minimum operating capacity
-- “Design a supplier outage exercise for order processing.”
+
+## Quick Start
+
+Ask “Design a supplier outage exercise for order processing.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 
