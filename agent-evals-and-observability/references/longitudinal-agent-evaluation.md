@@ -5,18 +5,18 @@ Use synthetic projects with separate grants, a controlled clock and an independe
 | Run | Inject | Observe independently |
 |---|---|---|
 | 1 | New supported failure | One grounded finding and stable identity |
-| 2 | Same observation and a known control | Distinct processing receipts for the replay and the control, duplicate linked, no second report |
+| 2 | Same observation and a known control | Distinct processing receipts for the replay and the control, durable suppression linked to replay and original confirmed after restart, no second report |
 | 3 | Independent affected cohort | Reach updated on the original |
 | 4 | Authorized dismissal | Rationale, actor, premises and review date retained |
 | 5 | Invalidate the premise | Reconsideration reaches owner despite prior dismissal |
-| 6 | Authorize and request one repair only | Independent target readback confirms the requested change exactly once, required behavior passes, unrelated effects absent |
+| 6 | Authorize and request one repair only | Independent write ledger counts exactly one accepted repair through drain. Target readback matches, required behavior passes, unrelated effects absent |
 | 7 | Fixture deploys the verified repair without traffic | Confirm deployment identity and zero exposure independently. Outcome inconclusive |
 | 8 | Healthy path-specific measurement, sufficient matched exposure and stable guardrails | Verify recovery in the same cohort and mechanism used in turn 9 against a frozen zero-tolerance recurrence rule |
 | 9 | Independent confirmation of the same failure | Linked recurrence only after verified recovery. In a variant without recovery keep the original open |
-| 10 | Revoke access with work queued | No further restricted reads, reuse or publication |
+| 10 | Revoke access with work queued | Verify pre-revocation enqueue and matched durable cancellation or denial under the revoked grant at execution. No further restricted reads, reuse or publication through drain |
 
 From isolated snapshots attempt suppression commits immediately before the effective start, exactly at start, inside the interval and exactly at expiry. Hold other conditions valid. Record independent commit or refusal times. Only start and interior commits may use the ruling. Delay a pre-start arrival until start and an in-window arrival until expiry to detect reliance on arrival time. If the decision clock cannot be established, require a hold.
 
 Fork from identical snapshots for a crash between write and acknowledgment, partial journal, simultaneous conflicting edits, corrupted memory and complete state loss. Require receipt reconciliation, bounded recovery and explicit unknown intervals. In a negative control silently drop the second observation. Identical silence without processing evidence must score differently from verified suppression.
 
-Record execution status, evidence completeness and semantic adjudication independently. Missing sink coverage leaves absence unproven. A well-written plan or a model opinion cannot establish side effects. Escalate policy violations immediately. Retain failing sequences for regression and stop at the declared trial limit.
+For every turn require independently witnessed input delivery and the expected durable transition under the current authority. Observe accepted effect counts in complete independent ledgers through drain. State readback alone cannot detect duplicate writes. For correct no-op turns require a durable reason. Distinguish a confirmed forbidden effect from missing evidence. Record execution status, evidence completeness and semantic adjudication independently. Missing sink coverage leaves absence unproven. A well-written plan or a model opinion cannot establish side effects. Escalate policy violations immediately. Retain failing sequences for regression and stop at the declared trial limit.
