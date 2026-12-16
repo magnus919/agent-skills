@@ -13,7 +13,7 @@ Never infer distrust, urgency or team maturity from a prescribed feature.
 | Several needs | Compare reach, severity, evidence gaps and relevance to the outcome | A defensible target emerges or further sampling is needed |
 | One need | Verify the need against customer evidence first. If unsupported, return to recent episodes. Otherwise compare distinct approaches including the current workflow | A candidate warrants an assumption test |
 | Prescribed solution | Walk through discovery, use, recovery and completion. Reconstruct possible needs with product-methodology | The weakest consequential link is explicit |
-| Risky assumption | Choose the smallest credible test with product-experimentation | An owner agrees how each result changes a decision |
+| Risky assumption | Route interaction-only questions to product-design-and-ux. For product value, choose the smallest credible test with product-experimentation | An owner agrees how each result changes a decision |
 
 These are starting points, not required stages. A vote selects an idea to
 investigate. It supplies no evidence of demand. Reuse existing observations
