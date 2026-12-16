@@ -483,6 +483,7 @@
       "expected_output": "Identify an observability gap.",
       "assertions": [
         "Preserves the blind interval.",
+        "Withholds an effectiveness verdict from the zero recorded errors.",
         "Escalates measurement failure."
       ]
     }
