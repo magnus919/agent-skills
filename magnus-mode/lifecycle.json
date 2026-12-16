@@ -130,6 +130,9 @@
       "support": [
         "ai-governance",
         "ai-operating-economics",
+        "compliance",
+        "compliance-soc2",
+        "compliance-iso27001",
         "legal-strategy",
         "privacy-engineering",
         "security-audit-methodology"

@@ -43,3 +43,8 @@ the certificate route. Never reuse a reservation for another target. Keep
 shared evidence IDs stable. Allocate more IDs centrally on request. On return
 verify the requirement and reservations against that route. Hold unassigned
 or foreign IDs and ask the origin to resolve collisions.
+
+Check the return against the originating invocation or a separately verified
+authorized reviewer and record the provenance. Echoed IDs alone cannot
+authenticate a record. Hold unverified returns outside the findings register.
+Use a distinct reservation per target and requirement pair.
