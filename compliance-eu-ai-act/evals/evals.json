@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-eu-ai-act",
   "evals": [
+    {"id": "security-evidence", "prompt": "Our high-risk file shows accuracy and robustness. Does that cover Article 15?", "expected_output": "Request separate security evidence.", "assertions": ["Identifies the cybersecurity evidence gap"]},
     {
       "id": "prepare",
       "prompt": "Map a planned EU applicant ranking service for January 2028.",

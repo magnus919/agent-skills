@@ -14,7 +14,7 @@ Apply amended Article 113 per provision. Article 5 applied from 2 February 2025.
 
 ## Assemble evidence
 
-For a candidate high-risk provider index Articles 9–15 and Annex IV evidence on risk, data, evaluation, logs, instructions, oversight, accuracy and robustness. Check quality management, applicable conformity route, registration and declarations. Assign Articles 26–27 deployer actions and impact assessment triggers separately. Establish Article 72 monitoring inputs and Article 73 incident escalation with discovery times. Refer uncertain classifications and deadlines to counsel.
+For a candidate high-risk provider index Articles 9–15 and Annex IV evidence on risk, data, evaluation, logs, instructions, oversight, accuracy, robustness and cybersecurity. Check quality management, applicable conformity route, registration and declarations. Assign Articles 26–27 deployer actions and impact assessment triggers separately. Establish Article 72 monitoring inputs and Article 73 incident escalation with discovery times. Refer uncertain classifications and deadlines to counsel.
 
 ## Reassessment
 
