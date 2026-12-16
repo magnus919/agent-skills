@@ -6,7 +6,7 @@ Use the verified-delivery handoff. Compare the same job, affected versions, coho
 |---|---|
 | Comparable improvement, stable guardrails | Record supported scope, residual uncertainty and later durability checkpoint. |
 | Primary improves but completion collapses | Withhold success. Escalate possible displacement of harm to the recovery owner. |
-| Same mechanism persists through deployment | Keep the original finding open. Challenge the original diagnosis or implementation coverage. |
+| Comparable evidence rules out the targeted improvement for the same mechanism | Keep the original finding open. Challenge the original diagnosis or implementation coverage. |
 | Documented recovery followed by same failure on a later revision | Create a linked recurrence. Compare intervening changes before calling it a regression. |
 | Similar symptom on a different mechanism | Link a separate investigation. |
 | Reporting artifact | Repair measurement and restate affected windows with history preserved. |
