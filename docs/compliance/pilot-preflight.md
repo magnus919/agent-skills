@@ -148,3 +148,42 @@ account owner still needs to supply a permitted walkthrough and confirm
 demand. Qualified reviewers need authorized materials and a permitted
 report to check the mappings and exceptions. Leave the handoff unfrozen
 until those checks and any necessary retests are complete.
+
+## Claude Code installation and removal
+
+On 2026-12-16 Claude Code 2.1.128 listed all three pilot entries as
+available from revision `af3c3deae42ca2091c37f026f8853544cff08b0c`.
+Two independent local runs passed the following sequence. Each step
+changed one plugin. The enabled IDs matched the expected set at every step,
+and every file belonging to each selected package matched its source bytes.
+
+| Action | Enabled plugins after the action |
+|---|---|
+| Add local marketplace | None |
+| Install compliance | compliance |
+| Install compliance-soc2 | compliance, compliance-soc2 |
+| Uninstall compliance | compliance-soc2 |
+| Install compliance-iso27001 | compliance-soc2, compliance-iso27001 |
+| Install compliance | All three |
+| Uninstall compliance-soc2 | compliance, compliance-iso27001 |
+| Uninstall compliance | compliance-iso27001 |
+| Uninstall compliance-iso27001 | None |
+
+To repeat, export only the tracked marketplace manifest and the three
+package directories at that revision into a local source directory.
+Use a separate temporary HOME and CLAUDE_CONFIG_DIR with nonessential
+traffic and auto-updates disabled. Run `claude plugin marketplace add`
+with the absolute source directory, then `claude plugin list --available --json`.
+Use `claude plugin install` or `claude plugin uninstall` with each name
+suffixed by `@magnus-agent-skills`. Inspect enabled IDs and installPath
+with `claude plugin list --json` after every action. Remove the isolated
+configuration and local source when done.
+
+**Cache boundary.** The marketplace uses a shared source root and a
+per-entry skills selector. In the second run each single-plugin cache
+contained all three SKILL.md files even though only one ID was enabled.
+Use the enabled list for plugin inventory. Do not infer that unselected
+files are absent from disk. Version displayed as unknown for the local
+router installation, so retain the source commit for reproducibility.
+This test does not establish runtime dispatch, published marketplace
+behavior, assessment quality or acceptance by a reviewer.
