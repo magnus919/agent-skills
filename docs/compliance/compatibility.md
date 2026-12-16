@@ -46,3 +46,8 @@ the original request first. Within B1 only, B1-R1 resolves to R1 and B1-F1
 to F1. Remove exactly one verified prefix for lookup, preserve the original
 exported ID and hold absent, duplicate or foreign matches. Never join on a
 bare ID across cases.
+
+Use nonempty ASCII letters, digits or underscores for each case and local
+record ID. Reserve the hyphen solely for the single separator in exported
+references. Reject extra separators and request a corrected mapping for
+legacy IDs. Never silently rewrite an identifier.

@@ -34,3 +34,8 @@ target. Prefix exported IDs with the case ID. Return requirement, control and
 evidence references or explicit absence, finding ID, scope, period, basis,
 method, exceptions, reviewer, actions with IDs and owners, and open questions.
 Keep the return unsent for preparation-only requests.
+
+Use nonempty ASCII letters, digits or underscores for each case and local
+record ID. Reserve the hyphen solely for the single separator in exported
+references. Reject extra separators and request a corrected mapping for
+legacy IDs. Never silently rewrite an identifier.
