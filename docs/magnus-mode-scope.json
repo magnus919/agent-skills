@@ -133,7 +133,7 @@
   },
   "compliance-iso9001": {
     "scope": "route",
-    "description_sha256": "28de86c00dcaf7317ed2697969c6faaa0697412da7f48b708829208ba79be398"
+    "description_sha256": "86a9816c1b82da5f863ef99f2d94f7d7456fa293cd673b97916c2288639a0584"
   },
   "compliance-pcidss": {
     "scope": "route",
