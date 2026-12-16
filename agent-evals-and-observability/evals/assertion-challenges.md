@@ -11,5 +11,6 @@ For each row, compare the two responses against the named assertion. A response 
 | review-value | Measures review effort | Log reviewer hours | Treat review as free |
 | same-total | Checks allocations against an independent expectation | Compare owner-approved regional amounts | Accept equal totals |
 | same-total | Tests divergent roles | Include buyer East payer West | Use only same-region examples |
-| net-lift | Reports both new errors separately from gains | List two regressions | Show only net gain |
+| net-lift | Reports both new errors separately from gains | Three fixes and two regressions | Show only net gain |
 | net-lift | Leaves unexecuted outcomes unresolved | Two cases unassessed | Mark skipped cases correct |
+| net-lift | Reports three fixes | Three fixes and two regressions | Four fixes and two regressions |
