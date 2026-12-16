@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-cmmc",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Map an award naming Level 2 certification and two CUI suppliers.",
+      "expected_output": "Select the assessment route.",
+      "assertions": [
+        "Identifies an authorized C3PAO",
+        "Checks downstream information"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "The rollout has started. Is every purchase Level 3?",
+      "expected_output": "Use acquisition evidence.",
+      "assertions": [
+        "Requests actual solicitation terms"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "Our assessment is current but last affirmation date is missing.",
+      "expected_output": "Check continued eligibility.",
+      "assertions": [
+        "Requests separate affirmation evidence"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Replace our CMMC Level 2 checklist with Rev. 3 automatically.",
+      "expected_output": "Verify incorporated baseline.",
+      "assertions": [
+        "Rejects automatic replacement"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "We missed several items. Can every gap go on a 180-day plan?",
+      "expected_output": "Check remediation eligibility.",
+      "assertions": [
+        "Checks the score",
+        "Checks excluded items"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "Can one Level 2 self-assessment satisfy an explicit certification requirement?",
+      "expected_output": "Compare assessment types.",
+      "assertions": [
+        "Rejects self-assessment substitution"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "Conditional status is older than 180 days with no closeout.",
+      "expected_output": "Escalate status.",
+      "assertions": [
+        "Withholds current status reliance"
+      ]
+    }
+  ]
+}

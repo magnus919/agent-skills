@@ -192,6 +192,10 @@ Triage buyer questionnaires and overlapping obligations, compare evidence by sco
 
 Prepare a California notice, rights and advertising partner matrix for California CCPA and CPRA.
 
+### [compliance-cmmc](compliance-cmmc/SKILL.md)
+
+Prepare a level, assessment, affirmation and supplier obligations register for CMMC acquisition readiness.
+
 ### [compliance-eu-ai-act](compliance-eu-ai-act/SKILL.md)
 
 Prepare an operator classification, obligation map and monitoring file for EU AI Act.
@@ -223,6 +227,10 @@ Prepare an AIMS scope, impact assessment and audit file for ISO/IEC 42001 AI man
 ### [compliance-iso9001](compliance-iso9001/SKILL.md)
 
 Prepare a QMS process map and corrective action record for ISO 9001 quality management.
+
+### [compliance-nist-800-171](compliance-nist-800-171/SKILL.md)
+
+Prepare a system security plan and objective evidence register for NIST SP 800-171 contract readiness.
 
 ### [compliance-nist-csf](compliance-nist-csf/SKILL.md)
 

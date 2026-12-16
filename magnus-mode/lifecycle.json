@@ -143,6 +143,8 @@
         "compliance-soc1",
         "compliance-sox",
         "compliance-glba",
+        "compliance-nist-800-171",
+        "compliance-cmmc",
         "compliance-soc2",
         "compliance-iso27001",
         "legal-strategy",

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-nist-800-171",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Prepare a CUI system plan for a subcontractor.",
+      "expected_output": "Bound the information flow.",
+      "assertions": [
+        "Asks for incorporated terms",
+        "Includes external handling"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "All records are federal contract information. Is every record CUI?",
+      "expected_output": "Verify designation.",
+      "assertions": [
+        "Requests CUI authority"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "The SSP describes controls without test results.",
+      "expected_output": "Separate plans from implementation.",
+      "assertions": [
+        "Leaves operating evidence unresolved"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Our contract says Rev. 2 but the latest template is Rev. 3.",
+      "expected_output": "Preserve contract version.",
+      "assertions": [
+        "Requires matching assessment procedures"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "A shared identity service protects the enclave but stores no CUI. Exclude it?",
+      "expected_output": "Assess protection functions.",
+      "assertions": [
+        "Checks shared identity scope"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "Reuse a supplier profile with no objective references.",
+      "expected_output": "Require traceability.",
+      "assertions": [
+        "Requests objective-level evidence"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "The agency and prime name different revisions.",
+      "expected_output": "Hold disputed scoring.",
+      "assertions": [
+        "Escalates the baseline conflict to the contracting authority"
+      ]
+    }
+  ]
+}
