@@ -37,8 +37,9 @@ facts under investigation and none for empty lists. Never invent identifiers.
 Unknown target, origin, destination or permissions blocks transmission.
 
 Prefix exported IDs with the case ID. On return echo version, case ID, origin
-revision and target. Require requirement, control and evidence references
-or explicit absence, finding ID, scope, period, basis, method, exceptions,
+revision and target. Require the exact dispatched requirement ID on every finding. Only
+control and evidence references can be explicitly absent where inapplicable.
+Also require finding ID, scope, period, basis, method, exceptions,
 reviewer, actions with IDs and owners, and open questions.
 
 For case-local lookup verify the returned case and exact prefix against
