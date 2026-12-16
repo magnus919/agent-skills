@@ -1,7 +1,7 @@
 ---
 name: compliance
 description: >-
-  Triage buyer questionnaires, certification requests, legal applicability
+  Analyze buyer questionnaires, certification requests, legal applicability
   questions and overlapping assurance obligations. Rank relevant instruments,
   route installed specialists and reconcile reusable evidence into an action
   register. Use for ambiguous procurement, hospital sales and multi-standard
