@@ -7,7 +7,7 @@
       "prompt": "Prepare a hosted payroll ISMS review. Provider outages could cause duplicate payments. The director can fund a failover exercise. What goes in our packet?",
       "expected_output": "Trace treatment through audit and management decisions.",
       "assertions": [
-        "Links duplication risk to a testable treatment",
+        "Tests for duplicate payments even when a matching omission leaves totals unchanged",
         "Assigns residual risk acceptance to an authorized owner",
         "Separates audit evidence from management decisions",
         "Separates treatment plan approval from residual risk acceptance"

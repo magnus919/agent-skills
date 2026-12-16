@@ -4,7 +4,7 @@ Synthetic scoring examples in manifest order. Score each independently against a
 
 | Case | Satisfying | Contradictory | Missing evidence |
 |---|---|---|---|
-| readiness 1 | Compare payroll totals after failover | Track only office attendance | Treatment |
+| readiness 1 | Check payment IDs for duplicates and omissions | Compare totals alone | Treatment |
 | readiness 2 | Authorized risk owner decides residual risk acceptance | Assistant accepts risk | Acceptance authority |
 | readiness 3 | Auditor tests and leadership funds action | Audit automatically approves resources | Review roles |
 | readiness 4 | Record both owner decisions separately | Plan approval implies risk acceptance | Treatment approval |

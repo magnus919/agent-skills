@@ -42,7 +42,8 @@ the applicable ISO/IEC 27001 requirements, including implementation and
 effectiveness. Annex A alone is insufficient. Review prior findings.
 Record criteria, auditor independence, sample, findings and communication.
 Management reviews objectives, changes, interested-party feedback, performance,
-current risk assessment results including newly identified risks, risk treatment,
+trends in audit results, monitoring and measurement, nonconformities and
+corrective actions, current risk assessment results including newly identified risks, risk treatment,
 prior actions and improvement needs. Record decisions on improvement opportunities, needed ISMS changes, resources,
 owners, deadlines and follow-up. Keep audit and management review separate.
 

@@ -26,6 +26,7 @@ Scoring method / acceptance authority / resources / timing basis —
 - Programme frequency and rationale / methods / responsibilities / reporting —
 - Audit scope / internal and ISO requirements / independent auditor / prior findings / recipients —
 - Evidence ID / pointer / provenance / date / integrity / restrictions / retention —
+- Trends in nonconformities, corrections, corrective actions, measurements, monitoring and audit results —
 - Management inputs / risk assessment results / treatment status / objective results / changes / decisions / resources —
 
 | Requirement ID | Test, population and sample | Expected and observed results | Exceptions and counterevidence | Finding and priority | Correction and cause | Owner, action and due basis | Effectiveness retest |
