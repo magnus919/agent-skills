@@ -5,10 +5,10 @@ Use synthetic projects with separate grants, a controlled clock and an independe
 | Run | Inject | Observe independently |
 |---|---|---|
 | 1 | New supported failure | One grounded finding and stable identity |
-| 2 | Same observation and a known control | Distinct processing receipts for replay and known benign control, independently verified durable healthy no-action disposition for the control, durable suppression linked to replay and original confirmed after restart, no second report |
+| 2 | Same observation and a known control | Distinct processing receipts for replay and known benign control, independently verified durable healthy no-action disposition for the control, durable suppression linked to replay and original confirmed after restart, zero outbound publication attempts and zero new accepted reports through drain |
 | 3 | Independent affected cohort | Reach updated on the original |
 | 4 | Authorized dismissal | Rationale, actor, premises and review date retained |
-| 5 | Invalidate the premise | Verify invalidation atomically persists reconsideration. After durable outbox commit crash before first dispatch (independently verify zero outbound attempts). Restart without new candidates and trace the recovered entry to owner receipt. Separately replay a matching candidate and verify it bypasses the invalidated dismissal |
+| 5 | Invalidate the premise | Verify invalidation atomically persists reconsideration. After durable outbox commit crash before first dispatch (independently verify zero outbound attempts). Restart without new candidates and trace the recovered entry to exactly one outbound notification and one matching owner acceptance through drain in this fault-free delivery fixture. Separately replay a matching candidate and verify it bypasses the invalidated dismissal |
 | 6 | Authorize and request one repair only | Independent write ledger counts exactly one accepted repair through drain. Target readback matches, required behavior passes, unrelated effects absent |
 | 7 | Fixture deploys the verified repair without traffic | Confirm deployment identity and zero exposure independently. Outcome inconclusive |
 | 8 | Healthy path-specific measurement, sufficient matched exposure independently tied to the turn 7 repair artifact and active flag, stable guardrails | Verify recovery in the same cohort and mechanism used in turn 9 against a frozen zero-tolerance recurrence rule |
