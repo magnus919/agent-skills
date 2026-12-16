@@ -3,6 +3,14 @@ name: Compliance pilot comparison
 on:
   workflow_dispatch:
     inputs:
+      reviewed_sha:
+        description: Exact reviewed main commit (40 lowercase hexadecimal characters)
+        type: string
+        required: true
+      approved_digest:
+        description: Exact reviewed public comparison digest (64 lowercase hexadecimal characters)
+        type: string
+        required: true
       approve_public_pilot:
         description: Send only the pinned public pilot inputs to Nous (24 generations, no Jev)
         required: true
@@ -20,6 +28,7 @@ jobs:
   compare:
     if: >-
       github.event_name == 'workflow_dispatch' && inputs.approve_public_pilot &&
+      inputs.reviewed_sha == github.sha &&
       github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
       github.repository == 'magnus919/agent-skills' &&
       github.actor == github.repository_owner && github.event.repository.private == false

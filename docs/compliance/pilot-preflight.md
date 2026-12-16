@@ -45,7 +45,8 @@ routing behavior or independent qualification is inferred.
 ## Manual public comparison
 
 The owner can run **Compliance pilot comparison** on main after reviewing
-the exact input revision. It requires a deliberate opt-in and the repository's
+the exact input revision. Supply that full commit as reviewed_sha and the
+verified offline digest as approved_digest. It requires a deliberate opt-in and the repository's
 configured Nous endpoint and free model. No Jev grading or customer data.
 There is one catalog check followed by at most 24 serial generations. No
 automatic retries. A rejected request or incomplete response stops collection.

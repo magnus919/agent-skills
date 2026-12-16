@@ -4,6 +4,7 @@ import hashlib
 import http.client
 import json
 import os
+import re
 import secrets
 import sys
 from pathlib import Path
@@ -84,7 +85,10 @@ def request(key: str, prompt: str | None = None) -> dict[str, Any]:
         response = conn.getresponse()
         if response.status != 200:
             raise RuntimeError(f"Nous HTTP {response.status}. No retries.")
+        length = response.getheader("Content-Length")
         data = response.read(2_000_001)
+        if length is not None and (not length.isdecimal() or int(length) != len(data)):
+            raise ValueError("Incomplete HTTP body")
         if len(data) > 2_000_000:
             raise ValueError("Oversized response")
         parsed = json.loads(data)
@@ -95,7 +99,34 @@ def request(key: str, prompt: str | None = None) -> dict[str, Any]:
         conn.close()
 
 
+def verify_dispatch() -> None:
+    workflow = "magnus919/agent-skills/.github/workflows/compliance-pilot.yml@refs/heads/main"
+    required = {
+        "GITHUB_ACTIONS": "true",
+        "GITHUB_EVENT_NAME": "workflow_dispatch",
+        "GITHUB_ACTOR": "magnus919",
+        "GITHUB_REF": "refs/heads/main",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_WORKFLOW_REF": workflow,
+    }
+    if any(os.getenv(k) != value for k, value in required.items()):
+        raise ValueError("Owner dispatch on main required")
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+    inputs = event["inputs"]
+    sha = os.environ["GITHUB_SHA"]
+    if (
+        event["repository"]["private"] is not False
+        or event["repository"]["full_name"] != "magnus919/agent-skills"
+        or inputs.get("approve_public_pilot") != "true"
+        or not re.fullmatch("[a-f0-9]{40}", sha)
+        or inputs.get("reviewed_sha") != sha
+        or inputs.get("approved_digest") != APPROVED
+    ):
+        raise ValueError("Approval does not match the dispatch revision and inputs")
+
+
 def collect(jobs: list[Job], destination: Path) -> None:
+    verify_dispatch()
     if len(jobs) != 24 or fingerprint(jobs) != APPROVED:
         raise ValueError("Public pilot inputs changed. Review before dispatch.")
     if os.getenv("EVAL_BASE_URL") != "https://" + HOST or os.getenv("EVAL_MODEL") != MODEL:

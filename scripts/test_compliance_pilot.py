@@ -15,10 +15,27 @@ class CompliancePilotTest(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name) / "out"
+        self.event = Path(temp.name) / "event.json"
+        self.payload = {
+            "inputs": {
+                "reviewed_sha": "a" * 40,
+                "approved_digest": pilot.APPROVED,
+                "approve_public_pilot": "true",
+            },
+            "repository": {"private": False, "full_name": "magnus919/agent-skills"},
+        }
+        self.event.write_text(json.dumps(self.payload))
         env = patch.dict(
             os.environ,
             {
-                "GITHUB_SHA": "fixture",
+                "GITHUB_SHA": "a" * 40,
+                "GITHUB_ACTIONS": "true",
+                "GITHUB_EVENT_NAME": "workflow_dispatch",
+                "GITHUB_ACTOR": "magnus919",
+                "GITHUB_REF": "refs/heads/main",
+                "GITHUB_RUN_ATTEMPT": "1",
+                "GITHUB_WORKFLOW_REF": "magnus919/agent-skills/.github/workflows/compliance-pilot.yml@refs/heads/main",
+                "GITHUB_EVENT_PATH": str(self.event),
                 "NOUS_API_KEY": "test-credential",
                 "EVAL_BASE_URL": "https://" + pilot.HOST,
                 "EVAL_MODEL": pilot.MODEL,
@@ -27,14 +44,48 @@ class CompliancePilotTest(unittest.TestCase):
         )
         env.start()
         self.addCleanup(env.stop)
-        # Mocked requests exercise the current plan without granting it live approval.
-        approved = patch.object(pilot, "APPROVED", pilot.fingerprint(pilot.plan()))
-        approved.start()
-        self.addCleanup(approved.stop)
+
+    def test_approval_mismatch_blocks_before_catalog(self) -> None:
+        for field, value in [
+            ("reviewed_sha", "b" * 40),
+            ("approved_digest", "0" * 64),
+            ("approve_public_pilot", "false"),
+        ]:
+            event = json.loads(json.dumps(self.payload))
+            event["inputs"][field] = value
+            self.event.write_text(json.dumps(event))
+            with patch.object(pilot, "request") as send, self.assertRaises(ValueError):
+                pilot.collect(pilot.plan(), self.root)
+            send.assert_not_called()
+        self.event.write_text(json.dumps(self.payload))
+        for field in (
+            "GITHUB_ACTOR",
+            "GITHUB_WORKFLOW_REF",
+            "GITHUB_RUN_ATTEMPT",
+            "GITHUB_EVENT_NAME",
+            "GITHUB_REF",
+        ):
+            with (
+                patch.dict(os.environ, {field: "other"}),
+                patch.object(pilot, "request") as send,
+                self.assertRaises(ValueError),
+            ):
+                pilot.collect(pilot.plan(), self.root)
+            send.assert_not_called()
+
+    def test_short_body_rejected_even_if_valid_json(self) -> None:
+        with patch("http.client.HTTPSConnection") as create:
+            response = create.return_value.getresponse.return_value
+            response.status = 200
+            response.getheader.return_value = "9"
+            response.read.return_value = b"{}"
+            with self.assertRaises(ValueError):
+                pilot.request("dummy", "prompt")
 
     def test_public_roster(self) -> None:
         jobs = pilot.plan()
         self.assertEqual(len(jobs), 24)
+        self.assertEqual(pilot.fingerprint(jobs), pilot.APPROVED)
         for case in ["B1", "P01", "P02", "P03"]:
             selected = [(arm, prompt) for current, arm, prompt in jobs if current == case]
             self.assertEqual(
