@@ -188,6 +188,10 @@ Create, adapt, and revise practical community guides with local evidence, partic
 
 Triage buyer questionnaires and overlapping obligations, compare evidence by scope and period, and assign open questions to reviewers.
 
+### [compliance-eu-ai-act](compliance-eu-ai-act/SKILL.md)
+
+Prepare an operator classification, obligation map and monitoring file for EU AI Act.
+
 ### [compliance-gdpr](compliance-gdpr/SKILL.md)
 
 Prepare a purpose register and rights, DPIA and transfer decision record for EU GDPR processing.
@@ -199,6 +203,10 @@ Prepare a role map, agreement gap list and incident review for US HIPAA applicab
 ### [compliance-iso27001](compliance-iso27001/SKILL.md)
 
 Compare certificate scope with actual services and prepare an ISMS treatment plan, Statement of Applicability and internal audit packet.
+
+### [compliance-iso42001](compliance-iso42001/SKILL.md)
+
+Prepare an AIMS scope, impact assessment and audit file for ISO/IEC 42001 AI management.
 
 ### [compliance-iso9001](compliance-iso9001/SKILL.md)
 

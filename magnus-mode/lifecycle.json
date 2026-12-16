@@ -135,6 +135,8 @@
         "compliance-pcidss",
         "compliance-gdpr",
         "compliance-hipaa",
+        "compliance-iso42001",
+        "compliance-eu-ai-act",
         "compliance-soc2",
         "compliance-iso27001",
         "legal-strategy",

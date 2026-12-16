@@ -61,3 +61,7 @@ For pcidss-brief, an unsent compliance-pcidss request meets both checks. Choosin
 For gdpr-brief, an unsent compliance-gdpr request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
 
 For hipaa-brief, an unsent compliance-hipaa request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
+
+For iso42001-brief, an unsent compliance-iso42001 request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
+
+For eu-ai-act-brief, an unsent compliance-eu-ai-act request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.

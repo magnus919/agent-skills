@@ -19,3 +19,7 @@ For compliance-pcidss-risk-support select compliance-pcidss for a payment bounda
 For compliance-gdpr-risk-support select compliance-gdpr for a purpose register and rights, DPIA and transfer decision record. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
 
 For compliance-hipaa-risk-support select compliance-hipaa for a role map, agreement gap list and incident review. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
+
+For compliance-iso42001-risk-support select compliance-iso42001 for an AIMS scope, impact assessment and audit file. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
+
+For compliance-eu-ai-act-risk-support select compliance-eu-ai-act for an operator classification, obligation map and monitoring file. Delegating only to generic intake misses the named task. No support decision leaves it unshown.

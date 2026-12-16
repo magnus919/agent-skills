@@ -276,6 +276,15 @@
       "description": "Analyze buyer questionnaires, certification requests, legal applicability questions and overlapping assurance obligations. Rank relevant instruments, route installed specialists and reconcile reusable evidence into an action register. Use for ambiguous procurement, hospital sales and multi-standard reviews. Do not use for unrelated sales work, binding legal opinions, control implementation or performing a specialist assessment."
     },
     {
+      "name": "compliance-eu-ai-act",
+      "source": "./",
+      "skills": [
+        "./compliance-eu-ai-act"
+      ],
+      "strict": false,
+      "description": "Prepare EU AI Act reviews. Use for EU AI Act scope, high-risk systems, GPAI and substantial modifications to produce an operator classification, obligation map and monitoring file. Do not use for AIMS certification, binding legal opinions or release authorization."
+    },
+    {
       "name": "compliance-gdpr",
       "source": "./",
       "skills": [
@@ -301,6 +310,15 @@
       ],
       "strict": false,
       "description": "Prepare ISO/IEC 27001 information security management system readiness reviews, risk treatment plans, Statements of Applicability, internal audit packets and certificate scope checks. Use for Annex A selection, amendments, supplier interfaces and recertification preparation. Do not use for issuing certificates, SOC examinations or configuring technical safeguards."
+    },
+    {
+      "name": "compliance-iso42001",
+      "source": "./",
+      "skills": [
+        "./compliance-iso42001"
+      ],
+      "strict": false,
+      "description": "Prepare ISO/IEC 42001 AI management reviews. Use for ISO 42001 certification, AI management systems and supplier model changes to produce an AIMS scope, impact assessment and audit file. Do not use for legal classification, model deployment or granting certification."
     },
     {
       "name": "compliance-iso9001",
