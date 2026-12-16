@@ -1,0 +1,58 @@
+name: Compliance pilot comparison
+
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_sha:
+        description: Exact reviewed main commit (40 lowercase hexadecimal characters)
+        type: string
+        required: true
+      approved_digest:
+        description: Exact reviewed public comparison digest (64 lowercase hexadecimal characters)
+        type: string
+        required: true
+      approve_public_pilot:
+        description: Send only the pinned public pilot inputs to Nous (24 generations, no Jev)
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compliance-pilot
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.approve_public_pilot &&
+      inputs.reviewed_sha == github.sha &&
+      github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      github.repository == 'magnus919/agent-skills' &&
+      github.actor == github.repository_owner && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Collect public synthetic cases
+        env:
+          NOUS_API_KEY: ${{ secrets.NOUS_API_KEY }}
+          EVAL_BASE_URL: ${{ vars.EVAL_BASE_URL }}
+          EVAL_MODEL: ${{ vars.EVAL_MODEL }}
+        run: python3 -I scripts/compliance_pilot.py --collect
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: pilot-comparison-key
+          path: compliance-output/mapping.json
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: pilot-responses
+          path: compliance-output/sample-*.json
+          if-no-files-found: error
+          retention-days: 14

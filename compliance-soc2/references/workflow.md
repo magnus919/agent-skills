@@ -18,7 +18,8 @@ representation cannot extend the auditor's tested interval.
 
 ## Choose categories by commitment
 
-Start with security and the applicable common criteria. Evaluate each additional
+Apply all common criteria (the security criteria) even when the examination
+covers availability alone. Confirm the named categories with the CPA. Evaluate each
 category against commitments and system requirements. Document omissions with
 the CPA. The following are candidate tests, never a complete inventory.
 
