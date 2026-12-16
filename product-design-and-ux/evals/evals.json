@@ -223,7 +223,7 @@
       "expected_output": "Compare permitted designs with the contract intact.",
       "assertions": [
         "Keeps PDF in both designs.",
-        "Varies a consequential interaction.",
+        "Offers distinct ways to select the range itself.",
         "Uses equivalent range-selection tasks."
       ]
     },

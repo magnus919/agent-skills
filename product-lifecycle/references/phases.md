@@ -34,7 +34,9 @@ bounded question inside it, never an implicit phase transition.
   Route missing needs to product-discovery, alternative flows to
   product-design-and-ux and value tests to product-experimentation.
   On budget expiry record residual uncertainty. If nothing can change,
-  skip discovery and list outstanding acceptance checks.
+  stop exploratory work and list outstanding acceptance checks. Keep any
+  missing demand evidence explicit in the ledger. The discovery gate stays
+  unresolved until its ordinary evidence requirements are met.
 - **Commit** only with authorized approval and ordinary phase evidence.
   A mandate, deadline or positive local metric cannot fill missing gates.
 - **Escalate** when evidence challenges a fixed term or exceeds authority.
