@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-gdpr",
   "evals": [
+    {"id": "offence-records", "prompt": "We hold criminal conviction data on a claimed Article 6 basis. Enough?", "expected_output": "Check the additional Article 10 conditions.", "assertions": ["Requires official control or qualifying legal authorization"]},
     {
       "id": "prepare",
       "prompt": "Map returns processing for our French shop and hosting provider.",

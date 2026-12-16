@@ -2,6 +2,9 @@
   "schema_version": 1,
   "skill_name": "compliance-pcidss",
   "evals": [
+    {"id": "compensation", "prompt": "We offered safeguards already required for the same purpose as compensation.", "expected_output": "Check added protection.", "assertions": ["Rejects mere relabeling of an existing duty"]},
+    {"id": "embed-drift", "prompt": "Our iframe differs from provider instructions but we have their generic letter.", "expected_output": "Hold reliance on the letter.", "assertions": ["Requires evidence that implementation matches the instructions"]},
+    {"id": "scope-refresh", "prompt": "Our service provider reconfirmed scope eight months ago. No changes.", "expected_output": "Check periodic scope confirmation.", "assertions": ["Flags the six-month interval for service providers"]},
     {
       "id": "prepare",
       "prompt": "Map our store iframe, processor and token return for the bank.",

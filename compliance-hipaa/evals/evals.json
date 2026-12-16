@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-hipaa",
   "evals": [
+    {"id": "access-discovery", "prompt": "A vendor reported unauthorized viewing yesterday. Routine review should have caught it last month. No export.", "expected_output": "Evaluate access and constructive discovery.", "assertions": ["Includes unauthorized viewing in the breach screen", "Checks the earlier reasonably discoverable date"]},
     {
       "id": "prepare",
       "prompt": "Map HIPAA responsibilities for a clinic billing electronically and its hosted intake vendor.",
