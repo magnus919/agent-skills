@@ -6,7 +6,7 @@ Map development, supply, deployment, operation and retirement responsibilities t
 
 ## Assess impact before accepting risk
 
-Record the intended benefit and alternatives. For each affected group consider normal operation and foreseeable misuse, including indirect effects on nonusers. Assess severity, likelihood, duration, reversibility, uncertainty and avenues of redress. Record stakeholder input or its absence. Separate harms to people from operational risks to the organization. Document treatment options, selected controls, exclusions and residual approval. Compare against the authorized inventory and update the Statement of Applicability.
+Record the intended benefit and alternatives. For each affected group consider normal operation and foreseeable misuse, including indirect effects on nonusers. Assess severity, likelihood, duration, reversibility, uncertainty and avenues of redress. Record stakeholder input or its absence. Separate harms to people from operational risks to the organization. Document treatment options, selected controls, exclusions and residual approval. Compare the selected controls against the authorized ISO/IEC 42001 Annex A inventory, investigate omissions and update the Statement of Applicability.
 
 ## Control change
 

@@ -17,7 +17,10 @@ Get a scope memo, safeguards program and notification checklist. Keep the eviden
 ## Triggers
 
 - FTC Safeguards Rule, nonbank finance, customer information and notification events
-- “Prepare the program for a nonbank lender.”
+
+## Quick Start
+
+Ask “Prepare the program for a nonbank lender.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 

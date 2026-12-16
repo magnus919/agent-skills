@@ -17,7 +17,10 @@ Get a California notice, rights and advertising partner matrix. Keep the evidenc
 ## Triggers
 
 - CCPA business thresholds, CPRA amendments, sale and sharing opt-outs and browser signals
-- “Map advertising partners and notices for a California retailer.”
+
+## Quick Start
+
+Ask “Map advertising partners and notices for a California retailer.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 
