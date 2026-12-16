@@ -54,6 +54,8 @@ For formal review read [logic and constraints](references/logic-and-constraints.
 
 ### 4. Bind to sources
 
+For inferred joins use [automated discovery](references/automated-discovery.md) and the [relationship record](templates/relationship.md).
+
 Use [mappings and access](references/mappings-and-access.md), [mapping contract](templates/mapping.yaml) and [example](fixtures/mapping.yaml). Verify source authority, actual grain, identifier scope, sentinel values, multiplicity and time boundaries. Reconcile component counts before and after transformations. A resolvable obsolete view can still answer the wrong question.
 
 For agent proposals or feedback use [assisted construction](references/assisted-construction.md) and [proposal log](templates/proposal.md). Track evidence origins. Distinguish generated suggestions, observed outcomes and confirmed authority. Never upgrade confidence solely because multiple agents copied one source.

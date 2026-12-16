@@ -16,3 +16,5 @@ These results come from the studies. We have not reproduced their benchmarks. Tr
 | [Pre-deployment assurance](https://arxiv.org/pdf/2606.04037) | The requirements-coverage advantage over persona prompting did not extend to significant corrected differences versus plain or retrieval prompting. | Specify credible competitors and multiplicity policy before scoring. |
 
 **Controlled evolution.** Preserve the failing trace. Link it to a question. Locate the fault in meaning, mapping, source content, access, retrieval, reasoning or tool execution. State a hypothesis with a disconfirming example. Make one minimal correction. Check structure and logic. Replay old and new versions on identical inputs. Test independent within-domain, cross-domain and unrelated cases. Require appropriate domain and consumer review. Publish an identifiable, reversible revision. Monitor downstream outcomes. A successful rerun becomes one regression test.
+
+For source discovery use [automated discovery](automated-discovery.md). Treat certification as a scoped decision. Record the evidence and expiry separately from model confidence.

@@ -14,9 +14,9 @@ Use the same approach for multilingual catalogs, shared customer definitions or 
 |---|---|
 | references/ | Methods, reuse decisions, modeling patterns and worked cases |
 | templates/ | Question cards, mapping agreements, evidence and release worksheets |
-| fixtures/ | Synthetic examples of correct and misleading answers |
+| fixtures/ | Sales examples where the right total hides the wrong region |
 | scripts/ | Local checks for traceability, joins, answer changes and dependencies |
-| evals/ | Twenty review scenarios and examples of misleading responses |
+| evals/ | Review scenarios and examples of misleading responses |
 
 ## Quick Start
 
