@@ -1,6 +1,9 @@
 # Handoff compatibility
 
-Version 1.0 requires all fields in the [example](templates/handoff.md).
+Version 1.0 uses the [example](templates/handoff.md) as a two-route illustration.
+Require shared fields once and one route record per requested target. Omit
+unrequested routes entirely. A no-match intake needs no dispatch. Distinguish
+an unrequested target from a requested target with unknown scope.
 Use explicit unknowns for absent facts. Include case ID and originating revision.
 A minor revision may add optional fields. Preserve unfamiliar fields verbatim
 on return unless access restrictions forbid transfer. Never ignore a restriction.
