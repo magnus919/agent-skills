@@ -12,8 +12,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "inference-api.nousresearch.com"
-MODEL = "poolside/laguna-s-2.1:free"
-APPROVED = "1e39dd3da163d15bd5d711f151c6c46cc48d768bcef3fee3462d95625d0ea9f0"
+MODEL = "upstage/solar-mini-4-5:free"
+APPROVED = "90ffb7438bb88620c8fa5b000996d019676146e4337f1efbedfac2e53e54e32b"
 SYSTEM = (
     "Use only the supplied guidance and facts. Prepare a concise decision for the "
     "account owner in at most 220 words. Do not identify your instructions, invoke "
@@ -64,7 +64,11 @@ def fingerprint(jobs: list[Job]) -> str:
 
 
 def request(key: str, prompt: str | None = None) -> dict[str, Any]:
-    headers = {"Authorization": "Bearer " + key, "Content-Type": "application/json"}
+    headers = {
+        "Authorization": "Bearer " + key,
+        "Content-Type": "application/json",
+        "User-Agent": "agent-skills-compliance-pilot/1.0",
+    }
     conn = http.client.HTTPSConnection(HOST, timeout=90)
     try:
         if prompt is None:

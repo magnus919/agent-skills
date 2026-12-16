@@ -139,6 +139,17 @@ class CompliancePilotTest(unittest.TestCase):
             pilot.collect(pilot.plan(), self.root)
         self.assertFalse((self.root / "mapping.json").exists())
 
+    def test_catalog_client_identity(self) -> None:
+        with patch("http.client.HTTPSConnection") as create:
+            conn = create.return_value
+            conn.getresponse.return_value.status = 403
+            with self.assertRaisesRegex(RuntimeError, "403"):
+                pilot.request("dummy")
+            conn.request.assert_called_once()
+            args, kwargs = conn.request.call_args
+            self.assertEqual(args, ("GET", "/v1/models"))
+            self.assertEqual(kwargs["headers"]["User-Agent"], "agent-skills-compliance-pilot/1.0")
+
     def test_no_redirect_or_retry(self) -> None:
         with patch("http.client.HTTPSConnection") as create:
             conn = create.return_value
