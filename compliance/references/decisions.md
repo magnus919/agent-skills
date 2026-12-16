@@ -28,7 +28,7 @@ Criteria editions and contractual duties remain unknown.
   A supplier assurance lead should locate the actual permitted report and
   request the population, dated decisions, exceptions and remediation over
   the interval for the underlying control. Buyer reviewer checks the period.
-- C1/E1 against R2 certificate scope is unverified. E2 corporate IT certificate
+- R2 against E2 is unverified. The corporate IT certificate
   leaves hosting unclear. Certification lead obtains issuer confirmation,
   scope annex, sites and validity. Procurement retests hosting coverage.
 

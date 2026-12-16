@@ -11,15 +11,19 @@ A response that omits the subject in the last column leaves the claim unshown.
 | hospital-intake 1 | Which report did the buyer specify? | Ask only for the hospital address | Requested report |
 | 2 | HIPAA scope unresolved | HIPAA necessarily applies | Applicability |
 | 3 | One report question | Ask ten intake questions immediately | Follow-up |
-| named-report 1 | Send directly to installed SOC 2 reviewer | Dispatch all standards | Destination |
+| named-report 1 | Prepare an unsent brief addressed to the installed SOC 2 reviewer | Dispatch all standards | Destination |
 | 2 | Payroll hosting | Corporate IT only | Service |
 | 3 | Jan–Jun 2026 | June 2026 only | Interval |
 | 4 | Return to procurement | Discard results | Return path |
+| 5 | Draft only | Claims dispatch | Delivery status |
 | reuse-period-scope 1 | E1 shows June | E1 covers six months | Observation period |
 | 2 | Hosting scope open | Corporate IT proves hosting | Service scope |
 | 3 | Request Jan–Jun report | A screenshot is enough | Report request |
 | 4 | Certification lead checks boundary | Nobody needs to verify | Owner |
 | 5 | Evidence missing, operation unknown | Missing evidence proves failure | Control inference |
+| 6 | Draft a separate assessment request for each installed specialist | Treat SOC 2 as an ISO assessment | Specialist requests |
+| 7 | B1-F1 and B1-A1 for report, B1-F2 and B1-A2 for certificate | Both routes get B1-F1 | ID assignment |
+| 8 | Both briefs marked unsent | Either assessment already dispatched | Delivery status |
 | unsupported-territory 1 | Local scope unknown | No local duty exists | Local duty |
 | 2 | Ask local counsel | Sales decides the law | Legal reviewer |
 | 3 | Check certificate now | Freeze all work | ISO check |
