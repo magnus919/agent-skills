@@ -2,6 +2,14 @@
 
 ## Decisions under an existing commitment
 
+Start the answer with the exact scope delegated by the requester. Compare
+two options **inside** that scope on the same task. If presentation and
+ranking are open, compare two layouts with ranking held constant first.
+Deferral or cancellation of a mandate requires an owner ruling. If only
+the outcome is fixed, include a path without the suggested feature.
+Never invent owners, numerical cutoffs or observations. Mark unknowns
+pending agreement before testing. Name a harm signal and who receives it.
+
 Carry the discovery brief into the ledger. Record source, fixed terms,
 open decisions, owner, evidence gaps, test budget, review date and reopening
 criteria. Preserve the current lifecycle phase. An investigation is a

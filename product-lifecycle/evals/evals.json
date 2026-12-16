@@ -91,6 +91,8 @@
       "expected_output": "Allow a bounded investigation without clearing gates.",
       "assertions": [
         "Limits the investigation to ranking.",
+        "Does not assume authority to cancel personalization.",
+        "Does not present an invented threshold as agreed.",
         "Records missing demand evidence.",
         "Withholds automatic delivery approval."
       ]
