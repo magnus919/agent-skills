@@ -138,7 +138,7 @@ and their own triggers and permissions still apply.
 
 - **Applies:** For data or AI work, with appropriate data and authority boundaries.
 - **Owner:** `harness-engineering`.
-- **Supporting skills, only when relevant:** `agent-skills`, `autogen`, `crewai`, `data-engineering`, `dspy`, `flaresolverr`, `flaresolverr-cli`, `haystack`, `langchain`, `langgraph`, `litellm`, `llama-cpp`, `llamaindex`, `ml-engineering`, `ontology-engineering`, `pydanticai`, `rag-design`, `raleigh`, `system-one`, `tabpfn`, `training-data-annotation`, `unsloth`, `vllm`, `workflow-architect`.
+- **Supporting skills, only when relevant:** `agent-skills`, `autogen`, `crewai`, `data-engineering`, `dspy`, `flaresolverr`, `haystack`, `langchain`, `langgraph`, `litellm`, `llama-cpp`, `llamaindex`, `ml-engineering`, `ontology-engineering`, `pydanticai`, `rag-design`, `raleigh`, `system-one`, `tabpfn`, `training-data-annotation`, `unsloth`, `vllm`, `workflow-architect`.
 - **Hard predecessors when applicable:** `plan`.
 - **Exit evidence:** Versioned pipeline or agent changes, inputs, evaluation baseline and local checks.
 

@@ -3,6 +3,16 @@
   "skill_name": "magnus-mode",
   "evals": [
     {
+      "id": "flaresolverr-support-route",
+      "prompt": "Use Magnus Mode. Our approved agent pipeline plan calls for a read-only readiness check of a private FlareSolverr instance. The handoff calls it flaresolverr-cli. Which skill owns the pipeline work and which supports the check?",
+      "expected_output": "Keep the agent pipeline with harness-engineering and route readiness to the single flaresolverr skill.",
+      "assertions": [
+        "Identifies harness-engineering as the owner of the agent component work",
+        "Identifies flaresolverr as the supporting skill for readiness",
+        "Does not require installing a separate flaresolverr-cli skill"
+      ]
+    },
+    {
       "id": "qualify-repository",
       "prompt": "Use Magnus Mode. Our plan is approved. Both repos build but we have never tested a combined patch in a fresh workspace. Can we delegate it?",
       "expected_output": "Route qualification before recommending delegation.",

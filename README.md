@@ -298,11 +298,7 @@ Fireflies.ai meeting intelligence from the terminal. Query transcripts, summarie
 
 ### [flaresolverr](flaresolverr/SKILL.md)
 
-Use a private FlareSolverr service through a dependency-free JSON CLI when ordinary HTTP retrieval is blocked by a browser challenge.
-
-### [flaresolverr-cli](flaresolverr-cli/SKILL.md)
-
-Use a small FlareSolverr JSON CLI for browser-backed GET and POST requests, readiness checks, and session lifecycle management.
+Check a private FlareSolverr service, make authorized browser-backed requests and manage sessions. Includes the former flaresolverr-cli skill.
 
 ### [forgejo-cli](forgejo-cli/SKILL.md)
 
