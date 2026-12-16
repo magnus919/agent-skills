@@ -10961,6 +10961,26 @@
       "reviewed_on": "2026-09-30",
       "verdict": "author-reviewed; human review pending",
       "assertions_grounded": true
+    },
+    {
+      "skill": "agent-skills",
+      "case_id": "specialist-boundary-evidence",
+      "capability": "Two skills serve product teams. One runs usability studies and the other defines event tracking plans. A merged description saves 30% of discovery text and gets the same search hits. Can we retire both names?",
+      "classification": "untriaged",
+      "reviewer": "unassigned",
+      "reviewed_on": null,
+      "verdict": "pending",
+      "assertions_grounded": null
+    },
+    {
+      "skill": "agent-skills",
+      "case_id": "duplicate-client-migration",
+      "capability": "Two catalog entries ship identical command files. A guide promises --preview, which the parser rejects. The new package retains both executable names but has no redirect for the retired skill. Plan the migration and explain how to verify it.",
+      "classification": "untriaged",
+      "reviewer": "unassigned",
+      "reviewed_on": null,
+      "verdict": "pending",
+      "assertions_grounded": null
     }
   ]
 }

@@ -41,6 +41,12 @@ would use an external model or send project data, confirm the provider and
 data scope before running it. For local discovery, inspect the relevant
 project or client scope.
 
+### Choose the scope
+
+Before adding, splitting or consolidating skills, use the [boundary decision tree](references/skill-boundaries.md). Compare the nearest owners and record why a separate user workflow warrants discovery. For trigger changes, test names, operations, symptoms and near misses. For tool changes, verify claims against the bundled executable and align examples and evals.
+
+For a rename, merge or retirement, use the [migration checklist](references/skill-migration.md). Report caller compatibility, preserved evidence, remaining gaps and rollback before recommending retirement.
+
 ### Create or edit a skill
 
 1. Read [the specification](references/specification.md) before changing `SKILL.md` metadata or directory structure.

@@ -22,6 +22,8 @@ When your agent loads this skill, it gains the ability to **create, review, and 
 | `references/vetting-third-party-skills.md` | How to vet a skill from a registry, colleague, or LLM before running it |
 | `references/evaluating-skills.md` | Upstream guidance for testing skill quality |
 | `references/repository-evaluations.md` | This catalog’s eval format, validation, and evidence rules |
+| `references/skill-boundaries.md` | Decide when a workflow deserves its own skill |
+| `references/skill-migration.md` | Move or retire a skill while protecting existing callers |
 | `references/client-implementation.md` | Guidance for products that discover and load skills |
 
 ## Quick Start

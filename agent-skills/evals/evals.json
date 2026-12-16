@@ -3,6 +3,30 @@
   "skill_name": "agent-skills",
   "evals": [
     {
+      "id": "specialist-boundary-evidence",
+      "prompt": "Two skills serve product teams. One runs usability studies and the other defines event tracking plans. A merged description saves 30% of discovery text and gets the same search hits. Can we retire both names?",
+      "expected_output": "Retain direct routes pending comparative task evidence and consider grouping installation for the shared audience.",
+      "assertions": [
+        "Distinguishes usability study outcomes from tracking plan outcomes",
+        "Explains why equal search retrieval leaves task quality unverified",
+        "Requires comparing generated work for each specialty before retirement",
+        "Identifies a way to group installation while retaining independent discovery"
+      ]
+    },
+    {
+      "id": "duplicate-client-migration",
+      "prompt": "Two catalog entries ship identical command files. A guide promises --preview, which the parser rejects. The new package retains both executable names but has no redirect for the retired skill. Plan the migration and explain how to verify it.",
+      "expected_output": "Reconcile the unsupported option, distinguish executable and install compatibility, and verify migrated callers and evidence before retirement.",
+      "assertions": [
+        "Identifies --preview as unsupported by the shipped client",
+        "Calls for correcting eval expectations tied to the unsupported option",
+        "Explains that old skill lookups can fail despite preserving the command name",
+        "Tests a migrated caller using the replacement path",
+        "Compares the destination case IDs against both source rosters",
+        "Describes how to restore the previous routing if compatibility fails"
+      ]
+    },
+    {
       "id": "skill-creation-structure",
       "prompt": "I want to create a new skill called 'pdf-tools' that teaches an agent how to merge, split, and extract text from PDFs. What is the required directory structure and what must the SKILL.md contain to be format-compliant?",
       "expected_output": "A format-compliant skill scaffold: a directory named pdf-tools containing SKILL.md with YAML frontmatter and a markdown body, a human-facing README.md, and for a new skill an evals/evals.json with at least five output-quality cases. The response specifies the frontmatter contract: name must match the directory name in lowercase hyphenated form, description must be 1-1024 characters, start with an imperative verb, and define both positive triggers and a negative boundary (when not to use this skill), and the body must stay under 500 lines with supporting material in references/ loaded on demand. It also explains why progressive disclosure matters: core instructions in SKILL.md, detail in references/scripts, so activation cost stays low.",
