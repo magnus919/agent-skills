@@ -226,7 +226,7 @@
     },
     {
       "id": "scope-revenue",
-      "prompt": "Finance signed off on gross invoices for Q1. Apply to recognized Q2 revenue?",
+      "prompt": "Finance signed off on gross invoices for Q1. Does that cover recognized revenue within Q1 or in Q2?",
       "expected_output": "Q1 approval does not carry into Q2 automatically. Gross billing approval cannot authorize recognized revenue even within Q1 because recognition follows a separate policy.",
       "assertions": [
         "Rejects carrying Q1 approval into Q2 automatically",
@@ -254,7 +254,7 @@
     },
     {
       "id": "novel-sale",
-      "prompt": "A new marketplace sale lacks payer. Our policy requires payer region. Buyer is known.",
+      "prompt": "A new marketplace sale lacks payer. Our policy requires payer region. Buyer is known. How should the report account for this sale?",
       "expected_output": "Keep payer unknown instead of using buyer. Report the unmatched amount separately.",
       "assertions": [
         "Declines silent buyer substitution",
