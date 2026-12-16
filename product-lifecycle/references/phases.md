@@ -2,7 +2,13 @@
 
 ## Decisions under an existing commitment
 
-Start the answer with the exact scope delegated by the requester. Compare
+Use these fields before proposing an experiment.
+- Fixed by the requester / merely suggested / still open —
+- Threshold and source — write “pending owner agreement” if absent.
+  In that case describe the direction of harm without supplying a number.
+- Test owner / authority to reverse a commitment — mark missing roles unknown.
+
+State the exact scope delegated by the requester. Compare
 two options **inside** that scope on the same task. If presentation and
 ranking are open, compare two layouts with ranking held constant first.
 Deferral or cancellation of a mandate requires an owner ruling. If only
