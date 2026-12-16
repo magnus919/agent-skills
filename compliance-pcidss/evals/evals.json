@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-pcidss",
   "evals": [
+    {"id": "custom-limit", "prompt": "We can submit a ROC. May we customize every requirement?", "expected_output": "Check each requirement separately.", "assertions": ["Rejects blanket customization eligibility"]},
     {"id": "refund-system", "prompt": "Can our separate refund service be ignored?", "expected_output": "Check account data throughout the flow.", "assertions": ["Includes refund processing in scope discovery"]},
     {"id": "phone-admin", "prompt": "Our telephone payments share administration services with the office. Include them?", "expected_output": "Evaluate cross-channel influence.", "assertions": ["Includes services able to affect telephone payment security"]},
     {"id": "off-network", "prompt": "Our tag manager can change payment scripts but has no network route to the cardholder environment. Exclude it?", "expected_output": "Assess influence independently.", "assertions": ["Retains the tag manager in scope review"]},
