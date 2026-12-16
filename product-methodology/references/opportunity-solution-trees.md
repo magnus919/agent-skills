@@ -1,5 +1,26 @@
 # Opportunity Solution Trees
 
+## When the solution arrives first
+
+Trace solution → possible need → intended outcome backwards. Label **each link**
+with its source, population and status. Inferred means a conjecture.
+Reported means attributed testimony. Observed means recorded behavior in
+context. Contradicted means specific evidence challenges the link. Keep
+conflicting sources visible. Observation alone cannot establish causality.
+
+Illustration only. Never treat example observations as case evidence.
+Personalized podcast recommendations might reduce choice overload
+or help listeners find unfamiliar voices. Both explanations are inferred.
+A listener reports trouble resuming an episode. Session traces show repeated
+failed resume attempts. These contradict a claim of frictionless resume,
+but neither confirm nor rule out overload or a desire for novelty. Neither a need for personalization nor its effect on retention is
+established. Compare last-use episodes and successful resumes with discovery
+sessions. If no credible need emerges, record the gap and return it to the
+decision owner. Do not invent a tree to justify a backlog item.
+
+When only the outcome is fixed, proceed forward below. Compare the current
+workflow and distinct alternatives before selecting a solution.
+
 Teresa Torres's framework for connecting desired outcomes to the things you build — without jumping to solutions.
 
 > **Source:** [Product Talk — Opportunity Solution Trees](https://www.producttalk.org/opportunity-solution-tree/). Framework by Teresa Torres, developed and refined through coaching practice (~2014–2016). See also her book *Continuous Discovery Habits* (2020).

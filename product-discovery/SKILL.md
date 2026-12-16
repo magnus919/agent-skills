@@ -2,7 +2,7 @@
 name: product-discovery
 description: >-
   Discover external customer problems and product requirements from human stakeholders.
-  Assess customer evidence before investing, or map who to talk to, ask
+  Investigate prescribed features within fixed commitments. Assess customer evidence before investing, or map who to talk to, ask
   questions that surface hidden assumptions, detect gaps in real time, resolve conflicts,
   and translate conversations into structured SDD specs. Phase 0 upstream of Spec-Driven
   Development. Also grill a PRD, interrogate a proposal, poke holes in a spec, or
@@ -14,6 +14,14 @@ compatibility: Agent-agnostic — works with any agent supporting a spec-driven 
 ---
 
 # Product Discovery — Stakeholder Map
+
+For a mandate, mixed constraints or an unclear starting point, use
+[discovery entry points](references/discovery-entry-points.md) and the
+[constrained discovery brief](templates/constrained-discovery-brief.md).
+Use only case evidence. Keep examples hypothetical. Identify who fixed what, what remains open and what evidence could reopen it.
+If nothing can change, skip exploratory research and list verification still due.
+Escalate contradictions to the owner. This bounded work cannot clear the
+full-discovery checklist or authorize delivery.
 
 Choose the entry by the decision at stake. For an existing draft, preserve the
 artifact-first entry below. For external demand or problem uncertainty, load

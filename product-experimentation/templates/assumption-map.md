@@ -1,5 +1,20 @@
 # Assumption Map
 
+For each ID record journey step or dependency across steps, evidence source
+and date, cost if false, smallest credible check, decision owner and scope.
+Separate choice from usability. A task test cannot establish demand.
+
+Example: listeners notice a recommendation but abandon playback. Check
+whether ranking matches intent across selection and listening. Compare
+voluntary sustained listening with the existing path. Repeated taps alone
+could reflect confusion. Agree on actions for support, contradiction,
+inconclusive evidence and harm before testing. If no decision can change,
+stop and list remaining verification.
+
+[Four entrepreneurial trials](https://doi.org/10.1002/smj.3580) support
+considering idea termination as a learning outcome. They do not establish
+that any particular feature should be stopped.
+
 Map the assumptions driving a proposed product change. Classify each by risk, evidence strength, and testability before designing experiments.
 
 ## Instructions

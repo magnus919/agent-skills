@@ -1,5 +1,15 @@
 # Guardrail and Decision Rule Record
 
+For each possible result fill in observable criterion, action, owner and deadline.
+Obtain agreement before exposure. A guardrail breach overrides apparent benefit.
+
+| Finding | Default action |
+|---|---|
+| Support | Continue only within tested scope and delegated authority |
+| Contradiction | Revise or stop the bet, escalating fixed terms to their owner |
+| Inconclusive | Hold commitment and name missing evidence |
+| Harm | Invoke the agreed intervention and notify the responsible owner |
+
 Record the guardrails, stopping rules, and decision authority for an experiment. This document must be completed and reviewed before the experiment starts.
 
 ## Experiment Reference

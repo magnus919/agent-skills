@@ -1,5 +1,7 @@
 # Product Discovery — Turn Conversations and Drafts into Clear Requirements
 
+Already promised a feature? Find out which choices remain open and what evidence could change them.
+
 Investigate customer problems, resolve conflicting requirements, and challenge a product draft before investing.
 
 ## Why Install This Skill

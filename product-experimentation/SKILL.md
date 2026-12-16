@@ -5,8 +5,8 @@ description: >-
   assumptions into testable hypotheses and experiment briefs, select the right
   method among qualitative interviews, prototypes, concierge tests, fake doors,
   feature flags, and A/B tests, and produce readouts that update the roadmap
-  and decision record. Do not use when a qualitative or prototype test is the
-  clearly right answer without statistical measurement; do not prescribe A/B
+  and decision record. Use qualitative tests for demand or value. Do not use for
+  interaction-only usability studies (product-design-and-ux). Do not prescribe A/B
   testing by default; do not treat statistical significance as the only
   decision criterion or hide ethical and guardrail considerations.
 license: MIT
@@ -48,6 +48,12 @@ Load only the reference or template relevant to the task. Do not load every file
 ## Working Method
 
 ### 1. Map assumptions
+
+For a mandated solution, carry forward the decision owner, constraints and
+reopening criteria. Separate “will they choose it?” from “can they use it?”
+Route the latter to product-design-and-ux. If no result changes a decision,
+return remaining verification needs and stop. Agree on the actions in the
+guardrail record before exposure. Escalate findings outside delegated scope.
 
 Surface the assumptions driving the proposed change. Classify each by risk (what breaks if it is wrong), evidence strength (what evidence already exists), and testability (can it be tested, and how cheaply). Use [templates/assumption-map.md](templates/assumption-map.md).
 
