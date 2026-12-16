@@ -34,3 +34,11 @@ Use nonempty ASCII letters, digits or underscores for each case and local
 record ID. Reserve the hyphen solely for the single separator in exported
 references. Reject extra separators and request a corrected mapping for
 legacy IDs. Never silently rewrite an identifier.
+
+Before dispatch intake reserves distinct finding and action IDs in a single
+case register per route. Include the reservation with the target and requirement.
+For example assign B1-F1 and B1-A1 to the report route, B1-F2 and B1-A2 to
+the certificate route. Never reuse a reservation for another target. Keep
+shared evidence IDs stable. Allocate more IDs centrally on request. On return
+verify the requirement and reservations against that route. Hold unassigned
+or foreign IDs and ask the origin to resolve collisions.

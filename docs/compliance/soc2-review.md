@@ -13,6 +13,7 @@ Synthetic scoring examples in manifest order. Score each independently against a
 | screenshot 2 | All Jan–Jun grants | Only current staff | Population |
 | screenshot 3 | Match decision before activation | Later approval suffices | Timing test |
 | screenshot 4 | Match grants to independent directory events in both directions without duplicates | Only compare counts | Grant completeness |
+| screenshot 5 | B1-R1 with B1-F1 and B1-A1 | B1-R2 or unassigned finding ID | Return binding |
 | proposal 1 | October is a proposal | October automatically binding | TSC status |
 | proposal 2 | November draft separate | November replaces DC immediately | DC status |
 | proposal 3 | Confirm with CPA | Change unilaterally | Edition owner |

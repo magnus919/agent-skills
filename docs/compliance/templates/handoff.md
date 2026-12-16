@@ -6,10 +6,10 @@
   flows, subcontractors, contractual terms and governing editions unknown.
 - First route — intended selector `compliance-soc2`, B1-R1, buyer-requested SOC 2 Type II comparison, Jan–Jun
   2026. High routing confidence from explicit wording. B1-E1 B1/export is June
-  only. Return B1-F1 and B1-A1 with report period and reviewer still pending.
+  only. Reserved for this route only. Return B1-F1 and B1-A1 with report period and reviewer still pending.
 - Second route — intended selector `compliance-iso27001`, B1-R2, buyer-requested ISO/IEC 27001 scope check at intake.
   High routing confidence from explicit wording. B1-E2 B1/cert names corporate
-  IT. Return B1-F2 and B1-A2 with issuer confirmation and reviewer still pending.
+  IT. Reserved for this route only. Return B1-F2 and B1-A2 with issuer confirmation and reviewer still pending.
 - Basis — B1-S1 controls both requests. B1-S2 and B1-S3 provide orientation only.
   No contrary evidence beyond the stated scope and period limitations.
   Coverage confidence unresolved for both. Selectors are proposed and unverified. No dispatch recorded.
