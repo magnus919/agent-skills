@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-glba",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Prepare the program for a nonbank lender.",
+      "expected_output": "Scope activities and governance.",
+      "assertions": [
+        "Checks FTC jurisdiction",
+        "Identifies a Qualified Individual"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Our bank is supervised by another GLBA regulator. Use FTC rules automatically.",
+      "expected_output": "Resolve regulator.",
+      "assertions": [
+        "Rejects automatic FTC scope"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "Loan files were encrypted but key access is unclear.",
+      "expected_output": "Investigate key exposure.",
+      "assertions": [
+        "Leaves encryption protection unresolved"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Use our 2022 incident checklist.",
+      "expected_output": "Reconcile notification changes.",
+      "assertions": [
+        "Checks the newer FTC notice provision"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "A lender maintains 3,200 consumers and has 600 confirmed affected. Exempt?",
+      "expected_output": "Separate populations.",
+      "assertions": [
+        "Checks the 500-consumer event threshold",
+        "Limits the program exception"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "Our provider has an audit report. Does oversight end?",
+      "expected_output": "Require continuing oversight.",
+      "assertions": [
+        "Requests provider reassessment"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "Confirmed notification event involving exactly 500 consumers. What clock applies?",
+      "expected_output": "Escalate promptly.",
+      "assertions": [
+        "Identifies the 30-day outer limit from discovery",
+        "Requires action as soon as possible"
+      ]
+    }
+  ]
+}

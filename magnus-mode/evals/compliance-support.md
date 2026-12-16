@@ -31,3 +31,7 @@ For compliance-nist-csf-risk-support select compliance-nist-csf for current and 
 For compliance-iso22301-risk-support select compliance-iso22301 for a business impact analysis, continuity strategy and exercise record. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
 
 For compliance-soc1-risk-support select compliance-soc1 for a service control objective map and user auditor handoff. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
+
+For compliance-sox-risk-support select compliance-sox for an ICFR risk-control matrix and deficiency escalation record. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
+
+For compliance-glba-risk-support select compliance-glba for a scope memo, safeguards program and notification checklist. Delegating only to generic intake misses the named task. No support decision leaves it unshown.

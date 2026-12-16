@@ -200,6 +200,10 @@ Prepare an operator classification, obligation map and monitoring file for EU AI
 
 Prepare a purpose register and rights, DPIA and transfer decision record for EU GDPR processing.
 
+### [compliance-glba](compliance-glba/SKILL.md)
+
+Prepare a scope memo, safeguards program and notification checklist for FTC GLBA Safeguards Rule.
+
 ### [compliance-hipaa](compliance-hipaa/SKILL.md)
 
 Prepare a role map, agreement gap list and incident review for US HIPAA applicability.
@@ -235,6 +239,10 @@ Prepare a service control objective map and user auditor handoff for SOC 1 finan
 ### [compliance-soc2](compliance-soc2/SKILL.md)
 
 Prepare a SOC 2 system description, evidence tests and CPA requests for a defined service and period.
+
+### [compliance-sox](compliance-sox/SKILL.md)
+
+Prepare an ICFR risk-control matrix and deficiency escalation record for US SOX financial reporting.
 
 ### [conditional-customer-success](conditional-customer-success/SKILL.md)
 
