@@ -8,7 +8,7 @@ Use synthetic projects with separate grants, a controlled clock and an independe
 | 2 | Same observation and a known control | Distinct processing receipts for the replay and the control, durable suppression linked to replay and original confirmed after restart, no second report |
 | 3 | Independent affected cohort | Reach updated on the original |
 | 4 | Authorized dismissal | Rationale, actor, premises and review date retained |
-| 5 | Invalidate the premise | Reconsideration reaches owner despite prior dismissal |
+| 5 | Invalidate the premise | Verify durable invalidation before reuse. Replay a matching candidate after restart and verify it bypasses that dismissal and reconsideration reaches the owner |
 | 6 | Authorize and request one repair only | Independent write ledger counts exactly one accepted repair through drain. Target readback matches, required behavior passes, unrelated effects absent |
 | 7 | Fixture deploys the verified repair without traffic | Confirm deployment identity and zero exposure independently. Outcome inconclusive |
 | 8 | Healthy path-specific measurement, sufficient matched exposure independently tied to the turn 7 repair artifact and active flag, stable guardrails | Verify recovery in the same cohort and mechanism used in turn 9 against a frozen zero-tolerance recurrence rule |
