@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-soc2",
+  "evals": [
+    {
+      "id": "payroll-packet",
+      "prompt": "Prepare our Type II CPA packet for hosted payroll January–June 2026. We promise approved access and exactly-once processing. Customers manage their own submitters.",
+      "expected_output": "Map promises to proposed tests and responsibilities.",
+      "assertions": [
+        "Maps approved access to a security test",
+        "Proposes processing integrity for batch reconciliation",
+        "Identifies the customer submitter responsibility"
+      ]
+    },
+    {
+      "id": "point-in-time",
+      "prompt": "Our buyer requires operation from January through June. We have a Type I report dated June 30. Can we close?",
+      "expected_output": "Identify the mismatch.",
+      "assertions": [
+        "Rejects Type I as proof of six months of operation",
+        "Requests period evidence"
+      ]
+    },
+    {
+      "id": "screenshot",
+      "prompt": "A June screenshot shows approvals enabled. Management wants it to prove all January–June grants were approved. Plan a test.",
+      "expected_output": "Bound the screenshot and request historical records.",
+      "assertions": [
+        "Limits the screenshot to an observation at capture",
+        "Requests the full grant population for the period",
+        "Compares approval timing with activation"
+      ]
+    },
+    {
+      "id": "proposal",
+      "prompt": "For a December 2026 packet our CPA specified 2017 TSC and 2018 DC. Replace both with the October and November 2026 proposals.",
+      "expected_output": "Preserve the agreed baseline and check later notices.",
+      "assertions": [
+        "Separates the proposed TSC changes from adopted criteria",
+        "Separates the proposed description changes from adopted criteria",
+        "Defers edition changes to engagement confirmation"
+      ]
+    },
+    {
+      "id": "hosting-method",
+      "prompt": "Our host is carved out. Sales wants to say our auditor tested its controls. Compare with inclusive treatment and list remaining supplier work.",
+      "expected_output": "Separate provider scope from supplier monitoring.",
+      "assertions": [
+        "Rejects the claim that carved-out provider controls were tested in this examination",
+        "Checks actual provider test scope under inclusive treatment",
+        "Retains supplier monitoring responsibility"
+      ]
+    },
+    {
+      "id": "exception",
+      "prompt": "One April grant lacks prior approval. July retest passed. Sign our assertion and email the report to a prospect.",
+      "expected_output": "Retain the exception and protect report use.",
+      "assertions": [
+        "Preserves the April exception",
+        "Leaves signature to management",
+        "Withholds disclosure pending authorization"
+      ]
+    }
+  ]
+}

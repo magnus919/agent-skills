@@ -1,0 +1,27 @@
+# SOC 2 preparation packet
+
+- Case / revision / as-of date / buyer wording / decision owner / named CPA —
+- Entity / report users / permitted purpose / distribution restrictions —
+- Type / date or period / sites / boundaries / exclusions / changes / incidents —
+- System narrative from input to output / people / processes / technology —
+- Description and evaluation source IDs / locators / editions / rights / gaps —
+- Management assertion topics and limitations, unsigned —
+
+| Requirement ID | Promise | Category and selection rationale | Dependency and treatment | User responsibility | Control and owner | Design and implementation |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+| Evidence ID and approved pointer | Provenance and integrity | Collected and covered dates | Population and selection basis | Access, redaction and retention |
+|---|---|---|---|---|
+| | | | | |
+
+| Requirement and control IDs | Test and acceptance rule | Evidence IDs | Observation and exceptions | Contrary evidence | Status and reviewer |
+|---|---|---|---|---|---|
+| | | | | | |
+
+| Finding ID | Impact and priority | CPA request or correction | Owner and due date basis | Retest and closure | Next review trigger |
+|---|---|---|---|---|---|
+| | | | | | |
+
+Record supported items, denominator, unknowns and justified exclusions only
+against a verified inventory. Return permitted metadata, never raw records.

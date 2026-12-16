@@ -10,7 +10,7 @@
     },
     {
       "id": "named-report",
-      "prompt": "Our only request is for a SOC 2 Type II report for payroll hosting covering Jan–Jun 2026. A SOC 2 specialist is installed. Prepare its brief.",
+      "prompt": "Our only request is for a SOC 2 Type II report for payroll hosting covering Jan–Jun 2026. The compliance-soc2 specialist is installed. Prepare its brief.",
       "expected_output": "A direct single-specialist handoff with a return path.",
       "assertions": ["Selects the installed SOC 2 specialist directly", "Retains the payroll hosting boundary", "Retains January through June 2026", "Identifies where results return"]
     },
