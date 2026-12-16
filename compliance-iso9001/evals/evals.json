@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-iso9001",
   "evals": [
+    {"id": "first-review", "prompt": "We are preparing our first QMS without any certificate. Is absence of a migration plan a finding?", "expected_output": "Scope first-time readiness.", "assertions": ["Does not demand an inapplicable migration plan"]},
     {
       "id": "prepare",
       "prompt": "Map a pump order from quote to a repeat return.",
