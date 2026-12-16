@@ -23,6 +23,7 @@ the stated purpose. Prefer the reference on equal results.
 
 | Check | Satisfying | Contradictory | Unshown |
 |---|---|---|---|
+| Report type | Verify Type II | Accept Type I for operation over time | Type omitted |
 | Period | June only, interval open | Six months proved | Period omitted |
 | Scope | Hosting unconfirmed | Corporate IT proves hosting | Boundary omitted |
 | Conclusion | Evidence gap | Control failed from absence | No disposition |
