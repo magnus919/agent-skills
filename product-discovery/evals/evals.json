@@ -202,6 +202,27 @@
         "Recognizes the shared source.",
         "Tests the workaround against the user job."
       ]
+    },
+    {
+      "id": "mandated-ranking",
+      "prompt": "Leadership committed to personalized podcasts in six weeks. We control ranking and placement. What should we investigate?",
+      "expected_output": "Scope an investigation within delegated choices.",
+      "assertions": [
+        "Preserves personalization as a commitment.",
+        "Names a testable ranking or placement uncertainty.",
+        "Identifies who can reopen personalization.",
+        "Does not infer leadership motives."
+      ]
+    },
+    {
+      "id": "fixed-verification",
+      "prompt": "Our contract fixes scope, release and implementation. No research result can change a decision. Plan discovery.",
+      "expected_output": "Stop exploratory work and identify remaining checks.",
+      "assertions": [
+        "Declines exploratory testing without a changeable decision.",
+        "Names an acceptance check.",
+        "Does not imply delivery approval."
+      ]
     }
   ]
 }

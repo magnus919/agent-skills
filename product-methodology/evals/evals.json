@@ -61,6 +61,26 @@
         "Customer messaging names benefits and explicitly what will not change",
         "The response identifies promises to avoid and sequences internal communication before customer communication"
       ]
+    },
+    {
+      "id": "unsupported-carousel",
+      "prompt": "We promised a carousel. No customer evidence exists. Write its opportunity tree.",
+      "expected_output": "Return a provisional reverse map.",
+      "assertions": [
+        "Marks the proposed need as inferred.",
+        "Marks the outcome link as unverified.",
+        "Withholds backlog endorsement."
+      ]
+    },
+    {
+      "id": "competing-needs",
+      "prompt": "Recommendations could relieve choice overload or improve novelty. A listener reports resume failures and logs show failed resume attempts. Map this.",
+      "expected_output": "Preserve competing explanations and conflicting evidence.",
+      "assertions": [
+        "Keeps both discovery hypotheses provisional.",
+        "Distinguishes testimony from observed attempts.",
+        "Names a way to distinguish resume friction from discovery needs."
+      ]
     }
   ]
 }

@@ -1,5 +1,7 @@
 # Experiment Brief
 
+Carry over assumption ID, journey dependency, source, fixed terms, decision owner and reopening criteria. Record the agreed decision rules and date before running. If agreement is missing, keep this a proposal.
+
 Translate an assumption into a testable experiment. Fill every section before running the experiment.
 
 ## Header

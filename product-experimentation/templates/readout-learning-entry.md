@@ -1,6 +1,6 @@
 # Readout and Learning Entry
 
-Document the outcome of a product experiment and what changed as a result. Every experiment must produce at least one concrete change — otherwise the experiment was not worth running.
+Document the outcome of a product experiment and what changed as a result. Link the assumption ID, evidence and pre-agreed rule to the actual disposition and owner. Document deviations. Inconclusive evidence leaves approval unresolved.
 
 ## Experiment Reference
 
@@ -28,7 +28,7 @@ Document the outcome of a product experiment and what changed as a result. Every
 
 ## Decision Impact
 
-Record at least one concrete change. If nothing changed, state why and whether the experiment was worth running.
+Record any decision or learning update, including a hold. If nothing changed, state why and whether the experiment was worth running.
 
 | Impact type | Description | Where recorded |
 |-------------|-------------|----------------|

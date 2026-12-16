@@ -2,7 +2,7 @@
 name: product-methodology
 description: >-
   Translate validated product evidence into tactical backlog decisions, prioritization,
-  specifications, and stakeholder communications. Do not use this skill for CPO-level
+  specifications, reverse mapping of prescribed solutions, and stakeholder communications. Do not use this skill for CPO-level
   vision, positioning, or market strategy; use `product-strategy` for strategic direction.
 license: MIT
 metadata:
@@ -12,7 +12,7 @@ metadata:
 
 # Product Methodology
 
-This skill begins where discovery ends. When you have validated evidence from stakeholder conversations, competitive research, or usage data, it guides you through prioritization, decision-making, specification, and communication.
+For an existing solution, use [reverse mapping](references/opportunity-solution-trees.md) to identify unverified links before prioritizing. Send gaps to product-discovery. When you have validated evidence from stakeholder conversations, competitive research, or usage data, it guides you through prioritization, decision-making, specification, and communication.
 
 ## Pipeline
 
@@ -58,13 +58,13 @@ Load this skill when:
 
 ## When Not to Use
 
-- **Stakeholder discovery and interviews** — load `product-discovery` first. This skill starts from validated evidence, not raw stakeholder conversations.
+- **Stakeholder discovery and interviews** — load `product-discovery` first. Only reverse mapping may start with an unverified proposal. It ends with hypotheses for discovery.
 - **Shaping an unbounded idea into a bet** (appetite, pitch, circuit breaker) — load [product-shaping](../product-shaping/SKILL.md) before prioritization frameworks apply; this skill consumes a won bet, it does not create one.
 - **Interaction design, task flows, state/recovery models, or usability-study planning** — use [product-design-and-ux](../product-design-and-ux/SKILL.md) after this skill has chosen scope. This skill decides what to build and why; design-and-ux defines user-facing behavior.
 
 ## Working Method
 
-1. Confirm you have validated evidence (interview notes, usage data, competitive analysis). If not, route to `product-discovery`. If the validated problem has no appetite or bounded solution yet, shape it via `product-shaping` first — do not pre-shred a pitch into tasks before its bet is placed.
+1. For backlog decisions, confirm you have validated evidence (interview notes, usage data, competitive analysis). If not, route to `product-discovery`. If the validated problem has no appetite or bounded solution yet, shape it via `product-shaping` first — do not pre-shred a pitch into tasks before its bet is placed.
 2. Prioritize with RICE when comparing unrelated proposals; use MoSCoW when scoping a time-boxed delivery.
 3. Log decisions as structured records with context, options, rationale, and expected outcomes.
 4. Write specs that define the problem, success metrics, scope boundaries, open questions, and edge cases.
