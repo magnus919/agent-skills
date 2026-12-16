@@ -5,7 +5,8 @@
 - Type / date or period / sites / boundaries / exclusions / changes / incidents —
 - System narrative from input to output / people / processes / technology —
 - Description and evaluation source IDs / locators / editions / rights / gaps —
-- Management assertion topics and limitations, unsigned —
+- Opinion type and reliance limits / management assertion covering description,
+  design and applicable operating period, unsigned —
 
 | Requirement ID | Promise | Category and selection rationale | Dependency and treatment | User responsibility | Control and owner | Design and implementation |
 |---|---|---|---|---|---|---|
