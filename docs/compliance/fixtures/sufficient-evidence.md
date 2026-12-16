@@ -1,8 +1,7 @@
-# B1 positive variant
+# A
 
-Assume authorized reviewers confirmed the supplier, service, entire requested
-interval, report type, permitted recipient, qualifications and complementary
-responsibilities against buyer terms. A separate issuer check confirms the
-current certificate, entity, sites and hosted-service boundary. The buyer
-records acceptance of both documents. Mark both document requests supported.
-Keep review references separate. No general assurance conclusion follows.
+An authorized reviewer verified a SOC 2 Type II report matching the supplier
+and hosted service for January through June 2026, with an unmodified opinion,
+no relevant exceptions, and intended users and complementary responsibilities
+matching buyer terms. The issuer confirmed a current ISO/IEC 27001 certificate
+for the supplier covering the hosted service and all relevant sites.

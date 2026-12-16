@@ -1,6 +1,9 @@
 # Intake
 
-- Case ID / request verbatim / recipient / desired decision / date —
+Strip confidential details before recording the request. Use an authorized
+pointer for sensitive wording and flag any ambiguity introduced by redaction.
+
+- Case ID / permitted wording or redacted summary / recipient / desired decision / date —
 - Entity / role / product / sites / suppliers / markets —
 - Data flows / payment flows / relevant contract / assurance sought —
 - Known facts / unknown facts / next decision-changing question —
