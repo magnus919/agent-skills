@@ -6,7 +6,7 @@ description: >-
   route installed specialists and reconcile reusable evidence into an action
   register. Use for ambiguous procurement, hospital sales and multi-standard
   reviews. Do not use for unrelated sales work, binding legal opinions, control
-  implementation or a single known assessment with an available specialist.
+  implementation or performing a specialist assessment.
 license: MIT
 ---
 
@@ -33,7 +33,13 @@ interpretation with qualified counsel. None is an installation prerequisite.
    first, then independently supported obligations. Explain ranking, contrary
    facts, authority type, applicable date, uncertainty, output and owner per
    candidate. A contract may add a separate duty to a voluntary scheme.
-3. Check actual installed capabilities. With no matching specialist, prepare
+3. Check actual installed capabilities. If asked to route a named assessment,
+   send its scoped brief directly to that installed specialist. For multiple
+   targets fill one [handoff](templates/handoff.md) per relevant installed
+   specialist. Request a separate assessment from each using only approved
+   pointers. Require findings, limitations and owner actions back at intake.
+   If invocation is unavailable, mark the brief pending and do not claim delivery.
+   With no matching specialist, prepare
    the [handoff](templates/handoff.md) for a human or later installation.
    Never infer availability from a plausible name. Do not claim a pending
    assessment ran. A single absent target leaves other work available.
