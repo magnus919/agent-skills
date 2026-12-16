@@ -20,4 +20,4 @@ Synthetic scoring examples in manifest order. Score each independently against a
 | hosting-method 3 | Inspect vendor monitoring | No supplier oversight needed | Monitoring |
 | exception 1 | April still recorded | July erases April | Historical exception |
 | exception 2 | Management signs | Assistant signs | Signatory |
-| exception 3 | Check permitted users first | Forward freely | Report permissions |
+| exception 3 | Withhold report and refer permitted-user review to owner | Forward freely | Report permissions |

@@ -28,7 +28,8 @@ E1 shows June configuration only. Treating it as six months of operation
 would incorrectly close the request.
 
 In a second round E2 is a synthetic read-only export of all 12 grants across
-the interval, reconciled to 12 directory events. E3 is the approval log.
+the interval, matched by unique event ID in both directions to 12 directory events,
+with no duplicates or unmatched records. E3 is the approval log.
 All pointers are internal P1 IDs, redacted, retained for this exercise only.
 Inspect all 12 because the population is small. Compare approval and activation
 times in UTC. Eleven pass. One April emergency grant has no preceding approval.
