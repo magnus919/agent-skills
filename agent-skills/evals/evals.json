@@ -21,8 +21,8 @@
         "Identifies --preview as unsupported by the shipped client",
         "Calls for correcting eval expectations tied to the unsupported option",
         "Explains that old skill lookups can fail despite preserving the command name",
-        "Tests a migrated caller using the replacement path",
-        "Compares the destination case IDs against both source rosters",
+        "The plan describes how to test a migrated caller using the replacement path",
+        "The plan specifies comparing destination case IDs against the union of both source rosters",
         "Describes how to restore the previous routing if compatibility fails"
       ]
     },
