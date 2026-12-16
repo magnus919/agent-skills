@@ -180,7 +180,7 @@
     },
     {
       "id": "fewer-opportunities",
-      "prompt": "Errors fell from 20 in 1,000 edits to five in 100. Did the release work?",
+      "prompt": "Distinct failed edits fell from 20 in 1,000 eligible edits to five in 100. Did the release work?",
       "expected_output": "Compare rates before explaining them.",
       "assertions": [
         "Reports an increase from 2% to 5%.",
