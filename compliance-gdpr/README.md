@@ -17,7 +17,10 @@ Get a purpose register and rights, DPIA and transfer decision record. Keep the e
 ## Triggers
 
 - EU GDPR territorial scope, processor reuse, lawful basis and international transfers
-- “Map returns processing for our French shop and hosting provider.”
+
+## Quick Start
+
+Ask “Map returns processing for our French shop and hosting provider.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 
