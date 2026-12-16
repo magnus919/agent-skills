@@ -17,7 +17,10 @@ Get a level, assessment, affirmation and supplier obligations register. Keep the
 ## Triggers
 
 - CMMC status, FCI and CUI scope, assessment pathways and flow-down
-- “Map an award naming Level 2 certification and two CUI suppliers.”
+
+## Quick Start
+
+Ask “Map an award naming Level 2 certification and two CUI suppliers.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 

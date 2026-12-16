@@ -17,7 +17,10 @@ Get a scope statement, questionnaire evidence pack and Plus preparation plan. Ke
 ## Triggers
 
 - Cyber Essentials, Danzell, BYOD and Cyber Essentials Plus renewals
-- “Prepare a Plus packet for remote employees using cloud mail.”
+
+## Quick Start
+
+Ask “Prepare a Plus packet for remote employees using cloud mail.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 
