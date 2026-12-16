@@ -1,6 +1,6 @@
 # Adjudicate intervention evidence
 
-Use the verified-delivery handoff. Compare the same job, affected versions, cohort mix and opportunity denominator. Test coverage and guardrails before interpreting the headline metric. Mark missing instrumentation, immature windows and disabled paths inconclusive. Record concurrent releases, seasonality and selection changes. Improvement during rollout may warrant continued observation while causal attribution remains uncertain.
+Use the verified-delivery handoff. Compare the same job using equivalent eligibility rules, cohort mix and opportunity definitions. Record affected versions separately. Across revisions verify that the path, failure mechanism and measurement remain comparable, documenting any mapping and uncertainty. Test coverage and guardrails before interpreting the headline metric. Mark missing instrumentation, immature windows and disabled paths inconclusive. Record concurrent releases, seasonality and selection changes. Improvement during rollout may warrant continued observation while causal attribution remains uncertain.
 
 | Evidence | Learning decision |
 |---|---|
