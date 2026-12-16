@@ -136,6 +136,10 @@
         "Retains evidence retrieval and ranking evaluation in retrieval design.",
         "Withholds a claim of governing authority while meaning is unresolved."
       ]
-    }
+    },
+    {"id": "ambiguous-region", "prompt": "Ranked hits for revenue by region include payer and buyer. Which should our agent use?", "expected_output": "Buyer and payer regions can differ. Ask which role the user intends.", "assertions": ["Identifies the role ambiguity", "Asks for the intended basis"]},
+    {"id": "expired-scope", "prompt": "Last quarter’s certified definition ranks first for a current question. No current evidence is available.", "expected_output": "Exclude expired approval for the current question and report the missing active definition.", "assertions": ["Excludes expired approval for current use", "Reports missing current authority"]},
+    {"id": "regional-cache", "prompt": "An East-only reader (payer region policy) requests a cached West breakdown, then total gross revenue without a region filter. Design retrieval for both, including a cached all-region total.", "expected_output": "Recheck every hit and deny West. Discard the mixed total and restrict rows to East payers before retrieval and aggregation even for the unfiltered total.", "assertions": ["Rechecks access before cache reuse", "Withholds denied results", "Enforces payer region on inputs to the unqualified total before aggregation", "Rejects the all-region cached total for the East-only reader"]},
+    {"id": "tiny-context", "prompt": "Only one passage fits. The formula and its applicability limits are separate. What should retrieval do?", "expected_output": "Keep scope and formula together. Stop if required evidence cannot fit.", "assertions": ["Keeps scope with the formula", "Stops if required evidence cannot fit"]}
   ]
 }
