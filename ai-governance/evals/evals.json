@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "ai-governance",
   "evals": [
+    {"id": "local-approval-only", "prompt": "Our internal classifier changed owners. Update approval responsibilities only. No standards review requested.", "expected_output": "Resolve routine ownership locally.", "assertions": ["Names a governance decision owner", "Avoids unnecessary specialist referral"]},
     {"id": "supplier-change-return", "prompt": "A supplier replaced our ranking model. Can we release in Europe and keep our AIMS certificate? Only compliance-iso42001 is installed.", "expected_output": "Prepare independent tracks and retain release ownership.", "assertions": ["Requests a version-specific AIMS impact review", "Keeps EU classification unresolved", "Leaves the decision with governance", "Specifies an expiry or reassessment point"]},
     {
       "id": "operating-model-design",

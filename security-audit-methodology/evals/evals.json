@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "security-audit-methodology",
   "evals": [
+    {"id": "defensive-only", "prompt": "We authorized an architecture review of our staging service only. No buyer questionnaire. Prepare the scope.", "expected_output": "Keep the authorized review local.", "assertions": ["Retains the staging boundary", "Avoids a certification referral"]},
     {"id": "assurance-split", "prompt": "We authorized a June access review only. The buyer wants Jan–Jun SOC 2 Type II and an ISO 27001 certificate. Only compliance-soc2 is installed. Prepare a plan.", "expected_output": "Keep the technical review and assurance requests separate.", "assertions": ["Limits technical work to the authorized June review", "Names compliance-soc2 for the report period question", "Keeps the absent certificate review pending", "Withholds disclosure"]},
     {
       "id": "authorized-audit-plan",
