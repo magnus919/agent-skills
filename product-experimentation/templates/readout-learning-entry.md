@@ -1,6 +1,6 @@
 # Readout and Learning Entry
 
-Document the outcome of a product experiment and what changed as a result. Link the assumption ID, evidence and pre-agreed rule to the actual disposition and owner. Document deviations. Inconclusive evidence leaves approval unresolved.
+Document the outcome of a product experiment and what changed as a result. Link the assumption ID, evidence and pre-agreed rule to the actual disposition and owner. Document deviations. Inconclusive evidence cannot confer approval. Apply the pre-agreed action, including no-ship at a deadline, without changing the evidence classification.
 
 ## Experiment Reference
 
@@ -22,7 +22,8 @@ Document the outcome of a product experiment and what changed as a result. Link 
 
 ## Decision
 
-- **Decision:** (ship / no-ship / inconclusive)
+- **Finding:** (supporting / contradictory / inconclusive, with guardrail status)
+- **Decision:** (ship / no-ship / hold for evidence)
 - **Decision owner:**
 - **Rationale:** (include which criteria were weighted and why)
 

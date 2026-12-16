@@ -68,6 +68,7 @@ abandonment, and changed intent enter the analysis.
 
 ## Decision
 
-- **Decision:** (ship / no-ship / inconclusive)
+- **Finding:** (supporting / contradictory / inconclusive, with guardrail status)
+- **Decision:** (ship / no-ship / hold for evidence)
 - **Rationale:**
 - **Decision owner sign-off:**
