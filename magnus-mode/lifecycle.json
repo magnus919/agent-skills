@@ -133,6 +133,8 @@
         "compliance",
         "compliance-iso9001",
         "compliance-pcidss",
+        "compliance-gdpr",
+        "compliance-hipaa",
         "compliance-soc2",
         "compliance-iso27001",
         "legal-strategy",

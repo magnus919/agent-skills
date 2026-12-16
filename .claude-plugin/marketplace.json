@@ -276,6 +276,24 @@
       "description": "Analyze buyer questionnaires, certification requests, legal applicability questions and overlapping assurance obligations. Rank relevant instruments, route installed specialists and reconcile reusable evidence into an action register. Use for ambiguous procurement, hospital sales and multi-standard reviews. Do not use for unrelated sales work, binding legal opinions, control implementation or performing a specialist assessment."
     },
     {
+      "name": "compliance-gdpr",
+      "source": "./",
+      "skills": [
+        "./compliance-gdpr"
+      ],
+      "strict": false,
+      "description": "Prepare EU GDPR processing reviews. Use for EU GDPR territorial scope, processor reuse, lawful basis and international transfers to produce a purpose register and rights, DPIA and transfer decision record. Do not use for UK-only legal advice or implementing deletion systems."
+    },
+    {
+      "name": "compliance-hipaa",
+      "source": "./",
+      "skills": [
+        "./compliance-hipaa"
+      ],
+      "strict": false,
+      "description": "Prepare US HIPAA applicability reviews. Use for HIPAA Privacy Rule, ePHI safeguards, business associate agreements and breach notification to produce a role map, agreement gap list and incident review. Do not use for clinical decisions, legal opinions or live incident operations."
+    },
+    {
       "name": "compliance-iso27001",
       "source": "./",
       "skills": [

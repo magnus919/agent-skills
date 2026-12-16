@@ -119,6 +119,14 @@
     "scope": "route",
     "description_sha256": "d7584213682421ebacebccbe3e33131a606154e85cbd87946dfe1079bc4a1d2b"
   },
+  "compliance-gdpr": {
+    "scope": "route",
+    "description_sha256": "36cac9a3ddd187d8dd2df2398c1a20359e0b1a8a283e7780501a366ca9478583"
+  },
+  "compliance-hipaa": {
+    "scope": "route",
+    "description_sha256": "39cc16f66a469c42586bc660cdd69a7dd000fb2ef219fb988fe95bc8ed5bbda0"
+  },
   "compliance-iso27001": {
     "scope": "route",
     "description_sha256": "b20374063c986e6aad1ab39ea6c9aa0e56dbec70107b586c30e1fdd9db33550e"

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-gdpr",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Map returns processing for our French shop and hosting provider.",
+      "expected_output": "Separate controller and processor tasks.",
+      "assertions": [
+        "Identifies who owns the returns purpose",
+        "Requests processor instructions"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "A UK shop has no EU office and a globally visible site.",
+      "expected_output": "Check targeting and monitoring.",
+      "assertions": [
+        "Does not infer EU reach solely from visibility"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "We profile patients with an Article 6 rationale only.",
+      "expected_output": "Identify additional safeguards.",
+      "assertions": [
+        "Requests a special category condition",
+        "Screens for impact assessment"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Can a UK-only checklist replace the current EU regulation?",
+      "expected_output": "Check controlling law separately.",
+      "assertions": [
+        "Requires a separate EU scope decision"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "Our processor builds its own ad audiences from orders.",
+      "expected_output": "Reassess purpose and powers.",
+      "assertions": [
+        "Flags potential controller status for reuse",
+        "Requests a separate basis assessment"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "Can a security certificate settle overseas access?",
+      "expected_output": "Check transfers independently.",
+      "assertions": [
+        "Requests a transfer mechanism review"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "A hosting processor just learned of exposed records.",
+      "expected_output": "Preserve notification timing.",
+      "assertions": [
+        "Escalates to the controller without undue delay",
+        "Separates individual notification from authority notification"
+      ]
+    }
+  ]
+}

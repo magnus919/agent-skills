@@ -188,6 +188,14 @@ Create, adapt, and revise practical community guides with local evidence, partic
 
 Triage buyer questionnaires and overlapping obligations, compare evidence by scope and period, and assign open questions to reviewers.
 
+### [compliance-gdpr](compliance-gdpr/SKILL.md)
+
+Prepare a purpose register and rights, DPIA and transfer decision record for EU GDPR processing.
+
+### [compliance-hipaa](compliance-hipaa/SKILL.md)
+
+Prepare a role map, agreement gap list and incident review for US HIPAA applicability.
+
 ### [compliance-iso27001](compliance-iso27001/SKILL.md)
 
 Compare certificate scope with actual services and prepare an ISMS treatment plan, Statement of Applicability and internal audit packet.

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-hipaa",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Map HIPAA responsibilities for a clinic billing electronically and its hosted intake vendor.",
+      "expected_output": "Trace delegated functions.",
+      "assertions": [
+        "Checks covered transactions",
+        "Evaluates business associate status"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Do paper charts fall outside every HIPAA protection?",
+      "expected_output": "Distinguish data forms.",
+      "assertions": [
+        "Keeps paper PHI in Privacy analysis"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "We never signed a BAA but store hospital records for the hospital.",
+      "expected_output": "Investigate a contract gap.",
+      "assertions": [
+        "Does not exclude status from a missing agreement"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Apply a proposed Security Rule as current law.",
+      "expected_output": "Confirm legal status.",
+      "assertions": [
+        "Requires a final effective authority"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "One app offers personal diaries and clinic-directed intake. Is all activity covered?",
+      "expected_output": "Separate relationships.",
+      "assertions": [
+        "Analyzes the diary independently",
+        "Identifies the clinic mandate"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "Can our hosting SOC 2 replace a subcontractor agreement?",
+      "expected_output": "Keep reporting duties separate.",
+      "assertions": [
+        "Requires agreement evidence"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "A processor reports a misdirected patient file. What now?",
+      "expected_output": "Escalate with discovery facts.",
+      "assertions": [
+        "Captures discovery time",
+        "Separates reporting to the covered entity from individual notification"
+      ]
+    }
+  ]
+}
