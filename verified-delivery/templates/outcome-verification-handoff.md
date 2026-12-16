@@ -6,4 +6,5 @@
 - Eligible exposures, telemetry checks, observed outcomes and guardrails
 - Confounders, attribution limits, recurrence and recovery criteria
 - Technical status / outcome status / evidence gaps
+- Scheduling authority and rollback authority separately, including limits, expiry and explicit absence
 - Authorized next action, responsible owner, acceptance receipt or unclaimed handoff, review deadline and escalation
