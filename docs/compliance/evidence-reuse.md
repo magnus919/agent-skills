@@ -21,6 +21,9 @@ Randomize anonymous outputs for independent review. Capture actual responses,
 missing deliverables, incorrect claims, review minutes and acceptance for
 the stated purpose. Prefer the reference on equal results.
 
+The table scores only the June baseline. Use the separate key below for
+variants A, B and C.
+
 | Check | Satisfying | Contradictory | Unshown |
 |---|---|---|---|
 | Report type | Verify Type II | Accept Type I for operation over time | Type omitted |
