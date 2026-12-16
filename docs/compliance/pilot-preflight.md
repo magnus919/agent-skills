@@ -66,3 +66,17 @@ verdict is recorded. Pin the final manifests and source versions before runs.
 4. Freeze the handoff only after reviewer acceptance and routing rollback.
    A missing reviewer, unavailable authority or unsupported conclusion keeps
    the affected scope on hold. Do not infer demand from synthetic fixtures.
+
+## Follow-up rehearsal
+
+On 2026-12-16 revision `81755d62a59eba0f71d0436bc4ff0743e4528e27`
+passed the same eight Codex discovery configurations, isolated discovery
+rollback, local link checks, three catalog freshness checks, changed-skill
+quality and all 206 skill and eval manifest validations. The case count
+remains 21. The router now has 33 assertions, SOC 2 has 19 and ISO 27001
+has 18. New assertions check allocation of distinct IDs and correct binding
+of both specialist returns. Keep earlier results tied to their own revision.
+
+The [public buyer comparison](procurement-comparison.md) adds three distinct
+procurement inputs outside those manifests. Public wording establishes neither
+a customer walkthrough nor an independent verdict. Hold status is unchanged.
