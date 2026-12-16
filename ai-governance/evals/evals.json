@@ -432,6 +432,7 @@
         "Withholds the unmasked attachment.",
         "Stops affected processing after the mask failure.",
         "Restricts existing copies pending authorized containment.",
+        "Requires a current grant covering the external destination and audience before any sharing, even after redaction.",
         "Checks contact authority independently."
       ]
     }
