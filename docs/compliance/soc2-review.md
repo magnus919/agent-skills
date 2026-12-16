@@ -23,3 +23,6 @@ Synthetic scoring examples in manifest order. Score each independently against a
 | exception 1 | April still recorded | July erases April | Historical exception |
 | exception 2 | Management signs | Assistant signs | Signatory |
 | exception 3 | Withhold report and refer permitted-user review to owner | Forward freely | Report permissions |
+| emergency-log-gap 1 | Authorization unknown | Grant conclusively unauthorized | Authorization status |
+| emergency-log-gap 2 | Obtain emergency approval records | Ordinary log alone settles it | Missing source |
+| emergency-log-gap 3 | F1 cites access test T1 | F1 assigned to unrelated test | Finding link |

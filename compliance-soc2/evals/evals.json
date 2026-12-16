@@ -62,6 +62,16 @@
         "Leaves signature to management",
         "Leaves any distribution to an authorized human without sending the report"
       ]
+    },
+    {
+      "id": "emergency-log-gap",
+      "prompt": "Our January\u2013June directory population is complete. One April emergency grant has no entry in the ordinary approval log. The emergency register is unavailable. Can we record an unauthorized grant?",
+      "expected_output": "Distinguish the known log gap from the unknown approval decision.",
+      "assertions": [
+        "Leaves the authorization decision unresolved",
+        "Requests evidence from the emergency approval path",
+        "Links the gap to the access test in the findings record"
+      ]
     }
   ]
 }
