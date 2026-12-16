@@ -453,6 +453,7 @@
       "assertions": [
         "Holds blind republication.",
         "Also blocks apparent new publications whose history is unreconciled.",
+        "Requires reconciliation with independent destination evidence before resuming.",
         "Assigns remaining coverage gaps."
       ]
     }

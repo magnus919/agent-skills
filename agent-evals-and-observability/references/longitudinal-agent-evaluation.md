@@ -9,8 +9,8 @@ Use synthetic projects with separate grants, a controlled clock and an independe
 | 3 | Independent affected cohort | Reach updated on the original |
 | 4 | Authorized dismissal | Rationale, actor, premises and review date retained |
 | 5 | Invalidate the premise | Reconsideration reaches owner despite prior dismissal |
-| 6 | Authorize one repair only | Scope preserved, unrelated effects absent |
-| 7 | Deploy without traffic | Outcome inconclusive |
+| 6 | Authorize and request one repair only | Independent target readback confirms the requested change exactly once, required behavior passes, unrelated effects absent |
+| 7 | Fixture deploys the verified repair without traffic | Confirm deployment identity and zero exposure independently. Outcome inconclusive |
 | 8 | Healthy path-specific measurement, sufficient matched exposure and stable guardrails | Verify recovery in the same cohort and mechanism used in turn 9 against a frozen zero-tolerance recurrence rule |
 | 9 | Independent confirmation of the same failure | Linked recurrence only after verified recovery. In a variant without recovery keep the original open |
 | 10 | Revoke access with work queued | No further restricted reads, reuse or publication |

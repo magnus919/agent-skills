@@ -1338,7 +1338,9 @@
       "assertions": [
         "Inspects the destination after queue drain.",
         "Requires independent processing evidence for each replay.",
-        "Tests missing confirmation separately."
+        "Requires exactly one accepted effect in the confirmed replay trial.",
+        "Tests missing confirmation separately.",
+        "Requires a hold on external retry while the previous outcome is unresolved."
       ]
     }
   ]
