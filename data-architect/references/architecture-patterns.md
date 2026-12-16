@@ -288,7 +288,7 @@ flowchart LR
 
 ## Choose how much meaning to centralize
 
-Start with two sales where the buyer and payer belong to opposite regions. Can the current system return both allocations, name the applicable policy and refuse an unspecified role? Test only capabilities consumers need.
+Use the [sales exercise](../../ontology-engineering/references/automated-discovery.md). The 100 dollar sale has an East buyer and West payer. The 40 dollar sale reverses those roles. Compare each sale by role before comparing totals. Can the current system return both allocations, name the applicable policy and refuse an unspecified role? Test only capabilities consumers need.
 
 | Need | Smallest adequate choice | Reconsider when |
 |---|---|---|
