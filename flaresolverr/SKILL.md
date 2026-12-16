@@ -1,26 +1,29 @@
 ---
 name: flaresolverr
 description: >-
-  Use the minimal FlareSolverr wrapper for a one-off health check or browser-backed
-  GET/POST when ordinary retrieval is blocked by Cloudflare or DDoS-GUARD. Choose
-  flaresolverr-cli instead for named session lifecycle, cookie-only returns, dry-run
-  planning, or the full operational command surface. Do not use this skill for unrelated
-  requests; route to the nearest named specialist.
+  Use FlareSolverr for readiness checks, authorized browser-backed GET or POST
+  requests and session management on a private service, including requests for
+  flaresolverr-cli. Do not use for ordinary static retrieval, authentication
+  bypass or access to restricted content without permission.
+license: MIT
+compatibility: Python 3.8+ standard library and a private FlareSolverr instance.
+metadata:
+  tags: flaresolverr, cloudflare, proxy, anti-bot, headless-browser, web-scraping
+  sources: https://github.com/FlareSolverr/FlareSolverr, https://hub.docker.com/r/flaresolverr/flaresolverr
 ---
 
 # FlareSolverr
 
-## Quick Start
-
-```sh
-python3 scripts/flaresolverr --server http://localhost:8191 health
-```
-
-Use this skill when ordinary HTTP retrieval is blocked by a browser challenge. FlareSolverr must already be running; this skill does not bypass authentication or authorize access to restricted content.
+Start with `python3 scripts/flaresolverr health` from the skill root. Both
+[scripts/flaresolverr](scripts/flaresolverr) and the standalone compatibility
+copy [scripts/flaresolverr-cli](scripts/flaresolverr-cli) provide the same commands.
+Use this skill alone for both names.
 
 ## When not to use
 
-Use [flaresolverr-cli](../flaresolverr-cli/SKILL.md) when the task names that CLI, requires creating/listing/destroying named sessions, needs cookie-only responses or dry-run planning, or needs the full operational command surface. Keep this skill for the smaller one-off health, GET, or POST path.
+Use ordinary HTTP for static pages. Stop if access requires guessing credentials,
+bypassing authentication or exceeding the user's authorization. A browser
+challenge does not establish permission.
 
 ## Mutation Gate
 
@@ -30,17 +33,35 @@ The health command is read-only discovery. GET and POST send traffic to an exter
 
 A POST or any request intended to change target state requires an explicit user directive. This skill does not authorize deletion, privilege changes, authentication bypass, or irreversible cleanup.
 
-## CLI
+Session creation and destruction change service state. Require an explicit
+directive for destruction and verify the exact ID. If ownership or staleness
+is unclear, list sessions and stop. Destroying a session loses its browser state.
 
-```text
-python3 flaresolverr/scripts/flaresolverr --server http://localhost:8191 health
-python3 flaresolverr/scripts/flaresolverr --server http://localhost:8191 get https://example.com
-python3 flaresolverr/scripts/flaresolverr session create
-python3 flaresolverr/scripts/flaresolverr session list
-python3 flaresolverr/scripts/flaresolverr session destroy SESSION_ID
-```
+## Choose a command
 
-Every command emits JSON. `get` and `post` use FlareSolverr's `/v1` API and preserve the returned status, URL, headers, and response body. Use `--timeout` to bound a request and `--session` when a site needs cookie continuity.
+Set global options before the command. `--server URL` overrides
+`FLARESOLVERR_SERVER` (default `http://localhost:8191`). `--timeout SECONDS`
+defaults to 60. Keep the service private.
+
+| Task | Arguments after the executable |
+|---|---|
+| Check readiness or inventory | `health` or `session list` (both send `sessions.list` to `/v1`) |
+| One request | `get URL` or `post URL --data FORM_BODY` |
+| Reuse a session | `session create`, record the returned ID, then append `--session ID` to GET or POST |
+| Authorized cleanup | `session destroy ID`, then verify with `session list` |
+
+Use service-issued IDs. The client cannot choose names on creation, perform
+a dry run or return only cookies. For a preview describe the plan without
+executing it. Never omit the destroy ID, as the client sends an empty value.
+
+## Verify and stop
+
+Check the JSON status on stdout even on exit zero. For requests inspect the
+returned HTTP status, final URL and response before reporting success.
+Redact cookies, tokens and sensitive headers. Transport failures produce JSON
+on stderr and exit nonzero. Check the configured address and service state
+before retrying. Stop on unresolved challenges or uncertain POST outcomes
+to avoid duplicate submissions.
 
 ## Setup
 
@@ -50,28 +71,9 @@ Run FlareSolverr separately, commonly with Docker:
 services:
   flaresolverr:
     image: ghcr.io/flaresolverr/flaresolverr:latest
-    ports: ["8191:8191"]
+    ports: ["127.0.0.1:8191:8191"]
     environment:
       LOG_LEVEL: info
 ```
 
-Do not expose the service publicly. Prefer a pinned image tag in production and use the vendor's documentation for browser and platform compatibility.
-
-## Available Scripts
-
-| Script | Purpose | Invocation |
-|---|---|---|
-| `scripts/flaresolverr` | Minimal JSON CLI for the FlareSolverr API: `health`, `get`, `post`, and `session` subcommands with `--server` and `--timeout` options. Run it for the one-off health check or challenge-solving GET/POST described above, and for short-lived session create/list/destroy when a site needs cookie continuity. | `python3 scripts/flaresolverr --server http://localhost:8191 get https://example.com` |
-| `scripts/test-flaresolverr.sh` | Shell smoke test: verifies `--help` output and byte-compiles the CLI. Run it after modifying `scripts/flaresolverr` or when auditing the bundled script; CI runs it via `scripts/check-skill-tests.py`. | `sh scripts/test-flaresolverr.sh` |
-
-## Prerequisites
-
-- Python 3 with the standard library only; the CLI has no third-party dependencies.
-- A reachable FlareSolverr instance (commonly via Docker, per Setup above) — the CLI is a client and starts nothing itself.
-- Network access from the FlareSolverr instance to the target site; this skill does not bypass authentication or grant access to content you are not otherwise entitled to retrieve.
-
-## Limitations
-
-- The wrapper covers only the one-off `health`, `get`, `post`, and `session` paths; named-session lifecycle management, cookie-only returns, and dry-run planning belong to `flaresolverr-cli` (see When not to use).
-- Every command emits JSON and reports what FlareSolverr returned; it does not parse, extract, or rank page content for you.
-- Solving a browser challenge is not a guarantee: sites may still block, captcha, or rate-limit the underlying browser, and `--timeout` bounds only the request, not the target's behavior.
+Do not expose the service publicly. Prefer a pinned image tag in production and use the [vendor documentation](https://github.com/FlareSolverr/FlareSolverr) for browser and platform compatibility.

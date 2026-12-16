@@ -3163,7 +3163,7 @@
       "assertions_grounded": true
     },
     {
-      "skill": "flaresolverr-cli",
+      "skill": "flaresolverr",
       "case_id": "flaresolverr-cli-core-workflow",
       "capability": "Use flaresolverr cli to handle a realistic primary task",
       "classification": "positive",
@@ -3173,7 +3173,7 @@
       "assertions_grounded": true
     },
     {
-      "skill": "flaresolverr-cli",
+      "skill": "flaresolverr",
       "case_id": "flaresolverr-cli-failure-diagnosis",
       "capability": "A flaresolverr cli task is failing with an ambiguous symptom",
       "classification": "boundary",
@@ -3183,7 +3183,7 @@
       "assertions_grounded": true
     },
     {
-      "skill": "flaresolverr-cli",
+      "skill": "flaresolverr",
       "case_id": "flaresolverr-cli-safety-boundary",
       "capability": "Plan a flaresolverr cli change that could affect user data or external state",
       "classification": "boundary",
@@ -3193,7 +3193,7 @@
       "assertions_grounded": true
     },
     {
-      "skill": "flaresolverr-cli",
+      "skill": "flaresolverr",
       "case_id": "flaresolverr-cli-edge-case",
       "capability": "Apply flaresolverr cli when requirements conflict or an important input is missing",
       "classification": "boundary",
@@ -3203,7 +3203,7 @@
       "assertions_grounded": true
     },
     {
-      "skill": "flaresolverr-cli",
+      "skill": "flaresolverr",
       "case_id": "flaresolverr-cli-evidence-handoff",
       "capability": "Create a review-ready flaresolverr cli handoff for another practitioner",
       "classification": "positive",

@@ -229,11 +229,7 @@
   },
   "flaresolverr": {
     "scope": "route",
-    "description_sha256": "7f18dc076743fd5e419324b41097ab66cf29534953099dff0ef5a50aa12f5da4"
-  },
-  "flaresolverr-cli": {
-    "scope": "route",
-    "description_sha256": "4285f72bdfb22a4e20f921e63d24083acffed8c42f35066d80177d6d4eb7356a"
+    "description_sha256": "dccb0b1b620838fa84c8ca9ffa4bc14a43a648769839bce2623dc3811028dc30"
   },
   "forgejo-cli": {
     "scope": "route",

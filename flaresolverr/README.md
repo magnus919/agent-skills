@@ -1,48 +1,39 @@
-# FlareSolverr
+# FlareSolverr — check readiness and manage browser sessions
 
 ## Why Install This Skill
 
-Use a browser-backed proxy when ordinary HTTP clients encounter a browser challenge. The JSON CLI gives an agent a bounded, inspectable interface without requiring a Python package.
+Check a private FlareSolverr service and make authorized browser-backed requests from the terminal. The client returns JSON and needs no extra Python packages.
 
-Use it only with a private FlareSolverr service and only for sites you are authorized to access.
-
-Use a browser-backed proxy from the terminal when a site rejects ordinary HTTP clients with a Cloudflare or DDoS-GUARD challenge.
-
-## What you get
-
-| Path | Purpose |
-|---|---|
-| `SKILL.md` | Agent routing and safe usage |
-| `scripts/flaresolverr` | Dependency-free JSON CLI |
-| `scripts/test-flaresolverr.sh` | Deterministic dry-run smoke checks |
+One installation covers one-off requests and longer workflows that reuse a session. Existing callers can keep either executable name.
 
 ## What You Get
 
-- `SKILL.md`: agent routing and safe usage
-- `scripts/flaresolverr`: dependency-free JSON CLI
-- `scripts/test-flaresolverr.sh`: deterministic smoke checks
+| Path | Purpose |
+|---|---|
+| `scripts/flaresolverr` | Readiness, GET, POST and session commands |
+| `scripts/flaresolverr-cli` | Identical standalone compatibility copy |
+| `scripts/test-flaresolverr.sh`, `scripts/test_flaresolverr_cli.py` | Offline smoke and packaging checks |
 
 ## Quick Start
 
+From the installed skill directory, run:
+
 ```sh
 python3 scripts/flaresolverr health
 ```
 
-## Quick start
+Expect a JSON response listing sessions. Check its status before continuing. The default server is `http://localhost:8191`. Set `FLARESOLVERR_SERVER` or pass `--server URL` before the command to change it.
 
-```sh
-python3 scripts/flaresolverr health
-python3 scripts/flaresolverr get https://example.com
-```
+## Migrating from flaresolverr-cli
 
-Set `FLARESOLVERR_SERVER` or pass `--server`. The default is `http://localhost:8191`. Keep the service private.
+Install and invoke the **flaresolverr** skill. Update paths from `flaresolverr-cli/scripts/flaresolverr-cli` to `flaresolverr/scripts/flaresolverr-cli`. The arguments are unchanged. The old skill name has no automatic redirect.
 
 ## Triggers
 
-- Cloudflare or DDoS-GUARD browser challenges
-- A site that requires cookie-preserving browser requests
-- FlareSolverr session management from an agent workflow
+- Check whether a FlareSolverr instance responds.
+- Make an authorized browser-backed request when ordinary HTTP encounters a browser challenge.
+- List or manage sessions for related requests.
 
 ## Requirements
 
-Python 3.9+ and a running FlareSolverr service. No Python packages are required.
+Python 3.8+ and a running private [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr) service. Use only for sites you have permission to access.
