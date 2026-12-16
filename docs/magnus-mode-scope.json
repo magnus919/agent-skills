@@ -119,6 +119,10 @@
     "scope": "route",
     "description_sha256": "d7584213682421ebacebccbe3e33131a606154e85cbd87946dfe1079bc4a1d2b"
   },
+  "compliance-soc2": {
+    "scope": "route",
+    "description_sha256": "a112b4a7dd9a230c03714b0abc9a023aa264f19a0e058bcf45dce576d8021920"
+  },
   "conditional-customer-success": {
     "scope": "unrelated",
     "description_sha256": "9578580c31580e220959241ee5fa8f69c41daed39a0b0cde4b0bf7242c5a0cf6"

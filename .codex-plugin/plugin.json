@@ -48,6 +48,7 @@
     "./color-management",
     "./community-guides",
     "./compliance",
+    "./compliance-soc2",
     "./conditional-customer-success",
     "./confluence-cli",
     "./constrained-optimization",
