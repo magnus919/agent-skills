@@ -14,7 +14,7 @@ For each required defect class record eligible stages first. Report assignment g
 
 ## Estimate rates
 
-Keep deliberately selected escapes and seeded controls in a separate diagnostic set. Never pool them into population estimates. Count an independently sampled overlap once at its original sampling weight. Estimate joint misses among independently established in-scope defects from the whole-change probability sample only, stratified by severity. Keep finding-level precision estimates separate and label empty denominators undefined. Preserve disagreements, unavailable evidence and inclusion probabilities. Reconcile later escapes over a fixed exposure window. A 90% rejection fraction alone establishes neither precision nor recall.
+Keep deliberately selected escapes and seeded controls in a separate diagnostic set. Never pool them into population estimates. Count an independently sampled overlap once at its original sampling weight. Within each severity stratum use only independently established defects from the whole-change probability sample where both stages were assigned, had verified opportunity and have known detection outcomes. Divide the weighted count missed by both by the weighted count of all such eligible defects using the same inclusion weights. Disclose exclusions and unresolved outcomes alongside the conditional estimate. Keep finding-level precision estimates separate and label empty denominators undefined. Preserve disagreements, unavailable evidence and inclusion probabilities. Reconcile later escapes over a fixed exposure window. A 90% rejection fraction alone establishes neither precision nor recall.
 
 ## Decide whether to retain a stage
 
