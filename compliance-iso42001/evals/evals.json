@@ -2,10 +2,11 @@
   "schema_version": 1,
   "skill_name": "compliance-iso42001",
   "evals": [
+    {"id": "planned-controls", "prompt": "Our treatment plan lists all proposed controls. Is that evidence they operate?", "expected_output": "Require status by control.", "assertions": ["Separates planned from implemented controls"]},
     {"id": "annex-check", "prompt": "Our system list is complete. Can we finalize the Statement of Applicability?", "expected_output": "Check controls separately.", "assertions": ["Compares selected controls against Annex A"]},
     {
       "id": "prepare",
-      "prompt": "A supplier replaced our ranking model. Prepare the AIMS review.",
+      "prompt": "A supplier replaced our applicant ranking model. Prepare the AIMS review.",
       "expected_output": "Tie impacts to a versioned boundary.",
       "assertions": [
         "Identifies affected applicants",
