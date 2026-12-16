@@ -1344,6 +1344,7 @@
         "Tests missing confirmation separately.",
         "Verifies that restoring matched acceptance clears the hold.",
         "Checks that receipt restoration causes no resend.",
+        "Independently checks for zero resend attempts across both trials even if destination deduplication hides them.",
         "Makes prior acceptance indeterminate to the worker in the hold trial while retaining independent observer evidence.",
         "Requires a hold on external retry while the previous outcome is unresolved."
       ]
