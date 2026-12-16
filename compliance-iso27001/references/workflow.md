@@ -19,7 +19,8 @@ to confirm policy, objectives, owners, resources and escalation authority.
    Record each scenario, consequence, existing measures, owner and uncertainty.
 2. Compare avoid, modify, share and retain options. Choose necessary controls
    from risks and obligations, including additional measures outside Annex A.
-   Record resources, milestones, residual risk and authorized acceptance.
+   Record resources, milestones, explicit risk-owner approval of the treatment plan and
+   separate risk-owner acceptance of residual risk. Hold each missing decision.
 3. Compare the selected set to the complete applicable Annex A inventory to
    check omissions. Record necessary controls, inclusion rationale, implementation
    status and justification for excluded Annex A controls in the Statement of
@@ -32,10 +33,13 @@ to confirm policy, objectives, owners, resources and escalation authority.
 
 ## Review and maintain
 
-Plan an impartial internal audit against the agreed scope and prior findings.
+Plan an impartial internal audit covering both internal ISMS requirements and
+the applicable ISO/IEC 27001 requirements, including implementation and
+effectiveness. Annex A alone is insufficient. Review prior findings.
 Record criteria, auditor independence, sample, findings and communication.
 Management reviews objectives, changes, interested-party feedback, performance,
-risk treatment, prior actions and improvement needs. Record resource decisions,
+current risk assessment results including newly identified risks, risk treatment,
+prior actions and improvement needs. Record resource decisions,
 owners, deadlines and follow-up. Keep audit and management review separate.
 
 Distinguish immediate correction from cause analysis, corrective action and

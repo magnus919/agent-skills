@@ -25,7 +25,8 @@ a legal question or establish a separate examination result.
 
 1. Establish the entity, service, sites, interfaces, interested parties,
    decision date and intended recipient. For a certificate-only request use
-   the scope comparison in the [packet](templates/packet.md) and stop after
+   the [source ledger](references/sources.md) to verify scheme, applicable
+   edition, amendments and transition rules before the scope comparison in the [packet](templates/packet.md) and stop after
    reporting verified matches, gaps and next owners.
 2. Check the [source ledger](references/sources.md). Confirm authorized edition,
    amendment, applicable scheme and transition evidence. Keep guidance distinct

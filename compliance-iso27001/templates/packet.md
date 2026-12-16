@@ -11,7 +11,7 @@
 
 Scoring method / acceptance authority / resources / timing basis —
 
-| Risk ID and scenario | Likelihood and impact | Objective | Option and rationale | Control and owner | Target | Residual risk and approval |
+| Risk ID and scenario | Likelihood and impact | Objective | Option and rationale | Control and owner | Target | Plan approval by risk owner and separate residual risk acceptance |
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
@@ -23,9 +23,9 @@ Scoring method / acceptance authority / resources / timing basis —
 
 ## Audit and management review
 
-- Audit scope / criteria / independent auditor / prior findings / recipients —
+- Audit scope / internal and ISO requirements / independent auditor / prior findings / recipients —
 - Evidence ID / pointer / provenance / date / integrity / restrictions / retention —
-- Management inputs / objective results / changes / decisions / resources —
+- Management inputs / risk assessment results / treatment status / objective results / changes / decisions / resources —
 
 | Requirement ID | Test, population and sample | Expected and observed results | Exceptions and counterevidence | Finding and priority | Correction and cause | Owner, action and due basis | Effectiveness retest |
 |---|---|---|---|---|---|---|---|
