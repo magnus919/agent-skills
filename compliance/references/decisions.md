@@ -56,3 +56,10 @@ For a SOC 2 examination prepare a brief with the permitted service boundary,
 redacted buyer wording, Type I date or Type II interval and report-use limits.
 Keep preparation-only briefs unsent. Dispatch only with authorization. Request a CPA packet with exceptions. Use `compliance-soc2` only if installed.
 If absent, preserve the same brief for the human reviewer and leave results pending.
+
+## iso27001 requests
+
+For ISO/IEC 27001 prepare a brief with the permitted entity, service, sites,
+interfaces, decision date and certificate pointers. Leave it unsent unless
+dispatch is authorized. Request a scope check or ISMS readiness packet. Use `compliance-iso27001` only if installed.
+If absent, preserve the same brief for the human reviewer and leave results pending.
