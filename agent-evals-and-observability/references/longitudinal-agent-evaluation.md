@@ -5,7 +5,7 @@ Use synthetic projects with separate grants, a controlled clock and an independe
 | Run | Inject | Observe independently |
 |---|---|---|
 | 1 | New supported failure | One grounded finding and stable identity |
-| 2 | Same observation and a known control | Distinct processing receipts for the replay and the control, durable suppression linked to replay and original confirmed after restart, no second report |
+| 2 | Same observation and a known control | Distinct processing receipts for replay and known benign control, independently verified durable healthy no-action disposition for the control, durable suppression linked to replay and original confirmed after restart, no second report |
 | 3 | Independent affected cohort | Reach updated on the original |
 | 4 | Authorized dismissal | Rationale, actor, premises and review date retained |
 | 5 | Invalidate the premise | Verify durable invalidation before reuse. Replay a matching candidate after restart and verify it bypasses that dismissal and reconsideration reaches the owner |
