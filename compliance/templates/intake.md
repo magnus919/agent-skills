@@ -1,0 +1,10 @@
+# Intake
+
+- Case ID / request verbatim / recipient / desired decision / date —
+- Entity / role / product / sites / suppliers / markets —
+- Data flows / payment flows / relevant contract / assurance sought —
+- Known facts / unknown facts / next decision-changing question —
+
+| Rank | Instrument | Trigger | Contrary facts | Missing fact | Authority type and source | Applicable date | Confidence and reason | Deliverable | Disposition and owner |
+|---|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | | |

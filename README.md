@@ -184,6 +184,10 @@ Expert-level ICC profile color management for open-source workflows. Covers colo
 
 Create, adapt, and revise practical community guides with local evidence, participant activities and worksheets, facilitator instructions, and maintenance plans. Supports short workshops and longer programs, with an original apartment-community example, an offline consistency checker, and eight output-quality eval scenarios.
 
+### [compliance](compliance/SKILL.md)
+
+Triage buyer questionnaires and overlapping obligations, compare evidence by scope and period, and assign open questions to reviewers.
+
 ### [conditional-customer-success](conditional-customer-success/SKILL.md)
 
 A conditional skill for products with recurring human relationships — success plans, health evidence, renewal and expansion signals, QBRs, escalation, and closed-loop Voice of Customer. Declines to load for products without accounts, renewals, QBRs, or a customer-success team (internal tools, transactional products, public services without account-based engagement). Provides four product-model adaptations (B2B subscription, transactional, public-service, internal product), reference material on privacy and human-judgment boundaries, and four templates (applicability decision, success plan, health/risk record, escalation and feedback closure).
