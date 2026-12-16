@@ -59,5 +59,7 @@ If absent, preserve the same brief for the human reviewer and leave results pend
 
 ## iso27001 requests
 
-For ISO/IEC 27001 send the entity, service, sites, interfaces, decision date and permitted certificate pointers. Request a scope check or ISMS readiness packet. Use `compliance-iso27001` only if installed.
+For ISO/IEC 27001 prepare a brief with the permitted entity, service, sites,
+interfaces, decision date and certificate pointers. Leave it unsent unless
+dispatch is authorized. Request a scope check or ISMS readiness packet. Use `compliance-iso27001` only if installed.
 If absent, preserve the same brief for the human reviewer and leave results pending.

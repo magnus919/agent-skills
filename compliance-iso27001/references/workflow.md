@@ -41,7 +41,8 @@ Plan an impartial internal audit covering both internal ISMS requirements and
 the applicable ISO/IEC 27001 requirements, including implementation and
 effectiveness. Annex A alone is insufficient. Review prior findings.
 Record criteria, auditor independence, sample, findings and communication.
-Management reviews objectives, changes, interested-party feedback, performance,
+Management reviews objectives, changes in relevant interested parties' needs
+and expectations, feedback, performance,
 trends in audit results, monitoring and measurement, nonconformities and
 corrective actions, current risk assessment results including newly identified risks, risk treatment,
 prior actions and improvement needs. Record decisions on improvement opportunities, needed ISMS changes, resources,
@@ -52,7 +53,9 @@ effectiveness retest. Check other sites and processes for actual or potential
 similar nonconformities before closure. Preserve historical findings. Prepare scope and documented
 information for initial review, then implementation evidence for assessment.
 Confirm stages, surveillance and recertification arrangements with the selected
-body. Reassess on material incident, scope change, supplier change, renewal or
+body. Schedule risk assessments at justified intervals. Reassess when a
+significant change is proposed, before approving it, and when it occurs.
+Revisit risk after a material incident, scope change, supplier change, renewal or
 amendment. Never invent universal audit intervals.
 
 Reconcile the mandatory and conditional inventory by edition with supported
