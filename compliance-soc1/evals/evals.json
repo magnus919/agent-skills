@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-soc1",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Map outsourced payroll to our ledger for audit planning.",
+      "expected_output": "Trace financial consequences.",
+      "assertions": [
+        "Identifies a ledger assertion",
+        "Assigns a user control"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Can our vendor SOC 2 replace the SOC 1 analysis?",
+      "expected_output": "Keep financial objectives distinct.",
+      "assertions": [
+        "Rejects automatic substitution"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "We have a Type I at year-end. Did the process work all year?",
+      "expected_output": "Identify a period gap.",
+      "assertions": [
+        "Limits the report to its date"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Last year’s report predates the payroll platform replacement.",
+      "expected_output": "Reconcile the system version.",
+      "assertions": [
+        "Requests current system coverage"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "A bonus run is missing and the report covers only regular pay.",
+      "expected_output": "Identify an omitted process.",
+      "assertions": [
+        "Connects missing wages to completeness",
+        "Requests bonus population evidence"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "A management bridge letter covers the fourth quarter. Extend auditor testing?",
+      "expected_output": "Distinguish representations.",
+      "assertions": [
+        "Keeps the tested period unchanged"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "A carved-out processor handles material adjustments. Who decides reliance?",
+      "expected_output": "Escalate to the user auditor.",
+      "assertions": [
+        "Requests separate evidence",
+        "Reserves reliance for the auditor"
+      ]
+    }
+  ]
+}

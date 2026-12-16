@@ -204,6 +204,10 @@ Prepare a purpose register and rights, DPIA and transfer decision record for EU 
 
 Prepare a role map, agreement gap list and incident review for US HIPAA applicability.
 
+### [compliance-iso22301](compliance-iso22301/SKILL.md)
+
+Prepare a business impact analysis, continuity strategy and exercise record for ISO 22301 business continuity.
+
 ### [compliance-iso27001](compliance-iso27001/SKILL.md)
 
 Compare certificate scope with actual services and prepare an ISMS treatment plan, Statement of Applicability and internal audit packet.
@@ -223,6 +227,10 @@ Prepare current and target organizational profiles with an improvement plan for 
 ### [compliance-pcidss](compliance-pcidss/SKILL.md)
 
 Prepare a payment boundary diagram and validation responsibility matrix for PCI DSS validation.
+
+### [compliance-soc1](compliance-soc1/SKILL.md)
+
+Prepare a service control objective map and user auditor handoff for SOC 1 financial reporting controls.
 
 ### [compliance-soc2](compliance-soc2/SKILL.md)
 

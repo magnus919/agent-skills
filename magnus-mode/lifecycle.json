@@ -139,6 +139,8 @@
         "compliance-eu-ai-act",
         "compliance-ccpa",
         "compliance-nist-csf",
+        "compliance-iso22301",
+        "compliance-soc1",
         "compliance-soc2",
         "compliance-iso27001",
         "legal-strategy",
