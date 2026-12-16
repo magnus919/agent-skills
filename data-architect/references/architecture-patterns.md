@@ -285,3 +285,18 @@ flowchart LR
 - Benjamin Tabares Jr., "Data Modelling Frameworks: Understanding Inmon, Kimball, and Data Vault"
 - Blockmill, "OBT vs Star Schema vs Data Vault vs Inmon and more" — hybrid approach patterns
 - LinkedIn Data Warehousing, "Comparing and Contrasting Three Data Warehouse Design Frameworks"
+
+## Choose how much meaning to centralize
+
+Use the [sales exercise](../../ontology-engineering/references/automated-discovery.md). The 100 dollar sale has an East buyer and West payer. The 40 dollar sale reverses those roles. Compare each sale by role before comparing totals. Can the current system return both allocations, name the applicable policy and refuse an unspecified role? Test only capabilities consumers need.
+
+| Need | Smallest adequate choice | Reconsider when |
+|---|---|---|
+| Teams use synonyms for the same role | Glossary with an owner | Identical labels conceal different eligibility |
+| Stable question and one approved source | Keep curated SQL | Unplanned questions require new combinations |
+| Shared formulas, joins and dimensions | Retain the governed semantic model | Consumers need disputed roles or alignment across systems |
+| Reusable relationships across independently governed models | Scope an ontology over existing bindings | Maintenance exceeds measured reductions in wrong decisions |
+
+Centralize a single policy when one authority actually governs all users. Federate when finance owns payer reporting and sales owns buyer reporting. Publish role-qualified identifiers, period, grain and links to the authoritative model. Keep formulas there. A shared catalog can resolve names and expose conflicts without overriding either owner. Ask which role applies if the requester supplies none.
+
+Before changing providers, export and reimport into an isolated target. Compare stable identifiers, direction, cardinality, formulas, units, provenance, permissions, expiry and disputed claims. Replay the opposing allocations and a denied request. Record losses explicitly. If a target drops scope or grants broader access, keep the old authority and disable affected routes until repaired.

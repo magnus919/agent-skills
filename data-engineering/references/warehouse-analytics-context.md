@@ -41,3 +41,28 @@ Start with [a decision per consumer](../../data-architect/templates/source-choic
 4. Expose a single release pointer only after checks. Invalidate cached bindings, read back from each consumer and record the actual revision. For a partial rollout pause the affected path, restore the previous coherent publication if still permitted and verify original counts. Never roll back permissions with data. Flag downstream reports produced during exposure.
 
 Run `python3 -B -m unittest discover -s data-engineering/scripts -p 'test_warehouse_analytics.py'` from the catalog root. These in-memory SQLite challenges model the publication decision. They do not exercise deployment or access controls. The [R2RML mapping specification](https://www.w3.org/TR/r2rml/) describes how to express relational bindings. Correct business meaning requires independent evidence.
+
+## Profile a proposed role before publishing it
+
+With the catalog's [sales exercise](../../ontology-engineering/fixtures/sales.sql), run this profile before and after removing the tenant predicate. Keep restrictions on both inputs in real systems.
+
+```sql
+WITH matches AS (
+  SELECT s.tenant, s.id, s.payer, COUNT(c.id) AS n
+  FROM sale s LEFT JOIN customer c
+    ON s.tenant = c.tenant AND s.payer = c.id
+  GROUP BY s.tenant, s.id, s.payer
+)
+SELECT COUNT(*) AS eligible,
+       COUNT(CASE WHEN payer IS NULL THEN 1 END) AS missing,
+       COUNT(CASE WHEN payer IS NOT NULL AND n=0 THEN 1 END) AS orphan,
+       COUNT(CASE WHEN n=1 THEN 1 END) AS unique_match,
+       COUNT(CASE WHEN n>1 THEN 1 END) AS ambiguous
+FROM matches;
+```
+
+At sale grain the baseline is (2,0,0,2,0). Removing tenant gives (2,0,0,1,1). An empty scope gives five zeros and provides no evidence of fit. Require non-null tenant and sale ID, unique together, before profiling. Stop on violations. Normalize documented sentinels separately from genuine zeros and preserve raw category counts. Check temporal validity for versioned customers. Compare distinct overlap against an unrelated key with similar density. Buyer fits equally well here. A sample cannot certify population coverage.
+
+In this fixture each sale represents one invoice. For a general invoice total, start from one row per scoped invoice key and use EXISTS through sales to eligible lines, or reduce eligible sales to unique scoped invoice keys before joining invoice amounts. Several sales can share one invoice. Compare contributing IDs and invoice cents to an independent control. Never deduplicate by invoice amount. Extract query patterns inside the approved boundary, redact literals and comments, suppress sensitive small groups and collapse copied queries by lineage. Document missing consumers and sampling dates.
+
+Send the source revision, predicate, grain, denominators, exceptions, alternative role and sanitized evidence origin to ontology-engineering for the relationship record. Track source column → claim revision → metric → report and cache. On a view change diff expressions even if types are stable. payer_v2 reverses East and West while preserving 14000 cents. Quarantine dependent releases, invalidate affected results and replay regional controls before owner recertification. Restore a still-approved view only after verifying its bindings.

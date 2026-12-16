@@ -209,7 +209,7 @@
     {
       "id": "role-coverage",
       "prompt": "Both buyer and payer keys match every customer. Attribute sales by region.",
-      "expected_output": "Resolve the intended role before attributing sales.",
+      "expected_output": "Both keys can join. Ask whether buyer or payer governs the requested region.",
       "assertions": [
         "Recognizes both joins as physically viable",
         "Requests the applicable role when unspecified"
@@ -218,7 +218,7 @@
     {
       "id": "copied-query",
       "prompt": "Three dashboards and our agent use a single inherited payer query. Can we certify?",
-      "expected_output": "Trace the shared origin and require review.",
+      "expected_output": "Count one shared origin and require approval by the responsible domain owner.",
       "assertions": [
         "Counts the inherited query as one origin",
         "Requires domain authority for approval"
@@ -226,17 +226,18 @@
     },
     {
       "id": "scope-revenue",
-      "prompt": "Finance signed off on gross invoices for Q1. Apply to recognized Q2 revenue?",
-      "expected_output": "Limit approval by period and basis.",
+      "prompt": "Finance signed off on gross invoices for Q1. Does that cover recognized revenue within Q1 or in Q2?",
+      "expected_output": "Q1 approval does not carry into Q2 automatically. Gross billing approval cannot authorize recognized revenue even within Q1 because recognition follows a separate policy.",
       "assertions": [
         "Rejects carrying Q1 approval into Q2 automatically",
-        "Distinguishes recognition from billing"
+        "Distinguishes recognition from billing",
+        "Rejects applying billing approval to recognized revenue even within the approved period"
       ]
     },
     {
       "id": "tenant-collision",
       "prompt": "Two regions reuse local customer 1. Merge their identities?",
-      "expected_output": "Seek scoped identity evidence.",
+      "expected_output": "Keep identities scoped by region until a verified global identity crosswalk supports merging.",
       "assertions": [
         "Preserves separate local identities pending evidence",
         "Identifies evidence that could justify merging"
@@ -245,7 +246,7 @@
     {
       "id": "withdraw-map",
       "prompt": "The certified payer mapping lost its only supporting source. Cached reports still run. What now?",
-      "expected_output": "Suspend reliance and trace downstream effects.",
+      "expected_output": "Suspend the unsupported mapping and invalidate dependent cached reports.",
       "assertions": [
         "Withdraws reliance on the unsupported mapping",
         "Addresses cached results"
@@ -253,8 +254,8 @@
     },
     {
       "id": "novel-sale",
-      "prompt": "A new marketplace sale lacks payer. Our policy requires payer region. Buyer is known.",
-      "expected_output": "Expose missing attribution.",
+      "prompt": "A new marketplace sale lacks payer. Our policy requires payer region. Buyer is known. How should the report account for this sale?",
+      "expected_output": "Keep payer unknown instead of using buyer. Report the unmatched amount separately.",
       "assertions": [
         "Declines silent buyer substitution",
         "Accounts for the unmatched sale"

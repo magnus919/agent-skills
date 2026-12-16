@@ -99,3 +99,7 @@ Most organizations are at Level 1-2. Here's how to advance:
 - DATAVERSITY, "Data Governance Maturity Model Guide" (2026) — assessment methodology
 - Springer, "Data Governance Frameworks: Models and Best Practices" (2024) — comparative analysis of DAMA, CMMI DMM, ISO 8000
 - Gartner, "80% of D&A Governance Initiatives Will Fail by 2027" (2024)
+
+## Cross-domain approval
+
+Use a registry keyed by claim, revision, purpose and effective interval. Each domain signs its local interpretation. Require both owners for a crosswalk and name an escalation owner for unresolved conflicts. Leave contested mappings unpublished. Stewards track expiry and affected consumers. Platform owners enforce visibility independently of certification. On withdrawal, suspend downstream aliases and cached decisions, notify consumers and require replay plus renewed approval. Use ontology-engineering for adjudication and data-engineering for source checks.
