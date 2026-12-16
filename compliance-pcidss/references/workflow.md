@@ -10,7 +10,7 @@ Separate merchant and service provider roles. Match provider attestation to lega
 
 For embedded forms examine merchant page script exposure and evidence addressing the applicable SAQ A script criterion. Check documented controls or obtain provider confirmation covering the actual solution. On the provider path match the deployed integration against its instructions and resolve deviations before relying on confirmation. Distinguish redirects from embedding. Never generalize this one criterion to all eligibility conditions.
 
-Record a legitimate technical or business constraint, original objective, commensurate protection, additional risk addressed and measures beyond other applicable requirements for any compensating control proposal. A customized approach instead demonstrates the defined objective through designed controls and assessment testing. Do not put customized validation into a SAQ. Confirm ROC arrangements with the accepting party.
+Record a legitimate technical or business constraint, original objective, commensurate protection, additional risk addressed and measures beyond other applicable requirements for any compensating control proposal. Check that the particular requirement permits customization before considering it. A customized approach instead demonstrates the defined objective through designed controls and assessment testing. Do not put customized validation into a SAQ. Confirm ROC arrangements with the accepting party.
 
 ## Reassessment
 
