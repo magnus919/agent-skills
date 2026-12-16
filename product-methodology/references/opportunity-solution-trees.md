@@ -8,11 +8,12 @@ Reported means attributed testimony. Observed means recorded behavior in
 context. Contradicted means specific evidence challenges the link. Keep
 conflicting sources visible. Observation alone cannot establish causality.
 
-Example: personalized podcast recommendations might reduce choice overload
+Illustration only. Never treat example observations as case evidence.
+Personalized podcast recommendations might reduce choice overload
 or help listeners find unfamiliar voices. Both explanations are inferred.
 A listener reports trouble resuming an episode. Session traces show repeated
-failed resume attempts, contradicting the discovery explanation for this
-episode. Neither a need for personalization nor its effect on retention is
+failed resume attempts. These contradict a claim of frictionless resume,
+but neither confirm nor rule out overload or a desire for novelty. Neither a need for personalization nor its effect on retention is
 established. Compare last-use episodes and successful resumes with discovery
 sessions. If no credible need emerges, record the gap and return it to the
 decision owner. Do not invent a tree to justify a backlog item.

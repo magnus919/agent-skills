@@ -79,6 +79,7 @@
       "assertions": [
         "Keeps both discovery hypotheses provisional.",
         "Distinguishes testimony from observed attempts.",
+        "Does not use resume failures to rule out either discovery need.",
         "Names a way to distinguish resume friction from discovery needs."
       ]
     }

@@ -18,7 +18,7 @@ compatibility: Agent-agnostic — works with any agent supporting a spec-driven 
 For a mandate, mixed constraints or an unclear starting point, use
 [discovery entry points](references/discovery-entry-points.md) and the
 [constrained discovery brief](templates/constrained-discovery-brief.md).
-Identify who fixed what, what remains open and what evidence could reopen it.
+Use only case evidence. Keep examples hypothetical. Identify who fixed what, what remains open and what evidence could reopen it.
 If nothing can change, skip exploratory research and list verification still due.
 Escalate contradictions to the owner. This bounded work cannot clear the
 full-discovery checklist or authorize delivery.
