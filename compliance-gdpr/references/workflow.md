@@ -6,7 +6,7 @@ Check Article 3 establishment context separately from offering goods or services
 
 ## Build a record
 
-For each purpose identify a candidate Article 6 basis and evidence of its conditions. For special categories separately identify an Article 9 exception. Test reuse compatibility, minimization, Articles 13–14 transparency and retention limits. Maintain role-appropriate Article 30 records. Route rights requests under Articles 12–22 to the controller with identity checks, exceptions and response dates.
+For each purpose identify a candidate Article 6 basis and evidence of its conditions. For special categories separately identify an Article 9 exception. For criminal convictions, offences and related measures check Article 10 for official authority control or Union or Member State authorization with appropriate safeguards. Reserve comprehensive registers to official authority control. Test reuse compatibility, minimization, Articles 13–14 transparency and retention limits. Maintain role-appropriate Article 30 records. Route rights requests under Articles 12–22 to the controller with identity checks, exceptions and response dates.
 
 Screen likely high risk under Article 35 and local lists before processing. Record necessity, proportionality, risks to people, safeguards and residual risk. Refer remaining high risk for Article 36 consultation review. Map remote access and onward transfers. Check Chapter V applicability, destination, adequacy scope or Article 46 safeguards and supplementary measures. Refer exceptional derogations to counsel.
 
