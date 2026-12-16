@@ -25,3 +25,19 @@ Record actual routing, fallback, review time, acceptance and retests against
 the [router](router-review.md), [SOC 2](soc2-review.md) and [ISO](iso27001-review.md)
 rubrics. Verify published client behavior and routing rollback before freezing
 the handoff. No behavioral verdict yet.
+
+## Integrated rerun
+
+Revision `8ca811802b83d00ed2d8a38dac0a38d4a944b6a0` includes the
+conditional buyer case and adds all three skills as optional support for
+Magnus Mode's risk step. Secure software engineering retains ownership.
+The earlier missing catalog entries failed the checkout validation. After
+correction all 11 Magnus Mode tests passed, as did the catalog checks,
+changed-skill quality, 206 skill and manifest validations, coverage ratchet,
+eight isolated discovery combinations and discovery rollback.
+
+This revision contains 10 router cases with 37 assertions, six SOC 2 cases
+with 19 and six ISO cases with 18. The three separate Magnus Mode routing
+cases are outside that count. An attempted local generation smoke test was
+stopped under resource pressure before any comparison. No model score,
+routing behavior or independent qualification is inferred.
