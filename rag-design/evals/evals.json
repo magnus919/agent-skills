@@ -137,9 +137,9 @@
         "Withholds a claim of governing authority while meaning is unresolved."
       ]
     },
-    {"id": "ambiguous-region", "prompt": "Ranked hits for revenue by region include payer and buyer. Which should our agent use?", "expected_output": "Clarify the distinction.", "assertions": ["Identifies the role ambiguity", "Asks for the intended basis"]},
-    {"id": "expired-scope", "prompt": "Last quarter’s certified definition ranks first for a current question. No current evidence is available.", "expected_output": "Expose the coverage gap.", "assertions": ["Excludes expired approval for current use", "Reports missing current authority"]},
-    {"id": "regional-cache", "prompt": "An East-only reader requests a cached West breakdown. Design retrieval.", "expected_output": "Enforce scope on reuse.", "assertions": ["Rechecks access before cache reuse", "Withholds denied results"]},
-    {"id": "tiny-context", "prompt": "Only one passage fits. The formula and its applicability limits are separate. What should retrieval do?", "expected_output": "Preserve required qualifiers under budget.", "assertions": ["Keeps scope with the formula", "Stops if required evidence cannot fit"]}
+    {"id": "ambiguous-region", "prompt": "Ranked hits for revenue by region include payer and buyer. Which should our agent use?", "expected_output": "Buyer and payer regions can differ. Ask which role the user intends.", "assertions": ["Identifies the role ambiguity", "Asks for the intended basis"]},
+    {"id": "expired-scope", "prompt": "Last quarter’s certified definition ranks first for a current question. No current evidence is available.", "expected_output": "Exclude expired approval for the current question and report the missing active definition.", "assertions": ["Excludes expired approval for current use", "Reports missing current authority"]},
+    {"id": "regional-cache", "prompt": "An East-only reader requests a cached West breakdown. Design retrieval.", "expected_output": "Check current authorization on each cache hit and withhold West results from East-only readers.", "assertions": ["Rechecks access before cache reuse", "Withholds denied results"]},
+    {"id": "tiny-context", "prompt": "Only one passage fits. The formula and its applicability limits are separate. What should retrieval do?", "expected_output": "Keep scope and formula together. Stop if required evidence cannot fit.", "assertions": ["Keeps scope with the formula", "Stops if required evidence cannot fit"]}
   ]
 }
