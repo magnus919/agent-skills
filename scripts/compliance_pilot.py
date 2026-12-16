@@ -63,6 +63,22 @@ def fingerprint(jobs: list[Job]) -> str:
     return digest(json.dumps([MODEL, SYSTEM, jobs], separators=(",", ":")).encode())
 
 
+def rejection_hint(body: bytes) -> str:
+    """Return a fixed diagnostic label only. Provider text may echo request data."""
+    lower = body.lower()
+    for label, terms in (
+        ("account", (b"credit", b"balance", b"subscription", b"api key")),
+        ("capacity", (b"rate limit", b"quota", b"overloaded")),
+        ("context", (b"context length", b"context_length")),
+        ("parameter", (b"temperature", b"max_tokens", b"unsupported parameter")),
+        ("model routing", (b"no endpoint", b"model not found", b"free model", b"unknown model")),
+        ("policy", (b"data policy", b"privacy", b"moderation")),
+    ):
+        if any(term in lower for term in terms):
+            return label
+    return "unclassified"
+
+
 def request(key: str, prompt: str | None = None) -> dict[str, Any]:
     headers = {
         "Authorization": "Bearer " + key,
@@ -88,7 +104,9 @@ def request(key: str, prompt: str | None = None) -> dict[str, Any]:
             conn.request("POST", "/v1/chat/completions", body, headers)
         response = conn.getresponse()
         if response.status != 200:
-            raise RuntimeError(f"Nous HTTP {response.status}. No retries.")
+            stage = "catalog" if prompt is None else "generation"
+            hint = rejection_hint(response.read(8192))
+            raise RuntimeError(f"Nous {stage} HTTP {response.status} ({hint}). No retries.")
         length = response.getheader("Content-Length")
         data = response.read(2_000_001)
         if length is not None and (not length.isdecimal() or int(length) != len(data)):

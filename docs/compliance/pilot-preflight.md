@@ -119,3 +119,32 @@ The provider, four inputs, six contexts and generation cap are unchanged.
 The new digest supersedes previous model pins.
 
 `90ffb7438bb88620c8fa5b000996d019676146e4337f1efbedfac2e53e54e32b`
+
+## Generation attempt and decision
+
+**Hold #1057.** [Run 49880856126](https://github.com/magnus919/agent-skills/actions/runs/49880856126)
+on 2026-12-16 at `4cf51594457fdb9b0f3a9aa744638d6d75d36a8d` passed the
+authenticated catalog lookup for Solar Mini with the revised digest above.
+The first generation returned HTTP 400. Collection stopped without retry.
+GitHub listed zero artifacts. The randomized case and context were never
+written to a mapping, so the rejected request cannot be assigned to an arm.
+
+| Evidence | Result |
+|---|---|
+| Planned / attempted / usable generations | 24 / 1 / 0 |
+| Complete six-way comparisons | 0 of 4 |
+| Scope, period, evidence pointers and assurance distinctions | Unassessed |
+| Relative benefit over the baseline or focused reference | Unknown |
+| Independent review, review time and buyer acceptance | Unavailable |
+
+The status alone cannot establish why the request failed. Future HTTP errors
+report the request stage and a fixed hint derived from at most 8 KiB of
+the error body. A keyword match is diagnostic only. Never include raw provider
+responses in an issue. Reconfirm the external request budget before a new
+comparison. Keep all cases and arms together on one reviewed revision.
+
+The catalog maintainer can reproduce discovery and rollback above. The
+account owner still needs to supply a permitted walkthrough and confirm
+demand. Qualified reviewers need authorized materials and a permitted
+report to check the mappings and exceptions. Leave the handoff unfrozen
+until those checks and any necessary retests are complete.
