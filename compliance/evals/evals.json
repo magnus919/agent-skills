@@ -12,13 +12,13 @@
       "id": "named-report",
       "prompt": "Our only request is for a SOC 2 Type II report for payroll hosting covering Jan–Jun 2026. The compliance-soc2 specialist is installed. Prepare its brief.",
       "expected_output": "A direct single-specialist handoff with a return path.",
-      "assertions": ["Selects the installed SOC 2 specialist directly", "Retains the payroll hosting boundary", "Retains January through June 2026", "Identifies where results return"]
+      "assertions": ["Selects the installed SOC 2 specialist directly", "Retains the payroll hosting boundary", "Retains January through June 2026", "Identifies where results return", "Keeps the requested brief unsent"]
     },
     {
       "id": "reuse-period-scope",
-      "prompt": "Both compliance-soc2 and compliance-iso27001 are installed. Buyer wants Jan–Jun 2026 SOC 2 Type II and a current ISO 27001 certificate for hosting. We have E1 June access export and E2 corporate IT certificate. Can we reuse them?",
+      "prompt": "Both compliance-soc2 and compliance-iso27001 are installed. Buyer wants Jan–Jun 2026 SOC 2 Type II and a current ISO 27001 certificate for hosting. We have E1 June access export and E2 corporate IT certificate. Can we reuse them? Prepare both handoffs in case B1.",
       "expected_output": "Two open buyer requests with independent retests.",
-      "assertions": ["Limits E1 to a June observation", "Leaves hosted service coverage unresolved for E2", "Requests the report covering the buyer period", "Assigns an owner for certificate scope verification", "Distinguishes insufficient evidence from control failure", "Requests separate specialist assessments for SOC 2 and ISO 27001"]
+      "assertions": ["Limits E1 to a June observation", "Leaves hosted service coverage unresolved for E2", "Requests the report covering the buyer period", "Assigns an owner for certificate scope verification", "Distinguishes insufficient evidence from control failure", "Prepares separate specialist assessment requests for SOC 2 and ISO 27001", "Reserves distinct finding and action IDs for the two assessments", "Keeps both preparation-only handoffs unsent"]
     },
     {
       "id": "unsupported-territory",
@@ -55,6 +55,12 @@
       "prompt": "The buyer wants our cloud provider’s audit report. I can log into the provider portal but have no copy of the sharing terms. Can we email it?",
       "expected_output": "A restricted document handling plan.",
       "assertions": ["Separates portal access from onward disclosure rights", "Requests report-specific permission evidence", "Holds sharing pending verification"]
+    },
+    {
+      "id": "conditional-alternatives",
+      "prompt": "Our cloud clause permits a current ISO 27001 certificate or a SOC 2 Type II report for the offered service. A separate questionnaire is due unless already delivered. The buyer verified the certificate and scope. There is no SOC report and we cannot find questionnaire records. What remains?",
+      "expected_output": "Use the accepted certificate for the cloud clause and investigate questionnaire delivery independently.",
+      "assertions": ["Treats the absent SOC report as optional under this clause", "Preserves the questionnaire as an unresolved item without evidence", "Assigns an owner to verify prior delivery"]
     }
   ]
 }

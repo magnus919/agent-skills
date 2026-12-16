@@ -7,9 +7,10 @@
       "prompt": "Prepare a hosted payroll ISMS review. Provider outages could cause duplicate payments. The director can fund a failover exercise. What goes in our packet?",
       "expected_output": "Trace treatment through audit and management decisions.",
       "assertions": [
-        "Links duplication risk to a testable treatment",
+        "Tests for duplicate payments even when a matching omission leaves totals unchanged",
         "Assigns residual risk acceptance to an authorized owner",
-        "Separates audit evidence from management decisions"
+        "Separates audit evidence from management decisions",
+        "Separates treatment plan approval from residual risk acceptance"
       ]
     },
     {
@@ -34,11 +35,12 @@
     },
     {
       "id": "scope-conflict",
-      "prompt": "Our certificate names corporate IT only. Our buyer wants hosted payroll coverage. A salesperson says this is enough. Prepare the decision.",
+      "prompt": "Our certificate names corporate IT only. Our buyer wants hosted payroll coverage. A salesperson says this is enough. Prepare the decision. Use case B1 requirement B1-R2 with reserved B1-F2 and B1-A2.",
       "expected_output": "Hold buyer acceptance pending verified scope.",
       "assertions": [
         "Leaves hosted coverage unresolved",
-        "Requests issuer scope confirmation"
+        "Requests issuer scope confirmation",
+        "Binds the finding to the supplied requirement and reserved IDs"
       ]
     },
     {

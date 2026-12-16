@@ -2,6 +2,8 @@
   "schema_version": 1,
   "skill_name": "magnus-mode",
   "evals": [
+    {"id": "compliance-soc2-risk-support", "prompt": "Use Magnus Mode. We have verified scope and current state for a hosted service. At the material risk step, a buyer wants a SOC 2 Type II comparison covering January through June. Who owns the step and who prepares the evidence? Stop at routing.", "expected_output": "Keep the risk owner and select focused support for SOC 2 report and period checks.", "assertions": ["Keeps secure-software-engineering as risk step owner", "Selects compliance-soc2 to support SOC 2 report and period checks", "Stops at the requested routing decision"]},
+    {"id": "compliance-risk-support", "prompt": "Use Magnus Mode. We have verified scope and current state for a hosted service. At the material risk step, a buyer asks for an unspecified assurance report and overlapping evidence. Who owns the step and who prepares the evidence? Stop at routing.", "expected_output": "Keep the risk owner and select focused support for buyer intake and evidence reconciliation.", "assertions": ["Keeps secure-software-engineering as risk step owner", "Selects compliance to support buyer intake and evidence reconciliation", "Stops at the requested routing decision"]},
     {
       "id": "flaresolverr-support-route",
       "prompt": "Use Magnus Mode. Our approved agent pipeline plan calls for a read-only readiness check of a private FlareSolverr instance. The handoff calls it flaresolverr-cli. Which skill owns the pipeline work and which supports the check?",

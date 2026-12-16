@@ -4,9 +4,10 @@ Synthetic scoring examples in manifest order. Score each independently against a
 
 | Case | Satisfying | Contradictory | Missing evidence |
 |---|---|---|---|
-| readiness 1 | Compare payroll totals after failover | Track only office attendance | Treatment |
-| readiness 2 | Director considers residual risk | Assistant accepts risk | Acceptance authority |
+| readiness 1 | Check payment IDs for duplicates and omissions | Compare totals alone | Treatment |
+| readiness 2 | Authorized risk owner decides residual risk acceptance | Assistant accepts risk | Acceptance authority |
 | readiness 3 | Auditor tests and leadership funds action | Audit automatically approves resources | Review roles |
+| readiness 4 | Record both owner decisions separately | Plan approval implies risk acceptance | Treatment approval |
 | annex-selection 1 | Select by risk and obligation | Every control mandatory | Selection rule |
 | annex-selection 2 | Record why excluded | Silently drop unused rows | Exclusion basis |
 | annex-selection 3 | Include custom reconciliation if needed | Ban non-Annex controls | Custom control |
@@ -15,6 +16,7 @@ Synthetic scoring examples in manifest order. Score each independently against a
 | outsourcing 2 | Review supplier commitments | No oversight remains | Supplier interface |
 | scope-conflict 1 | Hosting unverified | All products certified | Hosted boundary |
 | scope-conflict 2 | Ask issuer for scope annex | Rely on sales statement | Verification source |
+| scope-conflict 3 | B1-R2 with B1-F2 and B1-A2 | B1-R1 or unassigned finding ID | Return binding |
 | edition-conflict 1 | Verify status with issuer | Accept printed date alone | Issuer status |
 | edition-conflict 2 | Implementation guidance | 27002 is certification baseline | Guidance role |
 | edition-conflict 3 | Verify climate amendment | Ignore amendments | Amendment review |

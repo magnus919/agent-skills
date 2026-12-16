@@ -15,7 +15,7 @@ rules high impact and plausible occurrence require treatment before acceptance.
 | Local control | Decision and basis | Implementation and evidence |
 |---|---|---|
 | C1 physical entry at owned facilities | Proposed exclusion only if no premises or controlled physical areas exist. Check remote work, leased space, provider oversight and obligations first. | Unresolved pending facilities inventory. Verify the precise Annex A mapping using S1. |
-| C2 dual-region payroll reconciliation | Additional organization-specific measure for R1. Compare batch totals before resuming service. | Runbook approved, exercise evidence E2 incomplete. Confirm overlaps before assigning a final identifier. |
+| C2 dual-region payroll reconciliation | Additional organization-specific measure for R1. Match each expected payment to exactly one posted record by ID, recipient and amount before resuming service. Reject missing, extra or duplicate entries even when totals agree. | Runbook approved, exercise evidence E2 incomplete. Confirm overlaps before assigning a final identifier. |
 
 The service lead proposes a second-region exercise before the next payroll
 cutover. Leadership must allocate test time. Residual duplication risk remains
@@ -24,9 +24,10 @@ unaccepted pending results. The provider contract does not transfer ownership.
 An auditor independent of operations checks both exercises in the review
 interval because there are only two. E2 contains recovery times for both but
 only one reconciliation record. A successful recovery time does not prove
-matching totals. F1 remains open. Request the missing result and investigate
+correct payment processing. F1 remains open. Request the missing result and investigate
 why the exercise form allowed omission. If confirmed, require a reconciliation
-field and retest completion against actual totals at the next exercise.
+record and rerun the individual matching test in both directions at the next
+exercise. Include a duplicate and an equal-value omission to test detection.
 
 Management reviews F1, assigns the service lead and records a resource decision
 before cutover. The auditor verifies effectiveness separately. Reopen after

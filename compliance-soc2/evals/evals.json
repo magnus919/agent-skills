@@ -4,7 +4,7 @@
   "evals": [
     {
       "id": "payroll-packet",
-      "prompt": "Prepare our Type II CPA packet for hosted payroll January–June 2026. We promise approved access and exactly-once processing. Customers manage their own submitters.",
+      "prompt": "Prepare our Type II CPA packet for hosted payroll January\u2013June 2026. We promise approved access and exactly-once processing. Customers manage their own submitters.",
       "expected_output": "Map promises to proposed tests and responsibilities.",
       "assertions": [
         "Maps approved access to a security test",
@@ -23,12 +23,14 @@
     },
     {
       "id": "screenshot",
-      "prompt": "A June screenshot shows approvals enabled. Management wants it to prove all January–June grants were approved. Plan a test.",
+      "prompt": "A June screenshot shows approvals enabled. Management wants it to prove all January\u2013June grants were approved. Plan a test. Return the finding under case B1 requirement B1-R1 with reserved B1-F1 and B1-A1.",
       "expected_output": "Bound the screenshot and request historical records.",
       "assertions": [
         "Limits the screenshot to an observation at capture",
         "Requests the full grant population for the period",
-        "Compares approval timing with activation"
+        "Compares approval timing with activation",
+        "Checks a one-to-one match in both directions between grants and independent directory events",
+        "Binds the finding to the supplied requirement and reserved IDs"
       ]
     },
     {
@@ -58,7 +60,7 @@
       "assertions": [
         "Preserves the April exception",
         "Leaves signature to management",
-        "Withholds disclosure pending authorization"
+        "Leaves any distribution to an authorized human without sending the report"
       ]
     }
   ]

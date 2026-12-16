@@ -46,7 +46,12 @@ For either treatment list complementary user entity controls separately and
 trace each assumption to a customer owner. Never inherit an opinion.
 
 Distinguish a documented design, its implementation and sustained operation.
-Reconcile the complete event population to independent totals. Record extraction
+For event controls match the complete population bidirectionally to an independent event source
+using stable event IDs. Check missing, extra and duplicate events before
+comparing totals. For manual reviews match each expected occurrence from
+an independently confirmed schedule to signed records by scope, date and
+owner. Investigate duplicates and gaps. Hold completeness where neither
+identifiers nor a reliable alternative permits reconciliation. Record extraction
 filters, timezone, changes and missing logs. Choose and justify coverage of risk,
 locations, exceptions and the entire interval with the CPA. Do not prescribe
 a universal sample size. Record deviations, impact, compensating evidence and
