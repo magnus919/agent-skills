@@ -1,5 +1,33 @@
 # AI Regulatory Landscape
 
+## Changed model review
+
+Record supplier, old and new versions, change notice, intended purpose,
+affected groups, evaluation deltas, operator roles, jurisdictions, planned
+release, certificate scope and fallback. Request an AIMS impact and audit
+update from `compliance-iso42001`. Request separate classification,
+applicability dates and obligations from `compliance-eu-ai-act`.
+Keep disputed interpretations with counsel. An AIMS certificate cannot
+determine the EU legal route.
+
+Map applicable obligations to named controls, evidence, owners and unresolved
+dependencies here. For a high-risk use include data governance, technical
+file, transparency, oversight intervention, monitoring and registration
+decisions. The governance owner records approve, hold or decline with
+reasons, conditions, expiry and reassessment triggers. Keep guidance
+subject to verification. Stop release conclusions affected by missing facts.
+
+For authorized local handoffs use version 1.0. Include case ID, origin revision,
+return destination, decision owner, role, market, purpose, date, scope,
+source edition and missing facts. Reserve separate requirement, finding
+and action IDs per target. Share only approved evidence pointers with access
+and retention limits. Verify each return against those reservations, test,
+scope, period, reviewer and exceptions. Preserve contrary evidence. Request
+correction for mismatches. Return once without recursive referrals.
+If a target is unavailable, keep that question pending with a human owner.
+Never claim delivery or approval from a prepared brief.
+
+
 This reference teaches the current obligations organizations face across the major AI
 jurisdictions, with an eye to what enforcers actually do. Its central message is that AI
 compliance is now a *place-based* problem: the same model can be lawful to sell in one country,

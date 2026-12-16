@@ -12,6 +12,14 @@ metadata:
 
 CLO-level methodology for legal strategy, regulatory compliance, IP management, contract risk, data privacy, corporate governance, and employment law. This skill provides the frameworks and reference material for a chief legal officer or general counsel profile.
 
+## Cross-border and health requests
+
+Keep legal issue spotting and disputed interpretations with counsel.
+Use the [activity map](references/regulatory-analysis.md) for independent
+`compliance-gdpr`, `compliance-ccpa` and `compliance-hipaa` preparation
+where installed. An industry label alone cannot determine applicability.
+Keep each missing assessment open and continue unrelated tasks.
+
 ## When to Load
 
 | Trigger | What's Needed |

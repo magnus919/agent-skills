@@ -29,6 +29,9 @@ configuration, evidence, restrictions and review dates, including when to reduce
 For agents with consequential tools, it also addresses protected supervision: who
 can change controls, how to verify they are active, and when work must stop.
 
+For a changed supplier model, keep one release decision while checking
+management system scope and EU operator obligations independently.
+
 ## What You Get
 
 | Path | What it provides |

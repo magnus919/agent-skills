@@ -31,6 +31,15 @@ manual and not legal or security advice.
 
 When an inferred link is repurposed, reassess authority and correction obligations. See [governance operating model](references/governance-operating-model.md).
 
+## Standard-specific decisions
+
+Keep approval, risk tier, accountable owner and conditions here. For a
+named AIMS review use `compliance-iso42001` if installed. For EU operator
+classification use `compliance-eu-ai-act`. For both, prepare separate
+briefs using the [regulatory map](references/regulatory-landscape.md).
+For ordinary approval continue locally. Preserve the full control and
+evidence mapping even if neither specialist is installed.
+
 ## Scope: What This Skill Owns
 
 | You own | You don't own |

@@ -6,6 +6,9 @@ CLO/General Counsel methodology — regulatory landscape analysis (GDPR, CCPA, A
 
 Your agent applies structured legal analysis — GDPR articles, liability cap tiers, IP decision frameworks — instead of hand-waving about compliance.
 
+Separate clinic services, consumer features and advertising before
+deciding which privacy questions need specialist help. Keep legal issue spotting and disputed interpretations with counsel.
+
 ## What You Get
 
 | Directory | Purpose |

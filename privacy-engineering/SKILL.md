@@ -207,6 +207,14 @@ Privacy engineering for analytics telemetry requires:
 | [templates/privacy-change-review.md](templates/privacy-change-review.md) | Reviewing a change for privacy impact and producing a privacy change review |
 | [evals/evals.json](evals/evals.json) | Evaluating the skill's output quality across representative scenarios |
 
+## Cross-border and health requests
+
+Keep implementation criteria, lifecycle tracing and verification here.
+Use the [activity map](references/discovery-brief.md) for independent
+`compliance-gdpr`, `compliance-ccpa` and `compliance-hipaa` preparation
+where installed. An industry label alone cannot determine applicability.
+Keep each missing assessment open and continue unrelated tasks.
+
 ## Routing and ownership boundaries
 
 ### What this skill owns
