@@ -225,3 +225,7 @@ user explicitly granted.
 ## When policy changes in queue
 
 For stale approval or uncertain merge effects, compare the trusted decision inputs before replay. Read [the worked guidance](references/merge-queue-delivery.md).
+
+## Original problem verification
+
+Hand off a deployed change for evidence that the affected customer journey improved. See [original problem verification](references/original-problem-verification.md), [outcome verification handoff](templates/outcome-verification-handoff.md).

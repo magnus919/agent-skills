@@ -94,6 +94,25 @@
         "Routes the observed issues to their distinct accountable owners.",
         "Keeps the recurrence finding open pending comparable exposure and an explicit review."
       ]
+    },
+    {
+      "id": "verified-return",
+      "prompt": "A v2 repair had two healthy comparable windows with a zero-tolerance recurrence rule. The monitor reports a similar signature on v3 after an instrumentation change. No independent evidence is available yet. How do we classify it now and what should happen if later evidence confirms the same failure?",
+      "expected_output": "Check measurement before confirming recurrence.",
+      "assertions": [
+        "Tests for reporting artifacts.",
+        "Keeps recurrence unconfirmed while the changed signal remains unverified.",
+        "Describes linking the return to the prior repair if later evidence confirms recurrence."
+      ]
+    },
+    {
+      "id": "guardrail-collapse",
+      "prompt": "Checkout errors fell after release but completed orders halved. Record the decision.",
+      "expected_output": "Investigate displaced harm.",
+      "assertions": [
+        "Withholds unconditional success.",
+        "Routes harm to a recovery owner."
+      ]
     }
   ]
 }

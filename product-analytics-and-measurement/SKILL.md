@@ -180,3 +180,7 @@ Measure how placement affects which findings receive review. See [attention and 
 ## Behavioral evidence coverage
 
 Check how recording selection affects estimates of customer friction. See [attention and exposure measurement](references/attention-and-exposure-measurement.md).
+
+## Comparable intervention windows
+
+Compare eligible opportunities before attributing an improvement to a release. See [logical engineering outcomes](references/logical-engineering-outcomes.md).

@@ -137,3 +137,7 @@ When teams depend on unattended engineering work, define service indicators from
 ## Quiet investigations
 
 Distinguish a quiet monitoring interval from a failed investigation. See [monitoring alerting](references/monitoring-alerting.md).
+
+## Production follow-up
+
+Verify that a quiet error monitor still sees the affected production path. See [agentic evidence and evals](references/agentic-evidence-and-evals.md).

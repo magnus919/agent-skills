@@ -177,6 +177,15 @@
         "Limits the observed 12 of 20 fraction to highlighted people.",
         "Declines a population estimate from the shortlist alone."
       ]
+    },
+    {
+      "id": "fewer-opportunities",
+      "prompt": "Distinct failed edits fell from 20 in 1,000 eligible edits to five in 100. Did the release work?",
+      "expected_output": "Compare rates before explaining them.",
+      "assertions": [
+        "Reports an increase from 2% to 5%.",
+        "Qualifies attribution with a plausible confounder."
+      ]
     }
   ]
 }

@@ -200,3 +200,7 @@ is conditional on the decision.
 - [../site-reliability-engineering/SKILL.md](../site-reliability-engineering/SKILL.md) — Owns operational reliability. Lifecycle-learning consumes incident signals.
 - `conditional-customer-success` — Consumer for retirement communication plans, customer treatment during sunset, migration support coordination. Prose reference; skill not yet landed.
 - `incident-learning` — Destination for incident-driven learning signals. Prose reference; skill not yet landed.
+
+## Intervention follow-up
+
+Distinguish a returned problem from an intervention that never worked. See [intervention and recurrence](references/intervention-and-recurrence.md), [intervention outcome record](templates/intervention-outcome-record.md).

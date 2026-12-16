@@ -55,6 +55,7 @@ that has been live long enough to produce data.
 
 ## Triggers
 
+- Distinguish a returned problem from an intervention that never worked.
 - Reviewing post-launch outcomes for a feature or capability
 - Comparing expected outcomes (from spec or roadmap) against observed data
 - Updating assumptions based on new evidence from a live feature

@@ -11,3 +11,7 @@ Report unmatched intake, missing outcomes and assisted completions alongside rat
 Record the observed scope, unresolved questions and smallest retest. Use repository-readiness for a combined operation verdict. If unavailable, return the bounded finding directly. Use only approved disposable fixtures for exercises. Where execution is unavailable distinguish a proposed test from observed behavior.
 
 Adapted from Magnus Hedemark, *Repository Readiness for Autonomous Software Engineering*, expanded edition 2 (2026).
+
+## When fewer errors mask fewer opportunities
+
+Count each eligible edit once and mark whether it failed, deduplicating error events by edit. Before a fix, 20 of 1,000 eligible edits failed. Afterward, five of 100 failed. Counts fell but the observed error fraction rose from 2% to 5%. Check uncertainty, traffic mix, concurrent deployments, seasonality, flag assignment and capture loss before causal attribution. Stratify by supported version and reconcile missing denominators. Zero eligible edits yields no rate. Record later corrections against the original window.
