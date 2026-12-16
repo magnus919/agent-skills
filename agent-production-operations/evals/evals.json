@@ -452,6 +452,7 @@
       "expected_output": "Recover from independently confirmed effects.",
       "assertions": [
         "Holds blind republication.",
+        "Also blocks apparent new publications whose history is unreconciled.",
         "Assigns remaining coverage gaps."
       ]
     }

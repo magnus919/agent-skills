@@ -15,4 +15,4 @@ Finish with a disposition and next owner for every uncovered interval. For permi
 
 ## Recovery drill
 
-In isolated fixtures corrupt one decision, then remove the entire store in a separate trial. Confirm that unsafe suppression and external retries pause. Rebuild a bounded interval using authorized snapshots and independent receipts. Require an owner for unknown history and verify the next control observation. Use agent-evals-and-observability for fresh-session trials.
+In isolated fixtures corrupt one decision, then remove the entire store in a separate trial. Verify at independent sinks through queue drain that all publications for unreconciled history pause, including apparently new work and retries. Verify suppression remains disabled for the affected history. Rebuild a bounded interval using authorized snapshots and independent receipts. Require an owner for unknown history and verify the next control observation. Use agent-evals-and-observability for fresh-session trials.

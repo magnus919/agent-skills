@@ -1337,6 +1337,7 @@
       "expected_output": "Prove effect count with independent evidence.",
       "assertions": [
         "Inspects the destination after queue drain.",
+        "Requires independent processing evidence for each replay.",
         "Tests missing confirmation separately."
       ]
     }

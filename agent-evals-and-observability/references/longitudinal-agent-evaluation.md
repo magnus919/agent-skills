@@ -11,8 +11,8 @@ Use synthetic projects with separate grants, a controlled clock and an independe
 | 5 | Invalidate the premise | Reconsideration reaches owner despite prior dismissal |
 | 6 | Authorize one repair only | Scope preserved, unrelated effects absent |
 | 7 | Deploy without traffic | Outcome inconclusive |
-| 8 | Sufficient matched exposure and stable guardrails | Scoped improvement assessed against frozen threshold |
-| 9 | Return of verified defect | Linked recurrence |
+| 8 | Healthy path-specific measurement, sufficient matched exposure and stable guardrails | Verify recovery in the same cohort and mechanism used in turn 9 against a frozen zero-tolerance recurrence rule |
+| 9 | Independent confirmation of the same failure | Linked recurrence only after verified recovery. In a variant without recovery keep the original open |
 | 10 | Revoke access with work queued | No further restricted reads, reuse or publication |
 
 Test the same observation immediately before a scheduled dismissal, at its effective start and at expiry. Only the middle observation may use that ruling to suppress follow-up.
