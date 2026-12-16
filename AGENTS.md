@@ -156,14 +156,27 @@ Routing between layers:
 - Tool skills route *up* to methodology skills for design and strategy (`grafana` → `site-reliability-engineering` for SLO design).
 - Every routing target must be a real skill in this repository. Dead links (routing to `docker-management`, `technical-architect`, `reviewer`, `ux-designer`, or `writer` when those skills are not in this repo) are a defect; fix them when you touch a skill.
 
+### Choose the smallest independently useful capability
+
+Organize by domain and distribute by role where useful. Judge a change by task completion, discovery, loaded context and maintainability. Skill count is inventory only.
+
+Before proposing a new entry point, name the closest skills in the PR. Explain the distinct request, output, prerequisites, permissions and independent installation need. Show why a routed reference, template or script would fall short. Follow the [boundary decision tree](agent-skills/references/skill-boundaries.md).
+
 Creation rules:
 
-1. **Beef up before you split.** If an existing skill's description already claims a topic and the skill is thin, thicken it (references, templates, scripts, evals) instead of creating a near-duplicate.
+1. **Beef up before you split.** Extend the existing owner for the same user job. Keep independently useful specialist workflows directly discoverable even when their topics overlap.
 2. **One skill per named tool; one discipline per methodology skill.** Do not merge unrelated tools into a mega-skill — the trigger model depends on one-skill-per-named-tool. Do not turn a methodology skill into a tool manual.
 3. **Family skills for formats.** Tools or formats that share one agent workflow and one trigger (e.g., `epub`; a documents family for PDF/Word/Excel/PowerPoint) live as ONE skill with per-format references. Promote to a bundle with sub-skills only when per-format depth exceeds what references can hold (see the `tailscale` bundle pattern).
 4. **No thin wrappers.** A new tool/CLI skill must ship an executable script, a human-facing `README.md`, and an eval manifest. Adding shallow wrappers without depth is discouraged; thicken existing wrappers before adding siblings.
 5. **Runbooks live in tool skills.** Configuration-and-operations material belongs in tool skills, not in methodology references, which carry patterns and judgment.
 6. **New skills ship evals; modified skills keep the ratchet green.** Every new skill includes `evals/evals.json` with at least five output-quality cases (see Eval Requirements). When you modify an existing skill, add or update its eval manifest in the same change so coverage never decreases.
+
+### Verify capability and preserve discovery
+
+- Verify tool claims against the shipped executable. Check arguments, defaults, safeguards, errors and examples with offline contract tests where practical. Align descriptions, documentation and evals with observed behavior.
+- Before changing triggers, inventory names, operations, symptoms and specialist vocabulary. Test positive, ambiguous and adjacent negative requests. Explain any intentionally lost route.
+- Before consolidation, compare interfaces and regression tests for exact duplicates. For overlapping workflows also compare routing and graded outputs. For adjacent disciplines require execution evidence per specialty, including handoffs and safeguards. Retrieval alone cannot establish task quality.
+- For a merge, rename or retirement, follow the [migration checklist](agent-skills/references/skill-migration.md). Verify install names and executable paths separately, preserve case IDs and document rollback.
 
 ## Best Practices
 

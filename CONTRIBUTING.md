@@ -94,11 +94,15 @@ The catalog is two-layered by design. Keep your change in the layer that matches
 - **Methodology skills** teach judgment for a discipline (frameworks, decision models, ownership boundaries): `backend-engineering`, `platform-engineering`, `qa-methodology`, the product family, and friends.
 - **Operational tool skills** own a named tool or system agents actually run: `kubernetes`, `docker-compose`, `traefik`, `grafana`, `supabase`, `restic`, and the `*-cli` wrappers.
 
+For a new skill, include a short comparison with the nearest skills in your PR. Describe who would install it independently, what they would ask for, what they would receive, and which prerequisites or safeguards differ. Explain why extending an existing skill would fall short. Use the [boundary decision tree](agent-skills/references/skill-boundaries.md) to choose the right home.
+
+For operational changes, check documented behavior against the bundled executable. Include test results and any unverified claims. For trigger changes, list the requests you checked and explain lost matches.
+
 Decision guide:
 
 | Situation | Do |
 |---|---|
-| An existing skill's description already claims the topic | Thicken it — add references, templates, scripts, and evals. Don't split. |
+| An existing skill owns the same user outcome | Extend it with references, templates, scripts and evals. Keep distinct, independently useful workflows discoverable. |
 | A named tool has no owner skill | New operational tool skill — one skill per tool, with a script, `README.md`, and `evals/evals.json`. |
 | A judgment discipline has no owner skill | New methodology skill — keep runbooks out; patterns go in `references/`. |
 | Formats/tools share one workflow and one trigger (PDF/Word/Excel/PowerPoint; EPUB) | One family skill with per-format references, like `epub`. Promote to a bundle with sub-skills only when reference depth outgrows it. |
@@ -154,7 +158,9 @@ separately and fails its test routing check for files without a declared route.
 
 ## Deprecating a skill
 
-When replacing a skill, preserve its old directory as a routing stub. Prefix its description with `Deprecated: use <replacement>`, explain the migration in the stub, and remove it only after compatibility is no longer required.
+Follow the [migration checklist](agent-skills/references/skill-migration.md). Include evidence for the proposed consolidation, an old-to-new mapping, compatibility tests and a rollback plan. See the [FlareSolverr pilot](docs/skill-consolidation-pilot.md) for an example.
+
+When replacing a skill, preserve its old directory as a routing stub while compatibility is required. Prefix its description with `Deprecated: use <replacement>`, explain the migration in the stub, and document when it can be removed. If maintainers agree to retire the old name without a redirect, call out the breaking change and exact upgrade steps in the README and PR.
 
 ## Pull requests
 
