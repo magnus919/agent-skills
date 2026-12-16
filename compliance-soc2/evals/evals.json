@@ -29,7 +29,7 @@
         "Limits the screenshot to an observation at capture",
         "Requests the full grant population for the period",
         "Compares approval timing with activation",
-        "Reconciles grants individually against an independent source"
+        "Checks a one-to-one match in both directions between grants and independent directory events"
       ]
     },
     {

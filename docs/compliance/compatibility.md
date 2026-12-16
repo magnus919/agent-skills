@@ -40,3 +40,9 @@ Prefix exported IDs with the case ID. On return echo version, case ID, origin
 revision and target. Require requirement, control and evidence references
 or explicit absence, finding ID, scope, period, basis, method, exceptions,
 reviewer, actions with IDs and owners, and open questions.
+
+For case-local lookup verify the returned case and exact prefix against
+the original request first. Within B1 only, B1-R1 resolves to R1 and B1-F1
+to F1. Remove exactly one verified prefix for lookup, preserve the original
+exported ID and hold absent, duplicate or foreign matches. Never join on a
+bare ID across cases.
