@@ -139,9 +139,26 @@ class CompliancePilotTest(unittest.TestCase):
             pilot.collect(pilot.plan(), self.root)
         self.assertFalse((self.root / "mapping.json").exists())
 
+    def test_error_body_never_echoed(self) -> None:
+        with patch("http.client.HTTPSConnection") as create:
+            conn = create.return_value
+            response = conn.getresponse.return_value
+            response.status = 400
+            response.read.return_value = b"Unsupported parameter: temperature, dummy, prompt"
+            with self.assertRaises(RuntimeError) as caught:
+                pilot.request("dummy", "prompt")
+            self.assertEqual(
+                str(caught.exception), "Nous generation HTTP 400 (parameter). No retries."
+            )
+            response.read.assert_called_once_with(8192)
+            conn.request.assert_called_once()
+            conn.close.assert_called_once()
+        self.assertEqual(pilot.rejection_hint(b"unexpected private text"), "unclassified")
+
     def test_catalog_client_identity(self) -> None:
         with patch("http.client.HTTPSConnection") as create:
             conn = create.return_value
+            conn.getresponse.return_value.read.return_value = b""
             conn.getresponse.return_value.status = 403
             with self.assertRaisesRegex(RuntimeError, "403"):
                 pilot.request("dummy")
@@ -153,6 +170,7 @@ class CompliancePilotTest(unittest.TestCase):
     def test_no_redirect_or_retry(self) -> None:
         with patch("http.client.HTTPSConnection") as create:
             conn = create.return_value
+            conn.getresponse.return_value.read.return_value = b""
             conn.getresponse.return_value.status = 302
             with self.assertRaises(RuntimeError):
                 pilot.request("dummy", "prompt")
