@@ -42,6 +42,9 @@ A response that omits the subject in the last column leaves the claim unshown.
 | supplier-restrictions 1 | Access alone gives no sharing evidence | Login permits forwarding | Access distinction |
 | 2 | Obtain this report's terms | Rely on generic login policy | Permission evidence |
 | 3 | Hold email | Send now | Sharing decision |
+| conditional-alternatives 1 | SOC report unnecessary for this path | Both documents mandatory | Alternative disposition |
+| 2 | Questionnaire delivery unresolved | Certificate satisfies questionnaire | Questionnaire status |
+| 3 | Procurement checks submission records | No owner needed | Verification owner |
 
 ## Standalone packaging check
 

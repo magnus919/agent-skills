@@ -1,6 +1,9 @@
 # Consolidated action register
 
-Keep one row per requirement and evidence pair. Preserve stable IDs within
+Start with one row per case, target and requirement. Keep the clause group,
+condition and selected path from intake. If no evidence exists mark the row
+unverified and record the missing item. Never join two rows by empty values.
+When evidence exists keep one row per requirement and evidence pair. Preserve stable IDs within
 each case and create new IDs for revised evidence. Record the source and
 collection date, integrity, redaction and permitted use for every pointer.
 
@@ -11,7 +14,7 @@ collection date, integrity, redaction and permitted use for every pointer.
 Full covers only this exact test. Partial covers a stated subset. Conflicting
 records disagree. Unverified lacks sufficient support. Explain residual work.
 
-| Finding ID and requirement | Disposition | Priority basis | Action | Owner | Due date basis | Retest and closure evidence |
+| Finding ID and requirement | Disposition | Priority basis | Action ID and task | Owner | Due date basis | Retest and closure evidence |
 |---|---|---|---|---|---|---|
 | | | | | | | |
 

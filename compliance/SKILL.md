@@ -29,7 +29,8 @@ interpretation with qualified counsel. None is an installation prerequisite.
    separately from assumptions. Ask only the next question whose answer changes
    the route. For a hospital sale ask what the buyer actually requested before
    inferring duties from the industry.
-2. Apply the [decision table](references/decisions.md). Rank explicit requests
+2. Apply the [decision table](references/decisions.md). Preserve conditions and
+   distinguish alternatives from joint requirements. Rank explicit requests
    first, then independently supported obligations. Explain ranking, contrary
    facts, authority type, applicable date, uncertainty, output and owner per
    candidate. A contract may add a separate duty to a voluntary scheme.
@@ -48,7 +49,9 @@ interpretation with qualified counsel. None is an installation prerequisite.
    Verify recipient permissions before even recommending transfer. A provider
    artifact speaks only to its stated boundary.
 5. Merge returned results in the [action register](templates/actions.md).
-   Join by shared control and evidence ID while keeping target-specific tests.
+   Match first by case, target and requirement ID. Retain each finding even
+   without a control or evidence ID. Use shared IDs only for additional reuse
+   links between records with the same verified underlying object.
    Explain why each mapping is full, partial, conflicting or unverified. Do
    not infer equivalence or carry coverage through an intermediate mapping.
 

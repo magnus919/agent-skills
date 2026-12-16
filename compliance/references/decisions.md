@@ -10,6 +10,19 @@
 | Unrecognized territory | Is a competent authority and controlling text available? | Hold local conclusions for local counsel, continue buyer review |
 | No relevant obligation | Is the task solely unrelated work? | Explain no match and return to requester |
 
+Group rows by the actual clause. Record the trigger, required count and
+alternatives, preserving nested groups. For “A and (B or C)” check A and
+at least one permitted alternative. Never count an unverified artifact.
+An unknown trigger keeps its group unresolved. If a condition is demonstrably
+false, record the reason for exclusion. Escalate ambiguous wording instead
+of guessing. Apply these rules to each clause before aggregating.
+
+For example, if a cloud clause accepts either of two documents, verified
+coverage under one path leaves the other optional. Mark it unused, without
+asserting equivalent coverage. A separate questionnaire remains open until
+its own delivery condition is resolved. Distinguish a duty to maintain a
+document from the event that starts the clock for supplying it.
+
 Record multiple rows when appropriate. Use high confidence for explicitly
 named deliverables, provisional for supported inferences and unresolved for
 missing decisive facts. Routing confidence never establishes compliance.

@@ -21,7 +21,8 @@ Ask origin for correction. Never recursively dispatch or attach raw records.
 Require the return to echo the schema version, case ID, origin revision and
 target. Keep stable requirement, control and evidence IDs on each finding,
 or explicitly record absence where no control or evidence applies. Include
-scope, period, test, exceptions, reviewer and open actions. Label missing
+scope, period, test, exceptions, reviewer and each action ID with its owner. Preserve the relevant clause
+condition and selected alternative in scope. Label missing
 evidence explicitly. Hold unmatched or incompatible rows before reconciliation.
 
 For case-local lookup verify the returned case and exact prefix against
