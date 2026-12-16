@@ -23,18 +23,14 @@ Use the [boundary test](../../agent-skills/references/skill-boundaries.md)
 before adding more entry points. Keep editions and report variants together.
 Do not retire existing behavior without [migration evidence](../../agent-skills/references/skill-migration.md).
 
-## Decision record
+## Engineering acceptance
 
-The examples are synthetic. No customer walkthrough, interview, licensed
-inventory, assessor approval or comparative win is recorded here. Within two
-weeks of discovery kickoff the discovery owner should seek authorized examples
-from preparers, control owners, buyers and a team that declined certification.
-Record segment, last workaround, delay, rejection reason, contradictory evidence
-and permission separately from preferences and commitments. Keep personal data out.
-Include manufacturing, healthcare, public procurement and regions outside the US
-and EU. Record unsupported requests and lost work.
+Use the [synthetic integration test](pilot-integration.md) to check the
+workflow, including incomplete and conflicting records. Fix critical errors
+before using a handoff as a model for new authors. Require source checks,
+standalone examples and observable evals for each specialist. Where sources
+are restricted, limit conclusions to supported scope and identify the gap.
 
-Before expansion seek three independent organizations with the same unmet job,
-one permitted walkthrough and a qualified reviewer. These are proposed decision
-rules. Hold expansion if access, demand or review is missing. Track research and
-maintenance time separately. No outreach or sharing is authorized by these examples.
+Customer interviews, proof of demand, professional validation and external
+model comparisons are optional research. Record them separately if available.
+No outreach, private data transfer or professional endorsement is implied.

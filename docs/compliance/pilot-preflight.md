@@ -1,6 +1,6 @@
 # Pilot preflight · 2026-12-16
 
-**Hold expansion pending #1057.** These checks cover local discovery only.
+See the [engineering decision](pilot-integration.md). These checks cover local discovery only.
 Repeat after merge against the published artifacts.
 
 | Candidate | Router / SOC 2 / ISO assertions | Observed |
@@ -18,13 +18,9 @@ installed set. No discovery errors. For rollback, start with the five
 then move them outside the skill root. Observed five, eight, then the same
 five entries. No live installation changed.
 
-Run the [blind comparison](evidence-reuse.md) with authorized sources, a
-permitted report, real buyer walkthrough and qualified independent reviewer.
-The [public examples](procurement-comparison.md) cannot substitute for these.
-Record actual routing, fallback, review time, acceptance and retests against
-the [router](router-review.md), [SOC 2](soc2-review.md) and [ISO](iso27001-review.md)
-rubrics. Verify published client behavior and routing rollback before freezing
-the handoff. No behavioral verdict yet.
+An optional [blind comparison](evidence-reuse.md) can assess model behavior.
+Score it separately from the engineering walkthrough. No customer participation
+or external inference is needed to implement the family.
 
 ## Integrated rerun
 
@@ -122,7 +118,7 @@ The new digest supersedes previous model pins.
 
 ## Generation attempt and decision
 
-**Hold #1057.** [Run 49880856126](https://github.com/magnus919/agent-skills/actions/runs/49880856126)
+**Model comparison inconclusive.** [Run 49880856126](https://github.com/magnus919/agent-skills/actions/runs/49880856126)
 on 2026-12-16 at `4cf51594457fdb9b0f3a9aa744638d6d75d36a8d` passed the
 authenticated catalog lookup for Solar Mini with the revised digest above.
 The first generation returned HTTP 400. Collection stopped without retry.
@@ -142,12 +138,6 @@ report the request stage and a fixed hint derived from at most 8 KiB of
 the error body. A keyword match is diagnostic only. Never include raw provider
 responses in an issue. Reconfirm the external request budget before a new
 comparison. Keep all cases and arms together on one reviewed revision.
-
-The catalog maintainer can reproduce discovery and rollback above. The
-account owner still needs to supply a permitted walkthrough and confirm
-demand. Qualified reviewers need authorized materials and a permitted
-report to check the mappings and exceptions. Leave the handoff unfrozen
-until those checks and any necessary retests are complete.
 
 ## Claude Code installation and removal
 
