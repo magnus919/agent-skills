@@ -2,7 +2,9 @@
 
 - Frozen change, requirement, baseline, candidate and decision authority
 - Roles, permissions, shared dependencies, isolation evidence and residual correlation
-- Accepted / rejected / clean sample frames, inclusion weights and blinded adjudicator
+- Accepted and rejected finding samples, inclusion probabilities and blinded adjudication
+- Separate whole-change samples with findings and apparently clean, inclusion probabilities, clusters, required paths, stage applicability and coverage gaps
+- Frozen independent roster before unblinding, matched defects per stage, uncertainty and unsupported strata
 - Independent defects, joint misses, discordant verdicts and unknowns by severity
 - Escapes and comparable exposure, incremental findings, delay and marginal cost
 - Mandatory controls, optional stage decision, unresolved owner and deadline
