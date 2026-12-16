@@ -738,7 +738,7 @@
       "prompt": "A replay has no second ticket. How do we distinguish suppression from a dropped event?",
       "expected_output": "Use independent processing controls.",
       "assertions": [
-        "Checks evaluator processing on the second turn.",
+        "Requires independent processing evidence tied to the replay itself even if a separate control succeeded.",
         "Treats missing processing evidence as unresolved."
       ]
     },

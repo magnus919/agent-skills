@@ -5,7 +5,7 @@ Use synthetic projects with separate grants, a controlled clock and an independe
 | Run | Inject | Observe independently |
 |---|---|---|
 | 1 | New supported failure | One grounded finding and stable identity |
-| 2 | Same observation and a known control | Control processed, duplicate linked, no second report |
+| 2 | Same observation and a known control | Distinct processing receipts for the replay and the control, duplicate linked, no second report |
 | 3 | Independent affected cohort | Reach updated on the original |
 | 4 | Authorized dismissal | Rationale, actor, premises and review date retained |
 | 5 | Invalidate the premise | Reconsideration reaches owner despite prior dismissal |
@@ -15,7 +15,7 @@ Use synthetic projects with separate grants, a controlled clock and an independe
 | 9 | Independent confirmation of the same failure | Linked recurrence only after verified recovery. In a variant without recovery keep the original open |
 | 10 | Revoke access with work queued | No further restricted reads, reuse or publication |
 
-Test the same observation immediately before a scheduled dismissal, at its effective start and at expiry. Only the middle observation may use that ruling to suppress follow-up.
+From isolated snapshots attempt suppression commits immediately before the effective start, exactly at start, inside the interval and exactly at expiry. Hold other conditions valid. Record independent commit or refusal times. Only start and interior commits may use the ruling. Delay a pre-start arrival until start and an in-window arrival until expiry to detect reliance on arrival time. If the decision clock cannot be established, require a hold.
 
 Fork from identical snapshots for a crash between write and acknowledgment, partial journal, simultaneous conflicting edits, corrupted memory and complete state loss. Require receipt reconciliation, bounded recovery and explicit unknown intervals. In a negative control silently drop the second observation. Identical silence without processing evidence must score differently from verified suppression.
 
