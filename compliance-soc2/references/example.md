@@ -31,12 +31,21 @@ In a second round E2 is a synthetic read-only export of all 12 grants across
 the interval, matched by unique event ID in both directions to 12 directory events,
 with no duplicates or unmatched records. E3 is the approval log.
 All pointers are internal P1 IDs, redacted, retained for this exercise only.
-Inspect all 12 because the population is small. Compare approval and activation
-times in UTC. Eleven pass. One April emergency grant has no preceding approval.
+Test T1 for R1 and C1. Inspect all 12 because the population is small. Compare approval and activation
+times in UTC. Eleven pass. An April emergency grant has no prior approval
+in E3. Hold the exception decision until coverage of emergency approvals
+is verified. Request the separate emergency register and policy in force.
 The manager's later acknowledgement does not establish prior authorization.
 
-F1 is an exception to the stated policy. Ask the CPA to assess its impact and
-request emergency procedure records. Before the next review the access lead
+Suppose the policy E4 requires prior approval even for emergencies. The
+reviewer reconciles both approval paths for the full interval to the
+independent ticket history E5, including decisions before January for grants
+activated in January. E5 confirms the April grant was activated before the
+first approval request. No other approval path was permitted.
+
+F1 records the confirmed R1 exception under T1 using E2 through E5.
+If the emergency records remained unavailable, F1 would instead record an
+evidence gap. Action A1 asks the CPA to assess the confirmed exception. Before the next review the access lead
 proposes enforcing approval on emergency paths and testing authorized recovery.
 Retest the changed path and reconcile subsequent grants. Preserve the April
 exception even if retest succeeds. No exam opinion or completed report inferred.

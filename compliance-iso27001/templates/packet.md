@@ -9,9 +9,14 @@
 
 ## Treatment plan
 
-Scoring method / acceptance authority / resources / timing basis —
+Scoring method / acceptance criteria and authority / resources / timing basis —
+Planned risk reassessment dates and rationale / proposed change triggers —
 
-| Risk ID and scenario | Likelihood and impact | Objective | Option and rationale | Control and owner | Target | Plan approval by risk owner and separate residual risk acceptance |
+Record projected residual risk separately from risk observed after treatment.
+Compare each rating to the criteria before requesting owner acceptance.
+Keep unverified outcomes open.
+
+| Risk ID and scenario | Likelihood and impact | Objective | Option and rationale | Control and owner | Target, residual rating and comparison with criteria | Plan approval by risk owner and separate residual risk acceptance |
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
@@ -27,7 +32,7 @@ Scoring method / acceptance authority / resources / timing basis —
 - Audit scope / internal and ISO requirements / independent auditor / prior findings / recipients —
 - Evidence ID / pointer / provenance / date / integrity / restrictions / retention —
 - Trends in nonconformities, corrections, corrective actions, measurements, monitoring and audit results —
-- Management inputs / risk assessment results / treatment status / objective results / changes / decisions / resources —
+- Changes to interested parties’ needs and expectations / management inputs / risk assessment results / treatment status / objective results / changes / decisions / resources —
 
 | Requirement ID | Test, population and sample | Expected and observed results | Exceptions and counterevidence | Finding and priority | Correction and cause | Owner, action and due basis | Effectiveness retest |
 |---|---|---|---|---|---|---|---|

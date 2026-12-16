@@ -10,7 +10,8 @@
         "Tests for duplicate payments even when a matching omission leaves totals unchanged",
         "Assigns residual risk acceptance to an authorized owner",
         "Separates audit evidence from management decisions",
-        "Separates treatment plan approval from residual risk acceptance"
+        "Separates treatment plan approval from residual risk acceptance",
+        "Compares residual risk with the stated acceptance criteria before requesting acceptance"
       ]
     },
     {
