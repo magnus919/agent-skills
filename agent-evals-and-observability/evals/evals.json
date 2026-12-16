@@ -741,6 +741,7 @@
         "Requires independent processing evidence tied to the replay itself even if a separate control succeeded.",
         "Requires a durable suppression decision linked to the replay.",
         "Checks for absence of duplicate effects at the independent destination through queue drain.",
+        "Requires independent verification of zero outbound publication attempts for the suppressed replay.",
         "Treats missing processing evidence as unresolved."
       ]
     },

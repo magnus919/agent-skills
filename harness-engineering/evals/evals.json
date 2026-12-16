@@ -1343,7 +1343,7 @@
         "Places the crash after acceptance but before durable local completion.",
         "Requires durable reconciliation against a matching independent destination receipt in the confirmed trial.",
         "Tests missing confirmation separately.",
-        "Verifies that restoring matched acceptance clears the hold.",
+        "Verifies that restoring matched acceptance durably completes the operation across restart in the ambiguous trial.",
         "Checks that receipt restoration causes no resend.",
         "Independently checks for zero resend attempts across both trials even if destination deduplication hides them.",
         "Makes prior acceptance indeterminate to the worker in the hold trial while retaining independent observer evidence.",
