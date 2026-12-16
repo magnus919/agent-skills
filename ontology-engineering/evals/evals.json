@@ -205,6 +205,60 @@
         "Proposes a controlled contrast varying unit evidence visible to the model",
         "Leaves identity unresolved without adequate evidence"
       ]
+    },
+    {
+      "id": "role-coverage",
+      "prompt": "Both buyer and payer keys match every customer. Attribute sales by region.",
+      "expected_output": "Resolve the intended role before attributing sales.",
+      "assertions": [
+        "Recognizes both joins as physically viable",
+        "Requests the applicable role when unspecified"
+      ]
+    },
+    {
+      "id": "copied-query",
+      "prompt": "Three dashboards and our agent use a single inherited payer query. Can we certify?",
+      "expected_output": "Trace the shared origin and require review.",
+      "assertions": [
+        "Counts the inherited query as one origin",
+        "Requires domain authority for approval"
+      ]
+    },
+    {
+      "id": "scope-revenue",
+      "prompt": "Finance signed off on gross invoices for Q1. Apply to recognized Q2 revenue?",
+      "expected_output": "Limit approval by period and basis.",
+      "assertions": [
+        "Rejects carrying Q1 approval into Q2 automatically",
+        "Distinguishes recognition from billing"
+      ]
+    },
+    {
+      "id": "tenant-collision",
+      "prompt": "Two regions reuse local customer 1. Merge their identities?",
+      "expected_output": "Seek scoped identity evidence.",
+      "assertions": [
+        "Preserves separate local identities pending evidence",
+        "Identifies evidence that could justify merging"
+      ]
+    },
+    {
+      "id": "withdraw-map",
+      "prompt": "The certified payer mapping lost its only supporting source. Cached reports still run. What now?",
+      "expected_output": "Suspend reliance and trace downstream effects.",
+      "assertions": [
+        "Withdraws reliance on the unsupported mapping",
+        "Addresses cached results"
+      ]
+    },
+    {
+      "id": "novel-sale",
+      "prompt": "A new marketplace sale lacks payer. Our policy requires payer region. Buyer is known.",
+      "expected_output": "Expose missing attribution.",
+      "assertions": [
+        "Declines silent buyer substitution",
+        "Accounts for the unmatched sale"
+      ]
     }
   ]
 }

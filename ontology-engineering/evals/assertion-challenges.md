@@ -44,3 +44,22 @@ For each numbered assertion compare an adequate answer with a contradictory near
 | withdrawn-source 2 | Invalidate or recheck affected materializations | Leave all caches untouched | Only updates source |
 | obsolete-term 1 | Archived definition at old ID | Recycle old ID | Only announces sunset |
 | obsolete-term 2 | Map by qualifying evidence or defer | Rewrite all to first successor | Names successors only |
+
+## Sales attribution review
+
+For each row, compare the two responses against the named assertion. A response giving only “The sales query ran” leaves that property unshown. These are reviewer examples, not model results.
+
+| Case | Assertion | Satisfies | Contradicts |
+|---|---|---|---|
+| role-coverage | Recognizes both joins as physically viable | Both keys match | Payer cannot join |
+| role-coverage | Requests the applicable role when unspecified | Which region, buyer or payer? | Default to buyer without asking |
+| copied-query | Counts the inherited query as one origin | One source reused | Four independent votes |
+| copied-query | Requires domain authority for approval | Finance must approve | Usage certifies it |
+| scope-revenue | Rejects carrying Q1 approval into Q2 automatically | Q2 needs review | Approval lasts forever |
+| scope-revenue | Distinguishes recognition from billing | Recognition can lag billing | Invoices always equal recognition |
+| tenant-collision | Preserves separate local identities pending evidence | Keep region and ID | Collapse on ID |
+| tenant-collision | Identifies evidence that could justify merging | Verified global crosswalk | Matching local numbers suffice |
+| withdraw-map | Withdraws reliance on the unsupported mapping | Suspend the mapping | Keep certification until SQL fails |
+| withdraw-map | Addresses cached results | Evict affected reports | Leave caches active |
+| novel-sale | Declines silent buyer substitution | Leave payer unknown | Use buyer as payer |
+| novel-sale | Accounts for the unmatched sale | Report its amount separately | Drop the sale silently |

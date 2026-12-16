@@ -17,3 +17,5 @@ Reviewed 2026-12-13. Match recipient versions and mandates before adopting a pro
 | E2 | [OntologyBench](https://arxiv.org/pdf/2612.10226), Tables 7–9, [AutoOntologyBench](https://arxiv.org/pdf/2611.27734), Table 2, [EvoOntology](https://arxiv.org/pdf/2609.15779), Table 5 | Test incremental value and repairs on withheld tasks | Provisional study results. Refresh on paper revisions or a new workload. |
 
 The worksheets, helper formats, examples and capability rubric are local design choices. No third-party corpus is bundled. Before reusing an external artifact, record its license, immutable version, attribution, modifications and distribution rights. An article describing a resource does not grant permission to redistribute it.
+
+NVIDIA Auto Ontology is distinct from AutoOntologyBench. See [discovery evidence](automated-discovery.md) for the pinned library and test sources. Source inspection alone establishes no deployment or accuracy result.
