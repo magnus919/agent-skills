@@ -49,3 +49,10 @@ Both requests remain open before buyer response. A June observation cannot
 prove six months of operation. Missing scope evidence cannot prove failure.
 If the issuer expressly excludes hosting despite contrary sales claims,
 record a conflict for that certificate and request a replacement.
+
+## soc2 requests
+
+For a SOC 2 examination prepare a brief with the permitted service boundary,
+redacted buyer wording, Type I date or Type II interval and report-use limits.
+Keep preparation-only briefs unsent. Dispatch only with authorization. Request a CPA packet with exceptions. Use `compliance-soc2` only if installed.
+If absent, preserve the same brief for the human reviewer and leave results pending.
