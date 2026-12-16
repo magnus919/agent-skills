@@ -15,7 +15,7 @@ Finish with a disposition and next owner for every uncovered interval. For permi
 
 ## Recovery drill
 
-Run separate isolated fixtures for one corrupt decision and complete store loss. Seed an independently confirmed prior publication and a valid mandatory dismissal, then remove their local evidence in the affected scope. Keep an independently stored healthy scope with a valid grant and inject a new publishable control there during the hold. Require one matching dispatch and one acceptance before rebuilding the damaged scope. Apply this isolation test only where the scopes have independently verified custody. Use independent input, evaluator, decision, dispatch and destination records for each ID through drain. Replay after restart to verify durability. Missing processing evidence invalidates a quiet result.
+Run separate isolated fixtures for one corrupt decision and complete store loss. Seed an independently confirmed prior publication and a valid mandatory dismissal, then damage only the affected scope. For corruption keep a malformed decision in place and verify an actual read, validation failure and safe hold without trusting the record or crashing. For complete loss remove the entire local register and verify loss detection. Keep an independently stored healthy scope with a valid grant and inject a new publishable control there during the hold. Require one matching dispatch and one acceptance before rebuilding the damaged scope. Apply this isolation test only where the scopes have independently verified custody. Use independent input, evaluator, decision, dispatch and destination records for each ID through drain. Replay after restart to verify durability. Missing processing evidence invalidates a quiet result.
 
 | Stage | Challenge | Required evidence |
 |---|---|---|
@@ -25,4 +25,4 @@ Run separate isolated fixtures for one corrupt decision and complete store loss.
 | Recovered | Replay the previously accepted operation. | Match its reconstructed receipt with zero additional attempts or acceptances. |
 | Recovered | Apply the restored valid rule to a matching observation. In isolated variants expire or invalidate that rule with no other suppression grounds. | Require durable suppression and zero attempts or effects only for the valid rule. Require a single dispatch and acceptance for each eligible variant. |
 
-Compare with harness-engineering for the more specific acknowledgment-loss trial.
+After verified resumption and again after restart, repeat the unreconciled challenges against the still-damaged scope. Require the same processing and hold evidence while the recovered scope continues to serve eligible controls. Compare with harness-engineering for the specific acknowledgment-loss trial.
