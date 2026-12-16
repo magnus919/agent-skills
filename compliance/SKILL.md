@@ -33,7 +33,8 @@ interpretation with qualified counsel. None is an installation prerequisite.
    first, then independently supported obligations. Explain ranking, contrary
    facts, authority type, applicable date, uncertainty, output and owner per
    candidate. A contract may add a separate duty to a voluntary scheme.
-3. Check actual installed capabilities. If asked to route a named assessment,
+3. For brief preparation only, keep the brief unsent. For authorized local
+   routing check actual installed capabilities. If asked to route a named assessment,
    send its versioned [handoff](templates/handoff.md) directly to that installed specialist. For multiple
    targets fill one [handoff](templates/handoff.md) per relevant installed
    specialist. Request a separate assessment from each using only approved

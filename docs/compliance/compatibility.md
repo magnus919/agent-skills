@@ -24,3 +24,19 @@ an extra optional field, absent version and incompatible major. Record client,
 selector, exact revision, observed destination and lost fields. On regression
 restore the last verified package and routes, repeat the same matrix and retain
 both results. No migration of stored records in place.
+
+## Required 1.0 fields
+
+Require version, case ID, origin and revision, return destination, decision
+owner, request, role, scope, jurisdiction, as-of date and access and retention
+limits once. For each requested route require target selector, requirement ID,
+authority and edition, interval, basis, contrary facts, confidence, evidence
+IDs and approved pointers, missing facts, requested output, reviewer and
+dispatch status. Extra annotations are optional. Use explicit unknowns for
+facts under investigation and none for empty lists. Never invent identifiers.
+Unknown target, origin, destination or permissions blocks transmission.
+
+Prefix exported IDs with the case ID. On return echo version, case ID, origin
+revision and target. Require requirement, control and evidence references
+or explicit absence, finding ID, scope, period, basis, method, exceptions,
+reviewer, actions with IDs and owners, and open questions.

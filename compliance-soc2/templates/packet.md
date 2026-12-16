@@ -26,3 +26,11 @@
 
 Record supported items, denominator, unknowns and justified exclusions only
 against a verified inventory. Return permitted metadata, never raw records.
+
+## Optional routed return
+
+For a routed request, echo handoff version 1.0, case ID, origin revision and
+target. Prefix exported IDs with the case ID. Return requirement, control and
+evidence references or explicit absence, finding ID, scope, period, basis,
+method, exceptions, reviewer, actions with IDs and owners, and open questions.
+Keep the return unsent for preparation-only requests.

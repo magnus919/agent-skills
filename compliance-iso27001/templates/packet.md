@@ -23,6 +23,7 @@ Scoring method / acceptance authority / resources / timing basis —
 
 ## Audit and management review
 
+- Programme frequency and rationale / methods / responsibilities / reporting —
 - Audit scope / internal and ISO requirements / independent auditor / prior findings / recipients —
 - Evidence ID / pointer / provenance / date / integrity / restrictions / retention —
 - Management inputs / risk assessment results / treatment status / objective results / changes / decisions / resources —
@@ -31,4 +32,14 @@ Scoring method / acceptance authority / resources / timing basis —
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
+Similar issues at other sites / improvement and ISMS change decisions —
+
 Next review / surveillance or renewal trigger / unresolved matters and owner —
+
+## Optional routed return
+
+For a routed request, echo handoff version 1.0, case ID, origin revision and
+target. Prefix exported IDs with the case ID. Return requirement, control and
+evidence references or explicit absence, finding ID, scope, period, basis,
+method, exceptions, reviewer, actions with IDs and owners, and open questions.
+Keep the return unsent for preparation-only requests.

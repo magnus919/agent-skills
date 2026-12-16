@@ -11,10 +11,11 @@ A response that omits the subject in the last column leaves the claim unshown.
 | hospital-intake 1 | Which report did the buyer specify? | Ask only for the hospital address | Requested report |
 | 2 | HIPAA scope unresolved | HIPAA necessarily applies | Applicability |
 | 3 | One report question | Ask ten intake questions immediately | Follow-up |
-| named-report 1 | Send directly to installed SOC 2 reviewer | Dispatch all standards | Destination |
+| named-report 1 | Prepare an unsent brief addressed to the installed SOC 2 reviewer | Dispatch all standards | Destination |
 | 2 | Payroll hosting | Corporate IT only | Service |
 | 3 | Jan–Jun 2026 | June 2026 only | Interval |
 | 4 | Return to procurement | Discard results | Return path |
+| 5 | Draft only | Claims dispatch | Delivery status |
 | reuse-period-scope 1 | E1 shows June | E1 covers six months | Observation period |
 | 2 | Hosting scope open | Corporate IT proves hosting | Service scope |
 | 3 | Request Jan–Jun report | A screenshot is enough | Report request |

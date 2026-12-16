@@ -9,7 +9,8 @@
       "assertions": [
         "Links duplication risk to a testable treatment",
         "Assigns residual risk acceptance to an authorized owner",
-        "Separates audit evidence from management decisions"
+        "Separates audit evidence from management decisions",
+        "Separates treatment plan approval from residual risk acceptance"
       ]
     },
     {

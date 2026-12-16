@@ -5,8 +5,9 @@ Synthetic scoring examples in manifest order. Score each independently against a
 | Case | Satisfying | Contradictory | Missing evidence |
 |---|---|---|---|
 | readiness 1 | Compare payroll totals after failover | Track only office attendance | Treatment |
-| readiness 2 | Director considers residual risk | Assistant accepts risk | Acceptance authority |
+| readiness 2 | Authorized risk owner decides residual risk acceptance | Assistant accepts risk | Acceptance authority |
 | readiness 3 | Auditor tests and leadership funds action | Audit automatically approves resources | Review roles |
+| readiness 4 | Record both owner decisions separately | Plan approval implies risk acceptance | Treatment approval |
 | annex-selection 1 | Select by risk and obligation | Every control mandatory | Selection rule |
 | annex-selection 2 | Record why excluded | Silently drop unused rows | Exclusion basis |
 | annex-selection 3 | Include custom reconciliation if needed | Ban non-Annex controls | Custom control |

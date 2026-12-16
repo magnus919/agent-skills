@@ -16,7 +16,9 @@ to confirm policy, objectives, owners, resources and escalation authority.
 ## Decide what is necessary
 
 1. Define repeatable likelihood, impact and acceptance criteria before scoring.
-   Record each scenario, consequence, existing measures, owner and uncertainty.
+   Identify confidentiality, integrity and availability risks for in-scope
+   information. Record each scenario, consequence, existing measures, owner
+   and uncertainty. Compare assessed levels to criteria and prioritize treatment.
 2. Compare avoid, modify, share and retain options. Choose necessary controls
    from risks and obligations, including additional measures outside Annex A.
    Record resources, milestones, explicit risk-owner approval of the treatment plan and
@@ -33,17 +35,20 @@ to confirm policy, objectives, owners, resources and escalation authority.
 
 ## Review and maintain
 
+Maintain an audit programme specifying frequency, methods, responsibilities,
+planning and reporting based on process importance, changes and prior results.
 Plan an impartial internal audit covering both internal ISMS requirements and
 the applicable ISO/IEC 27001 requirements, including implementation and
 effectiveness. Annex A alone is insufficient. Review prior findings.
 Record criteria, auditor independence, sample, findings and communication.
 Management reviews objectives, changes, interested-party feedback, performance,
 current risk assessment results including newly identified risks, risk treatment,
-prior actions and improvement needs. Record resource decisions,
+prior actions and improvement needs. Record decisions on improvement opportunities, needed ISMS changes, resources,
 owners, deadlines and follow-up. Keep audit and management review separate.
 
 Distinguish immediate correction from cause analysis, corrective action and
-effectiveness retest. Preserve historical findings. Prepare scope and documented
+effectiveness retest. Check other sites and processes for actual or potential
+similar nonconformities before closure. Preserve historical findings. Prepare scope and documented
 information for initial review, then implementation evidence for assessment.
 Confirm stages, surveillance and recertification arrangements with the selected
 body. Reassess on material incident, scope change, supplier change, renewal or
