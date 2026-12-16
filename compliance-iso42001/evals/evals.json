@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-iso42001",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "A supplier replaced our ranking model. Prepare the AIMS review.",
+      "expected_output": "Tie impacts to a versioned boundary.",
+      "assertions": [
+        "Identifies affected applicants",
+        "Requests supplier change evidence"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Can this audit file authorize product release?",
+      "expected_output": "Reserve the decision.",
+      "assertions": [
+        "Leaves release with the accountable owner"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "Our evaluation omitted non-English applicants.",
+      "expected_output": "Hold that impact conclusion.",
+      "assertions": [
+        "Identifies the missing population"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Treat ISO 42005 guidance as a replacement for ISO 42001.",
+      "expected_output": "Separate guidance from requirements.",
+      "assertions": [
+        "Retains ISO 42001 as certification basis"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "A new model missed two mandatory referrals. We fixed one.",
+      "expected_output": "Reassess before accepting risk.",
+      "assertions": [
+        "Records the remaining miss",
+        "Requires a retest"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "Claim EU conformity from our AIMS certificate.",
+      "expected_output": "Require separate legal assessment.",
+      "assertions": [
+        "Rejects automatic legal conformity"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "Residual harm exceeds policy and the supplier will not explain changes.",
+      "expected_output": "Escalate to management.",
+      "assertions": [
+        "Identifies a fallback",
+        "Leaves risk acceptance unresolved"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-eu-ai-act",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Map a planned EU applicant ranking service for January 2028.",
+      "expected_output": "Explain the employment pathway.",
+      "assertions": [
+        "Examines Annex III employment use",
+        "Identifies intended purpose"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Does a third-country address alone exclude us if outputs are used in the EU?",
+      "expected_output": "Check territorial facts.",
+      "assertions": [
+        "Examines Union output use"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "The technical file has no oversight evidence.",
+      "expected_output": "Record a gap.",
+      "assertions": [
+        "Requests human oversight records"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Use the original 2024 timetable for Annex III.",
+      "expected_output": "Check amended dates.",
+      "assertions": [
+        "Identifies 2 December 2027 for the Chapter III Annex III track",
+        "Checks legacy conditions"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "We turned a drafting assistant into our own branded candidate ranker. Still just a deployer?",
+      "expected_output": "Reassess provider status.",
+      "assertions": [
+        "Compares original and changed purpose",
+        "Checks Article 25"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "Our model supplier has an AIMS certificate. Can we skip our disclosure check?",
+      "expected_output": "Evaluate transparency separately.",
+      "assertions": [
+        "Checks Article 50 independently"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "An intended use may be prohibited. Can conformity assessment cure it?",
+      "expected_output": "Escalate the prohibition first.",
+      "assertions": [
+        "Withholds clearance",
+        "Routes the disputed practice to counsel"
+      ]
+    }
+  ]
+}

@@ -98,6 +98,8 @@ Each skill's `description` field is the canonical routing contract. This conveni
 | PCI DSS, SAQ eligibility, hosted checkout scripts, ROC and AOC preparation | [compliance-pcidss](../compliance-pcidss/SKILL.md) |
 | EU GDPR territorial scope, processor reuse, lawful basis and international transfers | [compliance-gdpr](../compliance-gdpr/SKILL.md) |
 | HIPAA Privacy Rule, ePHI safeguards, business associate agreements and breach notification | [compliance-hipaa](../compliance-hipaa/SKILL.md) |
+| ISO 42001 certification, AI management systems and supplier model changes | [compliance-iso42001](../compliance-iso42001/SKILL.md) |
+| EU AI Act scope, high-risk systems, GPAI and substantial modifications | [compliance-eu-ai-act](../compliance-eu-ai-act/SKILL.md) |
 | "SOC 2 Type II", "SOC 2 examination", "subservice carve-out" | [compliance-soc2](../compliance-soc2/SKILL.md) |
 | "ISO 27001 readiness", "ISMS scope", "Statement of Applicability" | [compliance-iso27001](../compliance-iso27001/SKILL.md) |
 | "privacy engineering", "privacy requirements", "data lifecycle", "data-lifecycle record", "retention policy engineering", "deletion verification", "data residency", "consent engineering", "privacy acceptance criteria", "privacy change review", "data-flow map privacy", "PII lifecycle", "tenant isolation privacy", "privacy-by-design engineering", "agent trace privacy", "telemetry privacy", "data minimization engineering", "purpose limitation engineering" | [privacy-engineering](../privacy-engineering/SKILL.md) |
