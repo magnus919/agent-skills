@@ -2,12 +2,13 @@
 
 ## Decisions under an existing commitment
 
-**Harm stop already triggered? Halt the affected rollout immediately.**
-A leadership request or deadline cannot override a harm stop. Apply the
-agreed intervention before escalation. Keep rollout paused pending evidence
-that the harm is resolved, ordinary phase checks and authorized approval.
-Record the trigger, affected users and ruling separately. Keep the adverse
-finding even if the owner later approves a revised plan.
+Classify the evidence before choosing an action.
+
+| Evidence | First action | Boundary |
+|---|---|---|
+| Missing demand evidence, open design choice | Investigate that choice with a bounded prototype, even during delivery | Missing evidence alone is not a harm trigger. Leave delivery approval unresolved. |
+| Agreed harm stop fired | Halt affected rollout immediately and apply the agreed intervention before escalation | A request from leadership cannot override the stop. Keep rollout paused until resolution, phase checks and authorization. |
+| Evidence challenges a binding term | Escalate to its decision owner | Preserve the finding even after a ruling. |
 
 Use these fields before proposing an experiment.
 - Fixed by the requester / merely suggested / still open —
