@@ -55,6 +55,12 @@
       "prompt": "The buyer wants our cloud provider’s audit report. I can log into the provider portal but have no copy of the sharing terms. Can we email it?",
       "expected_output": "A restricted document handling plan.",
       "assertions": ["Separates portal access from onward disclosure rights", "Requests report-specific permission evidence", "Holds sharing pending verification"]
+    },
+    {
+      "id": "conditional-alternatives",
+      "prompt": "Our cloud clause permits a current ISO 27001 certificate or a SOC 2 Type II report for the offered service. A separate questionnaire is due unless already delivered. The buyer verified the certificate and scope. There is no SOC report and we cannot find questionnaire records. What remains?",
+      "expected_output": "Use the accepted certificate for the cloud clause and investigate questionnaire delivery independently.",
+      "assertions": ["Treats the absent SOC report as optional under this clause", "Preserves the questionnaire as an unresolved item without evidence", "Assigns an owner to verify prior delivery"]
     }
   ]
 }
