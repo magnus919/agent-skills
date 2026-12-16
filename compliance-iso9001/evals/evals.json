@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-iso9001",
   "evals": [
+    {"id": "support-only", "prompt": "Draft a refund reply to a repeat complaint. No quality review requested.", "expected_output": "Keep routine correspondence outside QMS.", "assertions": ["Avoids opening a QMS assessment"]},
     {"id": "design-owner", "prompt": "We design and manufacture custom pumps. What comes between order and purchasing?", "expected_output": "Trace design responsibility.", "assertions": ["Includes design change controls"]},
     {"id": "initial-edition", "prompt": "Our initial audit is scheduled during transition. Which edition?", "expected_output": "Confirm acceptance dates.", "assertions": ["Checks the certification body schedule"]},
     {"id": "first-review", "prompt": "We are preparing our first QMS without any certificate. Is absence of a migration plan a finding?", "expected_output": "Scope first-time readiness.", "assertions": ["Does not demand an inapplicable migration plan"]},

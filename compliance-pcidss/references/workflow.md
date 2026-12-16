@@ -2,7 +2,7 @@
 
 ## Bound each channel
 
-Trace browser, merchant scripts, tag manager, payment fields, provider endpoints and settlement. Include support recordings, error paths, exports and storage. Use descriptions only. Where tokens return, check vault access, reversibility and ability to affect payment security. For connected systems verify any claimed segmentation. Assess security influence independently even across segmented networks. Include unsegmented connected systems and systems able to influence cardholder data security across every channel, including identity, administration, telephone orders and vaults. Document who verifies the boundary. Check 12.5.2 and 12.5.2.1 applicability. Confirm documented scope at least annually, every six months for service providers, and after significant changes.
+Trace browser, merchant scripts, tag manager, payment fields, provider endpoints settlement, refunds, chargebacks and dispute portals. Include support recordings, error paths, exports and storage. Use descriptions only. Where tokens return, check vault access, reversibility and ability to affect payment security. For connected systems verify any claimed segmentation. Assess security influence independently even across segmented networks. Include unsegmented connected systems and systems able to influence cardholder data security across every channel, including identity, administration, telephone orders and vaults. Document who verifies the boundary. Check 12.5.2 and 12.5.2.1 applicability. Confirm documented scope at least annually, every six months for service providers, and after significant changes.
 
 ## Choose a validation path
 

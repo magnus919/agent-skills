@@ -17,7 +17,10 @@ Get a payment boundary diagram and validation responsibility matrix. Keep the ev
 ## Triggers
 
 - PCI DSS, SAQ eligibility, hosted checkout scripts, ROC and AOC preparation
-- “Map our store iframe, processor and token return for the bank.”
+
+## Quick Start
+
+Ask “Map our store iframe, processor and token return for the bank.” Start with fictional or redacted facts. Use the editable packet to check the proposed scope, open questions and next owner.
 
 ## Requirements
 
