@@ -10,4 +10,4 @@ For each row, compare the two responses against the named assertion. A response 
 | federate-sales | Assigns the two definitions to their respective domains | Finance owns payer and sales owns buyer | Central IT chooses a single role |
 | federate-sales | Requires a decision for ambiguous use | Ask which basis applies | Silently use payer |
 | semantic-exit | Preserves existing authority pending verification | Keep the certified model | Retire on export |
-| semantic-exit | Tests a distinguishing result after import | Replay split buyer and payer sales | Compare labels only |
+| semantic-exit | Tests a distinguishing result after import | Verify distinct buyer and payer allocations after import on the target | Compare labels only |

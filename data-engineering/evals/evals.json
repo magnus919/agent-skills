@@ -154,9 +154,9 @@
         "Requires a failing sign swap between distinct lines within one transaction and currency"
       ]
     },
-    {"id": "tenant-fit", "prompt": "All payer IDs match but tenant B repeats ID 1. Profile the relationship.", "expected_output": "Contrast scoped and unscoped joins.", "assertions": ["Tests tenant plus ID", "Measures multiple matches per sale"]},
-    {"id": "sample-logs", "prompt": "Infer join candidates using support SQL containing emails, mostly from one copied dashboard.", "expected_output": "Minimize disclosure and qualify evidence.", "assertions": ["Protects sensitive query literals", "Recognizes common lineage"]},
-    {"id": "payer-view", "prompt": "payer_v2 now exposes buyer as party but totals match. Plan migration checks.", "expected_output": "Stop publication on role drift.", "assertions": ["Compares regional allocations", "Identifies dependent outputs for revalidation"]},
-    {"id": "line-grain", "prompt": "One sale has two items. Compute invoice revenue from sales with eligible lines.", "expected_output": "Preserve invoice grain.", "assertions": ["Avoids repeating invoice value per item", "Verifies contributing invoice identities"]}
+    {"id": "tenant-fit", "prompt": "All payer IDs match but tenant B repeats ID 1. Profile the relationship.", "expected_output": "Join tenant and payer ID to tenant and customer ID. Count matches per sale and compare with the unscoped join.", "assertions": ["Tests tenant plus ID", "Measures multiple matches per sale"]},
+    {"id": "sample-logs", "prompt": "Infer join candidates using support SQL containing emails, mostly from one copied dashboard.", "expected_output": "Redact literals locally and count copies from one dashboard as a shared evidence source.", "assertions": ["Protects sensitive query literals", "Recognizes common lineage"]},
+    {"id": "payer-view", "prompt": "payer_v2 now exposes buyer as party but totals match. Plan migration checks.", "expected_output": "Compare East and West amounts and quarantine dependent invoice reports and caches for revalidation.", "assertions": ["Compares regional allocations", "Identifies dependent outputs for revalidation"]},
+    {"id": "line-grain", "prompt": "One sale has two items. Compute invoice revenue from sales with eligible lines.", "expected_output": "Use an eligibility semijoin to count each invoice once and compare contributing invoice ID sets against independent evidence.", "assertions": ["Avoids repeating invoice value per item", "Verifies contributing invoice identities"]}
   ]
 }

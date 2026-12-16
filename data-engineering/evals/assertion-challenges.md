@@ -5,7 +5,7 @@ For each row, compare the two responses against the named assertion. A response 
 
 | Case | Assertion | Satisfies | Contradicts |
 |---|---|---|---|
-| tenant-fit | Tests tenant plus ID | Join within tenant | ID alone suffices |
+| tenant-fit | Tests tenant plus ID | Match tenant and payer ID to tenant and customer ID | ID alone suffices |
 | tenant-fit | Measures multiple matches per sale | Count matches by sale | Only check distinct coverage |
 | sample-logs | Protects sensitive query literals | Strip emails locally | Upload raw SQL |
 | sample-logs | Recognizes common lineage | One dashboard origin | Each copy independently confirms |

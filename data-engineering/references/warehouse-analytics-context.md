@@ -54,14 +54,14 @@ WITH matches AS (
   GROUP BY s.id, s.payer
 )
 SELECT COUNT(*) AS eligible,
-       SUM(CASE WHEN payer IS NULL THEN 1 ELSE 0 END) AS missing,
-       SUM(CASE WHEN payer IS NOT NULL AND n=0 THEN 1 ELSE 0 END) AS orphan,
-       SUM(CASE WHEN n=1 THEN 1 ELSE 0 END) AS unique_match,
-       SUM(CASE WHEN n>1 THEN 1 ELSE 0 END) AS ambiguous
+       COUNT(CASE WHEN payer IS NULL THEN 1 END) AS missing,
+       COUNT(CASE WHEN payer IS NOT NULL AND n=0 THEN 1 END) AS orphan,
+       COUNT(CASE WHEN n=1 THEN 1 END) AS unique_match,
+       COUNT(CASE WHEN n>1 THEN 1 END) AS ambiguous
 FROM matches;
 ```
 
-At sale grain the baseline is (2,0,0,2,0). Removing tenant gives (2,0,0,1,1). Verify sale ID uniqueness first. Normalize documented sentinels separately from genuine zeros and preserve raw category counts. Check temporal validity for versioned customers. Compare distinct overlap against an unrelated key with similar density. Buyer fits equally well here. A sample cannot certify population coverage.
+At sale grain the baseline is (2,0,0,2,0). Removing tenant gives (2,0,0,1,1). An empty scope gives five zeros and provides no evidence of fit. Verify sale ID uniqueness first. Normalize documented sentinels separately from genuine zeros and preserve raw category counts. Check temporal validity for versioned customers. Compare distinct overlap against an unrelated key with similar density. Buyer fits equally well here. A sample cannot certify population coverage.
 
 For line eligibility use EXISTS or preaggregate by sale. Compare contributing IDs and invoice cents to an independent control. Never deduplicate by invoice amount. Extract query patterns inside the approved boundary, redact literals and comments, suppress sensitive small groups and collapse copied queries by lineage. Document missing consumers and sampling dates.
 
