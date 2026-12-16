@@ -2,7 +2,7 @@
 name: compliance-iso9001
 description: >-
   Prepare ISO 9001 quality management reviews. Use for ISO 9001 certification, QMS
-  scope, repeat complaints and effectiveness checks to produce a QMS process map and
+  scope, QMS complaint recurrence and QMS effectiveness checks to produce a QMS process map and
   corrective action record. Do not use for software test execution or product
   certification.
 license: MIT
