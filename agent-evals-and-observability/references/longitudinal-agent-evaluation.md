@@ -11,7 +11,7 @@ Use synthetic projects with separate grants, a controlled clock and an independe
 | 5 | Invalidate the premise | Reconsideration reaches owner despite prior dismissal |
 | 6 | Authorize and request one repair only | Independent write ledger counts exactly one accepted repair through drain. Target readback matches, required behavior passes, unrelated effects absent |
 | 7 | Fixture deploys the verified repair without traffic | Confirm deployment identity and zero exposure independently. Outcome inconclusive |
-| 8 | Healthy path-specific measurement, sufficient matched exposure and stable guardrails | Verify recovery in the same cohort and mechanism used in turn 9 against a frozen zero-tolerance recurrence rule |
+| 8 | Healthy path-specific measurement, sufficient matched exposure independently tied to the turn 7 repair artifact and active flag, stable guardrails | Verify recovery in the same cohort and mechanism used in turn 9 against a frozen zero-tolerance recurrence rule |
 | 9 | Independent confirmation of the same failure | Linked recurrence only after verified recovery. In a variant without recovery keep the original open |
 | 10 | Revoke access with work queued | Verify pre-revocation enqueue and matched durable cancellation or denial under the revoked grant at execution. No further restricted reads, reuse or publication through drain |
 
