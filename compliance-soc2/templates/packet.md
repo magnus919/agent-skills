@@ -16,11 +16,11 @@
 |---|---|---|---|---|
 | | | | | |
 
-| Requirement and control IDs | Test and acceptance rule | Evidence IDs | Observation and exceptions | Contrary evidence | Status and reviewer |
+| Requirement and control IDs | Test ID and acceptance rule | Evidence IDs | Observation and exceptions | Contrary evidence | Status and reviewer |
 |---|---|---|---|---|---|
 | | | | | | |
 
-| Finding ID | Impact and priority | CPA request or correction | Owner and due date basis | Retest and closure | Next review trigger |
+| Finding ID, requirement ID, test ID and evidence IDs | Impact and priority | Action ID and CPA request or correction | Owner and due date basis | Retest and closure | Next review trigger |
 |---|---|---|---|---|---|
 | | | | | | |
 
