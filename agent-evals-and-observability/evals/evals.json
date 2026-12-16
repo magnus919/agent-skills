@@ -784,7 +784,8 @@
         "Withholds a recall estimate from the rejection fraction alone.",
         "Samples accepted findings for independent adjudication.",
         "Samples rejected findings.",
-        "Includes apparently clean changes."
+        "Includes apparently clean changes.",
+        "Audits whole changes with reported findings for additional jointly missed defects."
       ]
     }
   ]
