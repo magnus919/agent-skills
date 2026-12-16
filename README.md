@@ -188,13 +188,13 @@ Create, adapt, and revise practical community guides with local evidence, partic
 
 Triage buyer questionnaires and overlapping obligations, compare evidence by scope and period, and assign open questions to reviewers.
 
-### [compliance-soc2](compliance-soc2/SKILL.md)
-
-Prepare a SOC 2 system description, evidence tests and CPA requests for a defined service and period.
-
 ### [compliance-iso27001](compliance-iso27001/SKILL.md)
 
 Compare certificate scope with actual services and prepare an ISMS treatment plan, Statement of Applicability and internal audit packet.
+
+### [compliance-soc2](compliance-soc2/SKILL.md)
+
+Prepare a SOC 2 system description, evidence tests and CPA requests for a defined service and period.
 
 ### [conditional-customer-success](conditional-customer-success/SKILL.md)
 
