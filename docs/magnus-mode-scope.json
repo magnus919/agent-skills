@@ -489,11 +489,11 @@
   },
   "product-discovery": {
     "scope": "route",
-    "description_sha256": "890a638000703d65ca4eeb8244046526398c296dc45b752a2d9f488bc9ba1e30"
+    "description_sha256": "df31e948dceff378650188813adcccad45975e614c9557e968766f7c0b912e5a"
   },
   "product-experimentation": {
     "scope": "route",
-    "description_sha256": "d27d87473702bf9a6ee048ca48c326bb0ba9f9a1dcc521068373b0fe855ba963"
+    "description_sha256": "2b43c59eaee2e58a921029aa9142f23a83db492574eefc1b94be52fdac93b32a"
   },
   "product-lifecycle": {
     "scope": "route",
@@ -505,7 +505,7 @@
   },
   "product-methodology": {
     "scope": "route",
-    "description_sha256": "8bd8bb44f8605a660acdf001019e70cf589cea4b5637e5a420c30f9a466a1a89"
+    "description_sha256": "6101e26e7f7cfe2fe7b4e03e7cb099c087e834fbbc58d368f6ab4bfa51cedaa7"
   },
   "product-operations-and-governance": {
     "scope": "route",
