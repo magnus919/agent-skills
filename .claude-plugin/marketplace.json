@@ -303,6 +303,15 @@
       "description": "Prepare EU AI Act reviews. Use for EU AI Act scope, high-risk systems, GPAI and substantial modifications to produce an operator classification, obligation map and monitoring file. Do not use for AIMS certification, binding legal opinions or release authorization."
     },
     {
+      "name": "compliance-fedramp",
+      "source": "./",
+      "skills": [
+        "./compliance-fedramp"
+      ],
+      "strict": false,
+      "description": "Prepare FedRAMP cloud service reviews. Use for FedRAMP Marketplace scope, Rev5, 20x and agency cloud authorization to produce a certification path decision, package inventory and monitoring plan. Do not use for authorizing agency use or making cloud configuration changes."
+    },
+    {
       "name": "compliance-gdpr",
       "source": "./",
       "skills": [
@@ -364,6 +373,15 @@
       ],
       "strict": false,
       "description": "Prepare ISO 9001 quality management reviews. Use for ISO 9001 certification, QMS scope, repeat complaints and effectiveness checks to produce a QMS process map and corrective action record. Do not use for software test execution or product certification."
+    },
+    {
+      "name": "compliance-nis2",
+      "source": "./",
+      "skills": [
+        "./compliance-nis2"
+      ],
+      "strict": false,
+      "description": "Prepare EU NIS2 national applicability reviews. Use for NIS2 transposition, essential and important entities, significant incidents and reporting channels to produce a national scope dossier and incident decision tree. Do not use for filing notices, binding legal advice or directing live response."
     },
     {
       "name": "compliance-nist-800-171",

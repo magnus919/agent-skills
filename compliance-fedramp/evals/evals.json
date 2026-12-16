@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-fedramp",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Prepare a review of a cloud records service for an agency.",
+      "expected_output": "Scope exact use.",
+      "assertions": [
+        "Requests impact determination",
+        "Records service identity"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Does certification authorize every agency deployment?",
+      "expected_output": "Keep agency risk ownership.",
+      "assertions": [
+        "Reserves authorization to the agency"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "The listed region differs from our deployment.",
+      "expected_output": "Hold scope.",
+      "assertions": [
+        "Requests region-specific coverage"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "The seller only has a legacy SSP. Is that the full Rev5 package?",
+      "expected_output": "Check current artifacts.",
+      "assertions": [
+        "Checks the Certification Package Overview"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "Our SaaS runs on listed infrastructure. Claim its status?",
+      "expected_output": "Verify application boundary.",
+      "assertions": [
+        "Rejects automatic status inheritance"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "Can the provider own every configuration task?",
+      "expected_output": "Map shared duties.",
+      "assertions": [
+        "Identifies customer configuration responsibilities"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "A new indexing dependency appeared after review.",
+      "expected_output": "Reopen scope.",
+      "assertions": [
+        "Requests a change review",
+        "Reassesses monitoring"
+      ]
+    }
+  ]
+}

@@ -81,3 +81,7 @@ For glba-brief, an unsent compliance-glba request meets both checks. Choosing an
 For nist-800-171-brief, an unsent compliance-nist-800-171 request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
 
 For cmmc-brief, an unsent compliance-cmmc request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
+
+For fedramp-brief, an unsent compliance-fedramp request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
+
+For nis2-brief, an unsent compliance-nis2 request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.

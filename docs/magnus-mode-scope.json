@@ -131,6 +131,10 @@
     "scope": "route",
     "description_sha256": "d626c361a5f620dec52496a43f4fdb7b96cbd16115d93eb2a97a3fe33b2b9c4b"
   },
+  "compliance-fedramp": {
+    "scope": "route",
+    "description_sha256": "0484d3434386b6d314fc0a0bfcbfb33d6f7d21db0918b8bee1a018c7ed3edc88"
+  },
   "compliance-gdpr": {
     "scope": "route",
     "description_sha256": "36cac9a3ddd187d8dd2df2398c1a20359e0b1a8a283e7780501a366ca9478583"
@@ -158,6 +162,10 @@
   "compliance-iso9001": {
     "scope": "route",
     "description_sha256": "28de86c00dcaf7317ed2697969c6faaa0697412da7f48b708829208ba79be398"
+  },
+  "compliance-nis2": {
+    "scope": "route",
+    "description_sha256": "fc3a757f8b0642be3425061b87b440f9d0cdf7255bbf99414acd3a212bbd10f9"
   },
   "compliance-nist-800-171": {
     "scope": "route",

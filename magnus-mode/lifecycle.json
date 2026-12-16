@@ -145,6 +145,8 @@
         "compliance-glba",
         "compliance-nist-800-171",
         "compliance-cmmc",
+        "compliance-fedramp",
+        "compliance-nis2",
         "compliance-soc2",
         "compliance-iso27001",
         "legal-strategy",

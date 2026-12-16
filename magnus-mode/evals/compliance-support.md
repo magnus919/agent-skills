@@ -39,3 +39,7 @@ For compliance-glba-risk-support select compliance-glba for a scope memo, safegu
 For compliance-nist-800-171-risk-support select compliance-nist-800-171 for a system security plan and objective evidence register. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
 
 For compliance-cmmc-risk-support select compliance-cmmc for a level, assessment, affirmation and supplier obligations register. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
+
+For compliance-fedramp-risk-support select compliance-fedramp for a certification path decision, package inventory and monitoring plan. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
+
+For compliance-nis2-risk-support select compliance-nis2 for a national scope dossier and incident decision tree. Delegating only to generic intake misses the named task. No support decision leaves it unshown.

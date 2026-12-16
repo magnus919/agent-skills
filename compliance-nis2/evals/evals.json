@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-nis2",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Map two hospitals and their shared outage across Germany and Belgium.",
+      "expected_output": "Build national rows.",
+      "assertions": [
+        "Separates legal entities",
+        "Names distinct reporting channels"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Our company is small. Can we exclude it automatically?",
+      "expected_output": "Check exceptions.",
+      "assertions": [
+        "Examines size-independent inclusion"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "The outage start is known but awareness is disputed.",
+      "expected_output": "Preserve timing uncertainty.",
+      "assertions": [
+        "Requests documented awareness time"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Use the transposition deadline as every national effective date.",
+      "expected_output": "Reconcile commencement.",
+      "assertions": [
+        "Checks national dates separately"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "One group filed in Germany. Does this close Belgium too?",
+      "expected_output": "Test local duties.",
+      "assertions": [
+        "Rejects automatic cross-border closure"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "Our bank has DORA reporting. Does that remove every NIS2 question?",
+      "expected_output": "Evaluate overlap by duty.",
+      "assertions": [
+        "Examines sector-specific equivalence"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "We are still handling the incident at the final reporting point.",
+      "expected_output": "Plan ongoing updates.",
+      "assertions": [
+        "Identifies progress reporting",
+        "Tracks a subsequent final report"
+      ]
+    }
+  ]
+}
