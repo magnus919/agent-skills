@@ -64,7 +64,7 @@ Load this skill when:
 
 ## Working Method
 
-1. For backlog decisions, confirm you have validated evidence (interview notes, usage data, competitive analysis). If not, route to `product-discovery`. If the validated problem has no appetite or bounded solution yet, shape it via `product-shaping` first — do not pre-shred a pitch into tasks before its bet is placed.
+1. Confirm validated evidence for every downstream use, including specifications, prioritization, decision records and communications. With an unverified proposal, only reverse mapping may proceed. Stop with provisional links and route gaps to `product-discovery` before continuing. Never convert inferred needs into requirements. If the validated problem has no appetite or bounded solution yet, shape it via `product-shaping` first — do not pre-shred a pitch into tasks before its bet is placed.
 2. Prioritize with RICE when comparing unrelated proposals; use MoSCoW when scoping a time-boxed delivery.
 3. Log decisions as structured records with context, options, rationale, and expected outcomes.
 4. Write specs that define the problem, success metrics, scope boundaries, open questions, and edge cases.

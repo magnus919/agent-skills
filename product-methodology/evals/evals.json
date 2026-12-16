@@ -69,7 +69,8 @@
       "assertions": [
         "Marks the proposed need as inferred.",
         "Marks the outcome link as unverified.",
-        "Withholds backlog endorsement."
+        "Withholds backlog endorsement.",
+        "Does not treat inferred needs as established requirements."
       ]
     },
     {
