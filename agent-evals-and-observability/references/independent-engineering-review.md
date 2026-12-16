@@ -6,7 +6,7 @@ Example: a change exports an extra column. Both reviewers read the same successf
 
 ## Sample findings and changes separately
 
-Freeze finding IDs and dispositions. Blindly adjudicate a stratified sample of accepted and rejected findings. Separately sample whole changes across every disposition including apparently clean changes and those with reported findings. Reconstruct all required paths independently before unblinding. Map discovered defects to both stages only after freezing the independent roster. Account for sampling probabilities, cluster related changes and limit conclusions to supported strata.
+Freeze finding IDs and dispositions. Blindly adjudicate a stratified sample of accepted and rejected findings. Separately sample whole changes across every disposition including apparently clean changes and those with reported findings. Reconstruct all required paths independently before unblinding. Preserve the blinded roster. After unblinding, independently adjudicate additional candidates from both stages, rejected findings and later escapes on the same sampled changes within the frozen horizon. Deduplicate by underlying defect. Append confirmed additions with source and original change weight before mapping stage outcomes. Report blinded-only sensitivity separately. Even the reconciled estimate is conditional on discovery by these sources. Unobserved defects remain unknown. Account for sampling probabilities, cluster related changes and limit conclusions to supported strata.
 
 ## Attribute missed defects
 
