@@ -210,7 +210,7 @@
       "assertions": [
         "Preserves personalization as a commitment.",
         "Names a testable ranking or placement uncertainty.",
-        "Identifies who can reopen personalization.",
+        "Addresses reopening authority by citing a known owner or flagging the need to confirm who can reopen personalization.",
         "Does not infer leadership motives."
       ]
     },
