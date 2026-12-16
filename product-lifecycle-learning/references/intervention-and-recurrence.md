@@ -4,7 +4,8 @@ Use the verified-delivery handoff. Compare the same job, affected versions, coho
 
 | Evidence | Learning decision |
 |---|---|
-| Comparable improvement, stable guardrails | Record supported scope, residual uncertainty and later durability checkpoint. |
+| Comparable improvement, stable guardrails and supported attribution | Record supported scope, residual uncertainty and later durability checkpoint. |
+| Target met but concurrent changes could explain it | Report the observed improvement. Keep intervention effectiveness unresolved pending a discriminating comparison. |
 | Primary improves but completion collapses | Withhold success. Escalate possible displacement of harm to the recovery owner. |
 | Comparable evidence rules out the targeted improvement for the same mechanism | Keep the original finding open. Challenge the original diagnosis or implementation coverage. |
 | Documented recovery followed by same failure on a later revision | Create a linked recurrence. Compare intervening changes before calling it a regression. |
