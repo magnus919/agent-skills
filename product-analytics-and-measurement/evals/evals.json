@@ -167,6 +167,16 @@
         "Uses comparable follow-up.",
         "Uses actual review time as denominator."
       ]
+    },
+    {
+      "id": "double-selection",
+      "prompt": "Of 1,000 eligible people, 200 are recorded and 12 of 20 highlighted users struggle. Estimate prevalence.",
+      "expected_output": "Bound inference to the selected users.",
+      "assertions": [
+        "Separates recording from highlight selection.",
+        "Limits the observed 12 of 20 fraction to highlighted people.",
+        "Declines a population estimate from the shortlist alone."
+      ]
     }
   ]
 }

@@ -206,6 +206,16 @@
         "Provides targeted edits and keeps partial work available when the reviewer resumes.",
         "Separates factual correction, preference and changed intent in the worked flow."
       ]
+    },
+    {
+      "id": "keyboard-card",
+      "prompt": "The replay looks stuck. Pointer users finish while keyboard users cannot reach the control. What do we inspect?",
+      "expected_output": "Prioritize input-specific diagnosis.",
+      "assertions": [
+        "Tests keyboard focus reachability.",
+        "Checks whether keyboard activation completes the task when focus is available.",
+        "Checks whether reconstruction omitted feedback."
+      ]
     }
   ]
 }

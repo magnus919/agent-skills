@@ -176,3 +176,7 @@ When adoption metrics use engineering activity, count completed user outcomes ac
 ## Exposure in review queues
 
 Measure how placement affects which findings receive review. See [attention and exposure measurement](references/attention-and-exposure-measurement.md).
+
+## Behavioral evidence coverage
+
+Check how recording selection affects estimates of customer friction. See [attention and exposure measurement](references/attention-and-exposure-measurement.md).

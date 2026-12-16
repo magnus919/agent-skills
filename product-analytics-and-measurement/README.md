@@ -36,6 +36,7 @@ No API keys, external services, or software dependencies are required. The skill
 
 ## Triggers
 
+- Check how recording selection affects estimates of customer friction.
 - Measure how placement affects which findings receive review.
 
 Load this skill when the user asks about:

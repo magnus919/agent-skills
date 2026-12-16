@@ -36,6 +36,8 @@ If you already use other product skills (product-methodology, data-scientist, re
 
 ## Triggers
 
+- Choose a test that distinguishes a hidden control from delayed feedback.
+
 Load this skill when you need to:
 
 - Design and run a product experiment from scratch

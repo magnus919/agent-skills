@@ -142,3 +142,7 @@ For full stakeholder discovery before handing off to SDD Phase 1 (SPECIFY), use 
 - [ ] Gaps, deferred decisions, and avoided topics documented?
 - [ ] Stakeholder validation loop completed?
 - [ ] Interpretation audit trail preserved for handoff?
+
+## Observed friction
+
+Investigate repeated actions before turning them into feature requests. See [behavioral evidence discovery](references/behavioral-evidence-discovery.md), [observed friction investigation](templates/observed-friction-investigation.md).

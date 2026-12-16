@@ -8,6 +8,16 @@
         "Holds the candidate because acceptance and abandonment violate the declared rule.",
         "Compares coarse signals with granular corrections on independently judged outcomes."
       ]
+    },
+    {
+      "id": "fewer-clicks",
+      "prompt": "A progress indicator reduced repeated clicks but completion dropped. Navigation also changed. Should we roll out?",
+      "expected_output": "Hold and distinguish mechanisms.",
+      "assertions": [
+        "Flags the completion guardrail.",
+        "Withholds general rollout pending investigation.",
+        "Separates navigation from feedback effects."
+      ]
     }
   ]
 }

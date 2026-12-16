@@ -31,6 +31,7 @@ Expect a focused first question, followed by a small proposed patch and clearly 
 
 ## Triggers
 
+- Investigate repeated actions before turning them into feature requests.
 - External customer demand or problem severity is unproven.
 - A vague product idea needs concrete requirements.
 - Stakeholders disagree or interview notes need synthesis.
