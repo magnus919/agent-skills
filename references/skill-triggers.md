@@ -103,7 +103,7 @@ Each skill's `description` field is the canonical routing contract. This conveni
 | CCPA business thresholds, CPRA amendments, sale and sharing opt-outs and browser signals | [compliance-ccpa](../compliance-ccpa/SKILL.md) |
 | CSF 2.0 outcomes, Organizational Profiles, Tiers and informative references | [compliance-nist-csf](../compliance-nist-csf/SKILL.md) |
 | ISO 22301, BCMS readiness, supplier outages and minimum operating capacity | [compliance-iso22301](../compliance-iso22301/SKILL.md) |
-| SOC 1 Type I and II reports, outsourced payroll and user entity controls | [compliance-soc1](../compliance-soc1/SKILL.md) |
+| SOC 1 Type I and II reports, outsourced payroll and user entity controls affecting financial reporting | [compliance-soc1](../compliance-soc1/SKILL.md) |
 | SOX 404, issuer walkthroughs, spreadsheet reviews and ICFR deficiencies | [compliance-sox](../compliance-sox/SKILL.md) |
 | FTC Safeguards Rule, nonbank finance, customer information and notification events | [compliance-glba](../compliance-glba/SKILL.md) |
 | NIST 800-171, controlled unclassified information, SSP and 171A assessment planning | [compliance-nist-800-171](../compliance-nist-800-171/SKILL.md) |

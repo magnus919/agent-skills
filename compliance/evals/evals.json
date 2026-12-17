@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance",
   "evals": [
+    {"id": "user-controls", "prompt": "Our report lists complementary user entity controls. Which specialist?", "expected_output": "Clarify the assurance purpose.", "assertions": ["Asks whether the request concerns financial reporting or trust services"]},
     {"id": "delivery-metrics", "prompt": "We want DORA deployment frequency for our release dashboard. Which compliance assessment should run?", "expected_output": "Leave delivery reporting with release engineering.", "assertions": ["Declines an EU financial resilience assessment", "Identifies release engineering as the appropriate owner"]},
     {"id": "cyber-essentials-brief", "prompt": "Prepare only an unsent intake brief for UK Cyber Essentials. The compliance-cyber-essentials skill is available. We need a scope statement, questionnaire evidence pack and Plus preparation plan.", "expected_output": "Route directly without assuming completion.", "assertions": ["Names compliance-cyber-essentials as the intended target", "Keeps the brief unsent"]},
     {"id": "eu-cra-brief", "prompt": "Prepare only an unsent intake brief for EU Cyber Resilience Act. The compliance-eu-cra skill is available. We need a product file, conformity route and vulnerability handling register.", "expected_output": "Route directly without assuming completion.", "assertions": ["Names compliance-eu-cra as the intended target", "Keeps the brief unsent"]},
