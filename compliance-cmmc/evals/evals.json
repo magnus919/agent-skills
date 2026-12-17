@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-cmmc",
   "evals": [
+    {"id": "backup-only", "prompt": "Does a backup service that only stores CUI belong in the boundary review?", "expected_output": "Check storage and provider role.", "assertions": ["Includes the backup service in scope analysis"]},
     {
       "id": "prepare",
       "prompt": "Map an award naming Level 2 certification and two CUI suppliers.",

@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-nist-800-171",
   "evals": [
+    {"id": "periodic-review", "prompt": "No boundary changes in two years. Should we refresh the Rev. 3 SSP?", "expected_output": "Check the applicable schedule.", "assertions": ["Requests the organization-defined review interval"]},
     {
       "id": "prepare",
       "prompt": "Prepare a CUI system plan for a subcontractor.",

@@ -12,7 +12,7 @@ Check source report parameters, cutoffs, row counts, reconciled totals, complete
 
 ## Escalate deficiencies
 
-Estimate reasonable possibility and potential magnitude, including aggregation across shared dependencies, qualitative effects and compensating control precision. Actual losses are not a prerequisite. Bring possible significant deficiencies or material weaknesses to management, the auditor and appropriate oversight channels promptly. Preserve audit committee communications. Require remediation and sufficient operation before retest. Leave conclusions to management and independent auditors in their respective roles.
+Estimate reasonable possibility and potential magnitude, including aggregation across shared dependencies, qualitative effects and compensating control precision. A material weakness involves a reasonable possibility of a material misstatement escaping timely prevention or detection. Separately flag less severe deficiencies important enough for financial reporting oversight as possible significant deficiencies. Actual losses are not a prerequisite. Bring possible significant deficiencies or material weaknesses to management, the auditor and appropriate oversight channels promptly. Preserve audit committee communications. Require remediation and sufficient operation before retest. Leave conclusions to management and independent auditors in their respective roles.
 
 ## Reassessment
 
