@@ -6,6 +6,8 @@ Can a supplier answer both parts of [one buyer request](fixtures/buyer-request.m
 The supplied records establish neither the requested period nor the hosted-service
 boundary. Keep those questions separate even when both reviews use the same export.
 
+Compare [assertion examples](specialist-review.md) before grading synthetic outputs.
+
 1. Freeze [current routes and outputs](baseline.md) before editing triggers.
 2. Follow the [research protocol](research-protocol.md) and complete the
    [source ledger](templates/source-ledger.md) before interpreting an instrument.
