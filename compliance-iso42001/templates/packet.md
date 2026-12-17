@@ -8,7 +8,7 @@ Source ID / locator / authority / governing dates / edition / rights / next chec
 
 AIMS boundary / service and version / organization role / lifecycle stage and accountable owner —
 Affected group / use and foreseeable misuse / impact / likelihood and severity / uncertainty —
-Risk treatment / control and exclusion rationale / residual authority / Statement of Applicability —
+Risk treatment / control, implementation status, evidence and exclusion rationale / residual authority / Statement of Applicability —
 Supplier change / assurance evidence / acceptance criteria / rollback / monitoring —
 Audit scope and independence / management review / resource decision / reassessment —
 

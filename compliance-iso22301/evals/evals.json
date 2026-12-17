@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-iso22301",
   "evals": [
+    {"id": "window-proof", "prompt": "We needed 80 per hour for two hours by noon. The exercise report just says 165 orders. Pass?", "expected_output": "Require time-bounded throughput evidence.", "assertions": ["Checks both hourly windows", "Checks when service met the target"]},
     {
       "id": "prepare",
       "prompt": "Design a supplier outage exercise for order processing.",

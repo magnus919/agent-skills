@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-soc1",
   "evals": [
+    {"id": "implementation", "prompt": "We have documented designs at year-end. Does that settle Type I readiness?", "expected_output": "Check actual implementation at that date.", "assertions": ["Requests evidence the described controls were in place"]},
     {
       "id": "prepare",
       "prompt": "Map outsourced payroll to our ledger for audit planning.",

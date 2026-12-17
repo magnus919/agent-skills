@@ -2,11 +2,11 @@
 
 ## Determine the business and covered records
 
-Test the for-profit, doing-business, collection and purpose decisions in Civil Code §1798.140(d). For the ordinary business path compare preceding calendar year gross revenue to the indexed threshold for the review year. Independently check annual buying, selling or sharing of personal information of at least 100,000 consumers or households, and the 50% revenue route for selling or sharing. Examine affiliate and other statutory paths separately. Apply §1798.145 exclusions to the specific entity or data described. Do not extend a health or financial data exclusion across unrelated advertising records.
+Test the for-profit, doing-business, collection directly or on the entity's behalf and determination of purposes and means alone or jointly in Civil Code §1798.140(d). For the ordinary business path compare preceding calendar year gross revenue to the indexed threshold for the review year. Independently check annual buying, selling or sharing of personal information of at least 100,000 consumers or households, and the 50% revenue route for selling or sharing. Examine affiliate and other statutory paths separately. Apply §1798.145 exclusions to the specific entity or data described. Do not extend a health or financial data exclusion across unrelated advertising records.
 
 ## Inspect the exchange
 
-Trace collection, disclosure and reuse. Distinguish consideration for sale from cross-context behavioral advertising for sharing. Check actual service provider or contractor restrictions, combining, monitoring, onward terms and conduct. Record notice at collection, purpose and retention limits. Examine sensitive information uses and the right to limit separately from sale or sharing. Check age-specific authorization rules.
+Trace collection, disclosure and reuse. Distinguish consideration for sale from cross-context behavioral advertising for sharing. Check actual service provider or contractor restrictions, combining, monitoring, onward terms and conduct. Record notice at collection, purpose and retention limits. Examine sensitive information uses and the right to limit separately from sale or sharing. Compare the notice's sale and sharing statements by category to actual disclosures. Check age-specific authorization rules. Verify applicable opt-out methods under §7026, including the additional method for online collection. Check link placement and conditions for any claimed link exception independently of signal processing.
 
 ## Follow the request
 

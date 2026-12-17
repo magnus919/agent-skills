@@ -4,7 +4,7 @@
 
 1. Check Articles 2–3 for the AI definition, exclusions, establishment, placing, deployment and Union use of outputs. Record provider, product manufacturer, importer, distributor, deployer and representative separately. Screen Article 5 practices first. Escalate plausible prohibitions before discussing conformity.
 2. Check Article 6(1) product or safety component status and required third-party assessment under Annex I legislation. Separately match actual intended use to Article 6(2) and Annex III. Analyze the narrow Article 6(3) conditions and profiling constraint before relying on an exception. Document reasons and registration questions.
-3. Check Article 50 disclosures independently, including interaction and synthetic content. Evaluate model supply under Chapter V separately from the application. Examine general-purpose model status, provider documentation, downstream information, copyright and training summary duties, exceptions and systemic risk triggers.
+3. Check Article 50 disclosures independently, including interaction and synthetic content. Evaluate model supply under Chapter V separately from the application. Examine general-purpose model status, provider documentation, downstream information, copyright and training summary duties, exceptions and systemic risk triggers. If systemic risk applies, check Article 55 model evaluation records, risk assessment and mitigation, serious incident tracking and reporting to the competent recipients, and cybersecurity protections for the model and infrastructure.
 
 ## Trace change and timing
 
