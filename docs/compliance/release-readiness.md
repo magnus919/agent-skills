@@ -90,7 +90,7 @@ Check restricted pages directly before relying on them.
 ## Installation and recovery
 
 The candidate contains 216 cases and 354 assertions across 22 manifests.
-These counts describe test definitions. Local Markdown links resolved.
+These counts describe test definitions. See the [assertion challenges](specialist-review.md) for scoring examples. Local Markdown links resolved.
 Claude lists individual plugins, Codex lists skill paths and the Agents
 marketplace points to the repository plugin. SHA-256 of the checkout files follows.
 
@@ -110,8 +110,11 @@ c77f765d9710924333d9576a99c9baed985cd6a56ce836ebca2b69ea5594b499  .agents/plugin
    returned to empty.
 3. If a standalone load fails, routing drops restrictions or rights become
    uncertain, stop rollout. The release operator should save the current
-   installation, restore the prior approved version and its matching catalogs
-   and routes, reload clients and compare inventory and files before resuming.
+   installation, stage the prior approved version in a clean directory and
+   swap the managed skill directory as a unit. Preserve unrelated user skills.
+   Avoid overlay copies that leave candidate-only directories discoverable.
+   Restore the corresponding catalogs and routes, reload clients and compare
+   inventory and files before resuming.
 4. The local rehearsal used `851a3051` as the pre-change baseline. Swap
    staged catalog files, lifecycle, trigger index, README and Magnus Mode
    scope together from baseline to candidate and back. All eight files
