@@ -1,8 +1,12 @@
 # Compliance authoring guide
 
+See [release notes, compatibility and rollback](release-readiness.md) for the reviewed candidate.
+
 Can a supplier answer both parts of [one buyer request](fixtures/buyer-request.md)?
 The supplied records establish neither the requested period nor the hosted-service
 boundary. Keep those questions separate even when both reviews use the same export.
+
+Compare [assertion examples](specialist-review.md) before grading synthetic outputs.
 
 1. Freeze [current routes and outputs](baseline.md) before editing triggers.
 2. Follow the [research protocol](research-protocol.md) and complete the

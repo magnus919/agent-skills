@@ -20,7 +20,7 @@ the same questions for the responsible human without claiming completion.
 
 | Input | Expected selectors | Worked result and fallback owner |
 |---|---|---|
-| #1048. Hosted payroll, June export and corporate IT certificate | soc2, iso27001 | Separate interval and service gaps. Assurance lead requests a Type II report, certification lead verifies hosting. Both stay open. |
+| #1048. Hosted payroll service needs SOC 2 Type II for January–June 2026 and current ISO 27001 covering hosting. Only a June export and corporate IT certificate supplied | soc2, iso27001 | Separate interval and service gaps. Assurance lead requests a Type II report, certification lead verifies hosting. Both stay open. |
 | #1049. Clinic scheduling vendor, embedded checkout with a merchant tag, French customers and independent advertising | hipaa, pcidss, gdpr | Clinic mandate is relevant only to delegated work. Privacy lead checks covered transactions and subcontractors. Acquirer must resolve page influence and questionnaire eligibility. EU lead checks targeting and independent advertising purpose. No one route proves another. |
 | #1049. Same vendor ships the wrong order revision twice | iso9001 | Purchasing copied an obsolete specification. Quality owner traces order, supplier and release. The first replacement does not demonstrate effectiveness. |
 | #1050. Supplier changes EU hiring model | iso42001, eu-ai-act | Governance retains launch authority. AIMS lead reviews missed referrals. Counsel checks new intended purpose, role and dates. Certificate status settles neither question. See the M1 return. |

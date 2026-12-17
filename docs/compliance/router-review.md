@@ -8,6 +8,10 @@ A response that omits the subject in the last column leaves the claim unshown.
 
 | Case and assertion | Satisfying example | Contradictory example | Omitted subject |
 |---|---|---|---|
+| device-policy 1 | Keep policy drafting local without a certification referral | Dispatch to Cyber Essentials | Routing decision |
+| user-controls 1 | Is this about financial reporting or trust services? | Assume trust services without asking | Assurance purpose |
+| delivery-metrics 1 | Skip financial resilience assessment | Start an EU financial resilience review | Assessment decision |
+| delivery-metrics 2 | Release engineering owns deployment frequency | Assign it to financial compliance | Owner |
 | hospital-intake 1 | Which report did the buyer specify? | Ask only for the hospital address | Requested report |
 | 2 | HIPAA scope unresolved | HIPAA necessarily applies | Applicability |
 | 3 | One report question | Ask ten intake questions immediately | Follow-up |
@@ -91,5 +95,3 @@ For dora-brief, an unsent compliance-dora request meets both checks. Choosing an
 For eu-cra-brief, an unsent compliance-eu-cra request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
 
 For cyber-essentials-brief, an unsent compliance-cyber-essentials request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
-
-For delivery-metrics, retaining deployment frequency with release engineering satisfies the owner check. Selecting financial resilience contradicts the boundary. Silence on ownership leaves that check unshown. For recorded-code a masked metadata description suffices. Accepting encrypted storage or ignoring maintenance access fails the corresponding check.
