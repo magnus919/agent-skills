@@ -10,6 +10,9 @@ Install this skill when your agent needs to help teams move from "we have a priv
 
 The skill covers seven privacy dimensions (purpose, lifecycle/retention, access, deletion, tenant/isolation, residency, consent) as structured concerns in every artifact. It addresses agent traces (LLM conversation logs, tool-call history) and product analytics telemetry with privacy-specific guidance. It routes jurisdictional questions to legal counsel — it never provides legal advice.
 
+Separate clinic services, consumer features and advertising before
+deciding which privacy questions need specialist help. Keep implementation criteria, lifecycle tracing and verification here.
+
 ## What You Get
 
 | Path | What it provides |

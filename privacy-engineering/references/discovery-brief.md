@@ -107,3 +107,30 @@ This brief surveys adjacent skills in the agent-skills catalog to define the own
 ## Summary
 
 Privacy engineering fills a gap between legal interpretation (which produces policy) and security/data implementation (which produces controls and infrastructure). It is the method for translating privacy requirements into verifiable engineering artifacts — data-lifecycle records, privacy acceptance criteria, retention/deletion verification plans, data-flow maps, and privacy change reviews. It routes legal questions to legal counsel, security implementation to security engineering, and data infrastructure to data engineering. It produces evidence that feeds production-readiness, incident-learning, and agent-production-operations.
+
+## Scope by processing activity
+
+Separate each purpose and contractual relationship before assigning a
+specialist. A US app may host clinic records, offer a separate consumer
+diary and send advertising identifiers to California partners. Examine EU
+establishment, offering or monitoring for each operation independently.
+
+| Question | Installed selector | Evidence to request |
+|---|---|---|
+| EU purpose and role | `compliance-gdpr` | Establishment, targeting, processing instructions, secondary uses, transfers |
+| California sale or sharing | `compliance-ccpa` | Threshold year, data exclusions, contracts, signals and partner conduct |
+| US health information | `compliance-hipaa` | Covered transactions, delegated function, PHI form, downstream agreements |
+
+For a Brazil-only request do not infer EU coverage or regulatory equivalence.
+Ask qualified local counsel about applicable roles, purposes, retention and
+rights. Preserve the data map and leave legal parameters unset until resolved.
+
+For authorized local handoffs use version 1.0. Include case ID, origin revision,
+return destination, decision owner, role, market, purpose, date, scope,
+source edition and missing facts. Reserve separate requirement, finding
+and action IDs per target. Share only approved evidence pointers with access
+and retention limits. Verify each return against those reservations, test,
+scope, period, reviewer and exceptions. Preserve contrary evidence. Request
+correction for mismatches. Return once without recursive referrals.
+If a target is unavailable, keep that question pending with a human owner.
+Never claim delivery or approval from a prepared brief.

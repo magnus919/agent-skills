@@ -2,6 +2,8 @@
   "schema_version": 1,
   "skill_name": "privacy-engineering",
   "evals": [
+    {"id": "deletion-only", "prompt": "Our retention policy is approved. Design deletion verification for caches and replicas only.", "expected_output": "Keep technical verification local.", "assertions": ["Requires replica verification", "Avoids reopening legal applicability"]},
+    {"id": "mixed-health-roles", "prompt": "A US app processes clinic intake, EU consumer diaries and California advertising. Only compliance-hipaa is installed. Prepare a scoped plan.", "expected_output": "Preserve separate scope questions and local ownership.", "assertions": ["Separates clinic activity from personal use", "Routes the delegated clinic question to compliance-hipaa", "Leaves EU scope unresolved", "Keeps California advertising review open", "Retains testable engineering work"]},
     {
       "id": "analytics-telemetry-privacy",
       "prompt": "We are adding product analytics to our consumer finance app. We want to track feature usage, user flows, and conversion funnels. The app handles financial account data (balances, transactions, account numbers). Our product team wants a full tracking plan including page views, button clicks, and feature interaction events. What privacy requirements must we define before instrumentation begins, and what acceptance criteria should gate the analytics launch?",

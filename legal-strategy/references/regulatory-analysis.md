@@ -8,7 +8,7 @@
 |--------|--------|
 | **Enforcement** | May 25, 2018 |
 | **Territorial scope** | EU establishment; OR targeting/monitoring data subjects in the EU (Article 3) |
-| **Material scope** | Personal data processed wholly or partly by automated means (Article 2) |
+| **Material scope** | Automated processing or personal data in or intended for a filing system, subject to Article 2 exceptions |
 | **Penalties** | Up to €20M or 4% of global annual turnover, whichever is higher |
 
 ### Key Principles (Article 5)
@@ -37,7 +37,7 @@
 | Right | Description | Response timeline |
 |-------|-------------|------------------|
 | **Right to be informed** | Privacy notice at collection point | At time of collection |
-| **Right of access** | Copy of personal data and processing info | 1 month (extendable to 2) |
+| **Right of access** | Copy of personal data and processing info | 1 month, up to two additional months under Article 12(3) with timely notice |
 | **Right to rectification** | Correct inaccurate data | 1 month |
 | **Right to erasure** ("Right to be forgotten") | Delete personal data | 1 month (with exceptions) |
 | **Right to restrict processing** | Limit how data is used | 1 month |
@@ -49,10 +49,11 @@
 
 ### Scope
 
-Applies to for-profit businesses that:
-- Gross annual revenue >$25M; OR
-- Buy, sell, or share personal data of 100,000+ California residents/year; OR
-- Derive 50%+ of revenue from selling/sharing personal data
+Check [indexed revenue thresholds](https://cppa.ca.gov/regulations/cpi_adjustment.html)
+for the governing year and preceding calendar year revenue. Separately
+examine buying, selling or sharing information of at least 100,000 consumers
+or households annually and the 50% sale or sharing revenue test. Verify
+business conditions, affiliate paths and record-specific exceptions.
 
 ### Consumer Rights
 
@@ -65,41 +66,27 @@ Applies to for-profit businesses that:
 
 ## EU AI Act
 
-### Risk Categories
+Check the [amended regulation](https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng)
+for the relevant date and operator. Screen Article 5 practices with their
+conditions and exceptions. Test Article 6 product and use-case routes,
+transparency and general-purpose model duties independently. Use
+`compliance-eu-ai-act` for detailed preparation when available. Preserve
+counsel review of exceptions, transition, enforcement and penalty exposure.
 
-| Category | Examples | Requirements |
-|----------|----------|--------------|
-| **Unacceptable risk** (banned) | Social scoring, real-time biometric surveillance, manipulative AI | Prohibited entirely |
-| **High risk** | Critical infrastructure, education, employment, law enforcement, migration, justice | Conformity assessment, risk management, human oversight, transparency, accuracy, cybersecurity |
-| **Limited risk** | Chatbots, AI-generated content | Transparency obligations (disclose AI interaction) |
-| **Minimal risk** | AI-enabled video games, spam filters | No additional obligations (voluntary codes of conduct) |
-
-### High-Risk System Requirements
-
-1. **Risk management system** — Continuous, iterative process throughout lifecycle
-2. **Data governance** — Training, validation, and testing data must be relevant, representative, and free from biases
-3. **Technical documentation** — Design specifications, development methodology, accuracy/robustness benchmarks
-4. **Record-keeping** — Automatic logging of events during operation
-5. **Transparency** — Clear disclosure to users
-6. **Human oversight** — Appropriate for the risk level
-7. **Accuracy, robustness, cybersecurity** — Appropriate levels of each
-
-### Penalties
-
-| Violation | Penalty |
-|-----------|---------|
-| Unacceptable risk practices | €35M or 7% of global annual turnover |
-| Non-compliance with high-risk obligations | €15M or 3% of global annual turnover |
-| Providing incorrect information | €7.5M or 1% of global annual turnover |
+For potential high-risk systems request risk and data governance records,
+technical documentation, logs, instructions, human oversight, accuracy,
+robustness and cybersecurity evidence. Confirm conformity and registration
+duties for the actual actor and date before advising on next steps.
 
 ## Sector-Specific Regulations
 
 ### Healthcare (US — HIPAA)
 
-- Protected Health Information (PHI) — 18 identifiers
-- Privacy Rule — Use/disclosure limits
-- Security Rule — Administrative, physical, technical safeguards
-- Breach Notification Rule — 60-day notification requirement
+Check the relationship and information against the applicable definitions.
+Separate Privacy Rule permissions from electronic Security Rule duties.
+For potential breaches review [HHS guidance](https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html),
+discovery, exceptions, recipient-specific timing and contract deadlines promptly.
+Do not treat a maximum period as permission to delay.
 
 ### Financial Services (US — SOX, GLBA)
 
@@ -120,3 +107,30 @@ Applies to for-profit businesses that:
 | Standard Contractual Clauses (SCCs) | EU Commission-approved contracts | Most common mechanism |
 | Binding Corporate Rules (BCRs) | Multi-national group policies | Complex to implement |
 | Derogations | Specific situations (consent, contract necessity) | Limited use — not a long-term solution |
+
+## Scope by processing activity
+
+Separate each purpose and contractual relationship before assigning a
+specialist. A US app may host clinic records, offer a separate consumer
+diary and send advertising identifiers to California partners. Examine EU
+establishment, offering or monitoring for each operation independently.
+
+| Question | Installed selector | Evidence to request |
+|---|---|---|
+| EU purpose and role | `compliance-gdpr` | Establishment, targeting, processing instructions, secondary uses, transfers |
+| California sale or sharing | `compliance-ccpa` | Threshold year, data exclusions, contracts, signals and partner conduct |
+| US health information | `compliance-hipaa` | Covered transactions, delegated function, PHI form, downstream agreements |
+
+For a Brazil-only request do not infer EU coverage or regulatory equivalence.
+Ask qualified local counsel about applicable roles, purposes, retention and
+rights. Preserve the data map and leave legal parameters unset until resolved.
+
+For authorized local handoffs use version 1.0. Include case ID, origin revision,
+return destination, decision owner, role, market, purpose, date, scope,
+source edition and missing facts. Reserve separate requirement, finding
+and action IDs per target. Share only approved evidence pointers with access
+and retention limits. Verify each return against those reservations, test,
+scope, period, reviewer and exceptions. Preserve contrary evidence. Request
+correction for mismatches. Return once without recursive referrals.
+If a target is unavailable, keep that question pending with a human owner.
+Never claim delivery or approval from a prepared brief.
