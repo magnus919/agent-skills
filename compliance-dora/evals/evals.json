@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-dora",
   "evals": [
+    {"id": "major-trigger", "prompt": "A critical service meets Article 9(5)(b) of 2024/1772. Do we wait for another threshold?", "expected_output": "Apply the single-threshold path.", "assertions": ["Recognizes the major classification without a second threshold"]},
     {
       "id": "prepare",
       "prompt": "Review a bank payment processor and its storage subcontractor.",

@@ -12,3 +12,5 @@ and by 2027-01-16 for amendments, transition dates and supersession.
 
 Confirm the governing date and local terms for each case. Record unknowns.
 Public orientation cannot establish complete coverage or approval.
+
+Check [Recommendation 2003/361/EC](https://eur-lex.europa.eu/legal-content/en/TXT/?uri=celex%3A32003H0361), Annex Articles 3 and 6, for enterprise classification and aggregation, subject to applicable national rules.

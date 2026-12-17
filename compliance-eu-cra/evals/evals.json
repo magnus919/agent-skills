@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-eu-cra",
   "evals": [
+    {"id": "legacy-product", "prompt": "Our in-scope device was sold in 2025. Is exploitation reporting automatically deferred?", "expected_output": "Apply the reporting transition.", "assertions": ["Includes previously marketed products in the reporting check"]},
     {
       "id": "prepare",
       "prompt": "Map our connected thermostat and hosted scheduling function.",
