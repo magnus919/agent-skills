@@ -1,0 +1,39 @@
+name: Publish reviewed release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        description: Numeric GitHub draft release ID
+        required: true
+        type: string
+      digest:
+        description: SHA-256 from the reviewed release_notes.py check
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-catalog
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify the reviewed draft and publish the same notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ inputs.release_id }}
+          DIGEST: ${{ inputs.digest }}
+        run: python3 scripts/release_notes.py publish "$RELEASE_ID" "$DIGEST"

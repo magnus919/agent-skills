@@ -10,3 +10,4 @@ docs/experiments/agent-ui/test_synthetic_matrix.py
 docs/experiments/agent-ui/test_live_fixture.py
 scripts/droid-nous/test_review.py
 scripts/test_compliance_pilot.py
+scripts/test_release_notes.py

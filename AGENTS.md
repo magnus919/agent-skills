@@ -240,3 +240,13 @@ When a PR resolves an issue, use a GitHub closing keyword in the PR body — `Cl
 **Skill body too large:** The agent's context window may be full. The spec recommends under 5,000 tokens per skill. If a skill is exceeding this, its content can be further split into references.
 
 **Reference file not found:** All file references use relative paths from the skill's directory root. If a reference is missing, check that the file exists at the path specified.
+
+## Catalog release announcements
+
+Follow [the release notes standard](docs/release-notes.md) for every catalog
+release. Compare the previous published tag with the draft commit, inventory
+new, changed and retired skills, and read the relevant READMEs and SKILL.md
+files. Feature any substantial additions without a limit on highlights.
+Describe broad capabilities, link every new skill and preserve the generated
+changelog. Check the saved draft and use the reviewed publication workflow
+only after release authorization.
