@@ -176,3 +176,11 @@ A maintainer may ask for an issue before reviewing a large design change. Small 
 ## License
 
 By contributing, you agree that your contribution is released under the MIT License in this repository.
+
+## Release notes
+
+Follow [Writing and publishing catalog releases](docs/release-notes.md).
+Release Please prepares a draft. Review the changes since the previous tag
+and write a plain-language overview with linked capability descriptions,
+meaningful updates and migration guidance above the generated changelog.
+Validate the saved draft before publishing through **Publish reviewed release**.
