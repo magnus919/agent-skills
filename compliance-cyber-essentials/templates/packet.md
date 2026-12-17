@@ -10,7 +10,7 @@ Certificate type / procurement deadline / assessment version / scope and exclusi
 Sites and users / devices and ownership / operating systems and support end dates —
 Service and admin roles / applicant and provider duties / assurance evidence —
 Control / question ID / answer basis / exceptions / corrective action / retest —
-Plus assessor / same-scope confirmation / sample readiness / assessment and renewal dates —
+Base certificate issue date / Plus completion deadline / Plus assessor / same-scope confirmation / sample readiness / assessment and renewal dates —
 
 ## Trace each decision
 
