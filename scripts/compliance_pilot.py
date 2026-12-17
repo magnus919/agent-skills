@@ -38,7 +38,7 @@ def plan() -> list[Job]:
         cases["P" + item[:2]] = intro + "\n" + item[2:].strip()
     if list(cases) != ["B1", "P01", "P02", "P03"]:
         raise ValueError("Unexpected case roster")
-    baseline = read("security-audit-methodology/SKILL.md")
+    baseline = read(common + "audit-baseline.txt")
     decisions = read("compliance/references/decisions.md")
     table, examples = decisions.split("## Worked comparison")
     _, routes = examples.split("## soc2 requests")

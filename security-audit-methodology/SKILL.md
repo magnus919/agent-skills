@@ -24,7 +24,7 @@ Security is not a checklist — it's a posture. This methodology covers systemat
 | Threat modeling — STRIDE, attack trees, trust boundaries | General code review — that's the qa-methodology |
 | Vulnerability assessment — classification, severity, reproduction | Performance analysis — that's the systematic-debugging |
 | Security architecture review — authn/authz, data flow, secrets management | Operational reliability — that's SRE |
-| Dependency analysis — supply chain, known vulnerabilities, license risk | Compliance certification — that's legal |
+| Dependency analysis — supply chain, known vulnerabilities, license risk | Assurance opinions and certificates — independent issuers |
 | Security testing guidance — fuzzing, SAST/DAST integration | Incident response execution — that's SRE/on-call |
 
 ## Reference Files
@@ -35,6 +35,15 @@ Security is not a checklist — it's a posture. This methodology covers systemat
 | `references/vulnerability-classification.md` | Assessing a finding — CVSS scoring, CWE mapping, severity triage, exploitability assessment |
 | `references/security-architecture-dependency-audit.md` | Reviewing authentication (OAuth 2.0, OIDC, SAML, mTLS), authorization (RBAC/ABAC/ReBAC), session management, secrets management, and dependency/supply chain security (SBOM, CVE matching, license analysis, SLSA framework) |
 | [Agent permission audit](references/agent-permission-audit.md) | Reviewing whether a built agent and its tools or MCP servers enforce granted authority through to a business action |
+
+## When not to use
+
+Keep authorized technical reviews here. For an ambiguous audit ask what
+the recipient needs before collecting records. A request for independent
+assurance goes to `compliance` for triage or directly to an installed
+`compliance-soc2`, `compliance-iso27001` or `compliance-cyber-essentials`
+when named. Follow [evidence boundaries](references/assurance.md).
+No specialist is required to complete a defensive review.
 
 ## Core Principles
 

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-cyber-essentials",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Prepare a Plus packet for remote employees using cloud mail.",
+      "expected_output": "Map devices and shared duties.",
+      "assertions": [
+        "Checks remote access devices",
+        "Records applicant cloud responsibilities"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Can our questionnaire alone establish Plus?",
+      "expected_output": "Separate assurance levels.",
+      "assertions": [
+        "Requires technical verification"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "The operating system supplier support date is missing.",
+      "expected_output": "Hold the affected answer.",
+      "assertions": [
+        "Requests support evidence"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Can I copy a 2024 questionnaire into a new Danzell assessment?",
+      "expected_output": "Reconcile versions.",
+      "assertions": [
+        "Checks applicable start date"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "We omitted employee-owned phones reading company mail.",
+      "expected_output": "Review actual usage.",
+      "assertions": [
+        "Rejects exclusion by ownership alone"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "The cloud provider is certified. Does that prove tenant MFA?",
+      "expected_output": "Require local evidence.",
+      "assertions": [
+        "Checks tenant configuration"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "Our base certificate was issued five months ago. Book Plus using it?",
+      "expected_output": "Check the qualification window.",
+      "assertions": [
+        "Flags the three-month timing issue",
+        "Escalates scheduling to the assessment body"
+      ]
+    }
+  ]
+}

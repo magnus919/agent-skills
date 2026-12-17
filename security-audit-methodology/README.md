@@ -8,6 +8,10 @@ Give authorized teams a disciplined way to identify and prioritize security risk
 
 Use it when the work needs a repeatable process and an inspectable result. It is portable across Agent Skills-compatible clients and does not require a profile system or a particular task orchestrator.
 
+A technical review can supply dated observations for an assurance request.
+You can keep the review local and prepare a separate, unsent evidence brief
+when a buyer asks for a report or a certificate.
+
 ## What You Get
 
 | Path | What it provides |

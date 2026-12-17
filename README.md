@@ -196,6 +196,10 @@ Prepare a California notice, rights and advertising partner matrix for Californi
 
 Prepare a level, assessment, affirmation and supplier obligations register for CMMC acquisition readiness.
 
+### [compliance-cyber-essentials](compliance-cyber-essentials/SKILL.md)
+
+Prepare a scope statement, questionnaire evidence pack and Plus preparation plan for UK Cyber Essentials.
+
 ### [compliance-dora](compliance-dora/SKILL.md)
 
 Prepare an ICT register, contract gap review and incident reporting plan for EU DORA operational resilience.

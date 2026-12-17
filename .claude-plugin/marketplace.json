@@ -294,6 +294,15 @@
       "description": "Prepare CMMC acquisition readiness reviews. Use for CMMC status, FCI and CUI scope, assessment pathways and flow-down to produce a level, assessment, affirmation and supplier obligations register. Do not use for conducting certification assessments or submitting affirmations."
     },
     {
+      "name": "compliance-cyber-essentials",
+      "source": "./",
+      "skills": [
+        "./compliance-cyber-essentials"
+      ],
+      "strict": false,
+      "description": "Prepare UK Cyber Essentials reviews. Use for Cyber Essentials, Danzell, BYOD and Cyber Essentials Plus renewals to produce a scope statement, questionnaire evidence pack and Plus preparation plan. Do not use for running scans, changing devices or awarding certification."
+    },
+    {
       "name": "compliance-dora",
       "source": "./",
       "skills": [
