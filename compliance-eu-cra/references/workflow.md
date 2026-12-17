@@ -8,11 +8,11 @@ Map manufacturer, importer, distributor and authorized representative duties sep
 
 ## Prepare lifecycle evidence
 
-Trace the product risk assessment to Annex I requirements, component inventory, handling process, update distribution and user communications. Record technical documentation under Annex VII and applicable conformity, marking and declaration steps. Justify support against expected use and Article 13, including the five-year baseline and shorter expected use exception. Preserve evidence through maintenance and market changes.
+Trace the product risk assessment to Annex I requirements, component inventory, handling process, update distribution and user communications. Record technical documentation under Annex VII and applicable conformity, marking and declaration steps. Justify support against expected use and Article 13, including the five-year baseline and shorter expected use exception. Keep each security update issued during support available for at least ten years from issue or the remaining support period, whichever is longer. Preserve evidence through maintenance and market changes.
 
 ## Escalate reportable events
 
-Check Article 14 separately from general application. Distinguish an actively exploited vulnerability from a severe incident affecting product security. Capture awareness and route promptly for CSIRT coordinator and ENISA reporting via the single reporting platform. Prepare 24-hour warning and 72-hour notification checks. For exploitation track final reporting within 14 days after a corrective or mitigating measure becomes available. For severe incidents check one month from incident notification. Assess affected user information and steward-specific Article 24 duties separately. Use only redacted incident metadata.
+Check Article 14 separately from general application. Under Article 69 the reporting obligation also covers in-scope products placed on the market before 11 December 2027. Distinguish an actively exploited vulnerability from a severe incident affecting product security. Capture awareness and route promptly for CSIRT coordinator and ENISA reporting via the single reporting platform. Prepare 24-hour warning and 72-hour notification checks. For exploitation track final reporting within 14 days after a corrective or mitigating measure becomes available. For severe incidents check one month from incident notification. Assess affected user information and steward-specific Article 24 duties separately. Use only redacted incident metadata.
 
 ## Reassessment
 
