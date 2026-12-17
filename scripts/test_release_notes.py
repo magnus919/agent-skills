@@ -74,6 +74,11 @@ class ReleaseNotesTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 notes.validate(C, bad)
 
+    def test_migration_links(self) -> None:
+        notes.validate(C, BODY.replace("commands", "[commands](https://example.org/install)"))
+        with self.assertRaises(ValueError):
+            notes.validate(C, BODY.replace("[`audit`](", "("))
+
     def test_multiple_highlights(self) -> None:
         intro = BODY.split("### Operations")[0]
         rest = "### Updates" + BODY.split("### Updates")[1]
@@ -96,9 +101,9 @@ class ReleaseNotesTest(unittest.TestCase):
                 )
             if args[0] == "ls-tree":
                 paths = (C.added | C.changed) if args[-1] == SHA else (C.removed | C.changed)
-                return "\n".join(f"{p}/{f}.md" for p in paths for f in ("SKILL", "README"))
+                return "\0".join(f"{p}/{f}.md" for p in paths for f in ("SKILL", "README"))
             if args[0] == "diff":
-                return "audit/references/doc.md\nold-cli/SKILL.md"
+                return "audit/references/doc.md\0old-cli/SKILL.md"
             return SHA
 
         with patch.object(notes, "git", git):
@@ -126,6 +131,7 @@ class ReleaseNotesTest(unittest.TestCase):
         ):
             api.side_effect = [draft, latest]
             notes.review("9", None)
+            self.assertIn(BODY, log.getvalue())
             digest = log.getvalue().split()[-1]
             self.assertEqual(len(digest), 64)
             api.side_effect = [draft, latest, draft, latest]
@@ -145,7 +151,15 @@ class ReleaseNotesTest(unittest.TestCase):
             self.assertTrue(all(len(call.args) == 1 for call in api.call_args_list))
             git.return_value = ""
             published = {**draft, "draft": False, "html_url": "url"}
-            api.side_effect = [draft, latest, draft, published, {"object": {"sha": SHA}}]
+            api.side_effect = [draft, latest, draft, {"object": {"sha": "wrong"}}]
+            with self.assertRaises(ValueError):
+                notes.review("9", digest)
+            self.assertEqual(
+                api.call_args_list[-1].args,
+                ("git/refs", {"ref": f"refs/tags/{TAG}", "sha": SHA}, "POST"),
+            )
+            ref = {"object": {"sha": SHA}}
+            api.side_effect = [draft, latest, draft, ref, published, ref]
             notes.review("9", digest)
             self.assertEqual(api.call_args_list[-2].args, ("releases/9", {**draft, "draft": False}))
             api.side_effect = [published]

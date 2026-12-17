@@ -60,10 +60,9 @@ python3 scripts/release_notes.py inventory "$ID"
 Use the printed revisions with `git diff PREVIOUS SHA -- PATH` and
 `git show SHA:PATH/README.md`. Review the release PR and its CI at the
 same commit. Prepend the announcement in the GitHub draft editor and **save
-as draft**. Review the saved text, then check it.
+as draft**. Run the check and review the complete text it prints before using the digest.
 
 ```sh
-gh api "repos/magnus919/agent-skills/releases/$ID" --jq .body
 python3 scripts/release_notes.py check "$ID"
 ```
 
@@ -84,12 +83,13 @@ Run **Publish reviewed release** on main through Actions or the CLI.
 gh workflow run publish-release.yml --ref main -f release_id="$ID" -f digest="$DIGEST"
 ```
 
-The workflow checks the live draft again, publishes the reviewed body and
-checks the resulting tag. Direct publication through GitHub's editor or
+The workflow checks the live draft again, creates the tag at the reviewed
+commit, publishes the reviewed body and verifies the tag. Direct publication through GitHub's editor or
 another API client bypasses the workflow. Use the workflow for releases.
 If a check fails, inspect the draft, fix it and repeat review. For an existing
 tag or interrupted publication, inspect the published state and exact commit
-before retrying. Never move a published tag to repair the notes.
+before retrying. If only tag creation succeeded, verify its SHA and the
+draft digest before completing publication with maintainer approval. Never move a published tag to repair the notes.
 
 Verify the public release, changelog and links. To correct prose after
 publication, preserve the existing notes, change only the introduction,

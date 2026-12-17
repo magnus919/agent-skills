@@ -24,12 +24,12 @@ def git(*args: str) -> str:
     return subprocess.check_output(["git", *args], text=True).rstrip("\n")
 
 
-def api(endpoint: str, patch: dict[str, Any] | None = None) -> dict[str, Any]:
+def api(endpoint: str, data: dict[str, Any] | None = None, method: str = "PATCH") -> dict[str, Any]:
     cmd = ["gh", "api", f"repos/{REPO}/{endpoint}"]
-    if patch is not None:
-        cmd.extend(["--method", "PATCH", "--input", "-"])
+    if data is not None:
+        cmd.extend(["--method", method, "--input", "-"])
     result: dict[str, Any] = json.loads(
-        subprocess.check_output(cmd, input=json.dumps(patch) if patch else None, text=True)
+        subprocess.check_output(cmd, input=json.dumps(data) if data else None, text=True)
     )
     return result
 
@@ -73,10 +73,10 @@ def candidate(sha: str, tag: str, previous: str) -> Candidate:
         len(sections) > 1 and sections[1].startswith(prefix),
         "Unexpected changelog or previous release",
     )
-    files = set(git("ls-tree", "-r", "--name-only", sha).splitlines())
-    old = skills(set(git("ls-tree", "-r", "--name-only", previous).splitlines()))
+    files = set(git("ls-tree", "-r", "--name-only", "-z", sha).split("\0"))
+    old = skills(set(git("ls-tree", "-r", "--name-only", "-z", previous).split("\0")))
     current = skills(files)
-    diff = git("diff", "--no-renames", "--name-only", previous, sha).splitlines()
+    diff = git("diff", "--no-renames", "--name-only", "-z", previous, sha).split("\0")
     changed = {p for p in old & current if any(f.startswith(p + "/") for f in diff)}
     return Candidate(
         tag,
@@ -88,6 +88,23 @@ def candidate(sha: str, tag: str, previous: str) -> Candidate:
         old - current,
         {p for p in current if p + "/README.md" in files},
     )
+
+
+def skill_links(c: Candidate, intro: str) -> set[str]:
+    linked = set()
+    for label, url in re.findall(r"\[([^\]]+)\]\(([^)]*)\)", intro):
+        name = label.strip("`")
+        if not url.startswith(f"{BASE}/tree/") and name not in {
+            p.split("/")[-1] for p in c.available
+        }:
+            continue
+        path = url.removeprefix(f"{BASE}/tree/{c.tag}/")
+        require(
+            url != path and path in c.available and name == path.split("/")[-1],
+            f"Invalid skill link for {name}",
+        )
+        linked.add(path)
+    return linked
 
 
 def validate(c: Candidate, body: str) -> None:
@@ -103,15 +120,7 @@ def validate(c: Candidate, body: str) -> None:
     overview = intro.split("\n### ", 1)[0].split("\n", 1)
     require(len(overview) == 2 and bool(overview[1].strip()), "Write an overview")
     require("<!--" not in intro and "```" not in intro, "Use visible prose and tables")
-    linked = set()
-    for label, url in re.findall(r"\[([^\]]+)\]\(([^)]*)\)", intro):
-        name = label.strip("`")
-        path = url.removeprefix(f"{BASE}/tree/{c.tag}/")
-        require(
-            url != path and path in c.available and name == path.split("/")[-1],
-            f"Invalid skill link for {name}",
-        )
-        linked.add(path)
+    linked = skill_links(c, intro)
     missing = c.added - linked
     require(not missing, f"Missing new skill links: {sorted(missing)}")
     rows = set()
@@ -130,12 +139,12 @@ def validate(c: Candidate, body: str) -> None:
             rows.update(p for p in c.added if f"/tree/{c.tag}/{p})" in paragraph)
     require(
         c.added <= rows,
-        f"Describe these skills in the overview or domain tables: {sorted(c.added-rows)}",
+        f"Describe these skills in the overview or domain tables: {sorted(c.added - rows)}",
     )
     updates = re.search(r"(?ms)^### Updates to existing skills\n(.*?)(?=^### |\Z)", intro)
     if c.changed:
         require(
-            bool(updates and any(f"/tree/{c.tag}/{p})" in updates[1] for p in c.changed)),
+            bool(updates and (skill_links(c, updates[1]) & c.changed)),
             "Link at least one changed skill under Updates to existing skills",
         )
     for p in c.removed:
@@ -167,6 +176,8 @@ def review(release_id: str, digest: str | None, inventory: bool = False) -> None
         json.dumps([release_id, payload], sort_keys=True).encode()
     ).hexdigest()
     if digest is None:
+        print(draft["name"])
+        print(body)
         print("Reviewed draft digest:", expected)
         return
     require(digest == expected, "Draft changed or incorrect digest. Review again.")
@@ -177,6 +188,9 @@ def review(release_id: str, digest: str | None, inventory: bool = False) -> None
     )
     require(not git("tag", "--list", c.tag), "Tag already exists. Inspect before recovery.")
     require(api(endpoint) == draft, "Draft changed during validation")
+    # Create only. A concurrent remote tag makes GitHub reject this request.
+    ref = api("git/refs", {"ref": f"refs/tags/{c.tag}", "sha": c.sha}, "POST")
+    require(ref["object"]["sha"] == c.sha, "Stop before publication. Tag mismatch.")
     result = api(endpoint, payload)
     require(
         all(result.get(k) == v for k, v in payload.items()),
