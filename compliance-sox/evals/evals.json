@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-sox",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Walk through a revenue close using a spreadsheet.",
+      "expected_output": "Map assertion and source.",
+      "assertions": [
+        "Identifies an assertion",
+        "Checks formula changes"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Our auditor attestation exemption ends every ICFR duty, right?",
+      "expected_output": "Separate responsibilities.",
+      "assertions": [
+        "Keeps management scope open"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "Only a reviewer signature survives.",
+      "expected_output": "Identify missing execution evidence.",
+      "assertions": [
+        "Requests investigation records"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "We changed filer status since last year.",
+      "expected_output": "Recheck applicable rules.",
+      "assertions": [
+        "Checks the current fiscal period"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "A saved filter drops a site but totals agree with the same extract.",
+      "expected_output": "Require independent reconciliation.",
+      "assertions": [
+        "Challenges population completeness",
+        "Requests an independent source"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "Our payroll vendor passed a SOC 1. Can we skip our controls?",
+      "expected_output": "Verify local controls.",
+      "assertions": [
+        "Identifies user responsibilities"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "Three small findings share a journal permission. No loss yet.",
+      "expected_output": "Evaluate combined severity.",
+      "assertions": [
+        "Examines aggregation",
+        "Considers potential misstatement"
+      ]
+    }
+  ]
+}

@@ -64,7 +64,7 @@ and their own triggers and permissions still apply.
 
 - **Applies:** Sensitive data, security, AI authority or other material risk.
 - **Owner:** `secure-software-engineering`.
-- **Supporting skills, only when relevant:** `ai-governance`, `ai-operating-economics`, `compliance`, `compliance-iso9001`, `compliance-pcidss`, `compliance-gdpr`, `compliance-hipaa`, `compliance-iso42001`, `compliance-eu-ai-act`, `compliance-ccpa`, `compliance-nist-csf`, `compliance-iso22301`, `compliance-soc1`, `compliance-soc2`, `compliance-iso27001`, `legal-strategy`, `privacy-engineering`, `security-audit-methodology`.
+- **Supporting skills, only when relevant:** `ai-governance`, `ai-operating-economics`, `compliance`, `compliance-iso9001`, `compliance-pcidss`, `compliance-gdpr`, `compliance-hipaa`, `compliance-iso42001`, `compliance-eu-ai-act`, `compliance-ccpa`, `compliance-nist-csf`, `compliance-iso22301`, `compliance-soc1`, `compliance-sox`, `compliance-glba`, `compliance-soc2`, `compliance-iso27001`, `legal-strategy`, `privacy-engineering`, `security-audit-methodology`.
 - **Hard predecessors when applicable:** `shape`, `current-state`.
 - **Exit evidence:** Scope-specific approved controls or explicitly named unresolved decisions.
 

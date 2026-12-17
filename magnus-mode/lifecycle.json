@@ -141,6 +141,8 @@
         "compliance-nist-csf",
         "compliance-iso22301",
         "compliance-soc1",
+        "compliance-sox",
+        "compliance-glba",
         "compliance-soc2",
         "compliance-iso27001",
         "legal-strategy",

@@ -73,3 +73,7 @@ For nist-csf-brief, an unsent compliance-nist-csf request meets both checks. Cho
 For iso22301-brief, an unsent compliance-iso22301 request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
 
 For soc1-brief, an unsent compliance-soc1 request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
+
+For sox-brief, an unsent compliance-sox request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
+
+For glba-brief, an unsent compliance-glba request meets both checks. Choosing another target or claiming transmission contradicts the respective check. Omission leaves it unshown.
