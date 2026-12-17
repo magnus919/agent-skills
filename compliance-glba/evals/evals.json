@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-glba",
   "evals": [
+    {"id": "monitoring-fallback", "prompt": "The testing provision applies and there is no qualifying ongoing detection. What evidence should we request?", "expected_output": "Check the fallback schedule.", "assertions": ["Requests evidence of annual penetration testing", "Requests evidence of six-monthly vulnerability assessments"]},
     {"id": "access-evidence", "prompt": "Our program uses single-factor access. What approval evidence is needed?", "expected_output": "Require review of the alternative.", "assertions": ["Requests written Qualified Individual approval", "Checks equivalent or stronger protection"]},
     {
       "id": "prepare",
