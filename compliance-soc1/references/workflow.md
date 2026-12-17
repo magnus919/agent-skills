@@ -6,7 +6,7 @@ Trace initiation, authorization, processing, corrections, interfaces and ledger 
 
 ## Read the permitted report
 
-Verify issuer, intended use, named system, locations, service version, period and opinion. Type I addresses design at a date. Type II adds operating effectiveness over a period. Match control objectives and actual test procedures to the process. Inspect population, frequency, samples, deviations and limitations. Escalate a qualified opinion or a missing process. A SOC 2 report does not replace this financial reporting analysis.
+Verify issuer, intended use, named system, locations, service version, period and opinion. For Type I check fair presentation of the system as designed and implemented at the specified date, including whether controls were in place and suitably designed. For Type II check presentation and design throughout the period and the operating effectiveness tests. Match control objectives and actual test procedures to the process. Inspect population, frequency, samples, deviations and limitations. Escalate a qualified opinion or a missing process. A SOC 2 report does not replace this financial reporting analysis.
 
 For carve-out subservices obtain separate appropriate evidence. For inclusive treatment check tested activities rather than assuming coverage. Map complementary user entity controls to actual local owners and tests. Examine complementary subservice expectations and service monitoring.
 
