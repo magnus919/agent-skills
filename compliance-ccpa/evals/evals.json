@@ -2,7 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-ccpa",
   "evals": [
-    {"id": "signal-alone", "prompt": "Our online store honors a signal but has no other opt-out method. Enough?", "expected_output": "Check available submission methods.", "assertions": ["Requires an additional online opt-out method"]},
+    {"id": "signal-alone", "prompt": "Our covered business collects personal information online and sells it. We honor an opt-out signal but has no other opt-out method. Enough?", "expected_output": "Check available submission methods.", "assertions": ["Requires an additional method beyond the opt-out signal"]},
     {
       "id": "prepare",
       "prompt": "Map advertising partners and notices for a California retailer.",

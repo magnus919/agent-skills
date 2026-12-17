@@ -8,7 +8,7 @@
 |--------|--------|
 | **Enforcement** | May 25, 2018 |
 | **Territorial scope** | EU establishment; OR targeting/monitoring data subjects in the EU (Article 3) |
-| **Material scope** | Automated processing or personal data in or intended for a filing system, subject to Article 2 exceptions |
+| **Material scope** | Wholly or partly automated processing of personal data, or manual processing of personal data in or intended for a filing system, subject to Article 2 exceptions |
 | **Penalties** | Up to €20M or 4% of global annual turnover, whichever is higher |
 
 ### Key Principles (Article 5)
