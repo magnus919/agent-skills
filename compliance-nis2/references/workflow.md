@@ -1,6 +1,6 @@
 # EU NIS2 national applicability decisions
 
-## Build one row per entity and service
+## Build one row per entity, service and applicable jurisdiction
 
 Check Directive Articles 2–4 and Annexes I and II against national implementing law. Record sector definitions, size including linked enterprises and proportionate partner-enterprise figures under the applicable SME rules, size-independent inclusions, exclusions and national designations. Determine essential or important status separately. Under Article 26 investigate establishment, special main-establishment rules, service location and representative obligations. Do not assign jurisdiction from customer location alone.
 

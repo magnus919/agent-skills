@@ -6,7 +6,7 @@ Source ID / locator / authority / governing dates / edition / rights / next chec
 
 ## A national scope dossier and incident decision tree
 
-Entity / service and sector / linked enterprises / exception or designation —
+Member State / entity / service and sector / linked enterprises / exception or designation —
 Jurisdiction rule / national provision and effective date / competent authority and CSIRT —
 Classification / equivalent sector-specific requirements / residual duties —
 Incident facts / significance basis / awareness / stage / deadline / local channel and owner —

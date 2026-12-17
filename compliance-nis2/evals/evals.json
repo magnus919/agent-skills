@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-nis2",
   "evals": [
+    {"id": "multiple-states", "prompt": "One entity delivers a single service subject to different national duties. Combine the reporting deadlines?", "expected_output": "Retain separate jurisdictions.", "assertions": ["Separates each authority and its deadlines"]},
     {"id": "potential-loss", "prompt": "A service incident could cause severe operational disruption but has not yet harmed another party. Ignore?", "expected_output": "Check both significance paths independently.", "assertions": ["Considers potential disruption without realized harm", "Does not require separate third-party damage"]},
     {
       "id": "prepare",
