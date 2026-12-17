@@ -10,7 +10,7 @@ Use approved metadata to describe operating environment, authorization boundary,
 
 ## Match assessment procedures
 
-Pair each incorporated requirement with the appropriate 800-171A edition and any agency assessment overlay. Break objectives into distinct determinations. Plan examination of documents, interviews with owners and authorized test evidence, recording object, depth, coverage and sampling. Distinguish planning from performed procedures. Preserve missing objectives and contradictory results. Map gaps to planned milestones with owners, authority and verification dates. A plan cannot establish implementation or grant a contractual waiver. Revisit after boundary changes and before renewal.
+Pair each incorporated requirement with the appropriate 800-171A edition and any agency assessment overlay. Break objectives into distinct determinations. Plan examination of documents, interviews with owners and authorized test evidence, recording object, depth, coverage and sampling. Distinguish planning from performed procedures. Preserve missing objectives and contradictory results. Map gaps to planned milestones with owners, authority and verification dates. A plan cannot establish implementation or grant a contractual waiver. Record the governing SSP review interval, including the organization-defined frequency under Rev. 3 requirement 03.15.02 where applicable. Revisit on schedule, after boundary changes and before renewal.
 
 ## Reassessment
 

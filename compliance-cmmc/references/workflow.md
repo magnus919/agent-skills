@@ -2,7 +2,7 @@
 
 ## Read the acquisition documents
 
-Compare the solicitation notice, applicable DFARS clause version, modifications and award conditions with 32 CFR Part 170. Identify systems processing federal contract information (FCI) or controlled unclassified information (CUI). Match scope to asset categories and external service treatment under §170.19. Verify written exceptions and contracting officer direction. Rollout phase alone cannot decide an award.
+Compare the solicitation notice, applicable DFARS clause version, modifications and award conditions with 32 CFR Part 170. Identify systems processing, storing or transmitting federal contract information (FCI) or controlled unclassified information (CUI). Match scope to asset categories and external service treatment under §170.19. Verify written exceptions and contracting officer direction. Rollout phase alone cannot decide an award.
 
 ## Choose the path
 
