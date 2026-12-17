@@ -200,6 +200,10 @@ Prepare a level, assessment, affirmation and supplier obligations register for C
 
 Prepare an operator classification, obligation map and monitoring file for EU AI Act.
 
+### [compliance-fedramp](compliance-fedramp/SKILL.md)
+
+Prepare a certification path decision, package inventory and monitoring plan for FedRAMP cloud service.
+
 ### [compliance-gdpr](compliance-gdpr/SKILL.md)
 
 Prepare a purpose register and rights, DPIA and transfer decision record for EU GDPR processing.
@@ -227,6 +231,10 @@ Prepare an AIMS scope, impact assessment and audit file for ISO/IEC 42001 AI man
 ### [compliance-iso9001](compliance-iso9001/SKILL.md)
 
 Prepare a QMS process map and corrective action record for ISO 9001 quality management.
+
+### [compliance-nis2](compliance-nis2/SKILL.md)
+
+Prepare a national scope dossier and incident decision tree for EU NIS2 national applicability.
 
 ### [compliance-nist-800-171](compliance-nist-800-171/SKILL.md)
 
