@@ -94,7 +94,7 @@ Each skill's `description` field is the canonical routing contract. This conveni
 | "production readiness", "launch readiness", "ready to launch", "go no-go", "launch decision", "readiness review", "evidence packet", "launch evidence", "production evidence", "risk-scaled readiness", "readiness record", "launch review board", "missing evidence launch", "exception launch approval" | [production-readiness](../production-readiness/SKILL.md) |
 | "prioritize", "RICE", "MoSCoW", "opportunity solution tree", "reverse opportunity mapping", "decision log", "write a spec", "product spec", "PRD", "stakeholder communication", "executive brief", "feature prioritization", "backlog ranking", "release scope", "build vs buy", "product decision" | [product-methodology](../product-methodology/SKILL.md) |
 | "compliance triage", "buyer questionnaire", "multi-standard evidence reuse", "which assurance report" | [compliance](../compliance/SKILL.md) |
-| ISO 9001 certification, QMS scope, repeat complaints and effectiveness checks | [compliance-iso9001](../compliance-iso9001/SKILL.md) |
+| ISO 9001 certification, QMS scope, repeat quality failures and QMS effectiveness checks | [compliance-iso9001](../compliance-iso9001/SKILL.md) |
 | PCI DSS, SAQ eligibility, hosted checkout scripts, ROC and AOC preparation | [compliance-pcidss](../compliance-pcidss/SKILL.md) |
 | EU GDPR territorial scope, processor reuse, lawful basis and international transfers | [compliance-gdpr](../compliance-gdpr/SKILL.md) |
 | HIPAA Privacy Rule, ePHI safeguards, business associate agreements and breach notification | [compliance-hipaa](../compliance-hipaa/SKILL.md) |

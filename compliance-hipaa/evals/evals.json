@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-hipaa",
   "evals": [
+    {"id": "accountant", "prompt": "An independent accounting firm receives identifiable claims for our covered clinic. No clinical role. Exempt?", "expected_output": "Check professional service relationships.", "assertions": ["Considers business associate status for accounting involving PHI"]},
     {"id": "access-discovery", "prompt": "A vendor reported unauthorized viewing yesterday. Routine review should have caught it last month. No export.", "expected_output": "Evaluate access and constructive discovery.", "assertions": ["Includes unauthorized viewing in the breach screen", "Checks the earlier reasonably discoverable date"]},
     {
       "id": "prepare",

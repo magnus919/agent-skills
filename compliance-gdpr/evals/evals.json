@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-gdpr",
   "evals": [
+    {"id": "representative", "prompt": "We target EU consumers from overseas without a local office. Is a representative needed?", "expected_output": "Check Article 27.", "assertions": ["Examines the representative requirement", "Requires a supported exception before dispensing with designation"]},
     {"id": "offence-records", "prompt": "We hold criminal conviction data on a claimed Article 6 basis. Enough?", "expected_output": "Check the additional Article 10 conditions.", "assertions": ["Requires official control or qualifying legal authorization"]},
     {
       "id": "prepare",

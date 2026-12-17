@@ -2,7 +2,7 @@
 
 ## Map the relationship
 
-Start with 45 CFR 160.103. Identify a health plan, clearinghouse or provider transmitting health information electronically in connection with covered transactions, including through another entity. Check exclusions and hybrid designations. For every partner ask who chose the service, who directs it and whether it handles protected health information (PHI) for a covered function. Distinguish a business associate from workforce and independent consumer use. A missing agreement does not settle status.
+Start with 45 CFR 160.103. Identify a health plan, clearinghouse or provider transmitting health information electronically in connection with covered transactions, including through another entity. Check exclusions and hybrid designations. For every partner ask who chose the service, who directs it and whether it handles protected health information (PHI) for a covered function. Also check listed professional services such as accounting, legal or consulting that involve disclosure of PHI, even if the provider performs no clinical function. Verify exclusions. Distinguish a business associate from workforce and independent consumer use. A missing agreement does not settle status.
 
 ## Separate three decisions
 

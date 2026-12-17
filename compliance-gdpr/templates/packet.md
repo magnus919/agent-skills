@@ -7,7 +7,7 @@ Source ID / locator / authority / governing dates / edition / rights / next chec
 ## A purpose register and rights, DPIA and transfer decision record
 
 Purpose / people / data categories / Art. 3 connection / role and deciding party —
-Art. 6 basis question / Art. 9 condition / notice / retention and deletion rule —
+Art. 6 basis question / Art. 9 condition / Art. 10 authority or legal authorization and safeguards / Art. 27 representative or exception / notice / retention and deletion rule —
 Art. 28 instructions and subprocessors / Art. 30 record / rights owner and verification —
 DPIA trigger / risks and measures / residual decision / destination and onward access /
 Chapter V mechanism / local advice / incident clock and authority —

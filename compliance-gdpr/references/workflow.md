@@ -2,7 +2,7 @@
 
 ## Determine scope per operation
 
-Check Article 3 establishment context separately from offering goods or services to people in the Union or monitoring behavior there. Record targeting facts and contrary facts. Citizenship and website visibility alone do not settle reach. Assess UK scope separately. Identify who actually determines purposes and essential means. For joint decisions examine Article 26. For instructed processing check Article 28 terms, confidentiality, subprocessor authorization, assistance, return or deletion and audit support. Reassess independent reuse under Article 28(10).
+Check Article 3 establishment context separately from offering goods or services to people in the Union or monitoring behavior there. Record targeting facts and contrary facts. Citizenship and website visibility alone do not settle reach. Where Article 3(2) applies, assess written Union representative designation under Article 27 for each controller or processor. Document the exact exception if claimed, including all conditions for occasional processing. Assess UK scope separately. Identify who actually determines purposes and essential means. For joint decisions examine Article 26. For instructed processing check Article 28 terms, confidentiality, subprocessor authorization, assistance, return or deletion and audit support. Reassess independent reuse under Article 28(10).
 
 ## Build a record
 
