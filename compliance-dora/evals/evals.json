@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-dora",
   "evals": [
+    {"id": "no-outage", "prompt": "Article 9(5)(b) is met but no downtime was recorded. Can we dismiss critical service impact?", "expected_output": "Evaluate Article 6(c).", "assertions": ["Recognizes the access itself can meet the critical service criterion"]},
     {"id": "major-trigger", "prompt": "A critical service meets Article 9(5)(b) of 2024/1772. Do we wait for another threshold?", "expected_output": "Apply the single-threshold path.", "assertions": ["Recognizes the major classification without a second threshold"]},
     {
       "id": "prepare",

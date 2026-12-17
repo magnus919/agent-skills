@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-cyber-essentials",
   "evals": [
+    {"id": "subset", "prompt": "We omitted a connected division from the proposed subset. Does an org chart suffice?", "expected_output": "Verify technical boundaries.", "assertions": ["Requests segregation evidence"]},
     {
       "id": "prepare",
       "prompt": "Prepare a Plus packet for remote employees using cloud mail.",

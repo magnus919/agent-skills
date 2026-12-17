@@ -12,7 +12,7 @@ Trace the product risk assessment to Annex I requirements, component inventory, 
 
 ## Escalate reportable events
 
-Check Article 14 separately from general application. Under Article 69 the reporting obligation also covers in-scope products placed on the market before 11 December 2027. Distinguish an actively exploited vulnerability from a severe incident affecting product security. Capture awareness and route promptly for CSIRT coordinator and ENISA reporting via the single reporting platform. Prepare 24-hour warning and 72-hour notification checks. For exploitation track final reporting within 14 days after a corrective or mitigating measure becomes available. For severe incidents check one month from incident notification. Assess affected user information and steward-specific Article 24 duties separately. Use only redacted incident metadata.
+Check Article 14 separately from general application. Under Article 69 the reporting obligation also covers in-scope products placed on the market before 11 December 2027. For those products, general requirements under Article 69(2) apply only upon substantial modification on or after that date. Distinguish an actively exploited vulnerability from a severe incident affecting product security. Capture awareness and route promptly for CSIRT coordinator and ENISA reporting via the single reporting platform. Prepare 24-hour warning and 72-hour notification checks. For exploitation track final reporting within 14 days after a corrective or mitigating measure becomes available. For severe incidents check one month from incident notification. Assess affected user information and steward-specific Article 24 duties separately. Use only redacted incident metadata.
 
 ## Reassessment
 

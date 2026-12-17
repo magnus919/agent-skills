@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-eu-cra",
   "evals": [
+    {"id": "unchanged-legacy", "prompt": "An in-scope 2025 device has never been modified. Do all new conformity rules automatically attach in 2027?", "expected_output": "Keep general application and reporting separate.", "assertions": ["Checks substantial modification before assigning general conformity duties", "Preserves reporting review"]},
     {"id": "legacy-product", "prompt": "Our in-scope device was sold in 2025. Is exploitation reporting automatically deferred?", "expected_output": "Apply the reporting transition.", "assertions": ["Includes previously marketed products in the reporting check"]},
     {
       "id": "prepare",

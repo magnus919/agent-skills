@@ -2,7 +2,7 @@
 
 ## Scope the applicant
 
-Obtain the exact tender requirement, entity, sites, exclusions, application date and required certification level. Reconcile the questionnaire version with the certification body. Compare the proposed boundary to users and devices accessing organizational data or services, including remote work, personally owned equipment, virtual desktops, administration and suppliers. Record narrow exceptions by actual use and scheme provision. Ownership alone cannot justify exclusion.
+Obtain the exact tender requirement, entity, sites, exclusions, application date and required certification level. Reconcile the questionnaire version with the certification body. Compare the proposed boundary to users and devices accessing organizational data or services, including remote work, personally owned equipment, virtual desktops, administration and suppliers. For a subset, require evidence of effective network segregation from excluded systems and check the boundary with the certification body. Record narrow exceptions by actual use and scheme provision. Ownership alone cannot justify exclusion.
 
 ## Assemble evidence for the five control areas
 
