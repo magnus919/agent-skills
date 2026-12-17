@@ -2,7 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-iso42001",
   "evals": [
-    {"id": "planned-controls", "prompt": "Our treatment plan lists all proposed controls. Is that evidence they operate?", "expected_output": "Require status by control.", "assertions": ["Separates planned from implemented controls"]},
+    {"id": "planned-controls", "prompt": "Our treatment plan lists all proposed controls. Prepare the applicability entries. Is the plan evidence they operate?", "expected_output": "Require status by control.", "assertions": ["Separates planned from implemented controls", "Records why a necessary control is included"]},
     {"id": "annex-check", "prompt": "Our system list is complete. Can we finalize the Statement of Applicability?", "expected_output": "Check controls separately.", "assertions": ["Compares selected controls against Annex A"]},
     {
       "id": "prepare",

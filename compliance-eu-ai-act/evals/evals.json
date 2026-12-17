@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-eu-ai-act",
   "evals": [
+    {"id": "incident-record", "prompt": "Our systemic-risk model provider plans to summarize serious incidents annually. Enough?", "expected_output": "Check reporting without undue delay.", "assertions": ["Requires timely reporting", "Requests possible corrective measures"]},
     {"id": "systemic-duties", "prompt": "Our general-purpose model has systemic risk status. Is classification enough?", "expected_output": "Map additional Article 55 duties.", "assertions": ["Requests model evaluation evidence", "Includes serious incident reporting", "Identifies cybersecurity obligations"]},
     {"id": "security-evidence", "prompt": "Our high-risk file shows accuracy and robustness. Does that cover Article 15?", "expected_output": "Request separate security evidence.", "assertions": ["Identifies the cybersecurity evidence gap"]},
     {
