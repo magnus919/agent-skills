@@ -87,6 +87,12 @@ class ReleaseNotesTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             notes.validate(C, intro + link + "\n\n" + rest)
 
+    def test_code_is_not_a_link(self) -> None:
+        link = f"[`catalog`]({ROOT}/catalog)"
+        with self.assertRaises(ValueError):
+            notes.validate(C, BODY.replace(link, f"``{link}``"))
+        notes.validate(C, BODY.replace("commands", f"[bundle]({ROOT}/kit) commands"))
+
     def test_no_skill_changes(self) -> None:
         plain = replace(C, added=set(), removed=set(), changed=set())
         notes.validate(plain, f"## What\u2019s new in {TAG}\n\nPackaging improvements.\n\n{LOG}")
@@ -159,7 +165,10 @@ class ReleaseNotesTest(unittest.TestCase):
                 ("git/refs", {"ref": f"refs/tags/{TAG}", "sha": SHA}, "POST"),
             )
             ref = {"object": {"sha": SHA}}
-            api.side_effect = [draft, latest, draft, ref, published, ref]
+            api.side_effect = [draft, latest, draft, ref, ref, draft, published, ref]
+            notes.review("9", digest)
+            git.return_value = SHA
+            api.side_effect = [draft, latest, draft, ref, draft, published, ref]
             notes.review("9", digest)
             self.assertEqual(api.call_args_list[-2].args, ("releases/9", {**draft, "draft": False}))
             api.side_effect = [published]

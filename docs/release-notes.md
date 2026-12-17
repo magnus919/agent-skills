@@ -89,7 +89,9 @@ another API client bypasses the workflow. Use the workflow for releases.
 If a check fails, inspect the draft, fix it and repeat review. For an existing
 tag or interrupted publication, inspect the published state and exact commit
 before retrying. If only tag creation succeeded, verify its SHA and the
-draft digest before completing publication with maintainer approval. Never move a published tag to repair the notes.
+draft digest before rerunning the workflow. It accepts an existing lightweight
+tag only at the reviewed commit. Avoid simultaneous draft edits or tag changes
+during publication. GitHub updates the tag and release in separate operations. Never move a published tag to repair the notes.
 
 Verify the public release, changelog and links. To correct prose after
 publication, preserve the existing notes, change only the introduction,

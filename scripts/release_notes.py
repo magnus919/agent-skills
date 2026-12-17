@@ -92,13 +92,13 @@ def candidate(sha: str, tag: str, previous: str) -> Candidate:
 
 def skill_links(c: Candidate, intro: str) -> set[str]:
     linked = set()
-    for label, url in re.findall(r"\[([^\]]+)\]\(([^)]*)\)", intro):
-        name = label.strip("`")
-        if not url.startswith(f"{BASE}/tree/") and name not in {
-            p.split("/")[-1] for p in c.available
-        }:
-            continue
+    names = {p.split("/")[-1] for p in c.available}
+    # Preserve backticks inside link labels but ignore code examples.
+    visible = re.sub(r"(?<!\[)(`+).*?\1", "", re.sub(r"\[`([\w-]+)`\]", r"[\1]", intro))
+    for name, url in re.findall(r"(?<![!\\])\[([^\]]+)\]\(([^)]*)\)", visible):
         path = url.removeprefix(f"{BASE}/tree/{c.tag}/")
+        if name not in names and path not in c.available:
+            continue
         require(
             url != path and path in c.available and name == path.split("/")[-1],
             f"Invalid skill link for {name}",
@@ -186,11 +186,18 @@ def review(release_id: str, digest: str | None, inventory: bool = False) -> None
         and os.environ.get("GITHUB_REPOSITORY") == REPO,
         "Publish from the main workflow",
     )
-    require(not git("tag", "--list", c.tag), "Tag already exists. Inspect before recovery.")
+    exists = bool(git("tag", "--list", c.tag))
+    if exists:
+        require(
+            git("rev-parse", f"refs/tags/{c.tag}") == c.sha, "Existing tag targets another commit"
+        )
     require(api(endpoint) == draft, "Draft changed during validation")
-    # Create only. A concurrent remote tag makes GitHub reject this request.
-    ref = api("git/refs", {"ref": f"refs/tags/{c.tag}", "sha": c.sha}, "POST")
-    require(ref["object"]["sha"] == c.sha, "Stop before publication. Tag mismatch.")
+    if not exists:
+        # Create only. A concurrent remote tag makes GitHub reject this request.
+        ref = api("git/refs", {"ref": f"refs/tags/{c.tag}", "sha": c.sha}, "POST")
+        require(ref["object"]["sha"] == c.sha, "Stop before publication. Tag mismatch.")
+    require(api(f"git/ref/tags/{c.tag}")["object"]["sha"] == c.sha, "Remote tag mismatch")
+    require(api(endpoint) == draft, "Draft changed after tag reservation")
     result = api(endpoint, payload)
     require(
         all(result.get(k) == v for k, v in payload.items()),
