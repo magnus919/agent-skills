@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-glba",
   "evals": [
+    {"id": "access-evidence", "prompt": "Our program uses single-factor access. What approval evidence is needed?", "expected_output": "Require review of the alternative.", "assertions": ["Requests written Qualified Individual approval", "Checks equivalent or stronger protection"]},
     {
       "id": "prepare",
       "prompt": "Prepare the program for a nonbank lender.",

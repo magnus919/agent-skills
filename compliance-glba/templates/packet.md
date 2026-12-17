@@ -9,7 +9,7 @@ Source ID / locator / authority / governing dates / edition / rights / next chec
 Activity / significance / regulator / applicable exemption and evidence —
 Qualified Individual / governance report / risk and safeguards / monitoring results —
 Provider terms / oversight and change review / staff training / response plan —
-Acquisition facts / encryption and key status / discovery / affected consumers / FTC clock —
+Institution name and contact / event date or range if known / acquisition facts / encryption and key status / discovery / affected consumers / FTC clock —
 
 ## Trace each decision
 

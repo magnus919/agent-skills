@@ -2,6 +2,7 @@
   "schema_version": 1,
   "skill_name": "compliance-sox",
   "evals": [
+    {"id": "oversight", "prompt": "A gap falls short of a material weakness but needs audit committee attention. Ignore it?", "expected_output": "Check significant deficiency implications.", "assertions": ["Escalates oversight significance independently of material weakness"]},
     {
       "id": "prepare",
       "prompt": "Walk through a revenue close using a spreadsheet.",
