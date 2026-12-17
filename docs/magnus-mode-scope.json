@@ -123,6 +123,10 @@
     "scope": "route",
     "description_sha256": "db723e1fe4fbc2f2e0f0e9b35580248544d9ec1cff8966e56fafa4f15fd1785a"
   },
+  "compliance-cmmc": {
+    "scope": "route",
+    "description_sha256": "52ae7f68464f17ada6fe42ffd44df13c4f7f813418666d14df15d35427ca0d0d"
+  },
   "compliance-eu-ai-act": {
     "scope": "route",
     "description_sha256": "d626c361a5f620dec52496a43f4fdb7b96cbd16115d93eb2a97a3fe33b2b9c4b"
@@ -154,6 +158,10 @@
   "compliance-iso9001": {
     "scope": "route",
     "description_sha256": "86a9816c1b82da5f863ef99f2d94f7d7456fa293cd673b97916c2288639a0584"
+  },
+  "compliance-nist-800-171": {
+    "scope": "route",
+    "description_sha256": "d7b04976405317c29dcf2d7cbb99cd908e932cf6b5fa38267388bd48e86ba112"
   },
   "compliance-nist-csf": {
     "scope": "route",

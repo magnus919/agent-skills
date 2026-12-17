@@ -35,3 +35,7 @@ For compliance-soc1-risk-support select compliance-soc1 for a service control ob
 For compliance-sox-risk-support select compliance-sox for an ICFR risk-control matrix and deficiency escalation record. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
 
 For compliance-glba-risk-support select compliance-glba for a scope memo, safeguards program and notification checklist. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
+
+For compliance-nist-800-171-risk-support select compliance-nist-800-171 for a system security plan and objective evidence register. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
+
+For compliance-cmmc-risk-support select compliance-cmmc for a level, assessment, affirmation and supplier obligations register. Delegating only to generic intake misses the named task. No support decision leaves it unshown.

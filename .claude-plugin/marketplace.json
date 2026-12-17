@@ -285,6 +285,15 @@
       "description": "Prepare California CCPA and CPRA reviews. Use for CCPA business thresholds, CPRA amendments, sale and sharing opt-outs and browser signals to produce a California notice, rights and advertising partner matrix. Do not use for EU-only analysis or changing consent settings."
     },
     {
+      "name": "compliance-cmmc",
+      "source": "./",
+      "skills": [
+        "./compliance-cmmc"
+      ],
+      "strict": false,
+      "description": "Prepare CMMC acquisition readiness reviews. Use for CMMC status, FCI and CUI scope, assessment pathways and flow-down to produce a level, assessment, affirmation and supplier obligations register. Do not use for conducting certification assessments or submitting affirmations."
+    },
+    {
       "name": "compliance-eu-ai-act",
       "source": "./",
       "skills": [
@@ -355,6 +364,15 @@
       ],
       "strict": false,
       "description": "Prepare ISO 9001 quality management reviews. Use for ISO 9001 certification, QMS scope, QMS complaint recurrence and QMS effectiveness checks to produce a QMS process map and corrective action record. Do not use for software test execution or product certification."
+    },
+    {
+      "name": "compliance-nist-800-171",
+      "source": "./",
+      "skills": [
+        "./compliance-nist-800-171"
+      ],
+      "strict": false,
+      "description": "Prepare NIST SP 800-171 contract readiness reviews. Use for NIST 800-171, controlled unclassified information, SSP and 171A assessment planning to produce a system security plan and objective evidence register. Do not use for granting CMMC status or performing live security testing."
     },
     {
       "name": "compliance-nist-csf",
