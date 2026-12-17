@@ -77,7 +77,14 @@ def candidate(sha: str, tag: str, previous: str) -> Candidate:
     old = skills(set(git("ls-tree", "-r", "--name-only", "-z", previous).split("\0")))
     current = skills(files)
     diff = git("diff", "--no-renames", "--name-only", "-z", previous, sha).split("\0")
-    changed = {p for p in old & current if any(f.startswith(p + "/") for f in diff)}
+    owners = old | current
+    changed = set()
+    for file in diff:
+        for parent in PurePosixPath(file).parents:
+            if str(parent) in owners:
+                if str(parent) in old & current:
+                    changed.add(str(parent))
+                break
     return Candidate(
         tag,
         sha,
@@ -119,7 +126,10 @@ def validate(c: Candidate, body: str) -> None:
     )
     overview = intro.split("\n### ", 1)[0].split("\n", 1)
     require(len(overview) == 2 and bool(overview[1].strip()), "Write an overview")
-    require("<!--" not in intro and "```" not in intro, "Use visible prose and tables")
+    require(
+        not re.search(r"(?m)<!--|^[ ]{0,3}(?:```|~~~)|^(?: {4}|\t)\S", intro),
+        "Use visible prose and tables",
+    )
     linked = skill_links(c, intro)
     missing = c.added - linked
     require(not missing, f"Missing new skill links: {sorted(missing)}")

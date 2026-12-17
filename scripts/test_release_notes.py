@@ -79,6 +79,12 @@ class ReleaseNotesTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             notes.validate(C, BODY.replace("[`audit`](", "("))
 
+    def test_code_blocks(self) -> None:
+        for before, after in [("~~~\n", "\n~~~"), ("    ", ""), ("```\n", "\n```")]:
+            line = BODY.splitlines()[2]
+            with self.assertRaises(ValueError):
+                notes.validate(C, BODY.replace(line, before + line + after))
+
     def test_multiple_highlights(self) -> None:
         intro = BODY.split("### Operations")[0]
         rest = "### Updates" + BODY.split("### Updates")[1]
@@ -107,13 +113,17 @@ class ReleaseNotesTest(unittest.TestCase):
                 )
             if args[0] == "ls-tree":
                 paths = (C.added | C.changed) if args[-1] == SHA else (C.removed | C.changed)
-                return "\0".join(f"{p}/{f}.md" for p in paths for f in ("SKILL", "README"))
+                return "\0".join(
+                    f"{p}/{f}.md" for p in paths | {"kit"} for f in ("SKILL", "README")
+                )
             if args[0] == "diff":
-                return "audit/references/doc.md\0old-cli/SKILL.md"
+                return "audit/references/doc.md\0old-cli/SKILL.md\0kit/skills/backup/SKILL.md"
             return SHA
 
         with patch.object(notes, "git", git):
-            self.assertEqual(notes.candidate(SHA, TAG, PREV), C)
+            self.assertEqual(
+                notes.candidate(SHA, TAG, PREV), replace(C, available=C.available | {"kit"})
+            )
             for args in [(SHA, TAG, "v0.8.0"), ("main", TAG, PREV), (SHA, "v1.2.1", PREV)]:
                 with self.assertRaises(ValueError):
                     notes.candidate(*args)
