@@ -102,6 +102,8 @@ Each skill's `description` field is the canonical routing contract. This conveni
 | EU AI Act scope, high-risk systems, GPAI and substantial modifications | [compliance-eu-ai-act](../compliance-eu-ai-act/SKILL.md) |
 | CCPA business thresholds, CPRA amendments, sale and sharing opt-outs and browser signals | [compliance-ccpa](../compliance-ccpa/SKILL.md) |
 | CSF 2.0 outcomes, Organizational Profiles, Tiers and informative references | [compliance-nist-csf](../compliance-nist-csf/SKILL.md) |
+| ISO 22301, BCMS readiness, supplier outages and minimum operating capacity | [compliance-iso22301](../compliance-iso22301/SKILL.md) |
+| SOC 1 Type I and II reports, outsourced payroll and user entity controls | [compliance-soc1](../compliance-soc1/SKILL.md) |
 | "SOC 2 Type II", "SOC 2 examination", "subservice carve-out" | [compliance-soc2](../compliance-soc2/SKILL.md) |
 | "ISO 27001 readiness", "ISMS scope", "Statement of Applicability" | [compliance-iso27001](../compliance-iso27001/SKILL.md) |
 | "privacy engineering", "privacy requirements", "data lifecycle", "data-lifecycle record", "retention policy engineering", "deletion verification", "data residency", "consent engineering", "privacy acceptance criteria", "privacy change review", "data-flow map privacy", "PII lifecycle", "tenant isolation privacy", "privacy-by-design engineering", "agent trace privacy", "telemetry privacy", "data minimization engineering", "purpose limitation engineering" | [privacy-engineering](../privacy-engineering/SKILL.md) |

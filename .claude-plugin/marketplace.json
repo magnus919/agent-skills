@@ -312,6 +312,15 @@
       "description": "Prepare US HIPAA applicability reviews. Use for HIPAA Privacy Rule, ePHI safeguards, business associate agreements and breach notification to produce a role map, agreement gap list and incident review. Do not use for clinical decisions, legal opinions or live incident operations."
     },
     {
+      "name": "compliance-iso22301",
+      "source": "./",
+      "skills": [
+        "./compliance-iso22301"
+      ],
+      "strict": false,
+      "description": "Prepare ISO 22301 business continuity reviews. Use for ISO 22301, BCMS readiness, supplier outages and minimum operating capacity to produce a business impact analysis, continuity strategy and exercise record. Do not use for executing disaster recovery or certifying a management system."
+    },
+    {
       "name": "compliance-iso27001",
       "source": "./",
       "skills": [
@@ -355,6 +364,15 @@
       ],
       "strict": false,
       "description": "Prepare PCI DSS validation reviews. Use for PCI DSS, SAQ eligibility, hosted checkout scripts, ROC and AOC preparation to produce a payment boundary diagram and validation responsibility matrix. Do not use for processing card details or conducting live technical tests."
+    },
+    {
+      "name": "compliance-soc1",
+      "source": "./",
+      "skills": [
+        "./compliance-soc1"
+      ],
+      "strict": false,
+      "description": "Prepare SOC 1 financial reporting controls reviews. Use for SOC 1 Type I and II reports, outsourced payroll and user entity controls to produce a service control objective map and user auditor handoff. Do not use for SOC 2 assurance or issuing an audit opinion."
     },
     {
       "name": "compliance-soc2",

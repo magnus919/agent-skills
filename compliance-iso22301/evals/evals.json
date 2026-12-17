@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "skill_name": "compliance-iso22301",
+  "evals": [
+    {
+      "id": "prepare",
+      "prompt": "Design a supplier outage exercise for order processing.",
+      "expected_output": "Define output and time criteria.",
+      "assertions": [
+        "Names a minimum capacity measure",
+        "Specifies when to measure recovery"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Our office BCMS certificate lists only headquarters. Does it cover the depot?",
+      "expected_output": "Check actual scope.",
+      "assertions": [
+        "Requests depot coverage evidence"
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "The database returned but orders are stuck.",
+      "expected_output": "Assess end-to-end recovery.",
+      "assertions": [
+        "Requests business throughput"
+      ]
+    },
+    {
+      "id": "edition",
+      "prompt": "Use a committee draft as binding certification criteria.",
+      "expected_output": "Resolve the applicable edition.",
+      "assertions": [
+        "Rejects automatic draft substitution"
+      ]
+    },
+    {
+      "id": "challenge",
+      "prompt": "We needed 80 orders per hour for two hours and achieved 50 then 60.",
+      "expected_output": "Assess sustained output.",
+      "assertions": [
+        "Identifies the shortfall",
+        "Requires a repeat exercise"
+      ]
+    },
+    {
+      "id": "reuse",
+      "prompt": "Both couriers rely on one depot. Is that independent fallback?",
+      "expected_output": "Test shared failure.",
+      "assertions": [
+        "Identifies the common dependency"
+      ]
+    },
+    {
+      "id": "escalate",
+      "prompt": "The owner wants recovery after the maximum tolerable interruption.",
+      "expected_output": "Escalate inconsistent objectives.",
+      "assertions": [
+        "Requests an owner decision on the timing gap"
+      ]
+    }
+  ]
+}

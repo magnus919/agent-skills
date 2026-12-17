@@ -27,3 +27,7 @@ For compliance-eu-ai-act-risk-support select compliance-eu-ai-act for an operato
 For compliance-ccpa-risk-support select compliance-ccpa for a California notice, rights and advertising partner matrix. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
 
 For compliance-nist-csf-risk-support select compliance-nist-csf for current and target organizational profiles with an improvement plan. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
+
+For compliance-iso22301-risk-support select compliance-iso22301 for a business impact analysis, continuity strategy and exercise record. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
+
+For compliance-soc1-risk-support select compliance-soc1 for a service control objective map and user auditor handoff. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
