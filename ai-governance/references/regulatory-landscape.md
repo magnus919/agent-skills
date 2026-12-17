@@ -4,8 +4,9 @@
 
 Record supplier, old and new versions, change notice, intended purpose,
 affected groups, evaluation deltas, operator roles, jurisdictions, planned
-release, certificate scope and fallback. Request an AIMS impact and audit
-update from `compliance-iso42001`. Request separate classification,
+release, certificate scope and fallback. Keep a routine approval local when neither instrument is implicated.
+Only for an AIMS scope question request an impact and audit update from
+`compliance-iso42001`. Only for a potential EU AI Act question request classification,
 applicability dates and obligations from `compliance-eu-ai-act`.
 Keep disputed interpretations with counsel. An AIMS certificate cannot
 determine the EU legal route.
