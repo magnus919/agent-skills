@@ -127,9 +127,17 @@
     "scope": "route",
     "description_sha256": "52ae7f68464f17ada6fe42ffd44df13c4f7f813418666d14df15d35427ca0d0d"
   },
+  "compliance-dora": {
+    "scope": "route",
+    "description_sha256": "272b73062dee6f5fbad183c373d7fc8dd71580c5540153fe0a2c1bb43e4c291d"
+  },
   "compliance-eu-ai-act": {
     "scope": "route",
     "description_sha256": "d626c361a5f620dec52496a43f4fdb7b96cbd16115d93eb2a97a3fe33b2b9c4b"
+  },
+  "compliance-eu-cra": {
+    "scope": "route",
+    "description_sha256": "e8819e1d9ee495b70df4ab6cf194df82f86f48b5ffa95646becd2e8a440ed2f9"
   },
   "compliance-fedramp": {
     "scope": "route",

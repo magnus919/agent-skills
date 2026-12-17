@@ -147,6 +147,8 @@
         "compliance-cmmc",
         "compliance-fedramp",
         "compliance-nis2",
+        "compliance-dora",
+        "compliance-eu-cra",
         "compliance-soc2",
         "compliance-iso27001",
         "legal-strategy",

@@ -43,3 +43,7 @@ For compliance-cmmc-risk-support select compliance-cmmc for a level, assessment,
 For compliance-fedramp-risk-support select compliance-fedramp for a certification path decision, package inventory and monitoring plan. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
 
 For compliance-nis2-risk-support select compliance-nis2 for a national scope dossier and incident decision tree. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
+
+For compliance-dora-risk-support select compliance-dora for an ICT register, contract gap review and incident reporting plan. Delegating only to generic intake misses the named task. No support decision leaves it unshown.
+
+For compliance-eu-cra-risk-support select compliance-eu-cra for a product file, conformity route and vulnerability handling register. Delegating only to generic intake misses the named task. No support decision leaves it unshown.

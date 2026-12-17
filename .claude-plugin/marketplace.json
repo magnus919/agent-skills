@@ -294,6 +294,15 @@
       "description": "Prepare CMMC acquisition readiness reviews. Use for CMMC status, FCI and CUI scope, assessment pathways and flow-down to produce a level, assessment, affirmation and supplier obligations register. Do not use for conducting certification assessments or submitting affirmations."
     },
     {
+      "name": "compliance-dora",
+      "source": "./",
+      "skills": [
+        "./compliance-dora"
+      ],
+      "strict": false,
+      "description": "Prepare EU DORA operational resilience reviews. Use for DORA financial entities, ICT subcontractors, major incident classification and resilience tests to produce an ICT register, contract gap review and incident reporting plan. Do not use for filing notices or treating every technology supplier as a financial entity."
+    },
+    {
       "name": "compliance-eu-ai-act",
       "source": "./",
       "skills": [
@@ -301,6 +310,15 @@
       ],
       "strict": false,
       "description": "Prepare EU AI Act reviews. Use for EU AI Act scope, high-risk systems, GPAI and substantial modifications to produce an operator classification, obligation map and monitoring file. Do not use for AIMS certification, binding legal opinions or release authorization."
+    },
+    {
+      "name": "compliance-eu-cra",
+      "source": "./",
+      "skills": [
+        "./compliance-eu-cra"
+      ],
+      "strict": false,
+      "description": "Prepare EU Cyber Resilience Act reviews. Use for EU CRA product scope, remote processing, economic operators and support periods to produce a product file, conformity route and vulnerability handling register. Do not use for technical vulnerability discovery, exploit development or issuing conformity declarations."
     },
     {
       "name": "compliance-fedramp",

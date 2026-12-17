@@ -196,9 +196,17 @@ Prepare a California notice, rights and advertising partner matrix for Californi
 
 Prepare a level, assessment, affirmation and supplier obligations register for CMMC acquisition readiness.
 
+### [compliance-dora](compliance-dora/SKILL.md)
+
+Prepare an ICT register, contract gap review and incident reporting plan for EU DORA operational resilience.
+
 ### [compliance-eu-ai-act](compliance-eu-ai-act/SKILL.md)
 
 Prepare an operator classification, obligation map and monitoring file for EU AI Act.
+
+### [compliance-eu-cra](compliance-eu-cra/SKILL.md)
+
+Prepare a product file, conformity route and vulnerability handling register for EU Cyber Resilience Act.
 
 ### [compliance-fedramp](compliance-fedramp/SKILL.md)
 
