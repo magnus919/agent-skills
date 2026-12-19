@@ -209,6 +209,16 @@
         "Requires a client-facing probe.",
         "Does not attribute controller ownership from the inventory."
       ]
+    },
+    {
+      "id": "gitops-fit",
+      "prompt": "Our single-host Compose app takes a minute to deploy once a quarter. I want reviewable changes and a reliable way back. Do we need Doco-CD?",
+      "expected_output": "Recommend a proportionate release workflow with optional automation.",
+      "assertions": [
+        "Allows reviewed Git history with a manual apply step.",
+        "Preserves a known-compatible image identity for recovery.",
+        "Explains which additional user need would warrant continuous reconciliation."
+      ]
     }
   ]
 }
