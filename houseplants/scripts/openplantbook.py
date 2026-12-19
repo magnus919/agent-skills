@@ -162,7 +162,8 @@ def main(argv):
         result["data"] = data
         if (
             not getattr(a, "dry_run", False)
-            and a.command not in ("auth status", "sensor build", "sensor assess")
+            and a.command not in ("auth setup", "auth status", "sensor build", "sensor assess")
+            and not (a.command == "sensor upload" and data.get("state") == "unchanged")
             and not (a.command == "sensor validate" and not a.remote)
         ):
             result.update(source="openplantbook", fetched_at=datetime.now(timezone.utc).isoformat())
@@ -187,6 +188,13 @@ def main(argv):
         )
     if machine:
         print(json.dumps(result, sort_keys=True, allow_nan=False))
+    elif (
+        result["command"] == "auth setup"
+        and result["data"]
+        and result["data"].get("state") == "setup_started"
+    ):
+        print("Open", data["setup_url"], "and generate a client ID and secret.")
+        print("Enter both in the local setup window and choose Save. Keep them out of chat.")
     elif result["data"] is not None:
         print(json.dumps(result["data"], indent=2, ensure_ascii=False))
     return code

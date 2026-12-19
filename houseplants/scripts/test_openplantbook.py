@@ -38,6 +38,8 @@ class Service(BaseHTTPRequestHandler):
         path = unquote(u.path)
         raw = self.rfile.read(int(self.headers.get("Content-Length", 0)))
         s.calls.append((self.command, path))
+        if not self.headers.get("User-Agent", "").startswith("Houseplants-OpenPlantbook/"):
+            return self.reply(403)
         if path == "/token/" and self.command == "POST":
             if parse_qs(raw.decode()) != {
                 k: [v] for k, v in dict(PAIR, grant_type="client_credentials").items()
@@ -304,6 +306,24 @@ class Contract(unittest.TestCase):
             result = self.call("auth", "setup", "--open-browser")
         self.assertFalse(result["browser_opened"])
         self.assertEqual(result["setup_url"], api.KEYS)
+        self.assertFalse(api.directory().exists())
+
+    def test_conflicting_samples(self):
+        source = (
+            f"timestamp,instance_id,measurement,value,unit\n2026-01-01T00:00:00Z,{UID},temp,22,°C\n"
+        )
+        for extra in (
+            f"2026-01-01T01:00:00+01:00,{UID},temp,21,°C",
+            f"2026-01-01T01:00:00,{UID},temp,21,°C",
+            f"2026-01-01T02:00:00Z,{UID},temp,72,°F",
+        ):
+            self.call("sensor", "build", "--file", self.file("csv", source + extra), status=2)
+        self.assertFalse(self.service.calls)
+
+    def test_invalid_setup(self):
+        self.clear()
+        with self.assertRaises(api.Error):
+            api.save(dict(PAIR, client_secret="wrong"))
         self.assertFalse(api.directory().exists())
 
     def test_offline(self):

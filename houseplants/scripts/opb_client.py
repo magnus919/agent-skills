@@ -231,7 +231,9 @@ def dialog(ready):
         opened = webbrowser.open(KEYS)
     except Exception:
         opened = False
-    ready.write_text("yes" if opened else "no")
+    signal = ready.with_suffix(".tmp")
+    signal.write_text("yes" if opened else "no")
+    signal.replace(ready)
     root.mainloop()
 
 
@@ -247,6 +249,12 @@ class Client:
         self.account = hashlib.sha256(self.values.get("client_id", "").encode()).hexdigest()
         self.until = 0
         self.opener = urllib.request.build_opener(NoRedirect())
+        self.opener.addheaders = [
+            (
+                "User-Agent",
+                "Houseplants-OpenPlantbook/1.0 (+https://github.com/magnus919/agent-skills)",
+            )
+        ]
 
     def send(self, path, method, body, headers, write=False):
         req = urllib.request.Request(BASE + path, body, headers, method=method)
@@ -260,7 +268,10 @@ class Client:
                         return 204, {}
                     if len(raw) > 8000000:
                         raise ValueError()
-                    return response.status, json.loads(raw)
+                    parsed = json.loads(raw)
+                    if not isinstance(parsed, dict):
+                        raise ValueError()
+                    return response.status, parsed
             except urllib.error.HTTPError as e:
                 with e:
                     status = e.code
