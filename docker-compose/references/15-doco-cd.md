@@ -53,3 +53,7 @@ Keep the second target gated until the first passes. Verify a different release 
 For a provider-backed test with an authorized 1Password integration, a deployment can declare `external_secrets: {DEMO_SECRET: "op://TestVault/Disposable/password"}`. Use a separate disposable consumer referencing that variable, restrict provider access and avoid exposing values through environment inspection. Change the provider value without a Git commit and observe refresh and fresh authentication before claiming automatic rotation. The sample web service has no credential dependency.
 
 For removal follow the migration guide. Stop the isolated bootstrap service with `docker compose stop controller` from bootstrap only after checking all affected targets. Retain /data, app storage and the known-good files. Confirm the app remains reachable and manual control is established. Restart the controller only after ensuring its pending revision is safe.
+
+## Recovery timing
+
+Wait for the intended job to complete successfully and for container health to settle before testing removal. A new response can arrive while deployment is still in progress. The v0.142.0 listener suppresses events for a stack during deployment. If removal overlaps startup, check for a job waiting for services and resolve that deployment before diagnosing a missing listener.
