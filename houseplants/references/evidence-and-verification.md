@@ -13,6 +13,8 @@ Match the evidence to the question. An expert example illustrates what worked fo
 | Rely on houseplants to clean room air | Recommend plants for horticultural and aesthetic goals. Chamber observations do not establish effective VOC removal in occupied buildings. [Cummings and Waring, analysis of VOC removal rates](https://doi.org/10.1038/s41370-019-0175-9) |
 | Reuse microgreen substrate or bring wild moss indoors | Use clean fresh media for food production. For live collected material, check origin, permission, hitchhikers, and disposal rules. |
 
+For Open Plantbook, distinguish community thresholds from keeper overrides and dated local observations. Check taxon, units and substrate before using any range. Follow the live profile route in SKILL.md.
+
 ## Research coverage
 
 Three supplied EPUBs were reviewed for the practical decisions below. The source groups identify which part of the research informs each route. Examples were combined by growing conditions and adapted for home use. The EPUBs remain outside the catalog.
