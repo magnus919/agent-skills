@@ -269,7 +269,7 @@
   },
   "docker-compose": {
     "scope": "route",
-    "description_sha256": "e5fae1fc98508e44453f282ccb13a3fe18180ae4033a8c798b51936d4e39f919"
+    "description_sha256": "a1434f76a79d9145cc1368dc0da0ef3f9be71ebcc6879333cc3313ab9a528c41"
   },
   "documents": {
     "scope": "unrelated",
