@@ -46,16 +46,34 @@ jobs:
           git -C repo add .
           git -C repo commit -m baseline
           git clone --bare repo "$RUNNER_TEMP/source.git"
-          git -C "$RUNNER_TEMP/source.git" update-server-info
-          docker run -d --name source -v "$RUNNER_TEMP/source.git:/www/source.git:ro" busybox:1.37.0 httpd -f -p 8080 -h /www
           control create
-          docker network connect delivery_default source
-          ip=$(docker inspect -f '{{(index .NetworkSettings.Networks "delivery_default").IPAddress}}' source)
+          ip=$(docker network inspect delivery_default -f '{{(index .IPAM.Config 0).Gateway}}')
+          python3 - "$ip" <<'PYTHON' &
+          import http.server, os, subprocess, sys, urllib.parse
+          class Remote(http.server.BaseHTTPRequestHandler):
+              def do_GET(self):
+                  u = urllib.parse.urlsplit(self.path)
+                  if u.path not in ("/source.git/info/refs", "/source.git/git-upload-pack"):
+                      return self.send_error(404)
+                  n = int(self.headers.get("Content-Length", 0))
+                  env = dict(os.environ, GIT_PROJECT_ROOT=os.environ["RUNNER_TEMP"],
+                             GIT_HTTP_EXPORT_ALL="1", PATH_INFO=u.path, QUERY_STRING=u.query,
+                             REQUEST_METHOD=self.command, CONTENT_LENGTH=str(n),
+                             CONTENT_TYPE=self.headers.get("Content-Type", ""))
+                  raw = subprocess.check_output(["git", "http-backend"], env=env,
+                                                input=self.rfile.read(n))
+                  self.wfile.write(b"HTTP/1.0 200 OK\r\n" + raw)
+              do_POST = do_GET
+          http.server.HTTPServer((sys.argv[1], 8080), Remote).serve_forever()
+          PYTHON
+          trap 'kill "$server"' EXIT
+          server=$!
+          sleep 1
+          git ls-remote "http://$ip:8080/source.git" refs/heads/main
           sed -i "s|https://example.invalid/replace-with-approved-repository.git|http://$ip:8080/source.git|;s/180s/10s/" bootstrap/poll.yaml
           control up -d --force-recreate
           publish() {
             git -C repo push "$RUNNER_TEMP/source.git" main
-            git -C "$RUNNER_TEMP/source.git" update-server-info
           }
           sed -i 's/RELEASE: blue/RELEASE: green/' "repo/$app"
           git -C repo commit -am green
