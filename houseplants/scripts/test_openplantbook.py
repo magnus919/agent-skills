@@ -53,6 +53,11 @@ class Service(BaseHTTPRequestHandler):
             return self.reply(
                 401, {"errors": [{"detail": "fixture-secret", "code": "unauthorized"}]}
             )
+        if s.throttle == path:
+            self.send_response(429)
+            self.send_header("Retry-After", "1")
+            self.end_headers()
+            return
         if s.fail == path:
             return self.reply(503, {"errors": [{"detail": "fixture-secret", "code": "failed"}]})
         plants = {**s.public, **s.mine}
@@ -73,7 +78,7 @@ class Service(BaseHTTPRequestHandler):
                     if "lang" in q:
                         p["alias"] = q["lang"][0]
                     if "include" in q:
-                        p["care"] = "sample"
+                        p["care"] = {"watering": p.pop("watering", "sample")}
                     return self.reply(200, p)
             return self.reply(404)
         p = json.loads(raw)
@@ -110,6 +115,9 @@ class Service(BaseHTTPRequestHandler):
 
 class Contract(unittest.TestCase):
     def setUp(self):
+        spacing = patch.object(api, "CALL_SPACING", 0)
+        spacing.start()
+        self.addCleanup(spacing.stop)
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
@@ -129,6 +137,7 @@ class Contract(unittest.TestCase):
         s.mine = {}
         s.instances = {}
         s.uploads = []
+        s.throttle = None
         s.fail = None
         s.public = {
             k: {
@@ -191,6 +200,33 @@ class Contract(unittest.TestCase):
         path.symlink_to(self.file("unsafe", PAIR))
         self.call("auth", "status", status=3)
 
+    def test_call_budget(self):
+        with patch.object(api, "CALL_LIMIT", 2):
+            result = self.call(
+                "plant",
+                "search",
+                "--alias",
+                "monstera",
+                "--all",
+                "--pages",
+                "2",
+                "--limit",
+                "1",
+                status=8,
+            )
+        self.assertEqual(result["next_offset"], 1)
+        self.assertEqual(result["stopped"]["code"], "call_budget_exhausted")
+        self.assertEqual(len(self.service.calls), 2)
+
+    def test_throttled_collection(self):
+        self.service.throttle = "/plant/detail/monstera b/"
+        path = self.file("pots", "local_id,pid\na,monstera a\nb,monstera b\nc,unknown\n")
+        result = self.call("collection", "review", "--file", path, status=8)
+        self.assertEqual(result["skipped"], ["c"])
+        self.assertEqual(result["stopped"]["retry_after"], 1)
+        self.assertEqual(result["pots"][0]["proposed_profile"]["pid"], "monstera a")
+        self.assertEqual(len(self.service.calls), 3)
+
     def test_reads(self):
         result = self.call(
             "plant", "search", "--alias", "monstera", "--all", "--pages", "2", "--limit", "1"
@@ -225,7 +261,7 @@ class Contract(unittest.TestCase):
             "--pid",
             pid,
             "--file",
-            self.file("edit", {"min_temp": 20}),
+            self.file("edit", {"min_temp": 20, "watering": "water after inspection"}),
             "--yes",
         )
         self.call(*update, status=5)

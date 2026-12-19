@@ -17,6 +17,8 @@ import warnings
 import webbrowser
 from pathlib import Path
 
+CALL_LIMIT = 20
+CALL_SPACING = 2.0
 BASE = "https://open.plantbook.io/api/v1/"
 KEYS = "https://open.plantbook.io/apikey/"
 REF = "references/open-plantbook-auth.md"
@@ -205,7 +207,7 @@ def dialog(ready):
     root.title("Open Plantbook setup")
     tk.Label(
         root,
-        text="Generate credentials at open.plantbook.io/apikey/\nSave verifies access and stores a private local file.",
+        text="Keep the API keys page open. The secret is shown only once.\nSave verifies access and stores a private local file.",
     ).pack()
     fields = {}
     for key in ("client_id", "client_secret"):
@@ -248,6 +250,8 @@ class Client:
         self.mode = "token" if "api_token" in self.values else "oauth"
         self.account = hashlib.sha256(self.values.get("client_id", "").encode()).hexdigest()
         self.until = 0
+        self.calls = 0
+        self.next_call = 0.0
         self.opener = urllib.request.build_opener(NoRedirect())
         self.opener.addheaders = [
             (
@@ -259,6 +263,13 @@ class Client:
     def send(self, path, method, body, headers, write=False):
         req = urllib.request.Request(BASE + path, body, headers, method=method)
         for attempt in range(3):
+            if self.calls >= CALL_LIMIT:
+                raise Error(6, "call_budget_exhausted", limit=CALL_LIMIT)
+            wait = self.next_call - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+            self.calls += 1
+            self.next_call = time.monotonic() + CALL_SPACING
             try:
                 with self.opener.open(req, timeout=12) as response:
                     raw = response.read(8000001)
@@ -275,11 +286,11 @@ class Client:
             except urllib.error.HTTPError as e:
                 with e:
                     status = e.code
-                    delay = e.headers.get("Retry-After", "1")
+                    delay = e.headers.get("Retry-After", "")
                     if (
                         method == "GET"
                         and attempt < 2
-                        and status in (429, 502, 503, 504)
+                        and status in (502, 503, 504)
                         and delay.isdigit()
                         and int(delay) <= 3
                     ):

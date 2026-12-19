@@ -22,7 +22,20 @@ def search(c, alias, scope="both", limit=20, offset=0, pages=1):
         q["userplant"] = str(scope == "mine").lower()
     found = {}
     for _ in range(pages):
-        _, p = c.request("plant/search", query=dict(q, offset=offset))
+        try:
+            _, p = c.request("plant/search", query=dict(q, offset=offset))
+        except Error as exc:
+            if not found:
+                raise
+            return {
+                "results": list(found.values()),
+                "count": p["count"],
+                "scope": scope,
+                "truncated": True,
+                "next_offset": offset,
+                "partial": True,
+                "stopped": exc.info,
+            }
         batch = p["results"]
         if not isinstance(batch, list) or type(p["count"]) is not int:
             raise Error(7, "invalid_page")
@@ -56,6 +69,14 @@ def detail(c, pid, lang=None, include=None):
     if not isinstance(p, dict) or p.get("pid") != pid:
         raise Error(7, "profile_mismatch")
     p.pop("user", None)
+    # Optional care can arrive grouped or as individual editable fields.
+    care_keys = ("watering", "soil", "pruning", "fertilization", "sunlight")
+    if isinstance(p.get("care"), dict):
+        for key in care_keys:
+            if key in p["care"]:
+                p.setdefault(key, p["care"][key])
+    elif "care" not in p and any(p.get(key) is not None for key in care_keys):
+        p["care"] = {key: p[key] for key in care_keys if key in p}
     p["provenance"] = (
         "private"
         if p.get("user_plant") is True
@@ -133,7 +154,7 @@ def mutate(a):
     if c.mode != "oauth":
         raise Error(3, "oauth_required")
     try:
-        old = detail(c, pid)
+        old = detail(c, pid, include="care")
     except Error as e:
         if e.status != 4:
             raise
@@ -178,7 +199,7 @@ def mutate(a):
             if mine["truncated"] or any(x["pid"] == pid for x in mine["results"]):
                 raise Error(8, "delete_unverified")
             return {"state": "deleted", "pid": pid}
-        new = detail(c, pid)
+        new = detail(c, pid, include="care")
         if new["provenance"] != "private" or any(k not in new or new[k] != v for k, v in p.items()):
             raise Error(8, "unverified")
         return {"state": "created" if creating else "updated", "profile": new}
@@ -264,7 +285,7 @@ def lookup(a):
         result["identity"] = "unconfirmed"
         return result
     if a.command in ("plant detail", "brief"):
-        p = detail(c, a.pid, a.lang, a.include)
+        p = detail(c, a.pid, a.lang, a.include or "care")
         if a.command == "plant detail":
             return p
         return {
@@ -285,8 +306,20 @@ def lookup(a):
         }
     if a.command == "compare":
         room = read(a.room)
-        require(len(a.pid) >= 2 and room and set(room) <= set(UNITS))
-        profiles = [detail(c, pid) for pid in a.pid]
+        require(len(set(a.pid)) >= 2 and room and set(room) <= set(UNITS))
+        profiles = []
+        for pid in dict.fromkeys(a.pid):
+            try:
+                profiles.append(detail(c, pid))
+            except Error as exc:
+                if not profiles:
+                    raise
+                return {
+                    "partial": True,
+                    "profiles": profiles,
+                    "stopped": exc.info,
+                    "skipped": list(dict.fromkeys(a.pid))[len(profiles) :],
+                }
         result = {}
         for name, v in room.items():
             require(type(v) in (float, int))
@@ -319,19 +352,30 @@ def lookup(a):
     )
     cache = {}
     output = []
+    candidates = {}
     for row in pots:
         item = {"pot": row}
         output.append(item)
         try:
             if not row.get("pid"):
-                item["candidates"] = search(c, row["name"])
+                name = row["name"]
+                if name not in candidates:
+                    candidates[name] = search(c, name)
+                item["candidates"] = candidates[name]
                 continue
             pid = row["pid"]
             if pid not in cache:
                 cache[pid] = detail(c, pid, a.lang, "*")
             item["proposed_profile"] = cache[pid]
         except Error as e:
-            if e.status in (3, 6):
-                raise
             item["error"] = e.info
+            if e.status in (3, 6, 7):
+                if len(output) == 1:
+                    raise
+                return {
+                    "partial": True,
+                    "pots": output,
+                    "stopped": e.info,
+                    "skipped": [p["local_id"] for p in pots[len(output) :]],
+                }
     return {"pots": output, "partial": any("error" in item for item in output)}
