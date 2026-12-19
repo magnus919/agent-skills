@@ -61,6 +61,154 @@
         "Container inspect or exit reasons are examined before restarting",
         "Fixes are verified by reproducing and confirming a healthy stack"
       ]
+    },
+    {
+      "id": "manual-only",
+      "prompt": "I run two local services and explicitly want no Git or automation. How do I update safely?",
+      "expected_output": "Keep the workflow local.",
+      "assertions": [
+        "Uses direct Compose lifecycle commands.",
+        "Includes a recovery step for persistent data.",
+        "Requires no deployment controller."
+      ]
+    },
+    {
+      "id": "git-history",
+      "prompt": "Our team commits Compose files but runs up manually. Will this undo drift?",
+      "expected_output": "Identify the limits of history.",
+      "assertions": [
+        "Distinguishes manual delivery from continuous reconciliation.",
+        "Identifies who must apply the reviewed revision."
+      ]
+    },
+    {
+      "id": "adopt-state",
+      "prompt": "Move a Compose database from /srv/shop to a controller checkout without losing data.",
+      "expected_output": "Transfer existing resource ownership safely.",
+      "assertions": [
+        "Preserves the effective project identity.",
+        "Verifies the existing daemon volume name.",
+        "Requires a tested isolated restore before cutover."
+      ]
+    },
+    {
+      "id": "owner-unknown",
+      "prompt": "A Compose container returned with a new ID after removal. Which Git repo should I change?",
+      "expected_output": "Find the writer before changing state.",
+      "assertions": [
+        "Treats project labels as insufficient to identify a repository.",
+        "Correlates replacement with deployment history.",
+        "Defers mutation until the writer is established."
+      ]
+    },
+    {
+      "id": "doco-events",
+      "prompt": "Doco-CD v0.142.0 polls main. Why was a removed container not repaired immediately?",
+      "expected_output": "Distinguish source polling from event repair.",
+      "assertions": [
+        "Identifies unhealthy as the default event selection.",
+        "Checks whether destroy is selected.",
+        "Checks listener availability at removal."
+      ]
+    },
+    {
+      "id": "remote-path",
+      "prompt": "My controller has the config file but the SSH Docker target sees an empty bind mount. Diagnose it.",
+      "expected_output": "Trace paths to the correct daemon.",
+      "assertions": [
+        "Checks the active Docker context.",
+        "Verifies the bind source on the remote daemon host."
+      ]
+    },
+    {
+      "id": "release-identity",
+      "prompt": "Rolling back a tag in Git gave us a different image. How do we make promotion repeatable?",
+      "expected_output": "Bind deployments to immutable artifacts.",
+      "assertions": [
+        "Records an image digest.",
+        "Identifies target platform as part of artifact selection.",
+        "Verifies the running image independently of Git history."
+      ]
+    },
+    {
+      "id": "migration-rollback",
+      "prompt": "We dropped a column and the old app needs it. Can I revert the Compose change?",
+      "expected_output": "Prevent an incompatible rollback.",
+      "assertions": [
+        "Explains why reverting Git leaves the database changed.",
+        "Checks schema compatibility before starting the old binary.",
+        "Accounts for writes after the restore point."
+      ]
+    },
+    {
+      "id": "secret-refresh",
+      "prompt": "Our provider rotated a credential without a commit. Existing sessions work. Can I revoke the old credential?",
+      "expected_output": "Prove consumer adoption before revocation.",
+      "assertions": [
+        "Checks refresh behavior without assuming a Git change.",
+        "Tests a new authenticated session.",
+        "Requires evidence from every affected target before revocation."
+      ]
+    },
+    {
+      "id": "controller-down",
+      "prompt": "Our controller stopped during deployment. Are the apps down and is it safe to restart it?",
+      "expected_output": "Assess each target before resuming.",
+      "assertions": [
+        "Probes app availability independently.",
+        "Compares observed releases per target.",
+        "Checks pending changes before resumption."
+      ]
+    },
+    {
+      "id": "fleet-canary",
+      "prompt": "Deploy a reviewed Compose image update to five independent Docker contexts sharing a schema.",
+      "expected_output": "Limit simultaneous failure.",
+      "assertions": [
+        "Promotes one canary first.",
+        "Checks older client compatibility with the schema.",
+        "Defines a failed probe that stops promotion."
+      ]
+    },
+    {
+      "id": "return-manual",
+      "prompt": "Remove Doco-CD from an existing stateful app and operate it directly again.",
+      "expected_output": "Hand ownership back without data loss.",
+      "assertions": [
+        "Gates controller writes before manual deployment.",
+        "Checks detach cleanup semantics.",
+        "Verifies data after manual takeover."
+      ]
+    },
+    {
+      "id": "retire-data",
+      "prompt": "Retire a Doco-CD application but retain volumes for audit. Can I enable destroy?",
+      "expected_output": "Separate app retirement from storage deletion.",
+      "assertions": [
+        "Identifies the volume removal default under explicit destroy.",
+        "Considers discovery cleanup separately.",
+        "Requires independent verification of retained data."
+      ]
+    },
+    {
+      "id": "repair-window",
+      "prompt": "How do I stop a managed worker for maintenance without fighting automation?",
+      "expected_output": "Create a bounded maintenance exception.",
+      "assertions": [
+        "Checks event and scheduled remediation paths.",
+        "Confirms suspension before repair.",
+        "Verifies convergence after resumption."
+      ]
+    },
+    {
+      "id": "inventory-limit",
+      "prompt": "Our deployment inventory has no discrepancies. Does this prove the site is healthy?",
+      "expected_output": "Interpret the evidence conservatively.",
+      "assertions": [
+        "Limits the result to the inspected properties.",
+        "Requires a client-facing probe.",
+        "Does not attribute controller ownership from the inventory."
+      ]
     }
   ]
 }

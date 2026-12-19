@@ -2,6 +2,7 @@
 set -euo pipefail
 
 # Portable diagnostics. Never removes containers, networks, or volumes.
+if [[ "${1:-}" == "--deployment" ]]; then shift; exec python3 "$(dirname "$0")/deployment-check.py" "$@"; fi
 project_dir="${1:-.}"
 json=false
 if [[ "${1:-}" == "--json" ]]; then project_dir="."; json=true; fi

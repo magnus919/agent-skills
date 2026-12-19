@@ -1,0 +1,14 @@
+name: ledger-demo
+working_dir: deployments/edge-a
+compose_files: [compose.yaml]
+remove_orphans: false
+prune_images: false
+destroy:
+  enabled: false
+  remove_volumes: false
+  remove_images: false
+reconciliation:
+  enabled: true
+  events: [unhealthy, destroy]
+  restart_limit: 3
+  restart_window: 5m

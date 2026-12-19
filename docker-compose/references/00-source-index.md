@@ -23,3 +23,10 @@ This skill was researched with GroktoCrawl against the following primary sources
 - The Specification marks some attributes optional and platform-dependent. A file can parse while an implementation ignores part of it.
 - Docker Compose CLI interpolation is not identical to every deployment target's interpolation; verify the target.
 - Secondary tutorials are useful for worked patterns and failure stories, not for settling current syntax or compatibility.
+
+## Optional managed delivery
+
+- [OpenGitOps principles](https://opengitops.dev/) define the operating model. [Techno Tim's walkthrough](https://technotim.com/posts/doco-cd-gitops/) illustrates adoption using 0.139.0.
+- Verify examples against Doco-CD v0.142.0 [poll](https://github.com/kimdre/doco-cd/blob/v0.142.0/internal/config/poll/poll_config.go), [deployment](https://github.com/kimdre/doco-cd/blob/v0.142.0/internal/config/deploy/deploy.go) and the event and cleanup sources in the controller guide. Recheck defaults, context paths and image availability on upgrades.
+- Docker [project identity](https://docs.docker.com/compose/how-tos/project-name/), [config](https://docs.docker.com/reference/cli/docker/compose/config/), [bind sources](https://docs.docker.com/engine/storage/bind-mounts/) and [volume lifecycle](https://docs.docker.com/reference/compose-file/volumes/) govern migration.
+- [Dependabot ecosystems](https://docs.github.com/en/code-security/dependabot/ecosystems-supported-by-dependabot/supported-ecosystems-and-repositories) govern discovery. Verify actual pull requests before relying on coverage.

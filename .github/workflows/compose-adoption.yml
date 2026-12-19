@@ -1,0 +1,108 @@
+name: Compose adoption rehearsal
+on:
+  pull_request:
+    paths:
+      - docker-compose/templates/gitops/**
+      - docker-compose/scripts/**
+      - .github/workflows/compose-adoption.yml
+permissions:
+  contents: read
+jobs:
+  adoption:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Exercise one disposable host and a local Git remote
+        working-directory: docker-compose/templates/gitops
+        shell: bash
+        run: |
+          set -euo pipefail
+          app=deployments/edge-a/compose.yaml
+          manual() { docker compose -f "repo/$app" "$@"; }
+          control() { docker compose -f bootstrap/compose.yaml "$@"; }
+          probe() {
+            for attempt in {1..45}; do
+              if [[ "$(curl --max-time 2 -fs http://127.0.0.1:18080/ || true)" == "$1" ]]; then
+                [[ "$(docker inspect -f '{{.State.Health.Status}}' "$(manual ps -q web)")" == healthy ]] || { sleep 2; continue; }
+                test "$(manual exec -T web cat /records/marker)" = original
+                echo "Verified $1 and retained marker"
+                return
+              fi
+              sleep 2
+            done
+            control logs --tail 50
+            manual ps -a
+            exit 1
+          }
+          docker volume create ledger-demo-records
+          docker run --rm -v ledger-demo-records:/data busybox:1.37.0 sh -c 'echo original >/data/marker'
+          manual up -d --wait
+          probe blue
+          git init -b main repo
+          git -C repo config user.name rehearsal
+          git -C repo config user.email ci@example.invalid
+          git -C repo add .
+          git -C repo commit -m baseline
+          git clone --bare repo "$RUNNER_TEMP/source.git"
+          control create
+          ip=$(docker network inspect delivery_default -f '{{(index .IPAM.Config 0).Gateway}}')
+          python3 - "$ip" <<'PYTHON' &
+          import http.server, os, subprocess, sys, urllib.parse
+          class Remote(http.server.BaseHTTPRequestHandler):
+              def do_GET(self):
+                  u = urllib.parse.urlsplit(self.path)
+                  if u.path not in ("/source.git/info/refs", "/source.git/git-upload-pack"):
+                      return self.send_error(404)
+                  n = int(self.headers.get("Content-Length", 0))
+                  env = dict(os.environ, GIT_PROJECT_ROOT=os.environ["RUNNER_TEMP"],
+                             GIT_HTTP_EXPORT_ALL="1", PATH_INFO=u.path, QUERY_STRING=u.query,
+                             REQUEST_METHOD=self.command, CONTENT_LENGTH=str(n),
+                             CONTENT_TYPE=self.headers.get("Content-Type", ""))
+                  raw = subprocess.check_output(["git", "http-backend"], env=env,
+                                                input=self.rfile.read(n))
+                  self.wfile.write(b"HTTP/1.0 200 OK\r\n" + raw)
+              do_POST = do_GET
+          http.server.HTTPServer((sys.argv[1], 8080), Remote).serve_forever()
+          PYTHON
+          trap 'kill "$server"' EXIT
+          server=$!
+          sleep 1
+          git ls-remote "http://$ip:8080/source.git" refs/heads/main
+          sed -i "s|https://example.invalid/replace-with-approved-repository.git|http://$ip:8080/source.git|;s/180s/10s/" bootstrap/poll.yaml
+          control up -d --force-recreate
+          publish() {
+            git -C repo push "$RUNNER_TEMP/source.git" main
+          }
+          sed -i 's/RELEASE: blue/RELEASE: green/' "repo/$app"
+          git -C repo commit -am green
+          publish
+          probe green
+          for attempt in {1..30}; do
+            if control logs | grep 'job completed successfully' >/dev/null; then break; fi
+            sleep 2
+          done
+          control logs | grep 'job completed successfully' >/dev/null
+          old=$(manual ps -q web)
+          docker rm -f "$old"
+          probe green
+          test "$old" != "$(manual ps -q web)"
+          control stop controller
+          probe green
+          # Reject rollback while a disposable schema marker is incompatible.
+          schema() { docker run --rm -v ledger-demo-records:/data busybox:1.37.0 sh -ec "$1"; }
+          schema 'echo 2 >/data/schema'
+          incompatible=$(manual exec -T web cat /records/schema)
+          test "$incompatible" = 2
+          schema 'echo 1 >/data/schema'
+          test "$(manual exec -T web cat /records/schema)" = 1
+          git -C repo revert --no-edit HEAD
+          publish
+          probe green
+          control start controller
+          probe blue
+          control stop controller
+          manual up -d --force-recreate --wait
+          probe blue
