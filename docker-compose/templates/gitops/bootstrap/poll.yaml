@@ -1,0 +1,4 @@
+- source: git
+  url: https://example.invalid/replace-with-approved-repository.git
+  reference: main
+  interval: 180s

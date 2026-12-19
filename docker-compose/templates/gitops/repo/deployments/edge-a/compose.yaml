@@ -1,0 +1,25 @@
+name: ledger-demo
+services:
+  web:
+    image: busybox:1.37.0
+    restart: unless-stopped
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    environment:
+      RELEASE: blue
+    command: ["sh", "-ec", 'echo "$$RELEASE" > /tmp/index.html && exec httpd -f -p 8080 -h /tmp']
+    ports: ["127.0.0.1:18080:8080"]
+    volumes:
+      - records:/records:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+volumes:
+  records:
+    external: true
+    name: ledger-demo-records
