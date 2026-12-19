@@ -3,11 +3,11 @@ name: houseplants
 description: >-
   Maintain, identify, select, propagate, and troubleshoot indoor houseplants, including
   tropical foliage, orchids, succulents, indoor herbs, and terrariums. Use for
-  watering, light and grow lights, potting mixes, pests, rescue, flowering, and
-  collection care. Do not use for outdoor landscape design, commercial crop
+  watering, light and grow lights, potting mixes, pests, rescue, flowering, collection care,
+  Open Plantbook profiles and plant sensor readings. Do not use for outdoor landscape design, commercial crop
   production, or diagnosis and treatment of human or animal poisoning.
 license: MIT
-compatibility: Python 3.9+ for the optional local scripts. Internet access helps verify plant identity, toxicity, and pesticide labels.
+compatibility: Python 3.9+ for optional scripts. Open Plantbook needs credentials for live access, POSIX for private files and optional Tk for graphical setup. Internet access helps verify plant identity, toxicity, and pesticide labels.
 ---
 
 # Houseplants
@@ -44,6 +44,14 @@ Determine what the keeper wants to achieve, which plant and setup are involved, 
 | Verify a disputed recommendation or trace research coverage | [Evidence and verification](references/evidence-and-verification.md) |
 
 For practical handoffs, use the [plant record](templates/plant-record.md), [diagnosis and recovery plan](templates/recovery-plan.md), [propagation batch](templates/propagation-batch.md), or [terrarium build sheet](templates/terrarium-build.md).
+
+## Optional Open Plantbook integration
+
+For live identity candidates, care ranges, room comparisons, collection review, private profiles or sensor readings, read [Open Plantbook](references/open-plantbook.md). Start with `python3 scripts/openplantbook.py resolve --name NAME --json` from this skill directory. For setup or exit 3 read [private authentication](references/open-plantbook-auth.md). Never request credentials in chat. Continue offline if declined.
+
+Confirm the target, scope, and rollback path before acting. Read-only discovery may proceed without confirmation.
+
+Setup writes local credentials. Profile edits, instance registration and uploads change external state. Preview changes, get explicit authorization and stop on uncertain writes. Never upload observations by default. Preserve the distinction between personal overrides, community data and observed conditions.
 
 ## Optional local scripts
 

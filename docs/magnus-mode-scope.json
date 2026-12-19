@@ -373,7 +373,7 @@
   },
   "houseplants": {
     "scope": "unrelated",
-    "description_sha256": "46b6b794ebafed6888129f78df286965a3a799f8b2f6371f7adb3a4a8b17922c"
+    "description_sha256": "69e73c439191b830c24293acc61218a391d55ca1aaf4218ee0257035e1c7c72b"
   },
   "hugo-theme": {
     "scope": "route",

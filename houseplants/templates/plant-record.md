@@ -4,6 +4,8 @@
 |---|---|
 | Plant ID, scientific name and cultivar | |
 | Identity confidence and distinguishing features | |
+| Optional Open Plantbook PID, provenance, date and conflicting evidence | |
+| Optional pot instance UUID, sensor units and gaps | |
 | Goal, acquisition date and source | |
 | Isolation status and household access risks | |
 | Location, measured light and hours, seasonal change | |

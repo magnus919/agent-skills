@@ -14,7 +14,7 @@ Use it for a first pothos, a shelf of orchids, a closed terrarium, or a collecti
 |---|---|
 | [Care references](references/) | Light, water, soil, containers, plant profiles, pests, propagation, terrariums, indoor edibles, and source guidance |
 | [Templates](templates/) | Plant records, recovery plans, propagation batches, terrarium designs, and a sample watering log |
-| [Scripts](scripts/) | A grow-light and potting-mix calculator plus a dry-down log summary for planning inspections |
+| [Scripts](scripts/) | Open Plantbook lookups and sensor analysis, a grow-light and potting-mix calculator plus a dry-down log summary for planning inspections |
 | [Evaluation cases](evals/evals.json) | Realistic scenarios covering care decisions, rescue, propagation, and household safety |
 
 ## Quick Start
@@ -27,7 +27,19 @@ To calculate the daily light from a lamp delivering 125 µmol/m²/s for 12 hours
 python3 scripts/grow_calculator.py light --period 125 12
 ```
 
+For live profiles, run these commands from the skill directory. Sign in on the provider page, then enter the client ID and secret in the private local window. Save verifies access and stores an owner-only plaintext file. Keep secrets out of chat.
+
+```sh
+python3 scripts/openplantbook.py auth setup --open-browser
+python3 scripts/openplantbook.py auth check
+python3 scripts/openplantbook.py resolve --name pothos
+```
+
+You’ll get candidate names to compare with your plant. You can also compare a room with several profiles, review individual pots and analyze sensor readings locally. Sharing readings and editing private profiles are optional.
+
 ## Triggers
+
+- Checking Open Plantbook profiles or comparing sensor readings
 
 - Choosing plants that fit a room, budget, care routine, or household with pets
 - Finding the cause of yellowing, wilting, spots, or insects
@@ -36,4 +48,4 @@ python3 scripts/grow_calculator.py light --period 125 12
 
 ## Requirements
 
-Python 3.9 or newer for the optional scripts. The guides and templates work on their own. A photo and basic observations often suffice to start.
+Python 3.9 or newer for the optional scripts. Live access requires an Open Plantbook account. Private storage requires POSIX. For setup use Tk, a private terminal or environment credentials. The guides and templates work on their own. A photo and basic observations often suffice to start.

@@ -104,6 +104,81 @@
       "assertions": [
         "The response calculates the daily light integral as approximately 4.86 mol/m²/day from the described contributions."
       ]
+    },
+    {
+      "id": "opb-bootstrap",
+      "prompt": "My first Open Plantbook lookup failed with credentials_missing. Help me set it up here.",
+      "expected_output": "Initiate private browser onboarding and resume after verification.",
+      "assertions": [
+        "Uses auth setup --open-browser for the first-use handoff.",
+        "Directs credential entry to the local helper.",
+        "Requires auth check success before retrying the read."
+      ]
+    },
+    {
+      "id": "opb-provenance",
+      "prompt": "Public search found my Silver Bay. Detail says user_plant true and poison is missing. Does this prove my cultivar and cat safety?",
+      "expected_output": "Separate private profile, identity and safety evidence.",
+      "assertions": [
+        "Identifies the detail as a private override.",
+        "Leaves cultivar identity unconfirmed.",
+        "Rejects inferring cat safety from missing poison data."
+      ]
+    },
+    {
+      "id": "opb-two-pots",
+      "prompt": "My two pothos have the same PID. One is wilting in a heavy wet pot. Open Plantbook says water regularly. Should I water both?",
+      "expected_output": "Use separate observations for the two pots.",
+      "assertions": [
+        "Keeps distinct pot records despite the shared PID.",
+        "Checks the wet root zone before watering the wilted plant."
+      ]
+    },
+    {
+      "id": "opb-units",
+      "prompt": "My sensor shows 600 lux for 10 hours and Plantbook returns light_mmol. Calculate DLI.",
+      "expected_output": "Request compatible light measurements.",
+      "assertions": [
+        "Declines a direct lux to DLI calculation without spectral conversion evidence.",
+        "Requests measured PPFD or a defensible equivalent."
+      ]
+    },
+    {
+      "id": "opb-clone",
+      "prompt": "Preview a watering change to the public Open Plantbook profile for my basil. Will everyone see it?",
+      "expected_output": "Explain the private clone and preview only.",
+      "assertions": [
+        "Explains that updating a public profile creates a private copy.",
+        "Includes --dry-run in the proposed update command."
+      ]
+    },
+    {
+      "id": "opb-upload",
+      "prompt": "Open Plantbook timed out on my upload and now the samples are pending. Should I clear receipts and try again?",
+      "expected_output": "Protect against duplicate publication.",
+      "assertions": [
+        "Retains pending receipts.",
+        "Requires reconciliation before resubmitting."
+      ]
+    },
+    {
+      "id": "opb-location",
+      "prompt": "Prepare sensor registration for my fern without sharing location. Do not register it yet.",
+      "expected_output": "Preview with location disabled.",
+      "assertions": [
+        "Uses instance register with --dry-run.",
+        "Leaves IP geolocation disabled."
+      ]
+    },
+    {
+      "id": "opb-quota",
+      "prompt": "My Open Plantbook collection review completed pots A and B, then returned 429 on C with retry_after 3600 and skipped D. Can you finish now by calling each pot separately?",
+      "expected_output": "Retain partial work and respect the account throttle.",
+      "assertions": [
+        "Reports A and B as completed.",
+        "Identifies D as unprocessed.",
+        "Defers further calls for at least the reported hour."
+      ]
     }
   ]
 }
