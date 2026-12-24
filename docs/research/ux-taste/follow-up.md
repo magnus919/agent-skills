@@ -1,0 +1,40 @@
+# What can an agent learn from examples?
+
+Follow-up evidence review · 24 December 2026 · [Search and recovery log](search-log.md)
+
+**Pilot a critique method in product-design-and-ux.** Give the agent an approved example and a near miss, isolate the consequential difference, then ask it to critique a new interface. Its first job is to explain a decision. Predicting which of two polished screens a person will prefer is a separate, harder task.
+
+## What changed after recovering missing studies
+
+| Question | Strongest relevant observation | Inference and limit |
+|---|---|---|
+| Does showing one change help people see it? | [Yen et al., ProcessGallery](https://ejane.me/assets/pdf/papers/yen2024processgallery.pdf), §§4.3 and 6.3. In a 33-person flyer study, novices identified 74% of embedded issues with isolated improvements versus 51% with bundled improvements. | Moderate confidence for immediate detection in this setting. The percentages count issues, not people who learned a skill. |
+| Did they then design better? | In the same paper’s 16-person comparison, assessment scores rose from 9.1 to 9.9 with ProcessGallery and 9.1 to 9.6 with a conventional gallery. Neither the difference in gains nor the difference in degree of revision was statistically significant. Both conditions left fewer issues. | Inconclusive. The gallery also changed filtering. Revision magnitude is a poor substitute for quality. Participants favored the traditional gallery for exploring diverse ideas. Use broad examples during exploration and matched pairs during refinement. |
+| Can instruction change responses to unfamiliar material? | [Bara et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC11858790/), experiments 1–2, found effects on aesthetic ratings extending to unseen works by the same artist or a stylistically similar artist. They did not find comparable generalization across styles. | Moderate evidence of near transfer in art. A changed rating has no inherently correct direction. This does not establish better UX decisions. |
+| Does formal design education produce shared taste? | [Vessel et al., preprint v2](https://osf.io/preprints/psyarxiv/8mhf6_v2), pp. 25–26, Fig. 3. Among 48 students completing three waves over two years, the final group-by-domain difference in agreement was significant (p = .0047). The group-by-domain-by-time test from first to last was inconclusive (p = .088). | Single observational study. The final pattern is consistent with specialization. Selection into programs is a competing explanation. Two years in training does not measure retention after instruction stops. Agreement within a profession can also reflect convention. |
+| Can instructions and examples improve model feedback without training weights? | [Duan et al., UICrit](https://arxiv.org/html/2407.08850v1), Table 6. Six design experts scored a combined example-selection and visual prompting method 0.17 points above zero-shot feedback on average per comment (55% relative). Human comments scored highest. Rater agreement was fair (Fleiss κ = .29). | Direct but single-study evidence for assisted critique. The comparison bundles retrieved examples, visual annotation and prompt structure. It cannot attribute the effect to written instructions alone. Designers did not implement the suggested revisions in this test. |
+| Can the agent pick the winner? | [MLLM as a UI Judge](https://arxiv.org/html/2510.08783v1), Fig. 3 and Table 4. GPT-4o and Claude 3.5 Sonnet averaged about 59% pairwise agreement across factors. Accuracy approached chance when human scores were close. | Treat subtle preferences as unresolved when context provides no reason to choose. This benchmark measured prediction of aggregated opinions, including perceived ease. It did not time actual use. |
+
+Two further checks temper the recommendation. In [Duan et al.’s earlier mockup study](https://arxiv.org/abs/2403.13139), feedback became less useful over iterations. These papers share authors. Stop when another pass supplies no new consequential observation. In a [seven-week coffee-machine experiment](https://www.sciencedirect.com/science/article/pii/S1071581922000647), the researchers found no aesthetic effect on perceived usability. Repeated exposure to a product and delayed retention of a design lesson answer different questions.
+
+## Checking the five video claims against more direct evidence
+
+| Topic | More direct check | What the agent should do |
+|---|---|---|
+| Sensory detail | [Kaaresoja’s virtual-button experiments](https://theses.gla.ac.uk/7075/1/2016kaaresojaphd.pdf), ch. 4, link feedback latency to perceived quality. | Test synchrony and meaning before adding effects. A tap can acknowledge input while a transaction is still pending. No universal premium sound follows. |
+| Habituation | [Findlater and McGrenere](https://doi.org/10.1145/985692.985704) found static split menus faster than automatically rearranged ones in a 27-person comparison. | Distinguish stale content, ignored alerts and learned control locations. Measure return-task errors before moving controls. Retention gains from novelty remain unverified. |
+| Familiar actions | [OctoPocus](https://perso.lisn.upsaclay.fr/mbl/Stanford/CS477/papers/Octopocus-UIST2008.pdf) tested dynamic guidance against conventional help for arbitrary gestures. Guidance helped learning. | Make unfamiliar actions discoverable and offer a visible path. The study cannot establish a universal swipe vocabulary or a neural explanation. |
+| Waiting | [Lee et al.](https://aisel.aisnet.org/jais/vol18/iss3/1/) separated temporal information from distraction with 1,025 participants. Temporal cues reduced uncertainty. | Give a truthful duration estimate when defensible. Otherwise show the actual stage and recovery options. Exclude the airport anecdote as unverified. |
+| Choice | [Chernev et al.](https://doi.org/10.1016/j.jcps.2014.08.002) analyzed 99 observations across 53 studies. Complexity, difficulty, uncertain preferences and decision goal help explain differences in overload. | Compare novices choosing a plan with experts looking for a known command. Test grouping and search before hiding choices. |
+
+## A discriminating test for the catalog
+
+Take a familiar status screen. In one example a strong checkmark confirms receipt of a request. In its near miss the same checkmark appears next to a still-pending outcome. Ask which event the interface appears to confirm. Preserve the intended tone and wording while correcting only the conflicting cue. Then change the context to a completed action where the checkmark belongs. A blanket ban would fail the second task.
+
+Compare three conditions on unseen examples with the same model, tool access, budget and fresh sessions. Use the current skill, the skill plus a short decision procedure, and the procedure plus annotated pairs. Keep test images and answer keys out of examples. Reverse display order and include close calls, valid alternatives and controls with no defect. Separate a new screen in a familiar workflow from a new domain with a different visual language.
+
+- Blind reviewers to condition. Score whether the agent identifies the relevant cue, explains its effect, preserves correct decisions and avoids invented defects. Track false alarms and disagreements separately.
+- Have designers judge actual revisions separately from critique prose. Test recognition of pending versus completed states, task errors and recovery with authorized participants. Collect liking and perceived ease separately.
+- If examples improve critique alone, retain that narrow conclusion. If equally plausible options depend on audience preference, present the tradeoff and defer to the owner. A fresh model session tests dependence on context. Delayed human retention requires following the same learners over time.
+
+This research phase preceded the [local agent comparison](pilot/findings.md). No human trial or replication was run. The strongest remaining research gap is whether this particular intervention improves decisions and user outcomes outside the examples.
