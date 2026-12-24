@@ -1,5 +1,7 @@
 # Four comparisons for visual critique
 
+Use this gallery for study separately from a live review. Carry over the principle alone.
+
 These original fixtures demonstrate decisions. They contain no user observations. Inspect the panels before reading the analysis when practical. A and B share the same content and state except for the named variable. Match the design problem rather than copying the style. If images are unavailable, the captions describe the intended contrast.
 
 ## 1. Which event is confirmed?

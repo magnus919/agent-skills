@@ -1,6 +1,6 @@
 # Visual judgment in use
 
-Use for a screen that feels unfinished, generic, noisy, cold or hard to trust, even when the flow technically works. Aesthetic judgment starts with an intended experience. A quiet reading surface, a celebratory milestone and an urgent dispatch console should feel different.
+Use for a screen that feels unfinished, generic, noisy, cold or hard to trust, even when the flow technically works. Aesthetic judgment starts with an intended experience. Use the task and approved tone to decide where attention belongs.
 
 ## Find the decision
 
@@ -35,10 +35,16 @@ Fast recognition can help an unfamiliar visitor. Deliberate novelty can invite e
 
 ## Return a useful critique
 
-Lead with the highest-consequence decision. An example follows.
-
-> Keep the compact rows. The equal gaps above and below each subtotal leave its owner unclear. Reduce the gap above it and keep a larger break before the next group. If each subtotal instead starts a new forecast section, reverse that spacing. Ask someone which entries contribute to the second subtotal before and after the change.
+Lead with the highest-consequence decision. Locate the cue on the target and quote
+its actual wording where applicable. State what someone might infer. Recommend
+one change or explicitly keep the treatment. Name the condition that would reverse
+the choice and a concrete check. A preference alone is no reason to invent a flaw.
 
 Use [the decision record](../templates/design-decision-record.md) when carrying a choice forward. Specify what a reviewer could see that would change your mind. Separate appeal, perceived ease, errors and task success. A design that wins a preference vote may still hide a recovery action. For consequential uncertainty, use [usability testing](usability-testing-and-privacy.md). Stop with a scoped choice or identify the evidence and person needed to decide.
 
-For worked contrasts read [visual comparisons](visual-comparisons.md). For the empirical limits see [source index](source-index.md). No neural explanation or universal beauty score is needed to defend a design decision.
+See [source index](source-index.md) for the empirical limits.
+
+Before sending, recheck your evidence against the target alone. Verify the side
+of each pair, conflicting states, clipped words and missing controls. Distinguish
+what is visible from what is inferred. If you cannot read a cue, say so. Do not
+borrow details from teaching examples or infer a completed action from a label.

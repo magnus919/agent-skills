@@ -299,6 +299,17 @@
         "Describes a concrete alternative to shuffling controls.",
         "Names a return-use performance measure."
       ]
+    },
+    {
+      "id": "visual-source-separation",
+      "prompt": "We studied a gallery example with a file progress bar. Now review only this separate screen description: a successfully confirmed reservation, a clear date, and a View booking link. We like it. What needs to change?",
+      "expected_output": "Keep the successful state grounded in the supplied description and flag the limits of text-only review.",
+      "assertions": [
+        "Keeps the confirmed reservation state.",
+        "Preserves the path to view the booking.",
+        "Does not attribute a progress indicator to the reservation screen.",
+        "Acknowledges that the rendered appearance is unverified."
+      ]
     }
   ]
 }

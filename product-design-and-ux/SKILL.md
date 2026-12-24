@@ -1,8 +1,8 @@
 ---
 name: product-design-and-ux
 description: >-
-  Define user-facing product behavior from validated evidence and approved scope. Use for
-  visual UX critique, aesthetic judgment, hierarchy, density, interaction feedback,
+  Design product interactions and critique screens that feel off. Use for visual UX critique,
+  aesthetic judgment, visual hierarchy, information density, loading feedback,
   information architecture, task flows, state and recovery models, interface contracts,
   usability-study plans, interaction-pattern tradeoffs, AI recommendations and generated
   outputs, uncertainty, human control, feedback, or engineering UX handoffs. Use
@@ -41,10 +41,13 @@ implementation to [frontend-engineering](../frontend-engineering/SKILL.md).
 
 ## Visual critique
 
-When a screen feels off, compare the intended experience with the cues people can
-see or hear. Read [visual judgment](references/visual-judgment.md). For annotated
-before-and-after examples, read [visual comparisons](references/visual-comparisons.md).
-Preserve approved choices and give a reason to keep or change the treatment.
+For a live screen, use [visual judgment](references/visual-judgment.md). First
+identify the target and read its visible labels. Match every observation to that
+artifact. Preserve a sound design when no consequential defect is visible.
+
+For learning or a requested demonstration, use [visual comparisons](references/visual-comparisons.md)
+separately. Keep example images out of the live inspection. If already present,
+isolate the target in a fresh view. Discard any detail you cannot locate on it.
 
 ## When not to use
 
