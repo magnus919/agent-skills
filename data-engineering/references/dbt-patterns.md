@@ -361,9 +361,9 @@ SELECT ...
 {{ config(
     materialized='incremental',
     unique_key='order_id',
-    incremental_strategy='merge'  -- or 'insert_overwrite', 'delete+insert'
+    incremental_strategy='merge'
 ) }}
-SELECT order_id, amount, commit_seq
+SELECT order_id, amount, commit_seq, is_deleted
 FROM {{ ref('orders_at_cut') }}
 {% if is_incremental() %}
   WHERE NOT EXISTS (SELECT 1 FROM {{ this }})
@@ -371,9 +371,16 @@ FROM {{ ref('orders_at_cut') }}
 {% endif %}
 ```
 
-Illustrative adapter-dependent model. Pin orders_at_cut to the high bound of a consistent snapshot with one current row per non-null key, including explicit delete markers where required (project their flag too). Require a full refresh if the target generation differs from the checkpoint or its prefix is incomplete. The empty-table guard reads all rows even with a stale checkpoint. Supply a validated integer lower bound from committed control state, including overlap. Use full scope for initial creation or an empty or rebuilt destination. Verify a complete prefix before advancing. Serialize writers and reject older cuts. For out-of-order deltas use a version-aware apply as in the incremental and CDC guide.
+Illustrative adapter-dependent model. Pin orders_at_cut to the high bound of a consistent snapshot with one current row per non-null key, including retained delete markers with a non-null boolean is_deleted and commit sequence for every row. Require a globally unique order_id or use the full tenant-scoped key throughout. Require a full refresh if the target generation differs from the checkpoint or its prefix is incomplete. The empty-table guard reads all rows even with a stale checkpoint. Supply a validated integer lower bound from committed control state, including overlap. Use full scope for initial creation or an empty or rebuilt destination. Verify a complete prefix before advancing. Serialize writers and reject older cuts. For out-of-order deltas use a version-aware apply as in the incremental and CDC guide.
 
-A merge cannot infer removal from an absent delta row. Apply explicit deletion evidence separately or retain and filter versioned tombstones. Compare against an authoritative snapshot periodically. Test null and duplicate keys before merge. See [dbt incremental models](https://docs.getdbt.com/docs/build/incremental-models) and [snapshot deletion settings](https://docs.getdbt.com/reference/resource-configs/hard-deletes) for adapter checks.
+A merge cannot infer removal from an absent delta row. Keep this state model private as orders_state. Publish only the following active projection after validation.
+
+```sql
+SELECT order_id, amount, commit_seq FROM {{ ref('orders_state') }}
+WHERE is_deleted = false
+```
+
+Retain tombstones through the recovery horizon. When purging, rebuild or explicitly synchronize the affected target scope. Compare against an authoritative snapshot periodically. Test null and duplicate keys before merge. See [dbt incremental models](https://docs.getdbt.com/docs/build/incremental-models) and [snapshot deletion settings](https://docs.getdbt.com/reference/resource-configs/hard-deletes) for adapter checks.
 
 - Strategies: `merge` (Snowflake, Databricks, BigQuery), `insert_overwrite` (BigQuery partitions), `delete+insert` (Redshift, Postgres).
 - **Pros**: efficient for large-volume append or upsert workloads.
