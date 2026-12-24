@@ -373,12 +373,14 @@ FROM {{ ref('orders_at_cut') }}
 
 Illustrative adapter-dependent model. Pin orders_at_cut to the high bound of a consistent snapshot with one current row per non-null key, including retained delete markers with a non-null boolean is_deleted and commit sequence for every row. Require a globally unique order_id or use the full tenant-scoped key throughout. Require a full refresh if the target generation differs from the checkpoint or its prefix is incomplete. The empty-table guard reads all rows even with a stale checkpoint. Supply a validated integer lower bound from committed control state, including overlap. Use full scope for initial creation or an empty or rebuilt destination. Verify a complete prefix before advancing. Serialize writers and reject older cuts. For out-of-order deltas use a version-aware apply as in the incremental and CDC guide.
 
-A merge cannot infer removal from an absent delta row. Keep this state model private as orders_state. Publish only the following active projection after validation.
+A merge cannot infer removal from an absent delta row. Keep this state model private as orders_state. Use a single writer through validation and publication. Materialize the following projection into a new private **table** with a unique immutable run-specific alias. Never expose a live view of the mutable merge table. Configure the candidate separately from the incremental state model.
 
 ```sql
 SELECT order_id, amount, commit_seq FROM {{ ref('orders_state') }}
 WHERE is_deleted = false
 ```
+
+Set `materialized='table'` and a fresh trusted alias in the candidate model config before execution. Refuse alias reuse, including on retry. Pin the state cut throughout the build. Validate the frozen table against independent expected active rows, checking removals, null flags, keys and values. Switch the public pointer only after approval with a conditional predecessor check. Retain the prior table on any failure. Record the published cut with the pointer and reconcile it before advancing the separate capture ledger. On failed validation, isolate dirty state and restore or rebuild from the last verified prefix before reuse.
 
 Retain tombstones through the recovery horizon. When purging, rebuild or explicitly synchronize the affected target scope. Compare against an authoritative snapshot periodically. Test null and duplicate keys before merge. See [dbt incremental models](https://docs.getdbt.com/docs/build/incremental-models) and [snapshot deletion settings](https://docs.getdbt.com/reference/resource-configs/hard-deletes) for adapter checks.
 
