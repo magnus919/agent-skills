@@ -1,17 +1,31 @@
 import json
+import runpy
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-from compare import compare
+compare = runpy.run_path(str(HERE / "compare.py"))["compare"]
 
 
 class ComparisonTests(unittest.TestCase):
     def setUp(self):
         self.data = json.loads((HERE.parent / "assets/offers.json").read_text())
         self.a, self.b, self.c = self.data["offers"]
+
+    def test_cli_contract(self):
+        command = [sys.executable, str(HERE / "compare.py")]
+        output = subprocess.check_output(command + [str(HERE.parent / "assets/offers.json")])
+        self.assertEqual(json.loads(output), compare(self.data))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory, "invalid.json")
+            path.write_text('{"offers": []}', encoding="utf-8")
+            result = subprocess.run(command + [str(path)], capture_output=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertFalse(result.stdout)
+            self.assertIn(b"Invalid comparison", result.stderr)
 
     def test_research(self):
         a, b, c = compare(self.data)
