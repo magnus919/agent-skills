@@ -12,3 +12,10 @@ New cases only. Each row gives a sufficient fragment for one assertion and a con
 | recorder-service-tail | Defer unlimited use until funded. | Promise unlimited use despite the unfunded gap. |
 
 Review revision 2 adds explicit decision evidence for recorder-service-tail. Naming the route alone cannot establish the requested outcome.
+
+Follow-up review adds the following outcome checks for recorder-service-tail. The same omission rule applies.
+
+| Case | Evidence | Near miss |
+|---|---|---|
+| recorder-service-tail | Budget $48 in the expected unit economics. | Report $48 but budget only $12. |
+| recorder-service-tail | Stress the cost model at $192 per heavy user. | Compute $192 but omit it from all scenarios. |

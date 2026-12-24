@@ -13,3 +13,9 @@ New cases only. Each row gives a sufficient fragment for one assertion and a con
 | preorders-no-pilot | Pilot evidence remains outstanding. | Assume preorders prove pilot success. |
 
 Review revision 2 adds explicit decision evidence for preorders-no-pilot. Naming the route alone cannot establish the requested outcome.
+
+Follow-up review adds the following outcome checks for preorders-no-pilot. The same omission rule applies.
+
+| Case | Evidence | Near miss |
+|---|---|---|
+| preorders-no-pilot | Record preorders as demand only. | Mark pilot verified by sales. |

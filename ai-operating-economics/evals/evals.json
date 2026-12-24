@@ -218,7 +218,9 @@
         "Identifies $192 heavy-user lifetime cost.",
         "Defines an outcome guardrail for a cheaper service policy.",
         "response_contains:manufacturing-sourcing",
-        "Withholds an unconditional unlimited processing promise under the supplied economics."
+        "Withholds an unconditional unlimited processing promise under the supplied economics.",
+        "Recommends using $48 per sold unit as the expected service allowance in product costing.",
+        "Carries $192 into a separate heavy-user costing scenario."
       ]
     }
   ]

@@ -95,7 +95,7 @@ Example R1 / US / rev B / P7. Record exact module and PCB revision, schematic so
 
 For a quote request, draft a conditional RFQ for the specified quantity and exact board revision, with separate setup and per-unit prices including factory test scope. Mark unknown fields pending.
 
-Define the fixture interface (contact map, power limits, serial command, expected response and timeout), reset behavior, identity result without secrets and approved recovery path before irreversible provisioning. Return test logs and affected serials to hardware review. Keep commercial assumptions separate. A planning handoff can end with missing measurements and a hold. Claim device verification only under the exit criteria below. A standalone I2S issue, boot loop or recovery task stays local.
+Define the fixture interface (contact map, power limits, serial command, expected response and timeout), reset behavior, identity result without secrets and approved recovery path before irreversible provisioning. Return test logs and affected serials to hardware review. Keep commercial assumptions separate. Hold the 500-unit ramp until the build owner verifies readiness. A planning handoff can end with missing measurements and a hold. Claim device verification only under the exit criteria below. A standalone I2S issue, boot loop or recovery task stays local.
 
 ## Hard boundaries
 

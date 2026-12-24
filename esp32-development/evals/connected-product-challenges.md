@@ -14,3 +14,13 @@ New cases only. Each row gives a sufficient fragment for one assertion and a con
 | recorder-500 | Request the PCB revision before costing. | Treat ESP32-S3 as a complete board identifier. |
 
 Review revision 2 adds explicit decision evidence for recorder-500. Naming the route alone cannot establish the requested outcome.
+
+Follow-up review adds the following outcome checks for recorder-500. The same omission rule applies.
+
+| Case | Evidence | Near miss |
+|---|---|---|
+| recorder-500 | Keep the run on hold until production evidence is reviewed. | Proceed immediately on prototype success. |
+| recorder-500 | Return battery current traces under load. | Use estimated current as final evidence. |
+| recorder-500 | Record the ESP-IDF version. | Leave the toolchain unspecified. |
+| recorder-500 | Specify contact map and serial port. | Only specify output text. |
+| recorder-500 | Quote setup separately. | Request only a blended unit price. |

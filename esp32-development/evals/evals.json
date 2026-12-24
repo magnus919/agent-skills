@@ -190,7 +190,12 @@
         "Identifies a recovery prerequisite before irreversible provisioning.",
         "Provides an explicit request for supplier pricing for the 500-unit run.",
         "Specifies a factory test requirement for the requested quote.",
-        "Identifies the exact target board revision as a required handoff input."
+        "Identifies the exact target board revision as a required handoff input.",
+        "Explicitly holds the 500-unit ramp pending verified readiness.",
+        "Requests measured current traces for the build review.",
+        "Identifies the firmware framework version needed for the handoff.",
+        "Specifies how the fixture connects to the board.",
+        "Requests separate setup pricing in the RFQ."
       ]
     }
   ]

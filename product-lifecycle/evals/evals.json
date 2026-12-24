@@ -120,7 +120,8 @@
         "Carries a revision-specific field measure into lifecycle review.",
         "Records the missing accepted quote as unresolved.",
         "Records a separate production order decision that remains on hold.",
-        "Identifies representative pilot evidence as missing."
+        "Identifies representative pilot evidence as missing.",
+        "Distinguishes paid demand evidence from manufacturing readiness in the lifecycle record."
       ]
     }
   ]
