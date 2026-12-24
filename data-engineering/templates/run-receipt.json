@@ -11,6 +11,6 @@
     "warehouse": {"committed": true, "published": "v42", "evidence": "warehouse/R42"},
     "crm": {"committed": null, "published": null, "evidence": "delivery/R42"}
   },
-  "status": "partial", "outstanding": ["read back CRM operation R42-A"],
+  "status": "partial", "outstanding": ["read back CRM operation R42-A", "check current consent and resolve B", "confirm exclusion C"],
   "reviewer": "Finance"
 }

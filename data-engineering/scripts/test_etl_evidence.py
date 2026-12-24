@@ -90,3 +90,7 @@ class Evidence(unittest.TestCase):
                                   text=True, capture_output=True)
             self.assertEqual(proc.returncode, 2)
             self.assertEqual(json.loads(proc.stdout)["status"], "help")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -76,6 +76,11 @@ def main(description, compare):
         with opened(args.expected) as left, opened(args.observed) as right:
             require(not os.path.samestat(left[1], right[1]))
             counts = compare(read(*left), read(*right))
+            for fd, initial in (left, right):
+                final = os.fstat(fd)
+                require(initial.st_size == final.st_size and
+                        initial.st_mtime_ns == final.st_mtime_ns and
+                        initial.st_ctime_ns == final.st_ctime_ns)
         code = int(any(counts.values()))
     except (OSError, ValueError, RecursionError):
         counts = {}
