@@ -1,0 +1,31 @@
+Darwin arm64 3.13.6 3.50.4
+Trial 1
+empty target misses id 2 []
+strict selects only [5]
+tuple still misses later-visible lower key [5]
+two-unit overlap still misses id 4 [1, 2, 3, 5]
+upsert leaves deleted keys [(2,)]
+older replay overwrites newer (80,)
+replayed complete rebuild agrees True
+equal count and sum (4, 130)
+same keys but differing rows True
+Trial 2
+empty target misses id 2 []
+strict selects only [5]
+tuple still misses later-visible lower key [5]
+two-unit overlap still misses id 4 [1, 2, 3, 5]
+upsert leaves deleted keys [(2,)]
+older replay overwrites newer (80,)
+replayed complete rebuild agrees True
+equal count and sum (4, 130)
+same keys but differing rows True
+Trial 3
+empty target misses id 2 []
+strict selects only [5]
+tuple still misses later-visible lower key [5]
+two-unit overlap still misses id 4 [1, 2, 3, 5]
+upsert leaves deleted keys [(2,)]
+older replay overwrites newer (80,)
+replayed complete rebuild agrees True
+equal count and sum (4, 130)
+same keys but differing rows True
