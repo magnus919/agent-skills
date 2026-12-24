@@ -38,6 +38,18 @@ class Incremental(unittest.TestCase):
             db.execute("INSERT INTO dst " + query)
             self.assertEqual(db.execute(active).fetchall(), [(1, 10, 3)])
             self.assertEqual(db.execute(query).fetchall(), [(2, None, 10, 1)])
+            # Exercise the documented state apply with the selected tombstone.
+            # The dbt adapter's generated MERGE requires separate integration tests.
+            apply = (guide.parent / "incremental-and-cdc.md").read_text(encoding="utf-8")
+            apply = apply.split("```sql")[1].split("```")[0]
+            db.execute("CREATE TABLE current_rows(tenant,id,version,amount,deleted, PRIMARY KEY(tenant,id))")
+            db.execute(apply, ("north", 2, 7, 20, 0))
+            order, amount, version, deleted = db.execute(query).fetchone()
+            db.execute(apply, ("north", order, version, amount, deleted))
+            self.assertEqual(db.execute("SELECT * FROM current_rows WHERE deleted=0").fetchall(), [])
+            db.execute(apply, ("north", 2, 11, 30, 0))
+            db.execute(apply, ("north", order, version, amount, deleted))
+            self.assertEqual(db.execute("SELECT amount FROM current_rows WHERE deleted=0").fetchall(), [(30,)])
 
 
 if __name__ == "__main__":
