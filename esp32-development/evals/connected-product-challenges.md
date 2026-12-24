@@ -30,4 +30,4 @@ Routing review for recorder-500 checks ownership separately from literal names. 
 | Case | Evidence | Near miss |
 |---|---|---|
 | recorder-500 | Send pilot review to hardware-product-development. | Assign ramp review to sourcing. |
-| recorder-500 | Ask manufacturing-sourcing to compare RFQ responses. | Give purchase terms to firmware engineering. |
+| recorder-500 | Route the 500-unit quote request to manufacturing-sourcing. | Give purchase terms to firmware engineering. |

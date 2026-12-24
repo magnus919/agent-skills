@@ -20,4 +20,4 @@ Routing review for replacement-mic checks ownership separately from literal name
 
 | Case | Evidence | Near miss |
 |---|---|---|
-| replacement-mic | Ask hardware-product-development to reopen the build. | Mention hardware-product-development but skip its review. |
+| replacement-mic | Ask hardware-product-development for a build decision on the held microphone change. | Mention hardware-product-development but skip its review. |
