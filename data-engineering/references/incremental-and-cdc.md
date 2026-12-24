@@ -10,7 +10,7 @@
 
 Bind snapshot and stream position through a documented connector handoff. Stage buffered changes while scanning. Resolve collisions by source version or the connector's snapshot window. Reconcile before cutover. A crash can replay committed changes. Keep a durable unique event ledger for history. For current state, fold partial updates in order before compacting to the final full image.
 
-Track retained log floor, oldest required offset, backlog age and storage pressure. If required history expired, hold the stream, create a new aligned snapshot and epoch, and report missing transitions separately. New optional columns may remain unprojected under a compatible contract. Stop on key, precision or meaning changes until remapping, replay scope and downstream tests are approved.
+Track retained log floor, oldest required offset, backlog age and storage pressure. If required history expired, hold the stream, create a new aligned snapshot and epoch, and report missing transitions separately. Keep historical certification on hold for the affected interval until every missing event is independently recovered and reconciled. New optional columns may remain unprojected under a compatible contract. Stop on key, precision or meaning changes until remapping, replay scope and downstream tests are approved.
 
 ## SQLite current-state example
 

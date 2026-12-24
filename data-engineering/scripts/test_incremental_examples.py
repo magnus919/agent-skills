@@ -38,3 +38,7 @@ class Incremental(unittest.TestCase):
             db.execute("INSERT INTO dst " + query)
             self.assertEqual(db.execute(active).fetchall(), [(1, 10, 3)])
             self.assertEqual(db.execute(query).fetchall(), [(2, None, 10, 1)])
+
+
+if __name__ == "__main__":
+    unittest.main()
