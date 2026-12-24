@@ -1,6 +1,6 @@
 # SLC integration review
 
-Baseline b0ee09a220e6cfdbe84324b0a7c82df28667ca82. The catalog still has 216 root skills. This change gives release scope to product-shaping and founder investment to solo-startup. It creates no dependency on a particular tool, community or paid resource.
+Baseline b0ee09a220e6cfdbe84324b0a7c82df28667ca82. The initial screen used 216 root skills. After rebasing onto 105c5c6f, all 16 candidate destinations remained first among 218 root skills. This change gives release scope to product-shaping and founder investment to solo-startup. It creates no dependency on a particular tool, community or paid resource.
 
 ## Discovery
 

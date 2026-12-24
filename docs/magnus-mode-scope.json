@@ -605,7 +605,7 @@
   },
   "product-shaping": {
     "scope": "route",
-    "description_sha256": "244ed4a66b16e631caa402b285d64d4a96a185a679d87a327b3b96feb1e97f15"
+    "description_sha256": "c4621ca5cf89bf3a65322ef7689b8be42dd42ec0da4a93c7de13ea36c7991c25"
   },
   "product-strategy": {
     "scope": "route",
@@ -713,7 +713,7 @@
   },
   "solo-startup": {
     "scope": "unrelated",
-    "description_sha256": "06fc3425ccecb054dc61536b55ae0957cfb08cd556db81e2817b09dc52455563"
+    "description_sha256": "14f3dc3e594c8b24a9c09344690328ff0f03f7d3b0202d24741bb16939d685ad"
   },
   "spec-driven-development": {
     "scope": "route",
