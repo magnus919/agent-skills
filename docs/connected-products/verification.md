@@ -16,3 +16,16 @@ For the same M2 prompt, a combined entry would load both workflows and still nee
 Copied each skill separately and together into temporary isolated directories, resolved local Markdown links and ran the calculator from standalone and paired copies. Both names occur in llms.txt, Claude marketplace and Codex plugin. The agents marketplace points to the aggregate plugin. No client UI installation inferred.
 
 All five case IDs per new skill are in the respective manifests. Adjacent challenge files record sufficient and contrary fragments with missing evidence scored separately. Selection initially returned both manifests. Catalog freshness requires Magnus Mode scope and routes too, adding physical-order-hold as a third manifest under cap five. Six calculator tests, 27 validator tests, 227 manifest and skill validations, coverage ratchet, quality, test discovery and generator freshness checks passed locally. These checks do not qualify devices or establish model behavior.
+
+## Reverse routes
+
+Against 9dc89171 the selected manifests are ai-operating-economics, electronics, esp32-development and product-lifecycle. All previous cases compare equal as parsed JSON. The four new cases below are manual worked responses to the manifest prompts. They provide reviewer targets, not independent model trials.
+
+| Case | Decision and handoff | Adjacent control |
+|---|---|---|
+| recorder-500 | Hold ramp. Capture target (320 − 40) / 8 = 35 mA, unmeasured. Send exact module, board, ESP-IDF build, current and frame logs, fixture command and expected serial response to hardware-product-development. Require disposable-unit recovery evidence before irreversible setup. Request conditional tiers from manufacturing-sourcing. | Bare boot failure remains with esp32-development |
+| replacement-mic | Hold P7. 1.9 × 0.95 − 0.060 = 1.745 V falls below 1.8 V. Verify at pins under load and temperature. Send closed-shell noise and fixture retest request to hardware-product-development. | Bias arithmetic stays with electronics |
+| preorders-no-pilot | Phase 6 defers production. Record demand separately. Request pilot disposition from hardware-product-development and accepted quote exposure from manufacturing-sourcing. Phase 9 compares returns by revision and support obligations. | Software adoption alone retains the Phase 7 path |
+| recorder-service-tail | 0.8 × 12 + 0.2 × 192 = $48. Hold unlimited promise at a $6.21 expected shortfall. Send $192 heavy tail and weighted burden to manufacturing-sourcing. Check missed decisions before limiting processing. | Freight-only costing bypasses AI review |
+
+The baseline descriptions already match the platform, circuit, lifecycle and adoption economics entry requests. Preserve those triggers. Use the new owners directly for pure build or quote requests. For mixed requests, retain one cross-revision decision instead of treating a specialist success as authority to ship.
