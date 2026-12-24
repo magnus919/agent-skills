@@ -4,6 +4,9 @@ description: >-
   Use this skill when a solopreneur or solo startup founder needs to choose,
   validate, or operate a business within one person's cash, time, and support
   capacity, including bootstrapped services, products, and AI-assisted businesses.
+  Plan a solo app launch, find a first paying customer without an audience or ad
+  budget, assess a paid pilot or manual rescue, price plugin setup time per sale,
+  or decide whether to maintain a tiny app when users finish a one-time job.
   Translate customer evidence into a bounded offer and a sustainable operating
   decision. Do not use for an isolated customer interview, financial calculation,
   growth analysis, or calendar triage; route those to the corresponding specialist.
@@ -17,8 +20,20 @@ cash, distribution access, and delivery capacity. Produce a bounded next decisio
 not a fictional organization chart of AI employees. This is a methodology skill;
 it does not operate payment systems, publish offers, or contact prospects.
 
+## App decisions
+
+When a founder asks what to do next with an app, read
+[solo app launch](references/solo-app-launch.md) first. Lead with one decision,
+the decisive fact, what it leaves unknown and a capped next step. Preserve who
+did the work. If the founder repaired an export, hold self-service claims until
+an editor can finish unaided. Skip the full intake when the answer is already
+bounded. Use [worked decisions](references/app-launch-examples.md) for silence,
+paid rescues, free users, one-time purchases or costly setup. Use the optional
+app fields in the decision record only when useful.
+
 ## When not to use
 
+For an SLC scope review alone, use [product-shaping](../product-shaping/SKILL.md).
 Use [product-discovery](../product-discovery/SKILL.md) for customer research alone,
 [financial-modeling](../financial-modeling/SKILL.md) for a financial model alone,
 and [chief-of-staff-methodology](../chief-of-staff-methodology/SKILL.md) for
@@ -54,7 +69,7 @@ Separate the economic model from the founder's goal:
 |---|---|---|
 | Bespoke service | Sales plus delivery hours; client concentration | Paid, bounded engagement with actual delivery time |
 | Productized service | Scope variation and review burden | Repeat delivery of the same promise at viable cost |
-| Software/digital product | Acquisition, retention, support, maintenance | Paid use of the core outcome plus repeat use/renewal evidence |
+| Software/digital product | Acquisition, retention, support, maintenance | Paid delivery of the core outcome, then repeat use if the need recurs |
 | Content/education/commerce | Audience access, fulfillment, inventory or updates | Purchases with refunds, fulfillment and platform costs counted |
 
 Lifestyle income and scalable enterprise value are goals, not separate revenue
@@ -64,15 +79,15 @@ fit for investor return expectations.
 
 ## 2. Find the smallest promise worth testing
 
-Select one reachable customer segment, costly recurring problem, and concrete
+Select one reachable customer segment, costly one-time or recurring problem, and concrete
 outcome. Record current workaround, buyer, budget, urgency, acquisition route,
 and why this founder has access or credibility. Route uncertain problem evidence
 to product-discovery; return with the evidence, not a claim that discovery ran.
 
-Rank evidence by what it establishes: stated preference < observed workaround <
-credible commitment < payment < successful delivery < repeat paid use. This is a
-reasoning aid, not a universal scoring scale. A refundable deposit is a liability;
-a waitlist is not retained revenue; payment is not proof of retention or margin.
+Separate stated preference, observed workaround, commitment, payment, usable
+delivery and repeat paid use. Check repeat use only where another occasion
+exists. A refundable deposit is a liability. A waitlist cannot establish
+revenue, and a sale alone cannot establish margin or retention.
 Record source, date, conditions, refunds, and contradictory evidence separately.
 
 Default to a manual paid pilot or smallest deliverable that tests the riskiest
@@ -154,7 +169,7 @@ purity test. Do not treat contractors as invisible free labor.
 
 ## 6. Decide and preserve the boundary
 
-Return a one-page decision record: goal/envelope, dated promise, evidence and
+For a full operating review, return a one-page decision record covering goal/envelope, dated promise, evidence and
 uncertainty, economics and capacity, primary bottleneck, specialist handoff,
 next capped experiment, and proceed/revise/stop triggers. If a promise changes,
 recompute the dependent economics and capacity before recommending expansion.

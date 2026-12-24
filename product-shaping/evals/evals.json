@@ -112,6 +112,45 @@
         "Tests a narrower alternative.",
         "Holds migration for applicable authorization."
       ]
+    },
+    {
+      "id": "slc-broken-export",
+      "prompt": "Our SLC has a gorgeous preview. An editor paid $12, but I had to fix duplicate filenames in the archive by hand. We have an hour left. Ship as self-service?",
+      "expected_output": "Hold the self-service promise pending an independent recovery check.",
+      "assertions": [
+        "Withholds a self-service release while the required archive needs intervention.",
+        "Proposes a check of unaided recovery from duplicate filenames.",
+        "Keeps the check within the remaining hour."
+      ]
+    },
+    {
+      "id": "slc-preference-unknown",
+      "prompt": "Our internal roster tool marks open shifts in red. Everyone has to use it, and two managers like the colors. Does that make it lovable compared with the spreadsheet?",
+      "expected_output": "Identify a testable advantage while withholding a preference claim.",
+      "assertions": [
+        "Treats preference as unverified despite mandated use.",
+        "Identifies a plausible advantage over the spreadsheet.",
+        "Proposes observing a choice between alternatives for the same task."
+      ]
+    },
+    {
+      "id": "slc-expired-appetite",
+      "prompt": "Our build budget is exhausted. Single-file restore works and passed recovery tests. Batch restore drops files. This is a new tool with no existing commitments. What do we ship?",
+      "expected_output": "Limit the promise to verified recovery or pause for a new decision.",
+      "assertions": [
+        "Excludes unreliable batch restore from the proposed release.",
+        "Treats additional work as requiring a fresh investment decision."
+      ]
+    },
+    {
+      "id": "slc-maintain-complete",
+      "prompt": "Shift leads prefer our handoff tool to paper and finish reliably, even after network interruptions. Nobody has identified a gap. Should we commit to a dashboard next?",
+      "expected_output": "Recommend maintenance and specify what would justify reopening scope.",
+      "assertions": [
+        "Accepts keeping the current feature set.",
+        "Retains support for the existing workflow.",
+        "Names a concrete signal for reconsidering the dashboard."
+      ]
     }
   ]
 }

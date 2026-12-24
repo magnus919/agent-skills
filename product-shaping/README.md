@@ -26,10 +26,15 @@ either re-anchor it on a specific problem or route it to proper discovery; run a
 that integrates one real slice early instead of assembling disconnected parts at hour
 eleven; and stop a review/fix spiral at round three instead of round nine.
 
+An SLC review helps you cut scope without losing the outcome people need.
+For example, you can drop a second export format while keeping a way to
+recover from duplicate filenames.
+
 ## What You Get
 
 | Directory | What it provides |
 |-----------|-----------------|
+| [SLC guide](references/simple-lovable-complete.md) and [review sheet](templates/slc-review.md) | A decision on what to ship, hold or maintain |
 | [`SKILL.md`](SKILL.md) | Core loop and entry-point routing: shape → bet → build → move on |
 | [`references/principles.md`](references/principles.md) | Appetite vs estimates, fixed-time-variable-scope, the rough/solved/bounded test, evidence boundaries, method lineage |
 | [`references/shaping.md`](references/shaping.md) | The four shaping steps in detail, including breadboarding and shaping non-UI work (APIs, infrastructure, agent workflows) |
@@ -42,6 +47,8 @@ eleven; and stop a review/fix spiral at round three instead of round nine.
 | [`evals/evals.json`](evals/evals.json) | Output-quality evaluation cases |
 
 ## Triggers
+
+- Reviewing whether a first release is Simple, Lovable and Complete.
 
 - Choose the smallest intervention that helps a customer complete a demonstrated job.
 
@@ -79,6 +86,8 @@ Pairs naturally with `product-discovery` (upstream problem validation),
 skills when builders are agents.
 
 ## Attribution
+
+The SLC review draws on [Jason Cohen’s original essay](https://longform.asmartbear.com/slc/).
 
 Method adapted from *Shape Up* by Ryan Singer (Basecamp, 2019), available free at
 [basecamp.com/shapeup](https://basecamp.com/shapeup). This skill is an original

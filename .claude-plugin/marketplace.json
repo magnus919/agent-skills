@@ -1371,7 +1371,7 @@
         "./product-shaping"
       ],
       "strict": false,
-      "description": "Use this skill to shape product or engineering work before committing time to it: set appetites instead of estimates, narrow raw ideas into bounded problems, sketch solutions at the right level of abstraction, de-risk rabbit holes, write pitches, bet with capped downside (circuit breaker), and govern builds with discovered scopes and scope hammering. Adapted from Basecamp's Shape Up and extended for human+AI-agent teams. Use when a raw idea, feature request, or \"redesign X\" grab-bag needs to become a bounded project before anyone builds; when planning how much work an idea is worth; or when delegated agent builds need budgets, kill criteria, and non-convergence rules. Do not use for discovering whether a problem is real (use product-discovery), for portfolio-level sequencing across quarters (product-roadmapping-and-portfolio), for formal specification after the bet is placed (spec-driven-development), or for task-level prioritization frameworks like RICE (product-methodology)."
+      "description": "Use Shape Up to shape product or engineering work. Set appetite, narrow a raw idea, feature request or redesign grab-bag, sketch solutions, de-risk rabbit holes, write pitches and bet with a circuit breaker. Review a Simple Lovable Complete (SLC) release, decide if a product is simple enough to ship, cut scope when the build budget is exhausted or maintain a finished product. Govern builds with discovered scopes, scope hammering and hill charts. Use for human and AI agent build budgets, kill criteria and non-converging loops. Do not use for validating a problem (product-discovery), quarterly portfolio sequencing (product-roadmapping-and-portfolio), formal specifications after a bet (spec-driven-development) or RICE prioritization (product-methodology)."
     },
     {
       "name": "product-strategy",
@@ -1614,7 +1614,7 @@
         "./solo-startup"
       ],
       "strict": false,
-      "description": "Use this skill when a solopreneur or solo startup founder needs to choose, validate, or operate a business within one person's cash, time, and support capacity, including bootstrapped services, products, and AI-assisted businesses. Translate customer evidence into a bounded offer and a sustainable operating decision. Do not use for an isolated customer interview, financial calculation, growth analysis, or calendar triage; route those to the corresponding specialist."
+      "description": "Use this skill when a solopreneur or solo startup founder needs to choose, validate, or operate a business within one person's cash, time, and support capacity, including bootstrapped services, products, and AI-assisted businesses. Plan a solo app launch, find a first paying customer without an audience or ad budget, assess a paid pilot or manual rescue, price plugin setup time per sale, or decide whether to maintain a tiny app when users finish a one-time job. Translate customer evidence into a bounded offer and a sustainable operating decision. Do not use for an isolated customer interview, financial calculation, growth analysis, or calendar triage; route those to the corresponding specialist."
     },
     {
       "name": "spec-driven-development",
