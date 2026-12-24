@@ -49,10 +49,10 @@ class Incremental(unittest.TestCase):
         active = section.split("```sql")[2].split("```")[0].replace("{{ ref('orders_state') }}", "dst")
         with sqlite3.connect(":memory:") as db:
             db.execute("CREATE TABLE src(order_id,amount,commit_seq,is_deleted)")
-            db.execute("INSERT INTO src VALUES(1,10,3,0),(2,NULL,10,1)")
+            db.execute("INSERT INTO src VALUES(1,10,3,0),(2,NULL,10,1),(3,NULL,4,0),(4,50,5,1)")
             db.execute("CREATE TABLE dst AS SELECT * FROM src WHERE 0")
             db.execute("INSERT INTO dst " + query)
-            self.assertEqual(db.execute(active).fetchall(), [(1, 10, 3)])
+            self.assertEqual(db.execute(active + " ORDER BY order_id").fetchall(), [(1, 10, 3), (3, None, 4)])
             self.assertEqual(db.execute(query).fetchall(), [(2, None, 10, 1)])
             # Exercise the documented state apply with the selected tombstone.
             # The dbt adapter's generated MERGE requires separate integration tests.
