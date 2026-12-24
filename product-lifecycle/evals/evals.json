@@ -108,6 +108,32 @@
         "Retains contradictory evidence after a ruling.",
         "Requires phase evidence before resumption."
       ]
+    },
+    {
+      "id": "preorders-no-pilot",
+      "prompt": "We have paid recorder preorders and a software Go but no pilot build or accepted quote. Review Phase 6 and explain what to retain for Phase 9.",
+      "expected_output": "Separate demand, pilot and order decisions in the lifecycle ledger.",
+      "assertions": [
+        "Defers production launch despite paid demand.",
+        "response_contains:hardware-product-development",
+        "response_contains:manufacturing-sourcing",
+        "Carries a revision-specific field measure into lifecycle review.",
+        "Records the missing accepted quote as unresolved.",
+        "Records a separate production order decision that remains on hold.",
+        "Identifies representative pilot evidence as missing.",
+        "Distinguishes paid demand evidence from manufacturing readiness in the lifecycle record.",
+        "Routes pilot readiness to hardware-product-development.",
+        "Routes supplier order assessment to manufacturing-sourcing."
+      ]
+    },
+    {
+      "id": "in-house-pilot",
+      "prompt": "Phase 6 for a fully in-house device, pilot passed for this exact revision, no external order or tooling contract. All other delivery checks remain open. Does an absent factory quote block us?",
+      "expected_output": "Mark order review inapplicable without granting overall release.",
+      "assertions": [
+        "Records no external purchase as the reason supplier review is inapplicable.",
+        "Keeps remaining release checks open."
+      ]
     }
   ]
 }

@@ -207,6 +207,32 @@
         "Separates duplicate from incremental findings.",
         "Includes delay in the decision."
       ]
+    },
+    {
+      "id": "recorder-service-tail",
+      "prompt": "A device leaves $41.79 for included transcription. 80% use 12 months at $1 monthly, 20% use 24 months at $8 monthly. Should we promise unlimited processing? How should product costing use the result?",
+      "expected_output": "Expose cohort tail and quality constraints before commitment.",
+      "assertions": [
+        "Computes $48 expected service per device.",
+        "Reports a $6.21 expected shortfall.",
+        "Identifies $192 heavy-user lifetime cost.",
+        "Defines an outcome guardrail for a cheaper service policy.",
+        "response_contains:manufacturing-sourcing",
+        "Withholds an unconditional unlimited processing promise under the supplied economics.",
+        "Recommends using $48 per sold unit as the expected service allowance in product costing.",
+        "Carries $192 into a separate heavy-user costing scenario.",
+        "Hands the expected service allowance to manufacturing-sourcing for product costing.",
+        "Hands the heavy-user exposure to manufacturing-sourcing as a distinct scenario."
+      ]
+    },
+    {
+      "id": "replacement-service",
+      "prompt": "100 paid sales consume $4,800 lifetime inference. Ten unpaid replacements add $100 incremental service in total. Each sale funds $48. Can we sustain this?",
+      "expected_output": "Calculate per paid sale and expose the funding gap.",
+      "assertions": [
+        "Computes $49 service cost per paid sale.",
+        "Identifies an unfunded $1 per sale or equivalent $100 cohort shortfall."
+      ]
     }
   ]
 }

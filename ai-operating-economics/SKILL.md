@@ -230,6 +230,8 @@ At the review date, compare expected versus observed outcomes, cost, quality, wo
 | Fill a durable initiative record | Starting a new workflow review or pilot assessment | [templates/ai-initiative-evidence-record.md](templates/ai-initiative-evidence-record.md) |
 | Prepare an executive or lifecycle review | Combining one or more initiative records for a decision | [templates/ai-economics-review.md](templates/ai-economics-review.md) |
 
+For bundled device inference, use [lifetime service costing](references/device-service.md) and return cohort scenarios to manufacturing-sourcing.
+
 ## Common Pitfalls
 
 - Treating an AI benchmark, speed increase, or demo as evidence of business value.

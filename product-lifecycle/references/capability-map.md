@@ -9,6 +9,8 @@ cross-phase routing; this map provides point lookup.
 
 | Capability area | Owning skill |
 |---|---|
+| Prototype to pilot, manufacturing readiness, lot containment | [hardware-product-development](../../hardware-product-development/SKILL.md) |
+| Factory selection, RFQ, tooling terms and order exposure | [manufacturing-sourcing](../../manufacturing-sourcing/SKILL.md) |
 | Stakeholder discovery, user research, requirements elicitation | [product-discovery](../../product-discovery/SKILL.md) |
 | Product vision, strategy, competitive positioning | [product-strategy](../../product-strategy/SKILL.md) |
 | Strategic frameworks (Five Forces, Blue Ocean, Ansoff) | [strategy-frameworks](../../strategy-frameworks/SKILL.md) |
