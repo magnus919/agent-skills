@@ -134,6 +134,22 @@ and their own triggers and permissions still apply.
 - **Hard predecessors when applicable:** `plan`.
 - **Exit evidence:** Bench evidence, integration boundaries and safe recovery path where relevant.
 
+### Review a physical product commitment (`physical-build`)
+
+- **Applies:** For tooling, pilot, ramp or revision decisions.
+- **Owner:** `hardware-product-development`.
+- **Supporting skills, only when relevant:** `electronics`, `esp32-development`.
+- **Hard predecessors when applicable:** `plan`.
+- **Exit evidence:** Revision-specific build disposition, missing tests and containment boundaries.
+
+### Assess a manufacturing offer (`factory-offer`)
+
+- **Applies:** For supplier selection, order exposure or proposed substitutions.
+- **Owner:** `manufacturing-sourcing`.
+- **Supporting skills, only when relevant:** `hardware-product-development`.
+- **Hard predecessors when applicable:** `plan`.
+- **Exit evidence:** Comparable quotes, rights, inspection terms and cash exposure with unresolved holds.
+
 ### Build data, ML, and agent components (`ai-data`)
 
 - **Applies:** For data or AI work, with appropriate data and authority boundaries.

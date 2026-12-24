@@ -297,6 +297,33 @@
       ]
     },
     {
+      "id": "physical-build",
+      "title": "Review a physical product commitment",
+      "applies": "For tooling, pilot, ramp or revision decisions.",
+      "evidence": "Revision-specific build disposition, missing tests and containment boundaries.",
+      "after": [
+        "plan"
+      ],
+      "owner": "hardware-product-development",
+      "support": [
+        "electronics",
+        "esp32-development"
+      ]
+    },
+    {
+      "id": "factory-offer",
+      "title": "Assess a manufacturing offer",
+      "applies": "For supplier selection, order exposure or proposed substitutions.",
+      "evidence": "Comparable quotes, rights, inspection terms and cash exposure with unresolved holds.",
+      "after": [
+        "plan"
+      ],
+      "owner": "manufacturing-sourcing",
+      "support": [
+        "hardware-product-development"
+      ]
+    },
+    {
       "id": "ai-data",
       "title": "Build data, ML, and agent components",
       "applies": "For data or AI work, with appropriate data and authority boundaries.",

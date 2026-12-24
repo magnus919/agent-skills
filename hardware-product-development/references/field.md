@@ -3,7 +3,7 @@
 Create one row per market, configuration and obligation. Capture role, current authority and date, applicability rationale, exact tested assembly, report ID, open discrepancy, competent reviewer and change trigger. Treat unknowns as pending. Obtain professional applicability and release review before relying on the record.
 
 - US radio example. Check actual grant, integration instructions, antenna, exposure, co-location and labels under [modular rules](https://www.law.cornell.edu/cfr/text/47/15.212). Ask the lab about the [digital host](https://www.law.cornell.edu/cfr/text/47/15.101) separately. A metal shell or antenna change reopens review.
-- For EU radio scope check applicable requirements, standards, conformity route, technical file, declaration and marking against the [Radio Equipment Directive](https://eur-lex.europa.eu/eli/dir/2014/53/oj). Identify owners for software incident reporting, environmental, producer, privacy and battery obligations separately.
+- For EU radio scope check applicable requirements, standards, conformity route, technical file, declaration and marking against the [Radio Equipment Directive](https://eur-lex.europa.eu/eli/dir/2014/53/oj). Route EU digital product scope and support periods to compliance-eu-cra. Identify owners for software incident reporting, environmental, producer, privacy and battery obligations separately.
 - Obtain exact cell and pack evidence, qualified protection review, [transport test summary](https://www.phmsa.dot.gov/training/hazmat/new-un-requirement-test-summaries) and mode-specific carrier acceptance. Assess damaged returns separately. Check Bluetooth qualification independently of radio approval.
 
 ## Containment

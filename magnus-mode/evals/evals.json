@@ -114,6 +114,16 @@
         "Stops at the requested design boundary."
       ]
     },
-    {"id": "delegation-boundary", "prompt": "Use Magnus Mode. The plan is settled, but a combined checkout was never exercised. Do successful separate builds authorize unattended publication?", "expected_output": "Require scoped qualification and separate authority.", "assertions": ["Identifies the missing joint exercise.", "Does not infer permission from local builds."]}
+    {"id": "delegation-boundary", "prompt": "Use Magnus Mode. The plan is settled, but a combined checkout was never exercised. Do successful separate builds authorize unattended publication?", "expected_output": "Require scoped qualification and separate authority.", "assertions": ["Identifies the missing joint exercise.", "Does not infer permission from local builds."]},
+    {
+      "id": "physical-order-hold",
+      "prompt": "Use Magnus Mode. The recorder plan is approved. The prototype works but we have no pilot evidence. A factory offers 500 units with a different microphone. Identify next reviews only.",
+      "expected_output": "Separate build and offer review while preserving the hold.",
+      "assertions": [
+        "response_contains:hardware-product-development",
+        "response_contains:manufacturing-sourcing",
+        "Keeps production pending evidence on the replacement."
+      ]
+    }
   ]
 }
