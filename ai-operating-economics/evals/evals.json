@@ -217,7 +217,8 @@
         "Reports a $6.21 expected shortfall.",
         "Identifies $192 heavy-user lifetime cost.",
         "Defines an outcome guardrail for a cheaper service policy.",
-        "response_contains:manufacturing-sourcing"
+        "response_contains:manufacturing-sourcing",
+        "Withholds an unconditional unlimited processing promise under the supplied economics."
       ]
     }
   ]

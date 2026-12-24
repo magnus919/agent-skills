@@ -9,3 +9,6 @@ New cases only. Each row gives a sufficient fragment for one assertion and a con
 | recorder-service-tail | $192 heavy | $8 total heavy |
 | recorder-service-tail | Test missed decisions after cap. | Select cheapest regardless of impact. |
 | recorder-service-tail | manufacturing-sourcing | No cost handoff |
+| recorder-service-tail | Defer unlimited use until funded. | Promise unlimited use despite the unfunded gap. |
+
+Review revision 2 adds explicit decision evidence for recorder-service-tail. Naming the route alone cannot establish the requested outcome.

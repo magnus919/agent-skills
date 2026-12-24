@@ -187,7 +187,10 @@
         "response_contains:manufacturing-sourcing",
         "Derives 35 mA average capture budget as an unverified target.",
         "Requests a defined fixture response.",
-        "Identifies a recovery prerequisite before irreversible provisioning."
+        "Identifies a recovery prerequisite before irreversible provisioning.",
+        "Provides an explicit request for supplier pricing for the 500-unit run.",
+        "Specifies a factory test requirement for the requested quote.",
+        "Identifies the exact target board revision as a required handoff input."
       ]
     }
   ]

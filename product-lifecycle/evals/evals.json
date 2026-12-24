@@ -117,7 +117,10 @@
         "Defers production launch despite paid demand.",
         "response_contains:hardware-product-development",
         "response_contains:manufacturing-sourcing",
-        "Carries a revision-specific field measure into lifecycle review."
+        "Carries a revision-specific field measure into lifecycle review.",
+        "Records the missing accepted quote as unresolved.",
+        "Records a separate production order decision that remains on hold.",
+        "Identifies representative pilot evidence as missing."
       ]
     }
   ]
