@@ -49,3 +49,14 @@ class Evidence(unittest.TestCase):
             self.check("reconcile_batch", expected, observed, code)
         self.check("reconcile_batch", "", expected, 2)
         self.check("reconcile_batch", lines(ROW, ROW), expected, 2)
+
+    def test_exercise(self):
+        guide = (HERE.parent / "references/settlement-recovery.md").read_text()
+        roster = guide.split("```jsonl\n")[1].split("```")[0]
+        rows = [json.loads(s) for s in roster.splitlines()]
+        self.check("reconcile_batch", roster, lines(*rows), 0)
+        rows[0]["minor"], rows[1]["minor"] = rows[1]["minor"], rows[0]["minor"]
+        self.check("reconcile_batch", roster, lines(*rows), 1)
+        receipt = json.loads((HERE.parent / "templates/run-receipt.json").read_text())
+        self.assertEqual(receipt["sinks"]["warehouse"]["published"], receipt["candidate"])
+        self.assertIsNone(receipt["sinks"]["crm"]["committed"])
