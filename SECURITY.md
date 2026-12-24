@@ -1,5 +1,12 @@
 # Security policy
 
+> [!IMPORTANT]
+> **<ins>NO BUG BOUNTY. NO MONETARY REWARDS.</ins>**
+>
+> This project does not pay bounties, rewards, tips, gratuities, or other
+> compensation for security disclosures. We appreciate responsible disclosures
+> and can offer public recognition, if desired.
+
 ## Reporting a vulnerability
 
 Please do not open a public issue for a security vulnerability. Use GitHub's private vulnerability reporting for this repository if it is enabled. If it is unavailable, contact the repository owner through the public contact method on the GitHub profile and include `agent-skills security` in the subject.
