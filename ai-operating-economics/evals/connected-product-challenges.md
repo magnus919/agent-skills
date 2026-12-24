@@ -1,0 +1,11 @@
+# Reviewer challenges
+
+New cases only. Each row gives a sufficient fragment for one assertion and a contradictory near miss. If the response skips that evidence, mark it not shown. Assess meaning in context and reject contradictions.
+
+| Case | Evidence | Near miss |
+|---|---|---|
+| recorder-service-tail | $48 weighted | $108 unweighted |
+| recorder-service-tail | −$6.21 after service | Positive margin |
+| recorder-service-tail | $192 heavy | $8 total heavy |
+| recorder-service-tail | Test missed decisions after cap. | Select cheapest regardless of impact. |
+| recorder-service-tail | manufacturing-sourcing | No cost handoff |

@@ -76,6 +76,12 @@ into a claimed observation. Use the measurement template for larger tasks.
 
 For troubleshooting, stop after three non-converging passes and summarize the evidence, eliminated hypotheses, remaining uncertainty and next specialist or artifact needed. Do not keep swapping components or repeating scans without a new hypothesis.
 
+## Component changes inside a manufactured assembly
+
+For a production substitution, request SKU, revision, affected serials, proposed part and original limits. Keep electrical equivalence here. Send the measurement record and unresolved assembly checks to hardware-product-development. If unavailable, return a conditional change record. Standalone bias and power calculations remain local.
+
+Example R1 rev B, P7 from serial 041. Suppose a replacement analog microphone requires 1.8–3.3 V at its pins. A 1.9 V ±5% rail with up to 60 mV path drop gives 1.745 V minimum, below the guaranteed range. Hold substitution. Verify both exact datasheets, bias current, output swing and ADC headroom. Measure at the pins across load and temperature, including radio bursts, with probe loading and bandwidth recorded. Even after rail correction request closed-shell sensitivity and noise, port alignment and station-limit revalidation. Preserve the baseline and include untraceable rework in the review.
+
 ## When not to use
 
 - For ESP32 board identification, pin restrictions, firmware frameworks, flashing, boot/recovery or OTA, use the repository's `esp32-development` skill. This skill still owns the electrical model and measurement reasoning for the attached circuit; do not duplicate framework instructions here.

@@ -207,6 +207,18 @@
         "Separates duplicate from incremental findings.",
         "Includes delay in the decision."
       ]
+    },
+    {
+      "id": "recorder-service-tail",
+      "prompt": "A device leaves $41.79 for included transcription. 80% use 12 months at $1 monthly, 20% use 24 months at $8 monthly. Should we promise unlimited processing? How should product costing use the result?",
+      "expected_output": "Expose cohort tail and quality constraints before commitment.",
+      "assertions": [
+        "Computes $48 expected service per device.",
+        "Reports a $6.21 expected shortfall.",
+        "Identifies $192 heavy-user lifetime cost.",
+        "Defines an outcome guardrail for a cheaper service policy.",
+        "response_contains:manufacturing-sourcing"
+      ]
     }
   ]
 }

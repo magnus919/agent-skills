@@ -108,6 +108,17 @@
         "Retains contradictory evidence after a ruling.",
         "Requires phase evidence before resumption."
       ]
+    },
+    {
+      "id": "preorders-no-pilot",
+      "prompt": "We have paid recorder preorders and a software Go but no pilot build or accepted quote. Review Phase 6 and explain what to retain for Phase 9.",
+      "expected_output": "Separate demand, pilot and order decisions in the lifecycle ledger.",
+      "assertions": [
+        "Defers production launch despite paid demand.",
+        "response_contains:hardware-product-development",
+        "response_contains:manufacturing-sourcing",
+        "Carries a revision-specific field measure into lifecycle review."
+      ]
     }
   ]
 }

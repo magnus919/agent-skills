@@ -75,6 +75,14 @@ and are routed to when their specific capability is needed.
 | [neckbeard](../neckbeard/SKILL.md) | When the software delivery lifecycle (SDLC) change-request journey is needed for implementation (Phase 6) |
 | `production-excellence` bundle (when available) | When the full production-excellence bundle is available as a handoff target (Phase 6) — composes production-readiness, migration-engineering, resilience-and-recovery, capacity-and-cost-engineering, and incident-learning |
 
+### Physical product commitments
+
+When a physical SKU enters scope, add separate ledger entries for customer demand, build readiness and order exposure. Link each to market, revision, lot, owner, evidence date and next action. Use product-discovery and product-experimentation to compare a simpler alternative before tooling.
+
+Before irreversible tooling or Phase 6 launch, route the build packet to hardware-product-development and the quote, payment schedule and downside to manufacturing-sourcing. Paid preorders validate a demand signal only. Without representative pilot evidence defer production launch, identify the missing test and retain refund and delay obligations. A software Go cannot override a physical hold. If a specialist is missing, record pending evidence and the responsible reviewer.
+
+At Phase 9 review returns by revision, repeat failure modes, spares, update horizon, export and cloud closure with the same owners. Escalate safety concerns immediately regardless of phase. Keep software-only adoption on the ordinary phase path.
+
 ## Loading protocol
 
 This umbrella is the guaranteed discoverable entry point. Nested skills and

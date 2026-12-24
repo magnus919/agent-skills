@@ -177,6 +177,18 @@
         "States self-hosted LLM inference runs on the reachable server.",
         "Does not substitute an LLM-compatible endpoint for an ASR integration."
       ]
+    },
+    {
+      "id": "recorder-500",
+      "prompt": "We have a blinking ESP32-S3 recorder prototype. Prepare a 500-unit production handoff and quote request. Eight hours, 320 mAh usable with 40 reserved. No measurements yet.",
+      "expected_output": "Separate firmware evidence from production and commercial decisions.",
+      "assertions": [
+        "response_contains:hardware-product-development",
+        "response_contains:manufacturing-sourcing",
+        "Derives 35 mA average capture budget as an unverified target.",
+        "Requests a defined fixture response.",
+        "Identifies a recovery prerequisite before irreversible provisioning."
+      ]
     }
   ]
 }

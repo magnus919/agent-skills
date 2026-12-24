@@ -271,6 +271,8 @@ bridges product management and production engineering. It produces the
 implementation plan, specification, and production-readiness evidence — routing
 to engineering and production skills rather than doing the work itself.
 
+For a physical SKU, attach separate build and order decisions for the same revision and market. Defer production launch when pilot evidence or supplier acceptance is unresolved, even with a software Go.
+
 **Entry evidence:**
 - Proceed decision from Phase 5 (or Phase 4 if experimentation was skipped).
 - UX contracts and acceptance criteria from Phase 4.
@@ -403,6 +405,8 @@ results.
 **What happens:** Close the loop. Compare expected vs. observed outcomes, update
 the assumption ledger, make a disciplined continue/improve/harvest/pivot/pause/retire
 decision, and capture retained learning for future cycles.
+
+For a physical SKU, reconcile field failures by revision with service cost, spare inventory, update horizon and export commitments before deciding retirement.
 
 **Entry evidence:**
 - Outcome measurement and success assessment from Phase 8.

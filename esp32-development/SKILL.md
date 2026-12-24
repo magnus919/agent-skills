@@ -87,6 +87,14 @@ Read `references/hardware-test-automation.md` and fill `templates/hardware-test-
 - `templates/zephyr-esp32.overlay` — minimal devicetree GPIO/I2C overlay pattern.
 - `scripts/esp32-preflight.py` — dependency-free, non-mutating host/tool/port classifier; run `--self-test` for its deterministic check.
 
+## From a prototype to a production run
+
+For a request such as “build 500 of this ESP32 recorder”, keep firmware verification here. Send the build decision to hardware-product-development and RFQs, MOQ and order exposure to manufacturing-sourcing. Accept the hardware record key, power and timing budgets, storage limits, test access and recovery requirements. When either specialist is absent, return the request below with missing evidence identified.
+
+Example R1 / US / rev B / P7. Record exact module and PCB revision, schematic source, ESP-IDF version, sdkconfig, partition map, image identity and microphone format. For an eight-hour target with 320 mAh usable and 40 reserved, return battery-side average against 35 mA plus peak and rail traces during concurrent writes and transfer. Report frame gaps, worst storage stalls, transfer retries and behavior after interrupted update. Label missing traces unmeasured.
+
+Define the fixture interface (contact map, power limits, serial command, expected response and timeout), reset behavior, identity result without secrets and approved recovery path before irreversible provisioning. Return test logs and affected serials to hardware review. Keep commercial assumptions separate. A planning handoff can end with missing measurements and a hold. Claim device verification only under the exit criteria below. A standalone I2S issue, boot loop or recovery task stays local.
+
 ## Hard boundaries
 
 - ESP32 GPIO is not generally 5 V tolerant. Use the exact datasheet limits and a level shifter or driver when required.
