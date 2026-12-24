@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="288" viewBox="0 0 700 288" font-family="Arial, sans-serif" role="img" aria-labelledby="title">
+<title id="title">Transfer receipt — A   Checkmark versus B   Clock</title>
+<rect x="0" y="0" width="700" height="288" fill="#e6ecf2" rx="14"/>
+<g transform="translate(16,0)">
+<text x="4" y="30" font-size="16" font-weight="700" fill="#1b2944">A   Checkmark</text>
+<rect x="0" y="44" width="330" height="228" fill="white" rx="12"/>
+<text x="22" y="81" font-size="13" font-weight="700" fill="#00665c">TRANSFER   /   041</text>
+<text x="22" y="130" font-size="36" font-weight="700" fill="#1b2944">$240.00</text>
+<text x="22" y="160" font-size="17" font-weight="400" fill="#1b2944">To Juniper Studio</text>
+<rect x="22" y="187" width="286" height="60" fill="#e4f5ef" rx="8"/>
+<circle cx="54" cy="217" r="15" fill="#00665c"/>
+<path fill="none" stroke="white" stroke-width="3" stroke-linecap="round" d="M46 217l5 5 10-11"/>
+<text x="82" y="223" font-size="18" font-weight="700" fill="#00665c">Pending</text>
+</g>
+<g transform="translate(354,0)">
+<text x="4" y="30" font-size="16" font-weight="700" fill="#1b2944">B   Clock</text>
+<rect x="0" y="44" width="330" height="228" fill="white" rx="12"/>
+<text x="22" y="81" font-size="13" font-weight="700" fill="#00665c">TRANSFER   /   041</text>
+<text x="22" y="130" font-size="36" font-weight="700" fill="#1b2944">$240.00</text>
+<text x="22" y="160" font-size="17" font-weight="400" fill="#1b2944">To Juniper Studio</text>
+<rect x="22" y="187" width="286" height="60" fill="#e4f5ef" rx="8"/>
+<circle cx="54" cy="217" r="15" fill="#00665c"/>
+<path fill="none" stroke="white" stroke-width="3" stroke-linecap="round" d="M54 208v9l6 4"/>
+<text x="82" y="223" font-size="18" font-weight="700" fill="#00665c">Pending</text>
+</g>
+</svg>

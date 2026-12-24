@@ -8,20 +8,17 @@ Teams often agree on a feature but leave its navigation, permissions, failure re
 
 This skill helps an agent turn validated evidence and a chosen scope into traceable outcomes, task and state models, interaction contracts, usability evidence, and an engineering handoff. It stays portable: no design application, component library, CSS, or proprietary workflow is required.
 
-The collaboration guidance helps your agent ask useful questions at the right stage,
-explore concrete alternatives, and carry approved decisions into the next task
-without confusing personal preference with usability evidence.
+When a screen feels off, compare two treatments and see which detail changes
+the message. For example, a checkmark can make a pending transfer look complete.
+Get a focused revision, what to preserve and a way to test the judgment.
 
 ## What You Get
-
-Regression cases include the relevant worked example with recorded source hashes.
-
-A worked equipment-loan form covering editable recommendations, approval, confirmed results, and recovery.
 
 | Path | What it provides |
 |---|---|
 | `SKILL.md` | Compact workflow, routing, and completion rules. |
 | `references/` | Detailed guidance for IA, content and cognitive demand, AI uncertainty, external-agent interactions, flows, contracts, patterns, usability, handoff, sources, and scenario probes. |
+| `assets/` | Four illustrated comparisons covering status, hierarchy, navigation and waiting. |
 | `templates/` | Fillable traceability, flow/state, inventory, general and AI interaction contracts, external-agent handoff, usability, and handoff artifacts. |
 
 ## Quick Start
@@ -33,6 +30,8 @@ Define the task flow, recovery states, interface contract, and observable accept
 ```
 
 ## Triggers
+
+- Visual critique of a screen, its hierarchy, density, character or feedback.
 
 - Diagnose misleading click traces across input methods and client states.
 - Product design, UX design, interaction design, information architecture, or navigation model.

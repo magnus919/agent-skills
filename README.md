@@ -649,7 +649,7 @@ Turn intended product outcomes into observable, governed evidence. Covers metric
 
 ### [product-design-and-ux](product-design-and-ux/SKILL.md)
 
-Turn validated evidence and approved product scope into traceable user-facing behavior: information architecture, plain-language content, task flows, applicable state and recovery models, interface contracts, authorized usability evidence, and observable engineering handoffs. Portable and framework-neutral; routes WCAG/ARIA depth to web-accessibility and formal software acceptance to spec-driven-development. Ships 10 focused references and 6 fillable templates.
+Turn validated evidence and approved product scope into traceable user-facing behavior: information architecture, plain-language content, task flows, applicable state and recovery models, interface contracts, authorized usability evidence, and observable engineering handoffs. Portable and framework-neutral; routes WCAG/ARIA depth to web-accessibility and formal software acceptance to spec-driven-development. Includes illustrated comparisons for judging visual hierarchy, density and interaction feedback.
 
 ### [product-discovery](product-discovery/SKILL.md)
 

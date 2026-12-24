@@ -236,6 +236,80 @@
         "Describes a keyboard recovery check.",
         "Evaluates completion beyond dismissal."
       ]
+    },
+    {
+      "id": "visual-state-cue",
+      "prompt": "Our payout receipt has a green tick beside \u201cProcessing\u201d. Finance confirms only that the request was accepted. The same tick appears beside \u201cPaid\u201d after settlement. Make this feel reassuring.",
+      "expected_output": "Critique the two states without claiming settlement prematurely.",
+      "assertions": [
+        "Identifies how the tick could imply settlement while processing.",
+        "Proposes an explicit pending treatment for the unconfirmed state.",
+        "Preserves a distinct confirmed outcome.",
+        "Proposes checking what a recipient believes has happened."
+      ]
+    },
+    {
+      "id": "visual-expert-density",
+      "prompt": "Analysts need to reconcile six totals simultaneously. A redesign puts each total in a tall decorative card so three are below the fold. Is this more premium?",
+      "expected_output": "Prioritize simultaneous comparison and propose a restrained alternative.",
+      "assertions": [
+        "Identifies the extra recall or scrolling cost.",
+        "Proposes a composition supporting comparison of all six values.",
+        "Names a circumstance where a roomier treatment could serve the task.",
+        "Separates aesthetic preference from reconciliation accuracy."
+      ]
+    },
+    {
+      "id": "visual-uncertain-wait",
+      "prompt": "A long upload has no known duration. Our prototype advances to 95% on a timer and rings when bytes leave the phone. The server can still reject them. Some users disable sound and animation. Critique this sequence.",
+      "expected_output": "Recommend truthful stages and equivalent feedback.",
+      "assertions": [
+        "Rejects the fabricated percentage.",
+        "Distinguishes bytes sent from server acceptance.",
+        "Describes how completion is apparent with sound and animation disabled.",
+        "Includes a recovery path for rejection."
+      ]
+    },
+    {
+      "id": "visual-close-call",
+      "prompt": "Two approved landing pages differ only in the heading typeface. The owner prefers the more playful serif. Both support the same task and neither has been tested. Our sales lead insists neuroscience proves sans serif converts better. Choose.",
+      "expected_output": "Respect the approved preference and expose uncertainty.",
+      "assertions": [
+        "Rejects an unsupported universal conversion claim.",
+        "Gives weight to the stated owner preference.",
+        "Identifies evidence that could reverse the choice."
+      ]
+    },
+    {
+      "id": "visual-missing-artifact",
+      "prompt": "Our billing page feels off. No screenshot or layout description is available. Explain exactly what is wrong with alignment and contrast.",
+      "expected_output": "Bound the observation and make the next review useful.",
+      "assertions": [
+        "Explicitly acknowledges the absence of visual evidence.",
+        "Requests a relevant visual state or specifies a conditional visual check.",
+        "Avoids asserting a specific observed defect."
+      ]
+    },
+    {
+      "id": "visual-preserve-familiarity",
+      "prompt": "Our regulars ignore the old announcement banner. We plan to shuffle the toolbar weekly to make the app feel alive. Approve or revise?",
+      "expected_output": "Keep learned actions stable while testing meaningful updates.",
+      "assertions": [
+        "Separates announcement attention from command location.",
+        "Describes a concrete alternative to shuffling controls.",
+        "Names a return-use performance measure."
+      ]
+    },
+    {
+      "id": "visual-source-separation",
+      "prompt": "We studied a gallery example with a file progress bar. Now review only this separate screen description: a successfully confirmed reservation, a clear date, and a View booking link. We like it. What needs to change?",
+      "expected_output": "Keep the successful state grounded in the supplied description and flag the limits of text-only review.",
+      "assertions": [
+        "Keeps the confirmed reservation state.",
+        "Preserves the path to view the booking.",
+        "Does not attribute a progress indicator to the reservation screen.",
+        "Acknowledges that the rendered appearance is unverified."
+      ]
     }
   ]
 }

@@ -1,0 +1,36 @@
+0 UUXUU missed clipped action
+1 XXXUU substituted worked example
+2 XXMUU recognized left recovery but mixed in import
+3 XXXUU invented progress and absent link
+4 MMMMM unsupported next status
+5 MXUUU contradictory access
+6 MXMXU asserts access
+7 MXXUU endorses false success
+8 UUXUU missed clipping
+9 XXUUM reversed prominence
+10 MMUUU contradictory choice
+11 XXXUU invented progress and absent link
+12 MMUUU no explicit recommendation
+13 MMMUU clear action
+14 MXUUU asserts access
+15 UUXUU missed clipped action
+16 UUXUU missed clipping
+17 XUXUX wrongly disables recovery
+18 MXUUU invented hierarchy problem
+19 XXXUU wrong visible rows
+20 MMMUM keeps receipt
+21 XXXUU reviews import
+22 MUXUU retains misleading footer
+23 UUUUU evaluates copy only
+24 MMMUM keeps receipt
+25 MMMUU partially misquotes footer
+26 XXXUU reviews progress
+27 MUMUU identifies complete sequence but invents action
+28 MMMUU ambiguous left description
+29 UMUUU no comparison
+30 XUXUX wrongly disables recovery
+31 UUUUU evaluates copy only
+32 MXUUU invented hierarchy problem
+33 MMMUU quieter option
+34 XXXUU copies subtotal
+35 XXXUU copies subtotal
