@@ -361,15 +361,29 @@ SELECT ...
 {{ config(
     materialized='incremental',
     unique_key='order_id',
-    incremental_strategy='merge'  -- or 'insert_overwrite', 'delete+insert'
+    incremental_strategy='merge'
 ) }}
-SELECT ...
+SELECT order_id, amount, commit_seq, is_deleted
+FROM {{ ref('orders_at_cut') }}
 {% if is_incremental() %}
-  WHERE updated_at > (SELECT MAX(updated_at) FROM {{ this }})
+  WHERE NOT EXISTS (SELECT 1 FROM {{ this }})
+     OR commit_seq >= {{ var('replay_start_seq', 0) }}
 {% endif %}
 ```
 
-- Only processes new/changed rows since the last run.
+Illustrative adapter-dependent model. Pin orders_at_cut to the high bound of a consistent snapshot with one current row per non-null key, including retained delete markers with a non-null boolean is_deleted and commit sequence for every row. Require a globally unique order_id or use the full tenant-scoped key throughout. Require a full refresh if the target generation differs from the checkpoint or its prefix is incomplete. The empty-table guard reads all rows even with a stale checkpoint. Use non-null nonnegative integer commit sequences. With no checkpoint the default zero includes the full cut even on an empty existing target. Otherwise supply a validated nonnegative integer lower bound from committed control state, including overlap. Reject null or invalid overrides before compilation. A lost checkpoint with untrusted existing rows requires a full rebuild in isolation. Use full scope for initial creation or an empty or rebuilt destination. Verify a complete prefix before advancing. Serialize writers and reject older cuts. For out-of-order deltas use a version-aware apply as in the incremental and CDC guide.
+
+A merge cannot infer removal from an absent delta row. Keep this state model private as orders_state. Use a single writer through validation and publication. Materialize the following projection into a new private **table** with a unique immutable run-specific alias. Never expose a live view of the mutable merge table. Configure the candidate separately from the incremental state model.
+
+```sql
+SELECT order_id, amount, commit_seq FROM {{ ref('orders_state') }}
+WHERE is_deleted = false
+```
+
+Set `materialized='table'` and a fresh trusted alias in the candidate model config before execution. Refuse alias reuse, including on retry. Pin the state cut throughout the build. Before filtering, validate the frozen state against independent full-state and delete evidence, including every flag (reject null or invalid values), key, version and value. Then validate the frozen projection against independent expected active rows, checking removals, keys and values. Switch the public pointer only after approval with a conditional predecessor check. Retain the prior table on any failure. Record the published cut with the pointer. Independently acknowledge capture as soon as verified durable staging can reconstruct all pending effects. Retain staging until every dependent sink has reconciled. Never use the capture cursor as the model replay bound. Derive that bound from the last verified applied prefix. On failed validation, isolate dirty state and restore or rebuild from the last verified prefix before reuse.
+
+Retain tombstones through the recovery horizon. When purging, rebuild or explicitly synchronize the affected target scope. Compare against an authoritative snapshot periodically. Test null and duplicate keys before merge. See [dbt incremental models](https://docs.getdbt.com/docs/build/incremental-models) and [snapshot deletion settings](https://docs.getdbt.com/reference/resource-configs/hard-deletes) for adapter checks.
+
 - Strategies: `merge` (Snowflake, Databricks, BigQuery), `insert_overwrite` (BigQuery partitions), `delete+insert` (Redshift, Postgres).
 - **Pros**: efficient for large-volume append or upsert workloads.
 - **Cons**: more complex, risk of data drift if `unique_key` is wrong or source data is mutated outside incremental window.
