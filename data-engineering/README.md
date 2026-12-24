@@ -6,6 +6,8 @@ Data engineering methodology — database operations (vector, relational, graph,
 
 Your agent gets operational patterns for production data systems — real SQL, dbt models, backup commands, and migration strategies instead of textbook theory.
 
+Choose between snapshot replacement, incremental loading and change data capture. Check what happens when updates arrive late, deletes disappear from a feed or a retry overlaps live writes.
+
 Plan Valkey/Redis pipelines and vector indexes with version-aware compatibility, retention and source-to-sink reconciliation.
 
 ## What You Get

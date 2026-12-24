@@ -2,18 +2,8 @@
   "schema_version": 1,
   "skill_name": "data-engineering",
   "evals": [
-    {
-      "id": "incremental-load-pipeline-design",
-      "prompt": "We load a 50 GB orders table from Postgres into our warehouse nightly with a full refresh, and it now takes four hours and is starting to collide with business hours. I want to move to incremental loading with dbt. How should I design this so it stays correct when source rows are updated or deleted, not just appended?",
-      "expected_output": "An incremental loading design that moves from full refresh to a dbt incremental model with a configurable lookback window. The design distinguishes append-only sources from mutable ones: for append-only data a simple incremental filter on an updated_at or event timestamp works; for mutable rows it combines a timestamp-based incremental window with a full-refresh fallback or a merge strategy (incremental_strategy='merge') keyed on the natural key, or uses a CDC capture layer when upstream changes are frequent. The design addresses idempotency of reruns, backfill procedures when the window logic changes, and a data-quality check that row counts reconcile with the source between full refreshes.",
-      "assertions": [
-        "The response recommends incremental models with a configurable lookback window instead of nightly full refresh",
-        "The response distinguishes append-only sources from mutable sources and picks a merge or CDC strategy for updates and deletes",
-        "The response covers idempotent reruns and a backfill procedure when the incremental window changes",
-        "The response includes a reconciliation or row-count check that catches silent data drift",
-        "The response gives a concrete dbt pattern such as incremental_strategy or incremental_predicates rather than hand-waving"
-      ]
-    },
+    {"id": "incremental-load-pipeline-design", "prompt": "We load a 50 GB orders table from Postgres into our warehouse nightly with a full refresh, and it now takes four hours and is starting to collide with business hours. I want to move to incremental loading with dbt. How should I design this so it stays correct when source rows are updated or deleted, not just appended?", "expected_output": "Design a replayable dbt load preserving updates and deletes.", "assertions": ["Justifies an overlap bound or a source position that covers late visibility.", "Identifies evidence of deletion beyond absence from a delta.", "Explains why reprocessing a batch leaves the same current state.", "Describes a bounded historical repair.", "Compares resulting keys against an independent source.", "Specifies how the dbt model selects changes."]},
+    {"id": "cdc-gap", "prompt": "Our last consumed offset predates log retention. Can we resume billing history from a fresh table copy?", "expected_output": "Distinguish restored state from missing transitions.", "assertions": ["Identifies the lost history interval.", "Requires an aligned snapshot and stream restart position.", "Withholds historical certification until missing transitions are recovered."]},
     {
       "id": "schema-migration-plan",
       "prompt": "We need to split a users table into users and profiles in our production Postgres database, and the analytics warehouse reads the same table. Several services write to it. How do I plan this migration so the change is safe, reversible, and does not break downstream consumers?",

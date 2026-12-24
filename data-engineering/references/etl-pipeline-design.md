@@ -7,7 +7,7 @@
 | ETL (Extract, Transform, Load) | Staging server before load | Strict schema enforcement, legacy systems | Custom scripts, Spark, Python |
 | ELT (Extract, Load, Transform) | Target database after load | Cloud data warehouses, modern stacks | dbt, BigQuery, Snowflake |
 
-Modern data engineering overwhelmingly favors ELT. The data warehouse is the transformation engine — load raw data first, then transform with SQL.
+Choose ETL if restricted fields must stay upstream or the loader requires a strict layout. Choose ELT when approved retention permits repeatable warehouse joins. Combine them by projecting permitted fields before landing and modeling downstream. Compare bytes transferred, scan costs, peak memory and time to restore on a representative heavy partition. Choose batch versus streaming separately. Latencies below are illustrative.
 
 ## Pipeline Architecture Patterns
 
@@ -24,8 +24,8 @@ Modern data engineering overwhelmingly favors ELT. The data warehouse is the tra
 | Strategy | Mechanism | Freshness | Load on source |
 |----------|-----------|-----------|----------------|
 | Full refresh | `SELECT * FROM source` | Per schedule | High — reads everything |
-| Incremental (watermark) | `WHERE updated_at > last_max` | Minutes | Low — only new/changed rows |
-| CDC (change data capture) | Binlog/WAL replication | Real-time | Minimal — reads transaction log |
+| Incremental (watermark) | `bounded replay + keyed apply` | Minutes | Low — only new/changed rows |
+| CDC (change data capture) | Binlog/WAL replication | Real-time | Budget snapshot and retained log |
 | Snapshot diff | Compare periodic snapshots | Hours | Medium — stores full snapshots |
 | API polling | Paginated API calls | Configurable | Varies — respects rate limits |
 
@@ -44,31 +44,9 @@ Raw (source) → Staging → Intermediate → Marts (facts/dimensions)
 
 ## Incremental Load Patterns
 
-### Watermark Pattern
-```sql
--- Pseudocode pattern
-SELECT * FROM source_table
-WHERE updated_at > (
-    SELECT MAX(updated_at) FROM target_table
-);
-```
+Use the incremental and CDC guide for checkpoints and deletions. Strict greater-than is safe only with immutable append-only rows, a non-null strictly increasing visibility sequence and a fully committed prior prefix. Bootstrap explicitly. MAX on an empty target is null.
 
-### Merge/Upsert Pattern
-```sql
--- PostgreSQL
-INSERT INTO target (id, value, updated_at)
-SELECT id, value, updated_at FROM source
-ON CONFLICT (id) DO UPDATE
-SET value = EXCLUDED.value,
-    updated_at = EXCLUDED.updated_at;
-```
-
-### Snapshot Pattern (Full Replace)
-```sql
--- For small dimensions: truncate and reload
-TRUNCATE TABLE dim_small;
-INSERT INTO dim_small SELECT * FROM source;
-```
+For a small complete dimension build a separate candidate from a frozen inventory. Verify keys, values and exception totals before switching the active version conditionally against its expected predecessor. Keep the old version for reversal. Check engine transaction and reader visibility semantics before relying on truncate and reload.
 
 ## PostgreSQL 19 COPY and conversion evidence
 
@@ -101,7 +79,7 @@ Every pipeline stage should validate:
 | Gate | What it catches | Implementation |
 |------|-----------------|----------------|
 | Schema validation | Column count, type mismatch | Compare source schema to expected |
-| Null check | Required field missing | `HAVING COUNT(*) = SUM(CASE WHEN col IS NULL THEN 1 ELSE 0 END)` |
+| Null check | Required field missing | `HAVING COUNT(*) > COUNT(col)` |
 | Row count | Missing data, truncation | Compare source row count to target row count |
 | Uniqueness | Duplicate records | `COUNT(*) vs COUNT(DISTINCT pk)` |
 | Freshness | Stale data pipeline | Timestamp threshold check |
@@ -112,6 +90,6 @@ Every pipeline stage should validate:
 | Error type | Strategy | Example |
 |------------|----------|---------|
 | Transient (network, timeout) | Retry with exponential backoff | 3 retries, 30s/60s/120s intervals |
-| Data quality (null key, type error) | Reject to dead letter queue, alert | Log bad rows, continue pipeline |
-| Schema drift (new column) | Alert, optionally adapt | Detect, log, notify, proceed with null |
+| Data quality (null key, type error) | Reject to dead letter queue, alert | Record safe locators, enforce reject budget |
+| Schema drift (new column) | Alert, optionally adapt | Hold incompatible changes for review |
 | Catastrophic (source down) | Halt pipeline, alert, wait for manual recovery | Preserve pipeline state for resume |

@@ -363,13 +363,17 @@ SELECT ...
     unique_key='order_id',
     incremental_strategy='merge'  -- or 'insert_overwrite', 'delete+insert'
 ) }}
-SELECT ...
+SELECT order_id, amount, commit_seq
+FROM {{ ref('orders_at_cut') }}
 {% if is_incremental() %}
-  WHERE updated_at > (SELECT MAX(updated_at) FROM {{ this }})
+  WHERE commit_seq >= {{ var('replay_start_seq') }}
 {% endif %}
 ```
 
-- Only processes new/changed rows since the last run.
+Illustrative adapter-dependent model. Pin orders_at_cut to the high bound of a consistent snapshot with one current row per non-null key, including explicit delete markers where required (project their flag too). Supply a validated integer lower bound from committed control state, including overlap. Use full scope for initial creation or an empty or rebuilt destination. Verify a complete prefix before advancing. Serialize writers and reject older cuts. For out-of-order deltas use a version-aware apply as in the incremental and CDC guide.
+
+A merge cannot infer removal from an absent delta row. Apply explicit deletion evidence separately or retain and filter versioned tombstones. Compare against an authoritative snapshot periodically. Test null and duplicate keys before merge. See [dbt incremental models](https://docs.getdbt.com/docs/build/incremental-models) and [snapshot deletion settings](https://docs.getdbt.com/reference/resource-configs/hard-deletes) for adapter checks.
+
 - Strategies: `merge` (Snowflake, Databricks, BigQuery), `insert_overwrite` (BigQuery partitions), `delete+insert` (Redshift, Postgres).
 - **Pros**: efficient for large-volume append or upsert workloads.
 - **Cons**: more complex, risk of data drift if `unique_key` is wrong or source data is mutated outside incremental window.

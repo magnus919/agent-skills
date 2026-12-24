@@ -2,7 +2,7 @@
 name: data-engineering
 description: Design and operate data infrastructure — database operations (vector,
   relational, graph, time-series), ETL/ELT pipeline design (dbt patterns, incremental
-  loading), SQL analytical patterns, data quality monitoring, schema migration, and
+  loading, ingestion, CDC, backfills, reverse ETL), SQL analytical patterns, data quality monitoring, schema migration, and
   storage infrastructure management, including model-assisted transformation contracts,
   deterministic acceptance, bounded retries, and sink reconciliation. Do not use for statistical analysis or ML model
   development.
@@ -23,6 +23,19 @@ When a model proposes data transformations, load [the AI boundary workflow](refe
 and use [the companion record](templates/ai-stage-contract.md).
 
 For staged transformations, assign independent checks and failure actions per boundary. See [semantic validation matrix](templates/semantic-validation-matrix.md).
+
+## Pipeline workflow
+
+Confirm the target, scope, and rollback path before acting. Read-only discovery may proceed without confirmation.
+Publication changes external state. Require explicit authorization for destructive work.
+
+1. State the intended grain, current state versus history, allowed landing zones, freshness budget and independent source of truth. Start with [pipeline design](references/etl-pipeline-design.md).
+2. For mutable data or replay, read [incremental loading and CDC](references/incremental-and-cdc.md). Separate durable capture from the last consumer-visible version.
+3. Finish a design with a failure test and recovery owner. For execution, report reconciled scope and remaining exceptions. Hold publication on gaps, uncertain writes or missing independent evidence.
+
+## When not to use
+
+Route isolated value repair to `data-cleaning`, logical schema design to `data-architect` and statistical inference to `data-scientist`. Keep scheduled transformations and recovery here.
 
 ## The Data Engineer's Domain
 
