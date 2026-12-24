@@ -33,6 +33,27 @@ Publication changes external state. Require explicit authorization for destructi
 2. For mutable data or replay, read [incremental loading and CDC](references/incremental-and-cdc.md). Separate durable capture from the last consumer-visible version.
 3. Finish a design with a failure test and recovery owner. For execution, report reconciled scope and remaining exceptions. Hold publication on gaps, uncertain writes or missing independent evidence.
 
+### ETL resources
+
+| Need | Read and adapt |
+|---|---|
+| API, file or database ingestion | [Extraction](references/source-extraction.md), [source contract](templates/source-contract.md), [batch inventory](templates/batch-manifest.json) |
+| Restricted or irregular records | [Pre-load transformations](references/preload-transforms.md) |
+| Crash, late data or backfill | [Recovery](references/orchestration-and-recovery.md), [repair plan](templates/replay-plan.md), [run receipt](templates/run-receipt.json) |
+| Reverse ETL | [Delivery](references/reverse-etl.md), [destination contract](templates/destination-contract.md) |
+| End-to-end practice | [Settlement exercise](references/settlement-recovery.md) |
+
+From the skill root use Python 3.10+ for optional offline comparisons.
+
+```sh
+python3 scripts/check_manifest.py expected.json observed.json
+python3 scripts/reconcile_batch.py expected.jsonl observed.jsonl
+```
+
+Supply independent local UTF-8 files up to 4 MiB and 10,000 objects or lines each. Require a nonempty authoritative control roster. Use exactly the fields in the inventory or exercise. Inventory context must match. Use unique object names, integer byte and record counts, lowercase SHA-256 metadata. Compare declared values only. Verify actual file integrity separately. For JSONL use unique expected (scope, record, line) strings, accepted/excluded/quarantined/pending dispositions, uppercase three-letter currency and signed integer minor units. A changed tuple counts as missing and extra. Split larger scopes by stable identity with independent partition coverage.
+
+Read JSON status and difference counts. Exit 0 means match, 1 discrepancy, 2 invalid evidence or usage. Hold on errors. A match does not certify provenance, semantic correctness or permission to publish.
+
 ## When not to use
 
 Route isolated value repair to `data-cleaning`, logical schema design to `data-architect` and statistical inference to `data-scientist`. Keep scheduled transformations and recovery here.

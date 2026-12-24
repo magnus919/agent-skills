@@ -1,0 +1,51 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = Path(__file__).resolve().parent
+MANIFEST = (HERE.parent / "templates/batch-manifest.json").read_text()
+ROW = dict(scope="s", record="private", line="a", disposition="accepted", currency="USD", minor=10)
+
+
+def lines(*rows):
+    return "".join(json.dumps(row) + "\n" for row in rows)
+
+
+class Evidence(unittest.TestCase):
+    def check(self, name, expected, observed, code):
+        with tempfile.TemporaryDirectory() as directory:
+            a, b = [Path(directory) / x for x in ("a", "b")]
+            a.write_text(expected)
+            b.write_text(observed)
+            result = subprocess.run([sys.executable, str(HERE / (name + ".py")), str(a), str(b)],
+                                    capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, code, result.stderr)
+            self.assertEqual(json.loads(result.stdout)["status"], ["match", "discrepancy", "invalid"][code])
+            self.assertNotIn("private", result.stdout + result.stderr)
+
+    def test_inventory(self):
+        obj = json.loads(MANIFEST)
+        item = obj["objects"][0]
+        for items, code in [([item], 0), ([], 1), ([item, dict(item, name="b")], 1),
+                            ([item, item], 2), ([dict(item, bytes=True)], 2),
+                            ([dict(item, version="old")], 1), ([dict(item, sha256="b"*64)], 1)]:
+            self.check("check_manifest", MANIFEST, json.dumps(dict(obj, objects=items)), code)
+        self.check("check_manifest", json.dumps(dict(obj, objects=[])), MANIFEST, 2)
+        self.check("check_manifest", MANIFEST, '{"a":1,"a":2}', 2)
+
+    def test_roster(self):
+        other = dict(ROW, line="b", minor=20)
+        exception = dict(ROW, line="c", disposition="excluded")
+        expected = lines(ROW, other, exception)
+        for observed, code in [(lines(exception, other, ROW), 0), ("", 1),
+                               (lines(ROW, other), 1), (expected + lines(ROW), 1),
+                               (lines(dict(ROW, minor=20), dict(other, minor=10), exception), 1),
+                               (lines(dict(ROW, minor=10.0)), 2), (lines(dict(ROW, minor=True)), 2),
+                               (lines(dict(ROW, currency="EUR"), other, exception), 1),
+                               (" " * 4194305, 2), (lines(ROW)*10001, 2)]:
+            self.check("reconcile_batch", expected, observed, code)
+        self.check("reconcile_batch", "", expected, 2)
+        self.check("reconcile_batch", lines(ROW, ROW), expected, 2)
