@@ -4,7 +4,7 @@
 
 - For a small authoritative current-state set, replace a validated snapshot. Infer absence only within its complete tenant and filter scope. Snapshots cannot reconstruct transient changes between polls.
 - For timestamps, pin a consistent upper cut H, scan inclusively from the previous completed cut minus overlap to H. Page within that frozen view by (timestamp, stable key). Route nulls separately. Size overlap from maximum commit delay, clock skew and allowed backdating. If unbounded, disclose residual gaps and repair by full comparison or change feed. Newly visible lower tuples defeat pagination across changing snapshots.
-- For every transition, require ordered change history. Store transaction identity, event index, operation, before/after key, schema and source epoch with offsets per partition. Never compare unrelated partition offsets. Buffer cross-partition transactions until a completion signal or disclose partial visibility.
+- For every transition, require ordered change history. Store transaction identity, event index, operation, before/after key, schema and source epoch with offsets per partition. Never compare unrelated partition offsets. Buffer cross-partition transactions until both the commit signal and every expected distinct transaction event have arrived. Verify transaction membership and per-partition counts or contiguous ranges against independent commit metadata. A marker may arrive first. Hold on gaps or unverifiable completeness when atomic visibility is required.
 
 ## Bootstrap and resume
 
