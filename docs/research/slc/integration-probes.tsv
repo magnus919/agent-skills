@@ -1,0 +1,17 @@
+expected	prompt	base_rank	candidate_rank
+product-shaping	SLC review for a Simple Lovable Complete first release	92	1
+product-shaping	Is this simple enough to ship?	4	1
+product-shaping	Our build budget is exhausted. Cut scope or ship half a product?	2	1
+product-shaping	Use Shape Up to write a pitch and set the appetite.	1	1
+solo-startup	I have a weekend, no audience and no ad budget. How do I get my first paying customer for this app?	6	1
+solo-startup	Every sale of my plugin needs two hours of setup. Should I find more customers?	29	1
+solo-startup	Buyers only need this once. Should I change my solo app?	2	1
+solo-startup	My tiny app pays its bills and users finish the job. What should I build next?	114	1
+solo-startup	Each install takes a morning. Can my one-person business grow?	1	1
+solo-startup	Can my solo consulting business support me on 25 hours per week?	1	1
+product-discovery	Interview customers about their last workaround and assess problem evidence.	1	1
+financial-modeling	Build a cash flow financial model with sensitivity analysis.	1	1
+financial-modeling	Calculate price elasticity for a pricing test.	1	1
+go-to-market	Plan acquisition channels and positioning for a campaign.	1	1
+product-experimentation	Design an A/B experiment with guardrails for a checkout change.	1	1
+product-lifecycle-learning	Run a post-launch retrospective comparing observed product outcomes against expectations.	1	1

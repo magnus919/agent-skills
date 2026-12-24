@@ -69,7 +69,7 @@ Separate the economic model from the founder's goal:
 |---|---|---|
 | Bespoke service | Sales plus delivery hours; client concentration | Paid, bounded engagement with actual delivery time |
 | Productized service | Scope variation and review burden | Repeat delivery of the same promise at viable cost |
-| Software/digital product | Acquisition, retention, support, maintenance | Paid use of the core outcome plus repeat use/renewal evidence |
+| Software/digital product | Acquisition, retention, support, maintenance | Paid delivery of the core outcome, then repeat use if the need recurs |
 | Content/education/commerce | Audience access, fulfillment, inventory or updates | Purchases with refunds, fulfillment and platform costs counted |
 
 Lifestyle income and scalable enterprise value are goals, not separate revenue

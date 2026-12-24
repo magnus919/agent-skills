@@ -682,7 +682,7 @@ Build and maintain outcome-based product roadmaps and portfolio views that seque
 
 ### [product-shaping](product-shaping/SKILL.md)
 
-Set appetites instead of estimates and shape raw ideas into bounded pitches before committing time: Basecamp's Shape Up method adapted for teams whose builders include AI agents. Covers appetite-setting, problem narrowing (grab-bag detection), breadboard/fat-marker solution sketching including non-UI work, five-ingredient pitches, betting with circuit breakers, discovered scopes with hill-state tracking, scope hammering, and hybrid-adaptation practices — budget currencies, batched steering, verification cost inside scope, and kill criteria for non-converging agent loops. Ships 6 reference files (including an independent-evidence anti-patterns record), 2 fillable templates (pitch, scope map), and 6 evals. Upstream of product-methodology; consumes validated problems from product-discovery.
+Shape raw ideas into bounded pitches with Basecamp’s Shape Up. Set an appetite, de-risk rabbit holes, use circuit breakers and hill charts, and limit agent build and review budgets. Use the [Simple, Lovable, Complete review](product-shaping/references/simple-lovable-complete.md) to cut scope while protecting the whole job, or decide to maintain a finished product.
 
 ### [product-strategy](product-strategy/SKILL.md)
 
@@ -792,6 +792,8 @@ Choose, validate, and operate a solo business within one founder's cash, time,
 distribution and support capacity. Connect customer evidence to a bounded offer,
 capacity-aware economics and a proceed/revise/stop decision, with primary-source
 research and routes to existing discovery, financial and operating skills.
+The [solo app launch guide](solo-startup/references/solo-app-launch.md) covers
+a first buyer, assisted delivery, one-time use and setup costs.
 
 ### [spec-driven-development](spec-driven-development/SKILL.md)
 

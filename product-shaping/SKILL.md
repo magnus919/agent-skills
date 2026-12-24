@@ -1,7 +1,7 @@
 ---
 name: product-shaping
 description: >-
-  Shape product or engineering work with Shape Up. Set appetite, narrow a raw idea,
+  Use Shape Up to shape product or engineering work. Set appetite, narrow a raw idea,
   feature request or redesign grab-bag, sketch solutions, de-risk rabbit holes,
   write pitches and bet with a circuit breaker. Review a Simple Lovable Complete
   (SLC) release, decide if a product is simple enough to ship, cut scope when
@@ -117,12 +117,12 @@ Load only what the current step needs:
 - `product-strategy`, `product-roadmapping-and-portfolio` — strategic context above bets
 - `product-methodology` — downstream consumer of a won bet (prioritization, spec drafting)
 - `spec-driven-development` — optional formal specification of shaped output post-bet
-- `implementation-planning`, `subagent-driven-development` — execution after the bet;
+- `implementation-planning`, `multi-agent-coordination` — execution after the bet;
   decompose only downhill work, never pre-shred a pitch
 - `bmad` — intent-to-delivery control-plane protocol once the bet is placed:
   classification, five-field intent contracts, autonomy gating, failure routing,
   resumable spec status
-- `work-tracking` — where scope/hill state lives during the build
+- `technical-project-management` — tracking progress and risks during the build
 - `qa-methodology` — edge-case QA as late-cycle level-up, not gate
 
 ## Evidence note
