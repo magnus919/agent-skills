@@ -24,7 +24,7 @@ def roster(raw, expected):
         require(type(row["minor"]) is int)
         identity = tuple(row[k] for k in ("scope", "record", "line"))
         require(dispositions.setdefault(identity[:2], row["disposition"]) == row["disposition"])
-        counts[identity, row["disposition"], row["currency"], row["minor"]] += 1
+        counts[identity, row["disposition"], row["currency"], str(row["minor"])] += 1
     if expected:
         require(len({key[0] for key in counts}) == len(lines))
     return counts

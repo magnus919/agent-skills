@@ -36,11 +36,13 @@ def parse(raw):
 
 @contextmanager
 def opened(path):
+    before = os.stat(path)
+    require(stat.S_ISREG(before.st_mode))
     flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
     fd = os.open(path, flags)
     try:
         info = os.fstat(fd)
-        require(stat.S_ISREG(info.st_mode) and info.st_size <= MAX_BYTES)
+        require(os.path.samestat(before, info) and stat.S_ISREG(info.st_mode) and info.st_size <= MAX_BYTES)
         yield fd, info
     finally:
         os.close(fd)
