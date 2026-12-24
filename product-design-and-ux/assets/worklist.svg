@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="288" viewBox="0 0 700 288" font-family="Arial, sans-serif" role="img" aria-labelledby="title">
+<title id="title">Returning to a queue — A   Resort by use versus B   Stable positions</title>
+<rect x="0" y="0" width="700" height="288" fill="#e6ecf2" rx="14"/>
+<g transform="translate(16,0)">
+<text x="4" y="30" font-size="16" font-weight="700" fill="#1b2944">A   Resort by use</text>
+<rect x="0" y="44" width="330" height="228" fill="white" rx="12"/>
+<text x="20" y="80" font-size="13" font-weight="700" fill="#00665c">LAST VISIT</text>
+<text x="180" y="80" font-size="13" font-weight="700" fill="#00665c">TODAY</text>
+<rect x="20" y="99" width="130" height="42" fill="#eef1f6" rx="8"/>
+<text x="34" y="125" font-size="16" font-weight="700" fill="#1b2944">Review</text>
+<rect x="20" y="149" width="130" height="42" fill="#eef1f6" rx="8"/>
+<text x="34" y="175" font-size="16" font-weight="700" fill="#1b2944">Assign</text>
+<rect x="20" y="199" width="130" height="42" fill="#eef1f6" rx="8"/>
+<text x="34" y="225" font-size="16" font-weight="700" fill="#1b2944">Archive</text>
+<rect x="180" y="99" width="130" height="42" fill="#eef1f6" rx="8"/>
+<text x="194" y="125" font-size="16" font-weight="700" fill="#1b2944">Assign</text>
+<rect x="180" y="149" width="130" height="42" fill="#eef1f6" rx="8"/>
+<text x="194" y="175" font-size="16" font-weight="700" fill="#1b2944">Archive</text>
+<rect x="180" y="199" width="130" height="42" fill="#eef1f6" rx="8"/>
+<text x="194" y="225" font-size="16" font-weight="700" fill="#1b2944">Review</text>
+</g>
+<g transform="translate(354,0)">
+<text x="4" y="30" font-size="16" font-weight="700" fill="#1b2944">B   Stable positions</text>
+<rect x="0" y="44" width="330" height="228" fill="white" rx="12"/>
+<text x="20" y="80" font-size="13" font-weight="700" fill="#00665c">LAST VISIT</text>
+<text x="180" y="80" font-size="13" font-weight="700" fill="#00665c">TODAY</text>
+<rect x="20" y="99" width="130" height="42" fill="#eef1f6" rx="8"/>
+<text x="34" y="125" font-size="16" font-weight="700" fill="#1b2944">Review</text>
+<rect x="20" y="149" width="130" height="42" fill="#eef1f6" rx="8"/>
+<text x="34" y="175" font-size="16" font-weight="700" fill="#1b2944">Assign</text>
+<rect x="20" y="199" width="130" height="42" fill="#eef1f6" rx="8"/>
+<text x="34" y="225" font-size="16" font-weight="700" fill="#1b2944">Archive</text>
+<rect x="180" y="99" width="130" height="42" fill="#eef1f6" rx="8"/>
+<text x="194" y="125" font-size="16" font-weight="700" fill="#1b2944">Review</text>
+<rect x="180" y="149" width="130" height="42" fill="#eef1f6" rx="8"/>
+<text x="194" y="175" font-size="16" font-weight="700" fill="#1b2944">Assign</text>
+<rect x="180" y="199" width="130" height="42" fill="#eef1f6" rx="8"/>
+<text x="194" y="225" font-size="16" font-weight="700" fill="#1b2944">Archive</text>
+</g>
+</svg>

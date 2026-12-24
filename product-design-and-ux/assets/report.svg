@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="288" viewBox="0 0 700 288" font-family="Arial, sans-serif" role="img" aria-labelledby="title">
+<title id="title">Weekly report — A   Equal emphasis versus B   One priority</title>
+<rect x="0" y="0" width="700" height="288" fill="#e6ecf2" rx="14"/>
+<g transform="translate(16,0)">
+<text x="4" y="30" font-size="16" font-weight="700" fill="#1b2944">A   Equal emphasis</text>
+<rect x="0" y="44" width="330" height="228" fill="white" rx="12"/>
+<text x="22" y="80" font-size="13" font-weight="700" fill="#00665c">FULFILLMENT   /   WEEK 12</text>
+<text x="22" y="124" font-size="16" font-weight="400" fill="#1b2944">Due today</text>
+<rect x="22" y="138" width="286" height="1" fill="#eef1f6" rx="8"/>
+<text x="260" y="124" font-size="30" font-weight="700" fill="#1b2944">18</text>
+<text x="22" y="178" font-size="16" font-weight="700" fill="#1b2944">Overdue</text>
+<rect x="22" y="192" width="286" height="1" fill="#eef1f6" rx="8"/>
+<text x="260" y="178" font-size="30" font-weight="700" fill="#1b2944">07</text>
+<text x="22" y="232" font-size="16" font-weight="400" fill="#1b2944">Closed</text>
+<rect x="22" y="246" width="286" height="1" fill="#eef1f6" rx="8"/>
+<text x="260" y="232" font-size="30" font-weight="700" fill="#1b2944">92</text>
+</g>
+<g transform="translate(354,0)">
+<text x="4" y="30" font-size="16" font-weight="700" fill="#1b2944">B   One priority</text>
+<rect x="0" y="44" width="330" height="228" fill="white" rx="12"/>
+<text x="22" y="80" font-size="13" font-weight="700" fill="#00665c">FULFILLMENT   /   WEEK 12</text>
+<text x="22" y="124" font-size="16" font-weight="400" fill="#1b2944">Due today</text>
+<rect x="22" y="138" width="286" height="1" fill="#eef1f6" rx="8"/>
+<text x="260" y="124" font-size="18" font-weight="700" fill="#1b2944">18</text>
+<text x="22" y="178" font-size="16" font-weight="700" fill="#1b2944">Overdue</text>
+<rect x="22" y="192" width="286" height="1" fill="#eef1f6" rx="8"/>
+<text x="260" y="178" font-size="30" font-weight="700" fill="#1b2944">07</text>
+<text x="22" y="232" font-size="16" font-weight="400" fill="#1b2944">Closed</text>
+<rect x="22" y="246" width="286" height="1" fill="#eef1f6" rx="8"/>
+<text x="260" y="232" font-size="18" font-weight="700" fill="#1b2944">92</text>
+</g>
+</svg>

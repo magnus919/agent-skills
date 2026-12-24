@@ -26,3 +26,16 @@ Use sources for their demonstrated scope. This skill synthesizes portable decisi
 3. Verify live status before making a current-standard claim. A rolling page can change without a versioned release.
 4. If a source conflicts with user evidence, policy, legal advice, platform behavior, or the supported accessibility environment, preserve the conflict and route it to the accountable owner; do not silently choose the prettier rule.
 5. Do not cite a source merely because its vocabulary resembles the decision. Show the link from source scope to the artifact field or acceptance criterion it supports.
+
+## Visual judgment and its limits
+
+Research reviewed 2026-12-24. The critique procedure and illustrations are design proposals. These sources bound the predictions a reviewer can make.
+
+| Evidence | Use | Limit |
+|---|---|---|
+| [Tuch et al.](https://research.google/pubs/the-role-of-visual-complexity-and-prototypicality-regarding-first-impression-of-websites-working-towards-understanding-aesthetic-judgments/) and [Reinecke and Gajos](https://www.eecs.harvard.edu/~kgajos/papers/2014/reinecke14visual.pdf) | Compare visual complexity and category familiarity at first glance. | Appeal varies across viewers. Brief exposures do not evaluate practiced work. |
+| [ProcessGallery](https://ejane.me/assets/pdf/papers/yen2024processgallery.pdf), studies 2–3 | Isolate one improvement for critique. | Novices spotted more issues in isolated edits. The gallery comparison did not establish superior learning gains. |
+| [UICrit](https://arxiv.org/abs/2407.08850), table 6, and [UI Judge](https://arxiv.org/abs/2510.08783), figure 3 | Use examples and flag close calls. | Expert-rated feedback and predicted preference do not establish better user outcomes. |
+| [Smartphone experiment](https://doi.org/10.3389/fpsyg.2023.1113842) and [performance synthesis](https://doi.org/10.1080/10447318.2026.2664081) | Measure task performance separately from ease. | The experiment found no significant time or score difference. A positive pooled effect varied across studies. |
+| [Button feedback](https://theses.gla.ac.uk/7075/1/2016kaaresojaphd.pdf), ch. 4, and [online waits](https://aisel.aisnet.org/jais/vol18/iss3/1/) | Inspect feedback latency and uncertainty. | A storyboard cannot establish device timing or perceived duration. |
+| [Split menus](https://doi.org/10.1145/985692.985704) and [choice overload review](https://doi.org/10.1016/j.jcps.2014.08.002) | Test stable locations and decision complexity. | No fixed item count or retention benefit follows. |

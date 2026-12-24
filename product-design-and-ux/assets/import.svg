@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="288" viewBox="0 0 700 288" font-family="Arial, sans-serif" role="img" aria-labelledby="title">
+<title id="title">Import in progress — A   Unspecified wait versus B   Observed stage</title>
+<rect x="0" y="0" width="700" height="288" fill="#e6ecf2" rx="14"/>
+<g transform="translate(16,0)">
+<text x="4" y="30" font-size="16" font-weight="700" fill="#1b2944">A   Unspecified wait</text>
+<rect x="0" y="44" width="330" height="228" fill="white" rx="12"/>
+<text x="22" y="81" font-size="13" font-weight="700" fill="#00665c">CATALOG   /   IMPORT</text>
+<text x="22" y="125" font-size="24" font-weight="700" fill="#1b2944">spring.csv</text>
+<rect x="22" y="152" width="286" height="8" fill="#eef1f6" rx="8"/>
+<rect x="22" y="152" width="125" height="8" fill="#00665c" rx="8"/>
+<text x="22" y="191" font-size="18" font-weight="700" fill="#1b2944">Working…</text>
+<text x="22" y="239" font-size="15" font-weight="700" fill="#00665c">Cancel import</text>
+</g>
+<g transform="translate(354,0)">
+<text x="4" y="30" font-size="16" font-weight="700" fill="#1b2944">B   Observed stage</text>
+<rect x="0" y="44" width="330" height="228" fill="white" rx="12"/>
+<text x="22" y="81" font-size="13" font-weight="700" fill="#00665c">CATALOG   /   IMPORT</text>
+<text x="22" y="125" font-size="24" font-weight="700" fill="#1b2944">spring.csv</text>
+<rect x="22" y="152" width="286" height="8" fill="#eef1f6" rx="8"/>
+<rect x="22" y="152" width="125" height="8" fill="#00665c" rx="8"/>
+<text x="22" y="191" font-size="18" font-weight="700" fill="#1b2944">Checking 44 of 100 rows</text>
+<text x="22" y="239" font-size="15" font-weight="700" fill="#00665c">Cancel import</text>
+</g>
+</svg>

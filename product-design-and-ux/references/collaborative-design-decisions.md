@@ -27,6 +27,10 @@ These are example questions, not a mandatory script. Ask one or a small related
 set, then use the answer. Stop exploring when an authorized direction is sufficient
 for the next step, or report a bounded unresolved decision instead of endless variants.
 
+For aesthetic feedback or a choice between two plausible treatments, use
+[visual judgment](visual-judgment.md). Explore distinct directions before
+refining one cue. Record what should survive the revision.
+
 ## References are evidence for a conversation
 
 Compare complete task flows when sequence and recovery matter, not only attractive

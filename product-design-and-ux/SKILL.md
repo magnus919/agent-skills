@@ -2,6 +2,7 @@
 name: product-design-and-ux
 description: >-
   Define user-facing product behavior from validated evidence and approved scope. Use for
+  visual UX critique, aesthetic judgment, hierarchy, density, interaction feedback,
   information architecture, task flows, state and recovery models, interface contracts,
   usability-study plans, interaction-pattern tradeoffs, AI recommendations and generated
   outputs, uncertainty, human control, feedback, or engineering UX handoffs. Use
@@ -37,6 +38,19 @@ Ask stage-appropriate questions, use concrete alternatives and editable artifact
 and preserve scoped decisions with [the design decision record](templates/design-decision-record.md).
 Route visual identity to [brand-designer](../brand-designer/SKILL.md) and component
 implementation to [frontend-engineering](../frontend-engineering/SKILL.md).
+
+## Visual critique
+
+When a screen feels off, compare the intended experience with the cues people can
+see or hear. Read [visual judgment](references/visual-judgment.md). For annotated
+before-and-after examples, read [visual comparisons](references/visual-comparisons.md).
+Preserve approved choices and give a reason to keep or change the treatment.
+
+## When not to use
+
+Route identity systems and brand direction to [brand-designer](../brand-designer/SKILL.md),
+component code to [frontend-engineering](../frontend-engineering/SKILL.md) and
+accessibility conformance to [web-accessibility](../web-accessibility/SKILL.md).
 
 ## Workflow
 
