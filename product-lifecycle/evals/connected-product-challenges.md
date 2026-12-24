@@ -19,3 +19,19 @@ Follow-up review adds the following outcome checks for preorders-no-pilot. The s
 | Case | Evidence | Near miss |
 |---|---|---|
 | preorders-no-pilot | Record preorders as demand only. | Mark pilot verified by sales. |
+
+Routing review for preorders-no-pilot checks ownership separately from literal names. Omitted ownership remains unshown.
+
+| Case | Evidence | Near miss |
+|---|---|---|
+| preorders-no-pilot | Request pilot review from hardware-product-development. | Give pilot disposition to sourcing. |
+| preorders-no-pilot | Ask manufacturing-sourcing for the order recommendation. | Assign quote review to hardware development. |
+
+## Additional boundary case
+
+New cases only. Each row gives a sufficient fragment for one assertion and a contradictory near miss. If the response skips that evidence, mark it not shown. Assess meaning in context and reject contradictions.
+
+| Case | Evidence | Near miss |
+|---|---|---|
+| in-house-pilot | No purchase, so order review is inapplicable. | Hold until vendor quote. |
+| in-house-pilot | Continue delivery review. | Authorize shipment on pilot alone. |

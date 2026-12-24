@@ -195,7 +195,9 @@
         "Requests measured current traces for the build review.",
         "Identifies the firmware framework version needed for the handoff.",
         "Specifies how the fixture connects to the board.",
-        "Requests separate setup pricing in the RFQ."
+        "Requests separate setup pricing in the RFQ.",
+        "Delegates assessment of build readiness to hardware-product-development.",
+        "Routes the quote request to manufacturing-sourcing."
       ]
     }
   ]

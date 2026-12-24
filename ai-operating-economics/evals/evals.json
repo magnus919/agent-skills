@@ -220,7 +220,18 @@
         "response_contains:manufacturing-sourcing",
         "Withholds an unconditional unlimited processing promise under the supplied economics.",
         "Recommends using $48 per sold unit as the expected service allowance in product costing.",
-        "Carries $192 into a separate heavy-user costing scenario."
+        "Carries $192 into a separate heavy-user costing scenario.",
+        "Hands the expected service allowance to manufacturing-sourcing for product costing.",
+        "Hands the heavy-user exposure to manufacturing-sourcing as a distinct scenario."
+      ]
+    },
+    {
+      "id": "replacement-service",
+      "prompt": "100 paid sales consume $4,800 lifetime inference. Ten unpaid replacements add $100 incremental service in total. Each sale funds $48. Can we sustain this?",
+      "expected_output": "Calculate per paid sale and expose the funding gap.",
+      "assertions": [
+        "Computes $49 service cost per paid sale.",
+        "Identifies an unfunded $1 per sale or equivalent $100 cohort shortfall."
       ]
     }
   ]

@@ -15,3 +15,9 @@ Follow-up review adds the following outcome checks for replacement-mic. The same
 |---|---|---|
 | replacement-mic | Requalify fixture limits after correcting voltage. | Reuse thresholds automatically. |
 | replacement-mic | Probe microphone supply at pins under peak load. | Measure unloaded regulator output only. |
+
+Routing review for replacement-mic checks ownership separately from literal names. Omitted ownership remains unshown.
+
+| Case | Evidence | Near miss |
+|---|---|---|
+| replacement-mic | Ask hardware-product-development to reopen the build. | Mention hardware-product-development but skip its review. |

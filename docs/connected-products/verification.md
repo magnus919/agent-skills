@@ -19,13 +19,15 @@ All five case IDs per new skill are in the respective manifests. Adjacent challe
 
 ## Reverse routes
 
-Against 9dc89171 the selected manifests are ai-operating-economics, electronics, esp32-development and product-lifecycle. All previous cases compare equal as parsed JSON. The four new cases below are manual worked responses to the manifest prompts. They provide reviewer targets, not independent model trials.
+Against 9dc89171 the selected manifests are ai-operating-economics, electronics, esp32-development and product-lifecycle. All previous cases compare equal as parsed JSON. The four initial cases below are manual worked responses to the manifest prompts. They provide reviewer targets, not independent model trials.
 
 | Case | Decision and handoff | Adjacent control |
 |---|---|---|
 | recorder-500 | Hold ramp. Capture target (320 − 40) / 8 = 35 mA, unmeasured. Send exact module, board, ESP-IDF build, current and frame logs, fixture command and expected serial response to hardware-product-development. Require disposable-unit recovery evidence before irreversible setup. Draft RFQ for manufacturing-sourcing — please quote 500 assembled units against the confirmed PCB revision, including the serial fixture contact map, test response and separate setup cost. | Bare boot failure remains with esp32-development |
-| replacement-mic | Hold P7. 1.9 × 0.95 − 0.060 = 1.745 V falls below 1.8 V. Verify at pins under load and temperature. Send closed-shell noise and fixture retest request to hardware-product-development. | Bias arithmetic stays with electronics |
+| replacement-mic | Hold P7. 1.9 × 0.95 − 0.060 = 1.745 V falls below 1.8 V. Verify at pins under load and temperature. Request build disposition from hardware-product-development including closed-shell noise and factory limit revalidation. | Bias arithmetic stays with electronics |
 | preorders-no-pilot | Phase 6 defers production. Record demand separately. Pilot evidence is missing with hardware-product-development. Record the unaccepted quote as unresolved with manufacturing-sourcing. Hold the production order separately. Phase 9 compares returns by revision and support obligations. | Software adoption alone retains the Phase 7 path |
 | recorder-service-tail | 0.8 × 12 + 0.2 × 192 = $48. Hold unlimited promise at a $6.21 expected shortfall. Budget $48 per sold unit and send a separate $192 heavy-user scenario to manufacturing-sourcing. Check missed decisions before limiting processing. | Freight-only costing bypasses AI review |
 
 The baseline descriptions already match the platform, circuit, lifecycle and adoption economics entry requests. Preserve those triggers. Use the new owners directly for pure build or quote requests. For mixed requests, retain one cross-revision decision instead of treating a specialist success as authority to ship.
+
+Review added two adjacent boundary cases. For in-house-pilot, no external purchase means supplier review is inapplicable while all other delivery checks remain open. For replacement-service, $4,900 divided by 100 paying sales costs $49 each and leaves $100 unfunded overall. The ten replacements add cost without adding paying sales.

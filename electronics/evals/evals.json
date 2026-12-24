@@ -114,7 +114,8 @@
         "Requires closed-assembly acoustic verification.",
         "response_contains:hardware-product-development",
         "Requires revalidation of station limits before carrying them over to the new microphone.",
-        "Specifies a pin-level voltage measurement under representative load."
+        "Specifies a pin-level voltage measurement under representative load.",
+        "Sends the conditional component change to hardware-product-development for build disposition."
       ]
     }
   ]

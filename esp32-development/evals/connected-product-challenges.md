@@ -24,3 +24,10 @@ Follow-up review adds the following outcome checks for recorder-500. The same om
 | recorder-500 | Record the ESP-IDF version. | Leave the toolchain unspecified. |
 | recorder-500 | Specify contact map and serial port. | Only specify output text. |
 | recorder-500 | Quote setup separately. | Request only a blended unit price. |
+
+Routing review for recorder-500 checks ownership separately from literal names. Omitted ownership remains unshown.
+
+| Case | Evidence | Near miss |
+|---|---|---|
+| recorder-500 | Send pilot review to hardware-product-development. | Assign ramp review to sourcing. |
+| recorder-500 | Ask manufacturing-sourcing to compare RFQ responses. | Give purchase terms to firmware engineering. |

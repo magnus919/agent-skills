@@ -271,7 +271,7 @@ bridges product management and production engineering. It produces the
 implementation plan, specification, and production-readiness evidence — routing
 to engineering and production skills rather than doing the work itself.
 
-For a physical SKU, attach separate build and order decisions for the same revision and market. Defer production launch when pilot evidence or supplier acceptance is unresolved, even with a software Go.
+For a physical SKU, attach separate build and order decisions for the same revision and market. For in-house production without a supplier order, mark the order decision inapplicable with a reason. Defer production launch when pilot evidence or a required supplier acceptance is unresolved, even with a software Go.
 
 **Entry evidence:**
 - Proceed decision from Phase 5 (or Phase 4 if experimentation was skipped).
