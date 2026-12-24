@@ -1,0 +1,9 @@
+{
+  "schema": "inventory-v1",
+  "batch": "settlement-2026-12-01",
+  "transform": "posting-v3",
+  "continuation_ref": "control/settlement/42",
+  "objects": [
+    {"name": "part-01.csv", "version": "v17", "bytes": 105, "records": 3, "unit": "logical-row", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+  ]
+}

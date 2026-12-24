@@ -1,0 +1,16 @@
+{
+  "run": "R42", "attempt": 2, "scope": "north/2026-12-01",
+  "interval_utc": ["2026-12-01T00:00:00Z", "2026-12-02T00:00:00Z"],
+  "partitions": ["north/2026-12-01"],
+  "input": "settlement-2026-12-01/part-01.csv@v17",
+  "transform": "posting-v3", "validator": "validation-v2",
+  "capture": "control/settlement/42", "captured": true,
+  "validation": "controls/R42/lines", "validated": true,
+  "previous": "v41", "candidate": "v42", "rollback": "v41",
+  "sinks": {
+    "warehouse": {"committed": true, "published": "v42", "evidence": "warehouse/R42"},
+    "crm": {"committed": null, "published": null, "evidence": "delivery/R42"}
+  },
+  "status": "partial", "outstanding": ["read back CRM operation R42-A", "check current consent and resolve B", "confirm exclusion C"],
+  "reviewer": "Finance"
+}

@@ -54,3 +54,15 @@
 | Duplicate rates | % duplicate keys | Investigate if > 0% on unique fields |
 | Latency | Time from source event to target | Alert if exceeds SLA |
 | Schema drift | Column count/type changes | Log and alert for review |
+
+## Publication and repair signals
+
+Bind source cut, code version, job, run, input and output identities to a receipt using the [OpenLineage model](https://openlineage.io/docs/spec/object-model/). For direct replication compare corresponding rows as in [DMS validation](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html). For transformations derive expected outputs independently. State sample coverage and excluded partitions. Reviewed 2026-12-24.
+
+| Signal | Response |
+|---|---|
+| Age of last reconciled interval exceeds freshness objective | Pipeline owner checks upstream completeness even if the scheduler is green |
+| Time to source expiry below estimated catch-up plus recovery margin | On-call preserves the required cut or declares a gap |
+| Oldest pending or quarantined record exceeds repair budget | Data owner resolves, documents exclusion or holds publication |
+| Unexplained per-sink key, value or disposition mismatch | Stop promotion, inspect lineage and scope downstream repairs |
+| Rising cost per accepted unit or time to restore | Compare equivalent partitions for skew, retries and changes in volume |
