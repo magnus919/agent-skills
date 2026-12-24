@@ -825,6 +825,15 @@
       "description": "Search, download, and extract public-domain books from Project Gutenberg. Look up books by ID or keyword via gutendex, download plain-text and EPUB editions, strip licensing boilerplate, extract clean text from EPUB for illustrated works, and classify fiction vs non-fiction. Ships a portable CLI script with zero external dependencies. Use when the user says \"gutenberg\", \"public domain\", \"download a book\", \"classic literature\", \"free ebook\", \"gutenberg.org\", or names any public-domain title or author. Do not use this skill for unrelated requests; route to the nearest named specialist."
     },
     {
+      "name": "hardware-product-development",
+      "source": "./",
+      "skills": [
+        "./hardware-product-development"
+      ],
+      "strict": false,
+      "description": "Plan and review physical product development from a smart device idea or working prototype through design for manufacture (DFM), EVT, DVT, PVT, factory test, production ramp and field support. Use for deciding whether to cut tooling, build 500 units, accept a hardware revision or contain a field defect. Do not use for firmware debugging alone, supplier quote comparison alone or formal certification."
+    },
+    {
       "name": "harness-engineering",
       "source": "./",
       "skills": [
@@ -1030,6 +1039,15 @@
       ],
       "strict": false,
       "description": "Use this skill to plan, assign, coordinate, edit, verify, produce, and improve editorial work across newsrooms, magazines, books, journals, digital content, and organizational publishing, especially when coordinating contributors or delegating bounded work to subagents. Do not use it for a single copyedit or a specialized research, legal, design, or publishing-platform task; use the relevant discipline or tool skill and involve the accountable editor."
+    },
+    {
+      "name": "manufacturing-sourcing",
+      "source": "./",
+      "skills": [
+        "./manufacturing-sourcing"
+      ],
+      "strict": false,
+      "description": "Compare manufacturing suppliers, OEM or ODM offers, RFQs, tooling terms, MOQ, landed cost, inspection plans, freight and working capital for physical goods. Use to negotiate a pilot or decide whether to place a production order. Do not use for circuit design, firmware work, formal legal advice or engineering build release."
     },
     {
       "name": "meetings",

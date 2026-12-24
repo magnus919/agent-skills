@@ -347,6 +347,14 @@ Assess and explain mental health and neurocognitive questions against DSM-5-TR d
 
 An expert-level skill for **programmatic prompt optimization** with Stanford's DSPy framework. You write Python programs with typed signatures; DSPy optimizes the prompts automatically. This is the framework for prompt engineering that doesn't feel like engineering.
 
+### [hardware-product-development](hardware-product-development/SKILL.md)
+
+Decide when a prototype is ready for tooling, pilot production or ramp. Connect physical revisions to factory tests, firmware compatibility and field support.
+
+### [manufacturing-sourcing](manufacturing-sourcing/SKILL.md)
+
+Compare factory offers, inspection terms and cash exposure with reusable RFQs and an offline landed-cost calculator.
+
 ### [electronics](electronics/SKILL.md)
 
 Design, review and troubleshoot electronic circuits with component evidence, worst-case calculations, interface contracts and staged bench verification. Includes detailed references and reusable design, calibration, measurement and fault-isolation templates.
