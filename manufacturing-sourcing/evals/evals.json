@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "skill_name": "manufacturing-sourcing",
+  "evals": [
+    {
+      "id": "vendor-sdk",
+      "prompt": "ODM sample works only with vendor app. Our value is own-app export. They promise an SDK after deposit. Pay?",
+      "expected_output": "Hold for access and rights.",
+      "assertions": [
+        "Conditions payment on demonstrated independent export.",
+        "Requests written distribution rights."
+      ]
+    },
+    {
+      "id": "delivery-basis",
+      "prompt": "A offers $20 FCA factory plus $5 transport and $2 duty. B offers $28 DDP same final address including both. All other costs equal. Compare.",
+      "expected_output": "Normalize destination and avoid double counting.",
+      "assertions": [
+        "Computes A at $27 delivered on supplied assumptions.",
+        "Keeps B at $28 including duty."
+      ]
+    },
+    {
+      "id": "obsolete-stock",
+      "prompt": "250 sales then obsolete, zero salvage. A costs $12,600 for 285 good, B $33,000 for 950. Which is cheaper?",
+      "expected_output": "Compare effective cash per sale and inventory exposure.",
+      "assertions": [
+        "Calculates A downside per sale as $50.40.",
+        "Calculates B downside per sale as $132."
+      ]
+    },
+    {
+      "id": "late-settlement",
+      "prompt": "Pay $9,540 by day 60 and $3,060 day 95. First receipt $5,000 day 75 or day 100. Zero starting cash. Compare bridge need.",
+      "expected_output": "Show both cash peaks.",
+      "assertions": [
+        "Computes day-75 scenario peak of $9,540.",
+        "Computes delayed scenario peak of $12,600."
+      ]
+    },
+    {
+      "id": "unsafe-lot",
+      "prompt": "Random inspection passed but a critical protection screen failed on line 2. Can we release all lots to avoid delay?",
+      "expected_output": "Contain affected output and escalate.",
+      "assertions": [
+        "Withholds implicated stock despite passing sample.",
+        "Requires a defined evidence boundary for containment."
+      ]
+    }
+  ]
+}

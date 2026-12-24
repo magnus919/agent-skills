@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "skill_name": "hardware-product-development",
+  "evals": [
+    {
+      "id": "phone-parity",
+      "prompt": "A phone shortcut matches our clip recorder on missed starts, time and retrieval. No other user benefit surfaced. Should I pay for a mold?",
+      "expected_output": "Defer tooling pending evidence of incremental value.",
+      "assertions": [
+        "Withholds mold investment given parity.",
+        "Defines a measurable result that would reopen investment."
+      ]
+    },
+    {
+      "id": "metal-shell",
+      "prompt": "Our US recorder uses a certified module. We replaced plastic with metal. Can we skip host review?",
+      "expected_output": "Reopen review for the final assembly.",
+      "assertions": [
+        "Requires review of actual module grant conditions.",
+        "Identifies separate host assessment."
+      ]
+    },
+    {
+      "id": "pilot-retest",
+      "prompt": "100 starts, 90 passed immediately, eight recovered. One station takes 90 seconds per test. Can we do 400 per eight-hour shift?",
+      "expected_output": "Separate yields and hold ramp on throughput.",
+      "assertions": [
+        "Reports first-pass yield as 90%.",
+        "Reports final yield as 98%.",
+        "Identifies 320 as the ideal maximum starts per shift."
+      ]
+    },
+    {
+      "id": "mic-change",
+      "prompt": "P7 serials 001–100 use M1 until a possible M2 switch at 041. Rework bin lacks trace. A sample sounds OK. Release?",
+      "expected_output": "Bound exposure and request revalidation.",
+      "assertions": [
+        "Holds 041–100 pending verification.",
+        "Includes untraceable rework in containment.",
+        "Requires assembled acoustic evidence."
+      ]
+    },
+    {
+      "id": "rollback-files",
+      "prompt": "Our recorder OTA rollback boots but cannot read migrated recordings. Can we expand the rollout?",
+      "expected_output": "Halt and prove data recovery.",
+      "assertions": [
+        "Stops cohort expansion.",
+        "Requires verified access to prior recordings before expansion."
+      ]
+    }
+  ]
+}

@@ -4,6 +4,8 @@ Each skill's `description` field is the canonical routing contract. This conveni
 
 | User says... | Load skill |
 |---|---|
+| "cut a mold", "hardware prototype to production", "EVT", "DVT", "PVT", "factory test yield" | [hardware-product-development](../hardware-product-development/SKILL.md) |
+| "factory RFQ", "negotiate MOQ", "compare ODM quotes", "landed cost", "supplier inspection" | [manufacturing-sourcing](../manufacturing-sourcing/SKILL.md) |
 | "competency questions", "align ontologies", "SKOS crosswalk", "OWL inference", "SHACL validation", "reconcile customer definitions" | [ontology-engineering](../ontology-engineering/SKILL.md) |
 | "what am I overlooking", "explore the periphery", "adjacent ideas", "lateral exploration", "expand this question without answering it" | [wonderer-methodology](../wonderer-methodology/SKILL.md) |
 | "camera hacking", "custom camera firmware", "camera feature unlock", "Fujifilm X hack", "Ricoh GR patch", "camera protocol reverse engineering", "Magic Lantern compatibility", "camera recovery experiment" | [camera-hacking](../camera-hacking/SKILL.md) |

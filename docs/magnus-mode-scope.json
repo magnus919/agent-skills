@@ -363,6 +363,10 @@
     "scope": "unrelated",
     "description_sha256": "c8ffbe4b797ab368137df8d2d10d49b1eb423ebfc5b3097fd7d48319a59153fd"
   },
+  "hardware-product-development": {
+    "scope": "route",
+    "description_sha256": "bf74fe2b282eeb00565dd5d359f2bbab3af46bf5dc98b4e20edd5d6bf80d5363"
+  },
   "harness-engineering": {
     "scope": "route",
     "description_sha256": "d73480c1a3f0bfeefa80a6c345e1e4107dc713ebf23d3f39b1f4ebfd76059221"
@@ -454,6 +458,10 @@
   "managing-editor": {
     "scope": "unrelated",
     "description_sha256": "e177a9fc43b65e1943ee7b48ac5cf2f73a7dbefb0c6fe2dc89fe128564b7fa31"
+  },
+  "manufacturing-sourcing": {
+    "scope": "route",
+    "description_sha256": "68efcc8881b6b3648ad93d304dcb832e1cfe4f58e74de303be8e69025991249e"
   },
   "meetings": {
     "scope": "unrelated",

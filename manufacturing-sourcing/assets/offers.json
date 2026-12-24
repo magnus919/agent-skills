@@ -1,0 +1,203 @@
+{
+  "currency": "USD",
+  "offers": [
+    {
+      "id": "A",
+      "currency": "USD",
+      "starts": 300,
+      "runs": 1,
+      "sold": 250,
+      "yield": "0.95",
+      "months": 24,
+      "monthly_service": "2",
+      "selling_cost": "63",
+      "price": "149",
+      "charges": [
+        {
+          "id": "setup",
+          "basis": "run",
+          "amount": 900
+        },
+        {
+          "id": "goods",
+          "basis": "start",
+          "amount": 34
+        },
+        {
+          "id": "inbound",
+          "basis": "start",
+          "amount": 5
+        }
+      ],
+      "events": [
+        {
+          "id": "event0",
+          "date": "2027-01-01",
+          "kind": "payment",
+          "charge": "setup",
+          "amount": 900
+        },
+        {
+          "id": "event1",
+          "date": "2027-01-01",
+          "kind": "payment",
+          "charge": "goods",
+          "amount": 3060
+        },
+        {
+          "id": "event2",
+          "date": "2027-02-05",
+          "kind": "payment",
+          "charge": "goods",
+          "amount": 7140
+        },
+        {
+          "id": "event3",
+          "date": "2027-03-02",
+          "kind": "payment",
+          "charge": "inbound",
+          "amount": 1500
+        },
+        {
+          "id": "event4",
+          "date": "2027-03-17",
+          "kind": "receipt",
+          "charge": null,
+          "amount": 5000
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "currency": "USD",
+      "starts": 1000,
+      "runs": 1,
+      "sold": 250,
+      "yield": "0.95",
+      "months": 24,
+      "monthly_service": "2",
+      "selling_cost": "63",
+      "price": "149",
+      "charges": [
+        {
+          "id": "setup",
+          "basis": "run",
+          "amount": 0
+        },
+        {
+          "id": "goods",
+          "basis": "start",
+          "amount": 28
+        },
+        {
+          "id": "inbound",
+          "basis": "start",
+          "amount": 5
+        }
+      ],
+      "events": [
+        {
+          "id": "event0",
+          "date": "2027-01-01",
+          "kind": "payment",
+          "charge": "goods",
+          "amount": 8400
+        },
+        {
+          "id": "event1",
+          "date": "2027-02-05",
+          "kind": "payment",
+          "charge": "goods",
+          "amount": 19600
+        },
+        {
+          "id": "event2",
+          "date": "2027-03-02",
+          "kind": "payment",
+          "charge": "inbound",
+          "amount": 5000
+        },
+        {
+          "id": "event3",
+          "date": "2027-03-17",
+          "kind": "receipt",
+          "charge": null,
+          "amount": 5000
+        }
+      ]
+    },
+    {
+      "id": "A-credit",
+      "currency": "USD",
+      "starts": 300,
+      "runs": 1,
+      "sold": 250,
+      "yield": "0.95",
+      "months": 24,
+      "monthly_service": "2",
+      "selling_cost": "63",
+      "price": "149",
+      "charges": [
+        {
+          "id": "setup",
+          "basis": "run",
+          "amount": 900
+        },
+        {
+          "id": "goods",
+          "basis": "start",
+          "amount": 34
+        },
+        {
+          "id": "inbound",
+          "basis": "start",
+          "amount": 5
+        }
+      ],
+      "events": [
+        {
+          "id": "event0",
+          "date": "2027-01-01",
+          "kind": "payment",
+          "charge": "setup",
+          "amount": 900
+        },
+        {
+          "id": "event1",
+          "date": "2027-01-01",
+          "kind": "payment",
+          "charge": "goods",
+          "amount": 3060
+        },
+        {
+          "id": "event2",
+          "date": "2027-02-05",
+          "kind": "payment",
+          "charge": "goods",
+          "amount": 4080
+        },
+        {
+          "id": "event3",
+          "date": "2027-03-02",
+          "kind": "payment",
+          "charge": "inbound",
+          "amount": 1500
+        },
+        {
+          "id": "event4",
+          "date": "2027-03-17",
+          "kind": "receipt",
+          "charge": null,
+          "amount": 5000
+        },
+        {
+          "id": "event5",
+          "date": "2027-04-06",
+          "kind": "payment",
+          "charge": "goods",
+          "amount": 3060
+        }
+      ]
+    }
+  ]
+}
