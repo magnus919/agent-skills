@@ -12,6 +12,7 @@ def roster(raw, expected):
         lines.pop()
     require(int(expected) <= len(lines) <= MAX_ROWS)
     counts = Counter()
+    dispositions = {}
     for line in lines:
         row = parse(line)
         require(isinstance(row, dict) and row.keys() == {
@@ -22,6 +23,7 @@ def roster(raw, expected):
         require(re.fullmatch("[A-Z]{3}", row["currency"]))
         require(type(row["minor"]) is int)
         identity = tuple(row[k] for k in ("scope", "record", "line"))
+        require(dispositions.setdefault(identity[:2], row["disposition"]) == row["disposition"])
         counts[identity, row["disposition"], row["currency"], row["minor"]] += 1
     if expected:
         require(len({key[0] for key in counts}) == len(lines))

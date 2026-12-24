@@ -38,7 +38,7 @@ class Evidence(unittest.TestCase):
 
     def test_roster(self):
         other = dict(ROW, line="b", minor=20)
-        exception = dict(ROW, line="c", disposition="excluded")
+        exception = dict(ROW, record="other", line="c", disposition="excluded")
         expected = lines(ROW, other, exception)
         for observed, code in [(lines(exception, other, ROW), 0), ("", 1),
                                (lines(ROW, other), 1), (expected + lines(ROW), 1),
@@ -47,6 +47,10 @@ class Evidence(unittest.TestCase):
                                (lines(dict(ROW, currency="EUR"), other, exception), 1),
                                (" " * 4194305, 2), (lines(ROW)*10001, 2)]:
             self.check("reconcile_batch", expected, observed, code)
+        mixed = lines(ROW, dict(other, disposition="excluded"))
+        self.check("reconcile_batch", mixed, mixed, 2)
+        self.check("reconcile_batch", expected, mixed, 2)
+        self.check("reconcile_batch", expected, lines(dict(ROW, minor=10**38)), 2)
         self.check("reconcile_batch", "", expected, 2)
         self.check("reconcile_batch", lines(ROW, ROW), expected, 2)
 
@@ -78,3 +82,11 @@ class Evidence(unittest.TestCase):
                                       text=True, capture_output=True, timeout=10)
                 self.assertEqual(proc.returncode, 2, proc.stderr)
                 self.assertEqual(json.loads(proc.stdout)["status"], "invalid")
+
+
+    def test_help_never_signals_match(self):
+        for name in ("check_manifest", "reconcile_batch"):
+            proc = subprocess.run([sys.executable, str(HERE / (name + ".py")), "--help"],
+                                  text=True, capture_output=True)
+            self.assertEqual(proc.returncode, 2)
+            self.assertEqual(json.loads(proc.stdout)["status"], "help")

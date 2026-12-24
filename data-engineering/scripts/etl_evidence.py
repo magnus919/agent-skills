@@ -20,8 +20,18 @@ def unique(pairs):
     return obj
 
 
+def integer(text):
+    require(len(text.lstrip("-")) <= 38)
+    return int(text)
+
+
+def unsupported(text):
+    raise ValueError("expected integer")
+
+
 def parse(raw):
-    return json.loads(raw, object_pairs_hook=unique)
+    return json.loads(raw, object_pairs_hook=unique, parse_int=integer,
+                      parse_constant=unsupported, parse_float=unsupported)
 
 
 @contextmanager
@@ -45,6 +55,10 @@ def read(fd, info):
 
 
 class Parser(argparse.ArgumentParser):
+    def print_help(self, file=None):
+        print(json.dumps({"status": "help", "usage": self.format_help()}))
+        self.exit(2)
+
     def error(self, message):
         raise ValueError("usage")
 
