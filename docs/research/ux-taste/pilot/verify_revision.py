@@ -2,7 +2,7 @@
 
 import json
 
-from compare import DIR, ask, context, digest
+from .compare import DIR, ask, context, digest
 
 tasks = [
     "A reservation is confirmed. Is a change needed?",

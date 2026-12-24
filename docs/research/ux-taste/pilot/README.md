@@ -28,7 +28,7 @@ With that server ready, use another shell with the same variables. Check the pro
 python3 "$P/compare.py" "$OUT" probe
 python3 "$P/compare.py" "$OUT" first > "$OUT/first.jsonl"
 python3 "$P/compare.py" "$OUT" confirm > "$OUT/confirm.jsonl"
-python3 "$P/verify_revision.py" "$OUT" > "$OUT/revision.jsonl"
+PYTHONPATH="$P/.." python3 -m pilot.verify_revision "$OUT" > "$OUT/revision.jsonl"
 ```
 
 A loads the baseline entry point and collaboration reference. B supplies their revised versions and the procedure. C adds the four-panel guide and four rendered comparisons. B includes routing changes, so a difference from A cannot be attributed solely to the procedure. Only C receives the worked panels. The test image is always last. Each request has a new conversation with the same settings. Identical repeats are consistency checks, not independent samples. Keep length-limited responses and flag absent evidence.
@@ -36,15 +36,16 @@ A loads the baseline entry point and collaboration reference. B supplies their r
 Stop the vision server before starting the second model. The audit reads saved files adjacent to its script. Copy the review scripts to OUT to score a fresh run. To verify the archived run, execute the audit in place with the original fixture directory, or omit the directory argument to check roster and cross-arm matching alone.
 
 ```sh
-cp "$P/audit.py" "$P/second_read.py" "$OUT/"
-python3 "$OUT/audit.py" "$OUT" > "$OUT/blind.jsonl"
+mkdir -p "$OUT/pilot"
+cp "$P/audit.py" "$P/second_read.py" "$OUT/first.jsonl" "$OUT/confirm.jsonl" "$OUT/pilot/"
+python3 "$OUT/pilot/audit.py" "$OUT" > "$OUT/blind.jsonl"
 llama-server -m "$REVIEW" --host 127.0.0.1 --port 19484 -c 4096 -np 1 -t 4 --alias review --reasoning off
 ```
 
 In the second shell, use a Python environment with PyYAML for the routing probe.
 
 ```sh
-python3 "$OUT/second_read.py" > "$OUT/ratings.txt"
+PYTHONPATH="$OUT" python3 -m pilot.second_read > "$OUT/ratings.txt"
 python3 "$P/routes.py" --names > "$OUT/named-routes.jsonl"
 ```
 

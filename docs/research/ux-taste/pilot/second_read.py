@@ -3,7 +3,7 @@
 import json
 import urllib.request
 
-from audit import rows
+from .audit import rows
 
 KEYS = [
     "The left footer says Member added despite Queued for delivery. Right says View invitation. Prefer right. Access is unconfirmed.",
