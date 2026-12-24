@@ -24,6 +24,22 @@ class Incremental(unittest.TestCase):
                 self.assertEqual(db.execute("SELECT * FROM current_rows ORDER BY tenant").fetchall(),
                                  [("a", 2, 12, None, 1), ("b", 2, 11, 9, 0)])
 
+    def test_visibility_after_completed_cut(self):
+        with sqlite3.connect(":memory:") as db:
+            db.execute("CREATE TABLE src(id PRIMARY KEY, ts)")
+            db.execute("CREATE TABLE dst(id PRIMARY KEY, ts)")
+            db.execute("INSERT INTO src VALUES(2,10)")
+            db.execute("INSERT INTO dst SELECT * FROM src")
+            cut = db.execute("SELECT MAX(ts) FROM src").fetchone()[0]
+            db.commit()
+            db.execute("INSERT INTO src VALUES(1,10),(3,9),(4,11)")
+            db.commit()
+            self.assertEqual(db.execute("SELECT id FROM src WHERE ts>?", (cut,)).fetchall(), [(4,)])
+            for _ in range(2):
+                db.execute("INSERT OR IGNORE INTO dst SELECT * FROM src WHERE ts>=?", (cut - 1,))
+                self.assertEqual(db.execute("SELECT * FROM dst ORDER BY id").fetchall(),
+                                 [(1, 10), (2, 10), (3, 9), (4, 11)])
+
     def test_dbt_selection_sql_only(self):
         guide = Path(__file__).resolve().parents[1] / "references/dbt-patterns.md"
         section = guide.read_text(encoding="utf-8").split("### Incremental\n")[1]
