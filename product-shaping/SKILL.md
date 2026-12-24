@@ -1,18 +1,16 @@
 ---
 name: product-shaping
 description: >-
-  Use this skill to shape product or engineering work before committing time to it:
-  set appetites instead of estimates, narrow raw ideas into bounded problems, sketch
-  solutions at the right level of abstraction, de-risk rabbit holes, write pitches,
-  bet with capped downside (circuit breaker), and govern builds with discovered scopes
-  and scope hammering. Adapted from Basecamp's Shape Up and extended for human+AI-agent
-  teams. Use when a raw idea, feature request, or "redesign X" grab-bag needs to become
-  a bounded project before anyone builds; when planning how much work an idea is worth;
-  or when delegated agent builds need budgets, kill criteria, and non-convergence
-  rules. Do not use for discovering whether a problem is real (use product-discovery),
-  for portfolio-level sequencing across quarters (product-roadmapping-and-portfolio),
-  for formal specification after the bet is placed (spec-driven-development), or for
-  task-level prioritization frameworks like RICE (product-methodology).
+  Shape product or engineering work with Shape Up. Set appetite, narrow a raw idea,
+  feature request or redesign grab-bag, sketch solutions, de-risk rabbit holes,
+  write pitches and bet with a circuit breaker. Review a Simple Lovable Complete
+  (SLC) release, decide if a product is simple enough to ship, cut scope when
+  the build budget is exhausted or maintain a finished product. Govern builds
+  with discovered scopes, scope hammering and hill charts. Use for human and AI
+  agent build budgets, kill criteria and non-converging loops. Do not use for
+  validating a problem (product-discovery), quarterly portfolio sequencing
+  (product-roadmapping-and-portfolio), formal specifications after a bet
+  (spec-driven-development) or RICE prioritization (product-methodology).
 license: MIT
 metadata:
   tags: product-shaping, shape-up, appetite, pitch, betting, circuit-breaker, scope-hammering, hill-chart, bounded-delegation
@@ -27,6 +25,16 @@ extended for teams whose builders include AI agents.
 The loop: **shape** a raw idea into a bounded pitch → **bet** a fixed appetite on it →
 **build** by discovering scopes and hammering scope to fit the box → **move on**,
 letting post-ship feedback re-enter as raw ideas.
+
+## SLC review
+
+For “what can ship?” read [Simple, Lovable, Complete](references/simple-lovable-complete.md).
+Lead with the smallest finished job or the reason to hold. Name the alternative,
+separate observed preference from a guess, and verify delivery through recovery.
+Use the [review template](templates/slc-review.md) for a written decision.
+Carry the cuts into the pitch and honor the circuit breaker. Stop at a bounded
+check or a reason to maintain. For a founder weighing price, acquisition and
+support together, hand the review to solo-startup if available.
 
 ## The core moves
 
