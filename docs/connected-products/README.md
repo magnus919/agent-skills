@@ -4,7 +4,7 @@ Research brief · 24 December 2026 · Catalog baseline b0ee09a2
 
 **Start with two independently installable methodology skills.** One decides whether a specific device revision can be built and supported repeatedly. The other decides whether to commit cash to a particular supplier, order and delivery route. They meet at the request for quotation, pilot acceptance and every material change. Each can return a useful hold decision without the other being installed.
 
-[Transcript map and evidence](evidence.md) · [Worked recorder investigation](recorder.md) · [Order and cash model](economics.md)
+[Implementation plan](implementation-plan.md) · [Transcript map and evidence](evidence.md) · [Worked recorder investigation](recorder.md) · [Order and cash model](economics.md)
 
 ## What should a software founder do first?
 
