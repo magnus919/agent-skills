@@ -101,6 +101,64 @@
         "Uses a dated next action tied to the upcoming booking window.",
         "Does not recommend publishing unapproved client photos."
       ]
+    },
+    {
+      "id": "launch-wrong-audience",
+      "prompt": "My gallery handoff app got no replies in a developer forum. I sell to wedding photographers. Should I kill the idea?",
+      "expected_output": "Investigate actual buyer exposure before deciding whether the offer failed.",
+      "assertions": [
+        "Leaves demand unresolved when photographer exposure is unknown.",
+        "Proposes a bounded way to check access to photographers."
+      ]
+    },
+    {
+      "id": "launch-assisted-export",
+      "prompt": "An editor paid $12. I had to fix duplicate filenames by hand before the archive would open. Is my app ready for self-service?",
+      "expected_output": "Distinguish payment for an assisted outcome from independent completion.",
+      "assertions": [
+        "Identifies the founder as the person who repaired the export.",
+        "Withholds a self-service readiness claim.",
+        "Proposes observing an unaided export through duplicate-name recovery."
+      ]
+    },
+    {
+      "id": "launch-free-to-paid",
+      "prompt": "My free planner has 140 users. Can I budget for paid group memberships based on that?",
+      "expected_output": "Keep paid group demand unverified pending an explicit offer.",
+      "assertions": [
+        "Declines to infer paid membership uptake from free planner usage.",
+        "Tests commitment to the group at stated terms."
+      ]
+    },
+    {
+      "id": "launch-one-off",
+      "prompt": "Nobody returns after buying my single-use moving checklist. Should I build weekly reminders?",
+      "expected_output": "Assess delivery and whether another purchase occasion exists before pursuing retention.",
+      "assertions": [
+        "Recognizes that a repeat occasion may be absent.",
+        "Checks an observable outcome of the original purchase."
+      ]
+    },
+    {
+      "id": "launch-no-audience",
+      "prompt": "I have one weekend, no audience and zero ad budget. My app prepares proof sheets for photographers. How do I find a first buyer?",
+      "expected_output": "Propose a time-limited path to a plausible buyer and a next decision.",
+      "assertions": [
+        "Identifies a plausible way to reach a photographer without buying access.",
+        "Bounds the proposed test to the weekend.",
+        "States what to change if the founder cannot reach a buyer."
+      ]
+    },
+    {
+      "id": "launch-setup-cost",
+      "prompt": "I charge $75 per plugin sale, spend $15 per sale in cash and do two hours of setup myself. My time is worth $35/hour and I have six hours for setup weekly. Should I find more buyers?",
+      "expected_output": "Pause growth or change terms after costing labor and weekly capacity.",
+      "assertions": [
+        "Shows the $60 per-sale contribution before founder labor.",
+        "Recognizes a $10 shortfall per sale after valuing founder setup.",
+        "Bounds weekly capacity at three current setups.",
+        "Conditions growth on changing the unfavorable economics."
+      ]
     }
   ]
 }

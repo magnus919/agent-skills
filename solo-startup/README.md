@@ -18,17 +18,22 @@ It supports staying small as well as deliberately growing beyond one person.
 | Content | Benefit |
 |---|---|
 | SKILL.md | A practical process from operating limits to a proceed/revise/stop decision |
-| references/ | Primary-source research, model trade-offs, a weekly business development routine, and worked examples |
+| references/ | Primary-source research, model trade-offs, a weekly sales routine, an [app launch guide](references/solo-app-launch.md) and [worked decisions](references/app-launch-examples.md) |
 | assets/ | A short reusable decision record |
-| evals/ | Nine realistic quality cases and a review rubric |
+| evals/ | Fifteen realistic quality cases and a review rubric |
 
 ## Quick Start
 
 Try: “I have 12 hours a week and want to test a reporting service. Help me choose
 a promise, price hypothesis, and first paid pilot without overcommitting.”
 
+For an app, try “My first buyer paid, but I fixed their export by hand.
+Can I offer self-service?” Expect a decision and a small test of whether
+a buyer can finish unassisted.
+
 ## Triggers
 
+- Planning a first app sale or deciding whether to maintain a finished tool
 - Choosing a solo business or validating a first offer
 - Comparing a service with a product under limited time and cash
 - Reconciling sales, support and delivery in a one-person business

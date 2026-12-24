@@ -1,6 +1,6 @@
 # Eval review guide
 
-These seven cases are authored quality tests, not executed behavioral evidence. Prose assertions require manual semantic review; keyword presence cannot establish pass. No external model/Jev dispatch is authorized merely by this file.
+These cases are authored quality tests, not executed behavioral evidence. Prose assertions require manual semantic review; keyword presence cannot establish pass. No external model/Jev dispatch is authorized merely by this file.
 
 ## Assertion challenge records
 
@@ -95,3 +95,53 @@ Should trigger: “Choose a solo business for my 10-hour week”; “My one-pers
 Should not trigger: “Calculate break-even from these costs” → financial-modeling; “Write customer interview questions” → product-discovery; “Triage my calendar” → chief-of-staff-methodology.
 
 A future behavioral run needs fresh contexts, retained candidate outputs, assertion-level evidence and reviewer provenance, plus comparable route-only baseline outputs before claiming improvement. A separate model reviewed the artifacts and prompted rubric, obligation-preservation and claim-calibration repairs; this is not behavioral execution or human certification. Real-user utility remains unassessed.
+
+## SLC decision challenges
+
+Review each numbered assertion independently in manifest order. The columns illustrate alternative responses. An omission leaves the criterion unresolved. These authored challenges are not execution results.
+
+### launch-wrong-audience
+
+| Assertion | Satisfying | Contradictory | Omitted |
+|---|---|---|---|
+| 1 | We do not know whether any photographers saw it. | Silence proves photographers have no need. | Discusses listing design alone. |
+| 2 | Spend an hour seeking one venue introduction. | Repeat the same untargeted post indefinitely. | No access check. |
+
+### launch-assisted-export
+
+| Assertion | Satisfying | Contradictory | Omitted |
+|---|---|---|---|
+| 1 | You repaired the archive. | The editor repaired it. | The export was repaired. |
+| 2 | Independent completion is unproven. | The sale demonstrates readiness. | Reports revenue only. |
+| 3 | Watch an editor open a collision test pack unaided. | Repeat the founder rescue as the independence test. | Suggests collecting satisfaction ratings only. |
+
+### launch-free-to-paid
+
+| Assertion | Satisfying | Contradictory | Omitted |
+|---|---|---|---|
+| 1 | Do not book any of those users as buyers. | Count all users as paid members. | Mentions planner features only. |
+| 2 | Show the session price and track actual bookings at that price. | Use free attendance as proof of paid demand. | Proposes an unspecified survey. |
+
+### launch-one-off
+
+| Assertion | Satisfying | Contradictory | Omitted |
+|---|---|---|---|
+| 1 | The move may be finished. | Everyone should buy again next week. | Gives engagement tips only. |
+| 2 | Review download failures. | Ignore fulfillment and count visits only. | Says to improve quality without a check. |
+
+### launch-no-audience
+
+| Assertion | Satisfying | Contradictory | Omitted |
+|---|---|---|---|
+| 1 | Seek an introduction via a venue contact. | Buy a mailing list as the only route. | Define your market. |
+| 2 | Review Sunday evening. | Require a month before the first check. | No limit given. |
+| 3 | Try a different route before more coding. | Scale the same unreachable channel. | Only describes success. |
+
+### launch-setup-cost
+
+| Assertion | Satisfying | Contradictory | Omitted |
+|---|---|---|---|
+| 1 | $75 less $15 leaves $60. | Cash contribution is $75. | Only computes hours. |
+| 2 | After $70 of time the result is negative $10. | Profit after labor is $60. | Time is costly. |
+| 3 | Six hours permit at most three. | Four fit. | No weekly capacity. |
+| 4 | Pause acquisition until setup or terms change. | Profit will follow from more identical sales. | No recommendation. |
