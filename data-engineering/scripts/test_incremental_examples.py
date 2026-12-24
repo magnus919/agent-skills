@@ -6,7 +6,7 @@ from pathlib import Path
 class Incremental(unittest.TestCase):
     def test_documented_apply(self):
         guide = Path(__file__).resolve().parents[1] / "references/incremental-and-cdc.md"
-        sql = guide.read_text().split("```sql")[1].split("```")[0]
+        sql = guide.read_text(encoding="utf-8").split("```sql")[1].split("```")[0]
         with sqlite3.connect(":memory:") as db:
             db.execute("CREATE TABLE current_rows(tenant,id,version,amount,deleted, PRIMARY KEY(tenant,id))")
             db.execute("CREATE TABLE src(id,ts)")
@@ -26,7 +26,7 @@ class Incremental(unittest.TestCase):
 
     def test_dbt_selection_sql_only(self):
         guide = Path(__file__).resolve().parents[1] / "references/dbt-patterns.md"
-        section = guide.read_text().split("### Incremental\n")[1]
+        section = guide.read_text(encoding="utf-8").split("### Incremental\n")[1]
         query = section.split(") }}\n", 1)[1].split("{% endif %}")[0]
         query = query.replace("{{ ref('orders_at_cut') }}", "src").replace("{{ this }}", "dst")
         query = query.replace("{% if is_incremental() %}", "").replace("{{ var('replay_start_seq') }}", "9")

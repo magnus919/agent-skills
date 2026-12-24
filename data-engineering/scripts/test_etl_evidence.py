@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 HERE = Path(__file__).resolve().parent
-MANIFEST = (HERE.parent / "templates/batch-manifest.json").read_text()
+MANIFEST = (HERE.parent / "templates/batch-manifest.json").read_text(encoding="utf-8")
 ROW = dict(scope="s", record="private", line="a", disposition="accepted", currency="USD", minor=10)
 
 
@@ -51,12 +51,30 @@ class Evidence(unittest.TestCase):
         self.check("reconcile_batch", lines(ROW, ROW), expected, 2)
 
     def test_exercise(self):
-        guide = (HERE.parent / "references/settlement-recovery.md").read_text()
+        guide = (HERE.parent / "references/settlement-recovery.md").read_text(encoding="utf-8")
         roster = guide.split("```jsonl\n")[1].split("```")[0]
         rows = [json.loads(s) for s in roster.splitlines()]
         self.check("reconcile_batch", roster, lines(*rows), 0)
         rows[0]["minor"], rows[1]["minor"] = rows[1]["minor"], rows[0]["minor"]
         self.check("reconcile_batch", roster, lines(*rows), 1)
-        receipt = json.loads((HERE.parent / "templates/run-receipt.json").read_text())
+        receipt = json.loads((HERE.parent / "templates/run-receipt.json").read_text(encoding="utf-8"))
         self.assertEqual(receipt["sinks"]["warehouse"]["published"], receipt["candidate"])
         self.assertIsNone(receipt["sinks"]["crm"]["committed"])
+
+    def test_usage_and_file_identity(self):
+        import os
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data"
+            path.write_text(MANIFEST, encoding="utf-8")
+            alias = Path(directory) / "alias"
+            os.link(path, alias)
+            cases = [[], [path], [path, path], [path, alias], [path, directory], [path]*3]
+            if hasattr(os, "mkfifo"):
+                fifo = Path(directory) / "pipe"
+                os.mkfifo(fifo)
+                cases.append([path, fifo])
+            for args in cases:
+                proc = subprocess.run([sys.executable, str(HERE / "check_manifest.py"), *args],
+                                      text=True, capture_output=True, timeout=10)
+                self.assertEqual(proc.returncode, 2, proc.stderr)
+                self.assertEqual(json.loads(proc.stdout)["status"], "invalid")

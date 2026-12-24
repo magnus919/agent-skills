@@ -1,7 +1,9 @@
 """Shared local input and reporting contract for bounded ETL checks."""
 import argparse
 import json
-from pathlib import Path
+import os
+import stat
+from contextlib import contextmanager
 
 MAX_BYTES = 4 * 1024 * 1024
 MAX_ROWS = 10000
@@ -22,12 +24,29 @@ def parse(raw):
     return json.loads(raw, object_pairs_hook=unique)
 
 
-def read(path):
-    require(path.is_file())
-    with path.open("rb") as stream:
+@contextmanager
+def opened(path):
+    flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
+    fd = os.open(path, flags)
+    try:
+        info = os.fstat(fd)
+        require(stat.S_ISREG(info.st_mode) and info.st_size <= MAX_BYTES)
+        yield fd, info
+    finally:
+        os.close(fd)
+
+
+def read(fd, info):
+    with os.fdopen(fd, "rb", closefd=False) as stream:
         raw = stream.read(MAX_BYTES + 1)
-    require(len(raw) <= MAX_BYTES)
+    after = os.fstat(fd)
+    require(len(raw) == info.st_size == after.st_size and info.st_mtime_ns == after.st_mtime_ns)
     return raw.decode("utf-8")
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise ValueError("usage")
 
 
 def label(value):
@@ -35,13 +54,14 @@ def label(value):
 
 
 def main(description, compare):
-    parser = argparse.ArgumentParser(description=description)
-    parser.add_argument("expected", type=Path)
-    parser.add_argument("observed", type=Path)
-    args = parser.parse_args()
+    parser = Parser(description=description, allow_abbrev=False)
+    parser.add_argument("expected")
+    parser.add_argument("observed")
     try:
-        require(not args.expected.samefile(args.observed))
-        counts = compare(read(args.expected), read(args.observed))
+        args = parser.parse_args()
+        with opened(args.expected) as left, opened(args.observed) as right:
+            require(not os.path.samestat(left[1], right[1]))
+            counts = compare(read(*left), read(*right))
         code = int(any(counts.values()))
     except (OSError, ValueError, RecursionError):
         counts = {}
