@@ -30,3 +30,5 @@ The columns below exercise the new assertions in manifest order. Each numbered i
 A follow-up regression case, visual-source-separation, checks 1 confirmed reservation 2 booking link 3 exclusion of gallery details 4 limits of text. Challenge it with 1 a pending reservation 2 removal of the link 3 an invented progress bar 4 a claim of inspected spacing. A generic “looks good” supplies no confirmation of the positive requirements.
 
 Example omission for state-cue, “Show Processing now and Paid later.” The states are present. The interpretation of the icon and a comprehension check are missing.
+
+Magnus Mode scope review — visual critique remains part of the existing product-design-and-ux interaction decision. Preserve the route with brand-designer and web-accessibility supporting it. No lifecycle owner or prerequisite changes.
