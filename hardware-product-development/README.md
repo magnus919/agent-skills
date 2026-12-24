@@ -14,6 +14,10 @@ Get a review that connects the physical revision to its firmware, manufacturing 
 | templates/ | Build decisions and containment records |
 | evals/ | Example review scenarios |
 
+## Quick Start
+
+Open [the build record](templates/build.md) and enter the exact revision and next commitment. Ask for a review with your pilot log to see what still blocks production.
+
 ## Triggers
 
 - “Should we cut a mold for this ESP32 recorder?”

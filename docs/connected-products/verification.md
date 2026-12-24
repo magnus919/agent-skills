@@ -1,0 +1,18 @@
+# Connected product verification
+
+Baseline b0ee09a2. Static routing walkthrough using descriptions and referenced instructions, not measured model selection. Candidate content 1fa5e6e6 with subsequent README ordering and quick start corrections. The PR head and Actions reports identify the integration revision.
+
+| Probe | Baseline gap or preserved route | Candidate output reviewed |
+|---|---|---|
+| ESP32 recorder, eight hours, 38 mA, 320 mAh usable, 40 reserved | Firmware and circuit guidance, no integrated build decision | Hardware architecture example holds 344 mAh demand against 320 available |
+| 100 starts, 90 initial passes, eight recover, 90 s station | Software QA lacks manufacturing disposition | Build guide separates 90% and 98%, caps eight hours at 320, holds 400 target |
+| 250 tray sales then obsolete | No dedicated quote owner | Sourcing calculator produces $50.40 vs $132, no electronics dependency |
+| Vendor-only SDK | No rights gate on supplier selection | Supplier review holds until independent export and written access |
+| R1 P7 cheaper M2 from 041 | Circuit diagnosis alone cannot contain supplier exceptions | Supplier review requests trace and cost. Field review holds 041 onward plus unknown rework, reopens assembled tests |
+| Phone-only adoption, ESP boot loop | Product lifecycle and ESP32 respectively | Both new descriptions exclude or lack those jobs |
+
+For the same M2 prompt, a combined entry would load both workflows and still need supplier and field evidence. The split requires a handoff but keeps a tray quote free of board instructions and a station review free of financial inputs. Both owners carry the same revision key. This is a manual comparison of instructions and worked outputs, not an independent model trial.
+
+Copied each skill separately and together into temporary isolated directories, resolved local Markdown links and ran the calculator from standalone and paired copies. Both names occur in llms.txt, Claude marketplace and Codex plugin. The agents marketplace points to the aggregate plugin. No client UI installation inferred.
+
+All five case IDs per new skill are in the respective manifests. Adjacent challenge files record sufficient and contrary fragments with missing evidence scored separately. Selection returned both manifests under cap five. Five calculator tests, 27 validator tests, 227 manifest and skill validations, coverage ratchet, quality, test discovery and generator freshness checks passed locally. These checks do not qualify devices or establish model behavior.
