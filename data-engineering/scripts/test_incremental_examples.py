@@ -29,7 +29,7 @@ class Incremental(unittest.TestCase):
         section = guide.read_text(encoding="utf-8").split("### Incremental\n")[1]
         query = section.split(") }}\n", 1)[1].split("{% endif %}")[0]
         query = query.replace("{{ ref('orders_at_cut') }}", "src").replace("{{ this }}", "dst")
-        query = query.replace("{% if is_incremental() %}", "").replace("{{ var('replay_start_seq') }}", "9")
+        query = query.replace("{% if is_incremental() %}", "").replace("{{ var('replay_start_seq', 0) }}", "9")
         active = section.split("```sql")[2].split("```")[0].replace("{{ ref('orders_state') }}", "dst")
         with sqlite3.connect(":memory:") as db:
             db.execute("CREATE TABLE src(order_id,amount,commit_seq,is_deleted)")
