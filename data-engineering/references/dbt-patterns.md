@@ -367,11 +367,11 @@ SELECT order_id, amount, commit_seq, is_deleted
 FROM {{ ref('orders_at_cut') }}
 {% if is_incremental() %}
   WHERE NOT EXISTS (SELECT 1 FROM {{ this }})
-     OR commit_seq >= {{ var('replay_start_seq') }}
+     OR commit_seq >= {{ var('replay_start_seq', 0) }}
 {% endif %}
 ```
 
-Illustrative adapter-dependent model. Pin orders_at_cut to the high bound of a consistent snapshot with one current row per non-null key, including retained delete markers with a non-null boolean is_deleted and commit sequence for every row. Require a globally unique order_id or use the full tenant-scoped key throughout. Require a full refresh if the target generation differs from the checkpoint or its prefix is incomplete. The empty-table guard reads all rows even with a stale checkpoint. Supply a validated integer lower bound from committed control state, including overlap. Use full scope for initial creation or an empty or rebuilt destination. Verify a complete prefix before advancing. Serialize writers and reject older cuts. For out-of-order deltas use a version-aware apply as in the incremental and CDC guide.
+Illustrative adapter-dependent model. Pin orders_at_cut to the high bound of a consistent snapshot with one current row per non-null key, including retained delete markers with a non-null boolean is_deleted and commit sequence for every row. Require a globally unique order_id or use the full tenant-scoped key throughout. Require a full refresh if the target generation differs from the checkpoint or its prefix is incomplete. The empty-table guard reads all rows even with a stale checkpoint. Use non-null nonnegative integer commit sequences. With no checkpoint the default zero includes the full cut even on an empty existing target. Otherwise supply a validated nonnegative integer lower bound from committed control state, including overlap. Reject null or invalid overrides before compilation. A lost checkpoint with untrusted existing rows requires a full rebuild in isolation. Use full scope for initial creation or an empty or rebuilt destination. Verify a complete prefix before advancing. Serialize writers and reject older cuts. For out-of-order deltas use a version-aware apply as in the incremental and CDC guide.
 
 A merge cannot infer removal from an absent delta row. Keep this state model private as orders_state. Use a single writer through validation and publication. Materialize the following projection into a new private **table** with a unique immutable run-specific alias. Never expose a live view of the mutable merge table. Configure the candidate separately from the incremental state model.
 
