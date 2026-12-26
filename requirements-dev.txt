@@ -1,5 +1,5 @@
 jsonschema[format]==4.26.0
-types-jsonschema>=4.26.0.20261006
+types-jsonschema>=4.26.0.20261220
 requests==2.34.2
 ruff>=0.17.7
 pytest>=9.2.0
