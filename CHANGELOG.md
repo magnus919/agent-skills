@@ -1,5 +1,37 @@
 # Changelog
 
+## [0.13.0](https://github.com/magnus919/agent-skills/compare/v0.12.0...v0.13.0) (2026-12-26)
+
+
+### Features
+
+* add hardware product development and manufacturing sourcing ([#1154](https://github.com/magnus919/agent-skills/issues/1154)) ([e5c5b6f](https://github.com/magnus919/agent-skills/commit/e5c5b6f023cc369ae9d848ef798cfd0742d70b7a))
+* add SLC reviews and solo app launch decisions ([#1156](https://github.com/magnus919/agent-skills/issues/1156)) ([bf9499f](https://github.com/magnus919/agent-skills/commit/bf9499f9dc647331ea49a0da259180398fe08b95))
+* connect ESP32, electronics and product decisions to manufacturing ([#1155](https://github.com/magnus919/agent-skills/issues/1155)) ([105c5c6](https://github.com/magnus919/agent-skills/commit/105c5c6f92396f4a5a16085d732b3b24118aadfd))
+* extend Docker Compose with optional GitOps and reversible fleet maintenance ([f02d3b5](https://github.com/magnus919/agent-skills/commit/f02d3b50031129271efe469c386acf4dba4bc31f))
+* extend Docker Compose with optional GitOps, multi-host maintenance and recovery ([44383ce](https://github.com/magnus919/agent-skills/commit/44383ce316b944c3f53922f31cccc4a025c3beca))
+* **houseplants:** add Open Plantbook profiles, OAuth onboarding and sensor workflows ([b0ee09a](https://github.com/magnus919/agent-skills/commit/b0ee09a220e6cfdbe84324b0a7c82df28667ca82))
+* **houseplants:** integrate Open Plantbook profiles, private OAuth setup and sensor workflows ([791a113](https://github.com/magnus919/agent-skills/commit/791a1137e15b428188fbd1587dc3bfc4921f972b))
+* make incremental ETL and CDC recovery explicit ([0c70f88](https://github.com/magnus919/agent-skills/commit/0c70f887e6091c259151051fa71d16f27ff02f35))
+* make incremental ETL and CDC recovery explicit ([b721dd6](https://github.com/magnus919/agent-skills/commit/b721dd67d43acf01f245aa5eb69dedc1493a4685))
+* **product-design-and-ux:** teach visual judgment through annotated comparisons ([#1157](https://github.com/magnus919/agent-skills/issues/1157)) ([1aa55d2](https://github.com/magnus919/agent-skills/commit/1aa55d25a114f58f1f6b9e3bc5511b2142bdede7))
+* surface optional Compose GitOps and drift recovery in catalog discovery ([ce8ffa4](https://github.com/magnus919/agent-skills/commit/ce8ffa4246560b0b99fb44a186fa2dd9584c75b2))
+* surface optional Compose GitOps in the catalog and trigger index ([52db017](https://github.com/magnus919/agent-skills/commit/52db017bbd13a16f32ac01a510fd2515ebbd5fd0))
+* verify ETL inputs, postings and recovery through reverse delivery ([#1161](https://github.com/magnus919/agent-skills/issues/1161)) ([6308548](https://github.com/magnus919/agent-skills/commit/6308548cb7f53eacd5ab5feddd9e798e68457178))
+
+
+### Bug Fixes
+
+* **ci:** classify the bundled houseplants modules as first-party imports ([a01b747](https://github.com/magnus919/agent-skills/commit/a01b747faebb79ff26414871eb45df2d3395c645))
+* default missing replay bounds to the full nonnegative sequence ([68fc805](https://github.com/magnus919/agent-skills/commit/68fc805ff488e69d385bed366e58dac062decf9f))
+* guard truncated targets and verify transaction membership ([4b359e2](https://github.com/magnus919/agent-skills/commit/4b359e22d8e798dcc31b3e467b15151d1f6241eb))
+* **houseplants:** bound shared quota use and verify edits with expanded care data ([52ba353](https://github.com/magnus919/agent-skills/commit/52ba35302df1ca324bf9396b44ccf6890f5aa20c))
+* **houseplants:** identify CLI to provider and verify private setup failure paths ([fd9ba4e](https://github.com/magnus919/agent-skills/commit/fd9ba4e9b0803a7887beabbb05a1c107b0da91a0))
+* isolate validated publication and grade concrete dbt application ([adc1dba](https://github.com/magnus919/agent-skills/commit/adc1dbadb1bd3deac90a5d39f225c09b01649637))
+* require reliable cursor updates and ordered CDC publication ([b68a079](https://github.com/magnus919/agent-skills/commit/b68a0796275e683bdc2fd744cd44ad5b94fea24b))
+* retain dbt deletion flags and expose only active orders ([eb936c7](https://github.com/magnus919/agent-skills/commit/eb936c761423f39a81e60e7ee1f832f304e0cb98))
+* validate frozen state and separate capture from publication ([cef3c4a](https://github.com/magnus919/agent-skills/commit/cef3c4a70e3377113e6e519db788eb1cdd8b0b37))
+
 ## [0.12.0](https://github.com/magnus919/agent-skills/compare/v0.11.0...v0.12.0) (2026-12-17)
 
 
