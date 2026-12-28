@@ -1,7 +1,12 @@
-"""Run three local counterexamples with Python 3 and its standard library."""
+"""Run three local counterexamples with Python 3 and SQLite 3.24.0 or newer."""
 
 import sqlite3
 from contextlib import closing
+
+
+def check_equal(actual, expected):
+    if actual != expected:
+        raise AssertionError(f"Expected {expected!r}, got {actual!r}")
 
 
 def versioned_deletion():
@@ -28,10 +33,8 @@ def versioned_deletion():
                 """,
                 ("card-1", version, status),
             )
-        assert db.execute("SELECT status FROM naive").fetchall() == [("active",)]
-        assert db.execute("SELECT version, status FROM fenced").fetchall() == [
-            (2, None)
-        ]
+        check_equal(db.execute("SELECT status FROM naive").fetchall(), [("active",)])
+        check_equal(db.execute("SELECT version, status FROM fenced").fetchall(), [(2, None)])
         print("Delete replay: naive row revived, versioned deletion retained.")
 
 
@@ -47,7 +50,7 @@ def sink_commit_before_progress():
         # The first effect commits. The worker loses its acknowledgement and
         # leaves the externally tracked source position unchanged.
         for attempt in range(2):
-            assert db.execute("SELECT next_offset FROM progress").fetchone() == (7,)
+            check_equal(db.execute("SELECT next_offset FROM progress").fetchone(), (7,))
             with db:
                 db.execute("INSERT INTO naive VALUES (?)", ("case-1:submit",))
                 db.execute(
@@ -58,9 +61,9 @@ def sink_commit_before_progress():
                 with db:
                     db.execute("UPDATE progress SET next_offset = 8")
 
-        assert db.execute("SELECT COUNT(*) FROM naive").fetchone() == (2,)
-        assert db.execute("SELECT COUNT(*) FROM deduped").fetchone() == (1,)
-        assert db.execute("SELECT next_offset FROM progress").fetchone() == (8,)
+        check_equal(db.execute("SELECT COUNT(*) FROM naive").fetchone(), (2,))
+        check_equal(db.execute("SELECT COUNT(*) FROM deduped").fetchone(), (1,))
+        check_equal(db.execute("SELECT next_offset FROM progress").fetchone(), (8,))
         print("Lost acknowledgement: two naive effects, one deduplicated effect.")
 
 
@@ -77,12 +80,16 @@ def composite_freshness():
         source for source, observed_through in inputs.items()
         if decision_time - observed_through > budget
     ]
-    assert publication_fresh
-    assert stale_inputs == ["card_status"]
+    check_equal(publication_fresh, True)
+    check_equal(stale_inputs, ["card_status"])
     print("Composite freshness: fresh publication, stale card-status dependency.")
 
 
 if __name__ == "__main__":
+    if sqlite3.sqlite_version_info < (3, 24, 0):
+        raise SystemExit(
+            f"SQLite 3.24.0 or newer is required, found {sqlite3.sqlite_version}."
+        )
     versioned_deletion()
     sink_commit_before_progress()
     composite_freshness()
