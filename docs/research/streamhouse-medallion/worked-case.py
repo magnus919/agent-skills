@@ -82,9 +82,13 @@ def gold_projection(cutoff, observed_through=None, *, changes=CHANGES):
 def read_context(cutoff, observed_through, max_age):
     required = ("payment", "card")
     stale = [name for name in required if cutoff - observed_through[name] > max_age]
+    projection = gold_projection(cutoff, observed_through)
+    history_inputs = ("payment", "card")
+    if projection["payment"] is None and "payment" not in stale:
+        history_inputs = ()
     field_inputs = {
         "payment": ("payment",),
-        "status_at_payment": ("payment", "card"),
+        "status_at_payment": history_inputs,
         "current_card": ("card",),
     }
     return {
@@ -94,7 +98,7 @@ def read_context(cutoff, observed_through, max_age):
             field for field, inputs in field_inputs.items() if set(inputs).intersection(stale)
         ],
         "observed_through": observed_through,
-        **gold_projection(cutoff, observed_through),
+        **projection,
     }
 
 
@@ -141,9 +145,23 @@ def main():
     require(stalled == expected_stalled, "The stalled-source response diverged from the fixture.")
     stalled_payment = read_context(10, {"payment": 8, "card": 10}, max_age=1)
     require(
-        stalled_payment["provisional_fields"] == ["payment", "status_at_payment"]
-        and stalled_payment["payment"] == 85 and stalled_payment["current_card"] == "active",
+        stalled_payment == {
+            "status": "partial",
+            "stale_inputs": ["payment"],
+            "provisional_fields": ["payment", "status_at_payment"],
+            "observed_through": {"payment": 8, "card": 10},
+            "payment": 85,
+            "status_at_payment": "restricted",
+            "current_card": "active",
+        },
         "Payment staleness must remain visible without marking fresh current card state stale.",
+    )
+    deleted_and_stale = read_context(10, {"payment": 10, "card": 5}, max_age=1)
+    require(
+        deleted_and_stale["provisional_fields"] == ["current_card"]
+        and deleted_and_stale["payment"] is None
+        and deleted_and_stale["status_at_payment"] is None,
+        "A stale card source made confirmed payment deletion provisional.",
     )
     require(observed[8]["status_at_payment"] == "restricted", "Late correction was lost.")
 
@@ -159,7 +177,12 @@ def main():
         first_close["status_at_payment"] != repaired_close["status_at_payment"],
         "The repaired close did not apply the card correction.",
     )
-    print(json.dumps({"projections": observed, "dependency_stall": stalled}, indent=2))
+    print(json.dumps({
+        "projections": observed,
+        "dependency_stall": stalled,
+        "payment_stall": stalled_payment,
+        "deleted_payment_stale_card": deleted_and_stale,
+    }, indent=2))
 
 
 if __name__ == "__main__":
