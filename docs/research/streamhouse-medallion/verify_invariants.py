@@ -1,4 +1,4 @@
-"""Run three local counterexamples with Python 3 and SQLite 3.24.0 or newer."""
+"""Run three local counterexamples with Python 3.10+ and SQLite 3.24.0+."""
 
 import sqlite3
 from contextlib import closing

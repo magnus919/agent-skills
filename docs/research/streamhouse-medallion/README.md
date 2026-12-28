@@ -10,7 +10,7 @@ Research bundle · December 28, 2026
 | [Architecture and methodology](architecture.md) | How to choose a processing model, design the layers, and select storage and serving patterns |
 | [Operations and verification](operations.md) | How to diagnose lag, recover, validate a rebuild, and test real connector guarantees |
 | [Evidence and research log](evidence.md) | Source quality, search coverage, real deployments, conflicts, and open questions |
-| [Local counterexamples](verify_invariants.py) | Reproduce three correctness traps with Python 3 and SQLite 3.24.0 or newer |
+| [Local counterexamples](verify_invariants.py) | Reproduce three correctness traps with Python 3.10+ and SQLite 3.24.0+ |
 
 ## Video orientation
 
