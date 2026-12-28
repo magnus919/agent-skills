@@ -52,6 +52,8 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 
 ## Continuous data products
 
+For each row, score the satisfying, contradictory and omitted evidence fragments independently. For a full answer, score each assertion on the evidence it contains.
+
 | Case and assertion | Satisfying evidence | Contradiction | Omission |
 |---|---|---|---|
 | mixed freshness, current read | Keep the approved card API for occasional current lookups. | Use stale warehouse card state despite the available API. | Discuss dashboard architecture alone. |

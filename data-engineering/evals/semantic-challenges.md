@@ -12,6 +12,8 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 
 ## Stateful streaming
 
+For each row, score the satisfying, contradictory and omitted evidence fragments independently. For a full answer, score each assertion on the evidence it contains.
+
 | Case and assertion | Satisfying evidence | Contradiction | Omission |
 |---|---|---|---|
 | temporal correction, historical | P41 was restricted at charge effective time 2 after incorporating the correction. | Use the later activation for status at the original charge. | Describe temporal joins without giving the result. |
