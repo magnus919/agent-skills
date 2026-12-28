@@ -5,6 +5,7 @@ import json
 from multiprocessing import get_context
 import os
 from pathlib import Path
+import stat
 from tempfile import NamedTemporaryFile
 
 import pyarrow as pa
@@ -88,6 +89,15 @@ def check_duckdb(extension_dir, reader, table_path, expected_snapshot, expected_
 
 
 def run(root, extension_dir):
+    parent = root.parent.resolve(strict=True)
+    owner = parent.stat()
+    if (
+        not stat.S_ISDIR(owner.st_mode)
+        or owner.st_uid != os.geteuid()
+        or owner.st_mode & (stat.S_IWGRP | stat.S_IWOTH)
+    ):
+        raise SystemExit("Use a fixture parent directory that only the current user can modify.")
+    root = parent / root.name
     root.mkdir(mode=0o700)
     table_path = str(root / "payments")
     write_deltalake(
