@@ -6,6 +6,8 @@ from multiprocessing import get_context
 import os
 from pathlib import Path
 import stat
+import subprocess
+import sys
 from tempfile import NamedTemporaryFile
 
 import pyarrow as pa
@@ -96,6 +98,10 @@ def run(root, extension_dir):
         writable_by_others = info.st_mode & (stat.S_IWGRP | stat.S_IWOTH)
         # A sticky ancestor protects the next entry when its owner is trusted.
         safe_sticky_ancestor = directory != parent and info.st_mode & stat.S_ISVTX
+        if sys.platform == "darwin":
+            listing = subprocess.check_output(["/bin/ls", "-blde", str(directory)])
+            if listing.count(b"\n") != 1:
+                raise SystemExit(f"Extended ACL in fixture ancestry: {directory}")
         if (
             not stat.S_ISDIR(info.st_mode)
             or info.st_uid not in (0, caller)

@@ -44,9 +44,9 @@ Baseline sources. [Architecture patterns](../../../data-architect/references/arc
 
 Keep the original cutoff-6 report reproducible and publish corrections as new generations. A processing-time lookup answers what was known then. Event-time repair answers a different question. Flink SQL temporal joins can discard arrivals outside their watermark horizon. Equivalent repair may need retained input and explicit backfill. [Flink SQL joins](https://nightlies.apache.org/flink/flink-docs-stable/docs/sql/reference/queries/joins/), [Flink watermark and idleness docs](https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/event-time/generating_watermarks/)
 
-**Grading examples.** At cutoff 8, restricted at charge time and currently active satisfies the contract. Using the latest active status for both contradicts it. Naming an as-of join omits the result. When card progress stalls at 5, mark both card fields provisional and show the frontier.
+**Grading examples.** At cutoff 8 the historical result is restricted and current is active. An as-of join without values omits evidence. A card stall at 5 makes both card fields provisional.
 
-Flink 2.4.0 adds a useful counterexample. Its `LATERAL SNAPSHOT` join can emit using the loaded build-side state without waiting on the historical event-time match. The release notes also document a gap during some build-side before/after updates with different row times. Treat the new option as a workload-specific choice and test a transition while the build source is idle. It does not implement the case's corrected historical result. [Flink 2.4 release and known issues](https://flink.apache.org/2026/12/22/apache-flink-2.4.0-release-announcement/)
+Flink 2.4.0 `LATERAL SNAPSHOT` can emit from loaded build state without a historical match. Its release notes describe a gap for build updates with differing before/after row times. Test that transition with an idle build source. This join does not implement the corrected historical result. [Flink 2.4 release and known issues](https://flink.apache.org/2026/12/22/apache-flink-2.4.0-release-announcement/)
 
 ## 3. Pinned table qualification
 
@@ -60,7 +60,7 @@ Flink 2.4.0 adds a useful counterexample. Its `LATERAL SNAPSHOT` join can emit u
 | Insert-only consumption of the same feed | P41 stayed at 80 and P42 remained present. |
 | Commit succeeded, worker exited before saving progress | Subprocess exited with 77. The receipt file was absent. A newly opened table showed application position 7 in version 6. Restart checked that position, skipped the already committed insert, and wrote the receipt. Table version stayed 6. |
 
-Install the pins and keep build data on the designated scratch volume. Give the fixture a fresh private directory with trusted POSIX ancestry. For the independent snapshot reader, pass `--duckdb-extension-dir` with official decompressed `httpfs.duckdb_extension` and `delta.duckdb_extension` files for the exact DuckDB release and platform. Signature verification stays enabled. This host retrieved the official files after the built-in downloader failed. DuckDB change queries use the delta-rs Arrow feed, so CDF has one implementation here. The fixture starts its own crash and retry workers. It covers one ordered local writer. Concurrent writers, expired CDF, distributed recovery and external effects are untested. The insert-only filter models a consumer mistake. [Versioned delta-rs API](https://delta-io.github.io/delta-rs/1.5.0/api/delta_table/), [Application transactions](https://delta-io.github.io/delta-rs/latest/usage/writing/idempotent-writes/), [DuckDB Delta extension](https://duckdb.org/docs/1.5/core_extensions/delta), [Iceberg Spark reader semantics](https://iceberg.apache.org/docs/latest/spark-structured-streaming/)
+Install the pins and keep build data on the designated scratch volume. Give the fixture a fresh private directory with trusted POSIX ancestry. On macOS, ancestry with extended ACLs is rejected. For the independent snapshot reader, pass `--duckdb-extension-dir` with official decompressed `httpfs.duckdb_extension` and `delta.duckdb_extension` files for the exact DuckDB release and platform. Signature verification stays enabled. This host retrieved the official files after the built-in downloader failed. DuckDB change queries use the delta-rs Arrow feed, so CDF has one implementation here. The fixture starts its own crash and retry workers. It covers one ordered local writer. Concurrent writers, expired CDF, distributed recovery and external effects are untested. The insert-only filter models a consumer mistake. [Versioned delta-rs API](https://delta-io.github.io/delta-rs/1.5.0/api/delta_table/), [Application transactions](https://delta-io.github.io/delta-rs/latest/usage/writing/idempotent-writes/), [DuckDB Delta extension](https://duckdb.org/docs/1.5/core_extensions/delta), [Iceberg Spark reader semantics](https://iceberg.apache.org/docs/latest/spark-structured-streaming/)
 
 ## 4. Operational need and catalog demand
 
@@ -72,7 +72,7 @@ A title/body search of catalog issues and PRs for Streamhouse, medallion, Flink,
 
 ## GroktoCrawl run and source verification
 
-The deep agent discovered 193 results and retained 150 source bodies. Its exported findings were empty, and two resumable synthesis calls rejected invalid outlines. A direct query over 12 selected public sources returned answers to all four questions without a recrawl. It cited seven sources and selected 63,804 of 271,188 supplied characters. Coverage remained partial.
+The deep agent retained 150 bodies from 193 discoveries. Exported findings were empty, and two resumable syntheses rejected invalid outlines. A query over 12 selected public sources answered all four questions without recrawling, cited seven sources and selected 63,804 of 271,188 characters. Coverage remained partial.
 
 | Recovered finding | Verification and decision |
 |---|---|
