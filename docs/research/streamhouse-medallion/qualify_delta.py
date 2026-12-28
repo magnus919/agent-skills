@@ -10,8 +10,11 @@ import subprocess
 import sys
 from tempfile import NamedTemporaryFile
 
-import pyarrow as pa
-from deltalake import CommitProperties, DeltaTable, Transaction, write_deltalake
+# Isolated experiment dependencies are pinned in qualification.md.
+import pyarrow as pa  # deptry: ignore[DEP001]
+from deltalake import (  # deptry: ignore[DEP001]
+    CommitProperties, DeltaTable, Transaction, write_deltalake,
+)
 
 
 APP_ID = "streamhouse-payment-replay"
@@ -62,7 +65,7 @@ def replay_writer(root, crash):
 
 
 def check_duckdb(extension_dir, reader, table_path, expected_snapshot, expected_feed):
-    import duckdb
+    import duckdb  # deptry: ignore[DEP001]
 
     with duckdb.connect(config={
         "extension_directory": str(extension_dir),
