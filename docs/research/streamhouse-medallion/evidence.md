@@ -1,6 +1,6 @@
 # Evidence and research log
 
-[Research index](README.md) · [Architecture](architecture.md) · [Operations](operations.md)
+[Research index](README.md) · [Architecture](architecture.md) · [Operations](operations.md) · [Catalog fit](catalog-fit.md)
 
 ## Research brief
 
