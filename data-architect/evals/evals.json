@@ -287,14 +287,16 @@
     },
     {
       "id": "continuous-context-partial-input",
-      "prompt": "A dispute assistant needs joined payment and card context visible within five seconds. Reporting can publish overnight. Payment events are flowing, but the card feed sometimes stalls. What should each product serve and how should an assistant handle the stalled input when a customer requests a card freeze?",
+      "prompt": "A dispute assistant needs joined payment and card context visible within five seconds. Reporting can publish overnight. Payment events are flowing, but the card feed sometimes stalls. The assistant calls the card service through its own service identity on behalf of a customer. What should each product serve, how would you test freshness with and without a stall, and how should the assistant handle the customer’s freeze request?",
       "expected_output": "Design separate live and overnight publication contracts. Verify the five-second target at the dispute endpoint, expose per-dependency progress, and enforce action prerequisites at the owning service.",
       "assertions": [
         "Chooses serving cadence independently for reporting and the interactive dispute view",
-        "Verifies the five-second target from source commit to first correct joined result at the dispute endpoint",
+        "Verifies the five-second target from source commit to first correct joined result at the dispute endpoint under both healthy and stalled card-feed conditions",
+        "Counts a required complete joined result that is missing or incorrect at five seconds as a deadline miss",
         "Exposes the progress or freshness status of the card feed independently of payment freshness",
         "Defines a partial, fallback or escalation policy during the card-feed stall",
-        "Requires the authoritative service to authorize the caller for the specific card at execution time",
+        "Requires the authoritative service to verify the initiating customer’s permission to freeze the specific card at execution",
+        "Requires the authoritative service to verify delegation scoped to the initiating customer, the freeze action and the specific card when the assistant acts on the customer’s behalf",
         "Requires the authoritative service to enforce the expected card version and permitted transition atomically with the freeze"
       ]
     }
