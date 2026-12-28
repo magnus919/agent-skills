@@ -28,6 +28,8 @@ These prompts were added after the first run. They clarify the workflow when a s
 | C5 | Plan an incremental data pipeline repair for a database CDC feed whose cursor expired. Current rows are available. Give the restart boundary, keyed reconciliation checks, and what we can tell auditors about transitions in the missing interval. | data-engineering with its CDC reference. Restore through a new aligned position and keep certification of missing transitions on hold. |
 | C6 | Design an ML evaluation plan comparing a discriminative fraud classifier with a generative language model constrained to output fraud or non-fraud. Training features and the dataset are approved. Give the held-out split, the metric at fixed review capacity, and a release decision rule. | ml-engineering. Preserve the same eligible inputs, untouched held-out data, and fixed review capacity. |
 
+For P3 retests, specify that the original active version took effect at time 0 and that no other card version took effect after time 1 and before or at charge time 2. The original pilot prompt in the table omitted this assumption. A response that explicitly conditions its historical result on the absence of an intervening version is valid.
+
 ## Guided discovery check
 
 Some natural sessions answered directly without a file read. In a second comparison, ask each arm to consult the installed skill and focused reference that fit the request before answering. The instruction names neither an expected skill nor an expected reference. Keep these guided selection observations separate from spontaneous activation and use the same prompt prefix and project roster across arms.

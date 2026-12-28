@@ -21,7 +21,7 @@ Start with one known source mutation or an authorized canary. Follow the same ke
 | One dependency is behind | Expose per-input progress or a coherent cutoff and the contract's partial or stale result. Do not infer absence from incomplete input. Verify what clients see when the source resumes. |
 | A checkpoint advances after an ambiguous write or only one sink commits | Reconcile each sink's visibility and durable receipt separately. Replay missing effects using stable operation identities. Hold dependent publication when an effect is unknown. |
 
-For recovery, keep source position and target effect atomic where supported. When they are separate, use a durable staging, idempotency or transaction fence paired with an independent destination read. Confirm the actual guarantee for every external sink. Preserve delete fences and replay positions during maintenance. Keep replays isolated from production actions and check source and sink retention before repair.
+For recovery, keep source position and target effect atomic where supported. When they are separate, stage the work durably and use stable operation identity with sink idempotency or an equivalent transaction fence for safe retry. After an ambiguous non-idempotent write, confirm the specific operation through a durable receipt or equivalent operation-level evidence before deciding whether to retry. Hold unresolved effects for reconciliation. Confirm the actual guarantee for every external sink. Preserve delete fences and replay positions during maintenance. Keep replays isolated from production actions and check source and sink retention before repair.
 
 ## Worked correction
 
