@@ -47,31 +47,34 @@ def latest_by_key(changes):
     return latest
 
 
-def gold_projection(cutoff, observed_through=None):
+def card_status_at(observed, effective_through):
+    card_history = (
+        change for change in observed
+        if change.source == "card" and change.key == "C7"
+        and change.event_time <= effective_through
+    )
+    version = max(
+        card_history, key=lambda change: (change.event_time, change.version), default=None
+    )
+    return version.value if version else None
+
+
+def gold_projection(cutoff, observed_through=None, *, changes=CHANGES):
     if observed_through is None:
         observed_through = {"payment": cutoff, "card": cutoff}
     observed = tuple(
-        change for change in CHANGES
+        change for change in changes
         if change.arrival <= min(cutoff, observed_through[change.source])
     )
     latest = latest_by_key(observed)
     payment = latest.get(("payment", "P41"))
-    card = latest.get(("card", "C7"))
-    current_card = card.value if card else None
+    current_card = card_status_at(observed, cutoff)
     if payment is None or payment.value is None:
         return {"payment": None, "status_at_payment": None, "current_card": current_card}
 
-    card_history = (
-        change for change in observed
-        if change.source == "card" and change.key == "C7"
-        and change.event_time <= payment.event_time
-    )
-    at_payment = max(
-        card_history, key=lambda change: (change.event_time, change.version), default=None
-    )
     return {
         "payment": payment.value,
-        "status_at_payment": at_payment.value if at_payment else None,
+        "status_at_payment": card_status_at(observed, payment.event_time),
         "current_card": current_card,
     }
 
@@ -95,6 +98,17 @@ def main():
         require("version 1" in str(error), "Unexpected conflict during replay.")
     else:
         raise AssertionError("Conflicting replay of a superseded version was accepted.")
+
+    revised_out_of_order = (
+        *(change for change in CHANGES if change.arrival < 7),
+        Change(7, 4, 2, "card", "C7", "active"),
+        Change(8, 1, 3, "card", "C7", "restricted"),
+    )
+    delayed = gold_projection(8, changes=revised_out_of_order)
+    require(
+        delayed == {"payment": 85, "status_at_payment": "restricted", "current_card": "active"},
+        "A newer source version at an earlier effective time replaced current card status.",
+    )
 
     expected = {
         4: {"payment": 80, "status_at_payment": "active", "current_card": "active"},
