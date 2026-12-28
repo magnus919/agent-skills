@@ -90,13 +90,20 @@ def check_duckdb(extension_dir, reader, table_path, expected_snapshot, expected_
 
 def run(root, extension_dir):
     parent = root.parent.resolve(strict=True)
-    owner = parent.stat()
-    if (
-        not stat.S_ISDIR(owner.st_mode)
-        or owner.st_uid != os.geteuid()
-        or owner.st_mode & (stat.S_IWGRP | stat.S_IWOTH)
-    ):
-        raise SystemExit("Use a fixture parent directory that only the current user can modify.")
+    caller = os.geteuid()
+    for directory in reversed((parent, *parent.parents)):
+        info = directory.lstat()
+        writable_by_others = info.st_mode & (stat.S_IWGRP | stat.S_IWOTH)
+        # A sticky ancestor protects the next entry when its owner is trusted.
+        safe_sticky_ancestor = directory != parent and info.st_mode & stat.S_ISVTX
+        if (
+            not stat.S_ISDIR(info.st_mode)
+            or info.st_uid not in (0, caller)
+            or (writable_by_others and not safe_sticky_ancestor)
+        ):
+            raise SystemExit(f"Unsafe fixture directory ancestry: {directory}")
+    if parent.stat().st_uid != caller:
+        raise SystemExit("The current user must own the fixture parent.")
     root = parent / root.name
     root.mkdir(mode=0o700)
     table_path = str(root / "payments")
