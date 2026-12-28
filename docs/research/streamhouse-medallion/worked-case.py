@@ -34,16 +34,16 @@ CHANGES = (
 
 def latest_by_key(changes):
     latest = {}
+    known_versions = {}
     for change in changes:
         key = (change.source, change.key)
+        versioned_key = (*key, change.version)
+        payload = (change.event_time, change.value)
+        if known_versions.setdefault(versioned_key, payload) != payload:
+            raise ValueError(f"Conflicting payload for {key} at version {change.version}")
         previous = latest.get(key)
         if previous is None or change.version > previous.version:
             latest[key] = change
-        elif change.version == previous.version:
-            require(
-                (change.event_time, change.value) == (previous.event_time, previous.value),
-                f"Conflicting payload for {key} at version {change.version}",
-            )
     return latest
 
 
@@ -88,6 +88,14 @@ def read_context(cutoff, observed_through, max_age):
 
 
 def main():
+    older_conflict = Change(11, 3, 1, "card", "C7", "restricted")
+    try:
+        latest_by_key((*CHANGES, older_conflict))
+    except ValueError as error:
+        require("version 1" in str(error), "Unexpected conflict during replay.")
+    else:
+        raise AssertionError("Conflicting replay of a superseded version was accepted.")
+
     expected = {
         4: {"payment": 80, "status_at_payment": "active", "current_card": "active"},
         6: {"payment": 85, "status_at_payment": "active", "current_card": "active"},

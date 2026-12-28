@@ -2,11 +2,9 @@
 
 import argparse
 import json
+from multiprocessing import get_context
 import os
 from pathlib import Path
-from secrets import token_hex
-import subprocess
-import sys
 from tempfile import NamedTemporaryFile
 
 import pyarrow as pa
@@ -15,8 +13,6 @@ from deltalake import CommitProperties, DeltaTable, Transaction, write_deltalake
 
 APP_ID = "streamhouse-payment-replay"
 SOURCE_POSITION = 7
-FIXTURE_MARKER = ".streamhouse-delta-fixture"
-FIXTURE_TOKEN = "STREAMHOUSE_DELTA_FIXTURE_TOKEN"
 
 
 def check_equal(actual, expected):
@@ -43,18 +39,9 @@ def write_receipt(root):
 
 
 def replay_writer(root, crash):
-    marker = root / FIXTURE_MARKER
     table_path = root / "payments"
-    token = os.environ.get(FIXTURE_TOKEN)
-    if (
-        not token
-        or root.is_symlink()
-        or marker.is_symlink()
-        or not marker.is_file()
-        or marker.read_text() != token
-        or table_path.is_symlink()
-    ):
-        raise SystemExit("The worker must be started inside a fixture created by this run.")
+    if root.is_symlink() or table_path.is_symlink():
+        raise SystemExit("The fixture and table must not be symlinks.")
     table = DeltaTable(str(table_path))
     version = table.transaction_version(APP_ID)
     if version is None or version < SOURCE_POSITION:
@@ -101,10 +88,7 @@ def check_duckdb(extension_dir, reader, table_path, expected_snapshot, expected_
 
 
 def run(root, extension_dir):
-    root.mkdir()
-    token = token_hex()
-    (root / FIXTURE_MARKER).write_text(token)
-    worker_env = {**os.environ, FIXTURE_TOKEN: token}
+    root.mkdir(mode=0o700)
     table_path = str(root / "payments")
     write_deltalake(
         table_path,
@@ -123,17 +107,23 @@ def run(root, extension_dir):
     if metrics["numFilesRemoved"] < 2:
         raise AssertionError("Compaction did not replace at least two small files.")
 
-    worker = [sys.executable, "-B", __file__]
-    crash = subprocess.run(
-        [*worker, "--step", "crash", "--", str(root)], check=False, env=worker_env
-    )
-    check_equal(crash.returncode, 77)
+    worker = get_context("spawn").Process(target=replay_writer, args=(root, True))
+    worker.start()
+    worker.join()
+    crash_exit = worker.exitcode
+    worker.close()
+    check_equal(crash_exit, 77)
     check_equal((root / "source-progress").exists(), False)
     committed = DeltaTable(table_path)
     check_equal(committed.version(), compacted + 1)
     check_equal(committed.transaction_version(APP_ID), SOURCE_POSITION)
 
-    subprocess.run([*worker, "--step", "retry", "--", str(root)], check=True, env=worker_env)
+    worker = get_context("spawn").Process(target=replay_writer, args=(root, False))
+    worker.start()
+    worker.join()
+    retry_exit = worker.exitcode
+    worker.close()
+    check_equal(retry_exit, 0)
     check_equal((root / "source-progress").read_text().strip(), str(SOURCE_POSITION))
     reader = DeltaTable(table_path)
     check_equal(reader.version(), committed.version())
@@ -169,7 +159,7 @@ def run(root, extension_dir):
         "current_rows": current,
         "row_level_feed": mutations,
         "insert_only_rows": insert_only,
-        "crash_exit": crash.returncode,
+        "crash_exit": crash_exit,
         "source_position_after_retry": SOURCE_POSITION,
     }, sort_keys=True))
 
@@ -178,9 +168,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--duckdb-extension-dir", type=Path)
-    parser.add_argument("--step", choices=("crash", "retry"))
     args = parser.parse_args()
-    if args.step:
-        replay_writer(args.root, crash=args.step == "crash")
-    else:
-        run(args.root.absolute(), args.duckdb_extension_dir)
+    run(args.root.absolute(), args.duckdb_extension_dir)
