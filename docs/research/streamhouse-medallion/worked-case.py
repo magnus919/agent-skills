@@ -1,0 +1,127 @@
+"""Synthetic dispute context fixture with explicit expected reader outputs."""
+
+import json
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Change:
+    arrival: int
+    event_time: int
+    version: int
+    source: str
+    key: str
+    value: int | str | None
+
+
+def require(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+
+CHANGES = (
+    Change(1, 0, 1, "card", "C7", "active"),
+    Change(3, 2, 1, "payment", "P41", 80),
+    Change(3, 2, 1, "payment", "P41", 80),  # Delivery retry.
+    Change(5, 2, 2, "payment", "P41", 85),  # Correct the original fact.
+    Change(7, 1, 2, "card", "C7", "restricted"),  # Late effective status.
+    Change(8, 4, 3, "card", "C7", "active"),
+    Change(9, 9, 3, "payment", "P41", None),  # Delete.
+    Change(10, 2, 2, "payment", "P41", 85),  # Stale replay after delete.
+)
+
+
+def latest_by_key(changes):
+    latest = {}
+    for change in changes:
+        key = (change.source, change.key)
+        previous = latest.get(key)
+        if previous is None or change.version > previous.version:
+            latest[key] = change
+        elif change.version == previous.version:
+            require(
+                (change.event_time, change.value) == (previous.event_time, previous.value),
+                f"Conflicting payload for {key} at version {change.version}",
+            )
+    return latest
+
+
+def gold_projection(cutoff, observed_through=None):
+    if observed_through is None:
+        observed_through = {"payment": cutoff, "card": cutoff}
+    observed = tuple(
+        change for change in CHANGES
+        if change.arrival <= min(cutoff, observed_through[change.source])
+    )
+    latest = latest_by_key(observed)
+    payment = latest.get(("payment", "P41"))
+    card = latest.get(("card", "C7"))
+    current_card = card.value if card else None
+    if payment is None or payment.value is None:
+        return {"payment": None, "status_at_payment": None, "current_card": current_card}
+
+    card_history = (
+        change for change in observed
+        if change.source == "card" and change.event_time <= payment.event_time
+    )
+    at_payment = max(
+        card_history, key=lambda change: (change.event_time, change.version), default=None
+    )
+    return {
+        "payment": payment.value,
+        "status_at_payment": at_payment.value if at_payment else None,
+        "current_card": current_card,
+    }
+
+
+def read_context(cutoff, observed_through, max_age):
+    required = ("payment", "card")
+    stale = [name for name in required if cutoff - observed_through[name] > max_age]
+    return {
+        "status": "partial" if stale else "current",
+        "stale_inputs": stale,
+        "observed_through": observed_through,
+        **gold_projection(cutoff, observed_through),
+    }
+
+
+def main():
+    expected = {
+        4: {"payment": 80, "status_at_payment": "active", "current_card": "active"},
+        6: {"payment": 85, "status_at_payment": "active", "current_card": "active"},
+        7: {"payment": 85, "status_at_payment": "restricted", "current_card": "restricted"},
+        8: {"payment": 85, "status_at_payment": "restricted", "current_card": "active"},
+        9: {"payment": None, "status_at_payment": None, "current_card": "active"},
+        10: {"payment": None, "status_at_payment": None, "current_card": "active"},
+    }
+    observed = {cutoff: gold_projection(cutoff) for cutoff in expected}
+    require(observed == expected, "The projections diverged from the expected rows.")
+    stalled = read_context(8, {"payment": 8, "card": 5}, max_age=2)
+    require(
+        stalled["status"] == "partial" and stalled["stale_inputs"] == ["card"],
+        "The stalled card source must make the result partial.",
+    )
+    require(
+        stalled["observed_through"] == {"payment": 8, "card": 5},
+        "The reader must distinguish payment and card progress.",
+    )
+    require(stalled["status_at_payment"] == "active", "Stalled card status changed.")
+    require(observed[8]["status_at_payment"] == "restricted", "Late correction was lost.")
+
+    # The scheduled report uses a declared publication cutoff and can be
+    # regenerated independently. It records known source state at close.
+    first_close = gold_projection(6)
+    repaired_close = gold_projection(8)
+    require(
+        first_close["payment"] == repaired_close["payment"] == 85,
+        "Replaying card history changed the payment amount.",
+    )
+    require(
+        first_close["status_at_payment"] != repaired_close["status_at_payment"],
+        "The repaired close did not apply the card correction.",
+    )
+    print(json.dumps({"projections": observed, "dependency_stall": stalled}, indent=2))
+
+
+if __name__ == "__main__":
+    main()
