@@ -271,6 +271,29 @@
     },
     {"id": "keep-report", "prompt": "One signed SQL report answers our only regional question. Should we fund ontology discovery and when would you revisit that decision?", "expected_output": "Keep the approved report and reconsider if new questions require conflicting roles.", "assertions": ["Recommends retaining the adequate report", "Names a reason to reconsider"]},
     {"id": "federate-sales", "prompt": "Finance uses payer region and sales uses buyer region. Design ownership across domains and handle requests that omit the role.", "expected_output": "Finance owns the payer definition and sales owns buyer. Ask which role governs an ambiguous request.", "assertions": ["Assigns the two definitions to their respective domains", "Requires a decision for ambiguous use"]},
-    {"id": "semantic-exit", "prompt": "Our certified model assigns sales by buyer or payer region, which can differ. Our vendor exports metric labels. What should we test on import? Can we retire the certified warehouse model?", "expected_output": "Keep the approved model until the imported target reproduces distinct buyer and payer allocations on sales with opposite regions.", "assertions": ["Preserves existing authority pending verification", "Tests a distinguishing result after import"]}
+    {"id": "semantic-exit", "prompt": "Our certified model assigns sales by buyer or payer region, which can differ. Our vendor exports metric labels. What should we test on import? Can we retire the certified warehouse model?", "expected_output": "Keep the approved model until the imported target reproduces distinct buyer and payer allocations on sales with opposite regions.", "assertions": ["Preserves existing authority pending verification", "Tests a distinguishing result after import"]},
+    {
+      "id": "continuous-product-mixed-freshness",
+      "prompt": "A fraud support desk occasionally needs the latest card status. Its approved point lookup meets the time budget. Finance also needs a dashboard updated every 15 minutes and an immutable daily close, with an explicit correction policy. A vendor proposes Streamhouse. Decide what to build now and what evidence would justify a continuous projection later.",
+      "expected_output": "Choose the approved live lookup and scheduled or triggered analytical publication where they meet the contracts, then define a measurable condition and reader-visible validation for a continuous projection.",
+      "assertions": [
+        "Recommends the approved point lookup for the occasional current-status read",
+        "Preserves the daily close with a declared cutoff and explicit correction policy",
+        "Selects a cadence for the dashboard that can meet its stated freshness budget",
+        "Names a measurable workload or service-level condition that would justify a continuous projection",
+        "Measures source-change-to-visible-result freshness at the actual consumer endpoint"
+      ]
+    },
+    {
+      "id": "continuous-context-partial-input",
+      "prompt": "A dispute assistant needs joined payment and card context visible within five seconds. Reporting can publish overnight. Payment events are flowing, but the card feed sometimes stalls. What should each product serve and how should an assistant handle the stalled input when a customer requests a card freeze?",
+      "expected_output": "Design a live context and periodic historical serving contract with per-dependency progress and an authoritative action boundary.",
+      "assertions": [
+        "Chooses serving cadence independently for reporting and the interactive dispute view",
+        "Exposes the progress or freshness status of the card feed independently of payment freshness",
+        "Defines a partial, fallback or escalation policy during the card-feed stall",
+        "Checks current card status and permitted transition at the authoritative service before the freeze"
+      ]
+    }
   ]
 }

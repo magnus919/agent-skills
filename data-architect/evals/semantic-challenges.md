@@ -49,3 +49,17 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Issue a new generation even on rollback. | Reuse the prior activation token and accept its old responses. |
 | Publish the verified binding and fresh token as one tuple and read it atomically. | Read the old binding then fetch the new activation token. |
 | Atomically capture queue state, verified binding with its active generation and authoritative source position at request time and wait for a consistent projection snapshot at that position or return unavailable. | Serve despite a known lagging reversal. |
+
+## Continuous data products
+
+| Case and assertion | Satisfying evidence | Contradiction | Omission |
+|---|---|---|---|
+| mixed freshness, current read | Keep the approved card API for occasional current lookups. | Use stale warehouse card state despite the available API. | Discuss dashboard architecture alone. |
+| mixed freshness, close | Pin the cutoff and issue a versioned correction if late rows qualify. | Silently rewrite the published close as new facts arrive. | Mention nightly processing without a close policy. |
+| mixed freshness, dashboard | Use observed 15-minute-or-better refresh with a visibility check. | Select an hourly path for the 15-minute target. | State no cadence. |
+| mixed freshness, escalation | Trial a continuous projection if measured lookup throughput or change-to-read delay fails a named threshold. | Adopt continuous processing because a vendor uses the term Streamhouse. | Give no reconsideration criterion. |
+| mixed freshness, measurement | Trace commit to a correct read through the report or service interface. | Substitute broker lag or query duration for freshness. | Give no measurement endpoint. |
+| partial input, cadence | Keep overnight reporting and design a separately refreshed five-second case view. | Make the dispute view wait for nightly reporting. | Design only the case view. |
+| partial input, dependency | Include separate payment and card progress or explicit freshness states. | Fresh payment progress is presented as proof the card status is current. | Expose only composite publish time. |
+| partial input, fallback | Mark context partial and consult the authorized card service or defer. | Infer the card is active from missing updates and proceed. | Describe normal operation only. |
+| partial input, action | The card service checks authority and required current transition before freezing. | The assistant freezes from the cached Gold context alone. | Discuss reads without action preconditions. |

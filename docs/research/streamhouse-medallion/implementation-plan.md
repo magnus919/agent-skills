@@ -1,6 +1,6 @@
 # Implementation plan for the continuous data references
 
-[Research index](README.md) · [Catalog assessment](catalog-fit.md) · [Qualification evidence](qualification.md)
+[Research index](README.md) · [Catalog assessment](catalog-fit.md) · [Qualification evidence](qualification.md) · [Client pilot](client-pilot.md)
 
 ## Outcome
 

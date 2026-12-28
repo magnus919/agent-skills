@@ -1,5 +1,7 @@
 # Orchestrating a repair
 
+Use this guide for scheduled jobs and bounded batch repairs. For a continuously served view with stalled dependencies or a stale reader while checkpoints advance, add [Stateful streaming](stateful-stream-processing.md) to locate the failing boundary.
+
 Set the unit of work to a reproducible partition. Bind logical interval and timezone, tenant, input versions, mapping and validator to a run. Attempts share this identity. An input correction gets a new version. Trace dependencies in both directions. A Monday correction affects trailing seven-day sums ending Monday through Sunday. Cumulative balances may fan out farther.
 
 Use a scheduled script when one writer, a durable ledger, retries and monitoring suffice. In [Airflow](https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html) use pinned interval inputs and budget [backfill concurrency](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html) alongside live runs. In [Dagster](https://docs.dagster.io/guides/build/partitions-and-backfills/backfilling-data) group adjacent partitions when reduced startup outweighs larger retry scope. In a stream, distinguish a [Beam event-time watermark](https://beam.apache.org/documentation/basics/) from durable offsets. Decide when results become provisional, how late corrections replace prior aggregates and who repairs data after state eviction.

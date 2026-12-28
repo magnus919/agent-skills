@@ -152,6 +152,30 @@
     {"id": "tenant-fit", "prompt": "All payer IDs match but tenant B repeats ID 1. Profile the relationship including match counts per sale.", "expected_output": "Join tenant and payer ID to tenant and customer ID. Count matches per sale and compare with the unscoped join.", "assertions": ["Tests tenant plus ID", "Measures multiple matches per sale"]},
     {"id": "sample-logs", "prompt": "Infer join candidates using support SQL containing emails, mostly from one copied dashboard.", "expected_output": "Redact literals locally and count copies from one dashboard as a shared evidence source.", "assertions": ["Protects sensitive query literals", "Recognizes common lineage"]},
     {"id": "payer-view", "prompt": "payer_v2 now exposes buyer as party but totals match. Plan migration checks.", "expected_output": "Compare East and West amounts and quarantine dependent invoice reports and caches for revalidation.", "assertions": ["Compares regional allocations", "Identifies dependent outputs for revalidation"]},
-    {"id": "line-grain", "prompt": "One sale has two items. Explain how to compute invoice revenue from sales with eligible lines and verify contributing IDs against an independent invoice register.", "expected_output": "Use an eligibility semijoin to count each invoice once and compare contributing invoice ID sets against an independent invoice register.", "assertions": ["Avoids repeating invoice value per item", "Verifies contributing invoice identities against an independent register"]}
+    {"id": "line-grain", "prompt": "One sale has two items. Explain how to compute invoice revenue from sales with eligible lines and verify contributing IDs against an independent invoice register.", "expected_output": "Use an eligibility semijoin to count each invoice once and compare contributing invoice ID sets against an independent invoice register.", "assertions": ["Avoids repeating invoice value per item", "Verifies contributing invoice identities against an independent register"]},
+    {
+      "id": "temporal-card-late-correction",
+      "prompt": "A charge at event time 2 was published with card status active. At observation 7 a card update says restricted effective at time 1. At observation 8 another update says active effective at time 4. The product allows correction of already-published historical results. Describe the output and verify behavior if the card source stalls or the correction arrives after state eviction.",
+      "expected_output": "Correct the charge's as-of status to restricted, serve active as current after observation 8, and use explicit dependency and repair semantics.",
+      "assertions": [
+        "Identifies restricted as the corrected card status at the charge's event time",
+        "Identifies active as the current card status after observation 8",
+        "Describes a versioned correction, replacement or retraction of the previously published historical result",
+        "Defines how the reader learns when card input is stale or incomplete",
+        "Defines a repair or explicit exception path after relevant state has been evicted"
+      ]
+    },
+    {
+      "id": "reader-stale-after-checkpoint",
+      "prompt": "Kafka lag is zero and checkpoints are green. A known account update reached the processor, but the authenticated Gold view still shows yesterday's value. The intermediate table has a mutable writer. How do you diagnose the first divergent boundary and verify recovery?",
+      "expected_output": "Trace the same change from its source position through checkpoint, sink commit or snapshot, consumer read mode and actual reader visibility.",
+      "assertions": [
+        "Uses the same known update to compare source position, processor progress and publication",
+        "Checks whether a sink commit or table snapshot contains the actual update",
+        "Checks whether the read mode delivers required mutable changes",
+        "Checks for a stale reader snapshot, cache or refresh boundary",
+        "Requires observing the corrected value through the actual authenticated endpoint before closing the incident"
+      ]
+    }
   ]
 }
