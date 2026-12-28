@@ -82,9 +82,17 @@ def gold_projection(cutoff, observed_through=None, *, changes=CHANGES):
 def read_context(cutoff, observed_through, max_age):
     required = ("payment", "card")
     stale = [name for name in required if cutoff - observed_through[name] > max_age]
+    field_inputs = {
+        "payment": ("payment",),
+        "status_at_payment": ("payment", "card"),
+        "current_card": ("card",),
+    }
     return {
         "status": "partial" if stale else "current",
         "stale_inputs": stale,
+        "provisional_fields": [
+            field for field, inputs in field_inputs.items() if set(inputs).intersection(stale)
+        ],
         "observed_through": observed_through,
         **gold_projection(cutoff, observed_through),
     }
@@ -124,12 +132,19 @@ def main():
     expected_stalled = {
         "status": "partial",
         "stale_inputs": ["card"],
+        "provisional_fields": ["status_at_payment", "current_card"],
         "observed_through": {"payment": 8, "card": 5},
         "payment": 85,
         "status_at_payment": "active",
         "current_card": "active",
     }
     require(stalled == expected_stalled, "The stalled-source response diverged from the fixture.")
+    stalled_payment = read_context(10, {"payment": 8, "card": 10}, max_age=1)
+    require(
+        stalled_payment["provisional_fields"] == ["payment", "status_at_payment"]
+        and stalled_payment["payment"] == 85 and stalled_payment["current_card"] == "active",
+        "Payment staleness must remain visible without marking fresh current card state stale.",
+    )
     require(observed[8]["status_at_payment"] == "restricted", "Late correction was lost.")
 
     # The scheduled report uses a declared publication cutoff and can be
