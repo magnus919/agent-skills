@@ -7,6 +7,7 @@ from pathlib import Path
 from secrets import token_hex
 import subprocess
 import sys
+from tempfile import NamedTemporaryFile
 
 import pyarrow as pa
 from deltalake import CommitProperties, DeltaTable, Transaction, write_deltalake
@@ -25,6 +26,20 @@ def check_equal(actual, expected):
 
 def rows(ids, amounts):
     return pa.table({"id": ids, "amount": amounts})
+
+
+def write_receipt(root):
+    receipt = root / "source-progress"
+    if receipt.is_symlink():
+        raise SystemExit("The fixture's progress receipt must not be a symlink.")
+    file = NamedTemporaryFile(mode="w", dir=root, prefix=".progress-", delete=False)
+    temporary = Path(file.name)
+    try:
+        with file:
+            file.write(f"{SOURCE_POSITION}\n")
+        temporary.replace(receipt)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def replay_writer(root, crash):
@@ -53,7 +68,7 @@ def replay_writer(root, crash):
         )
     if crash:
         os._exit(77)  # Committed table change, no external progress receipt.
-    (root / "source-progress").write_text(f"{SOURCE_POSITION}\n")
+    write_receipt(root)
 
 
 def check_duckdb(extension_dir, reader, table_path, expected_snapshot, expected_feed):
@@ -108,15 +123,17 @@ def run(root, extension_dir):
     if metrics["numFilesRemoved"] < 2:
         raise AssertionError("Compaction did not replace at least two small files.")
 
-    worker = [sys.executable, "-B", __file__, str(root)]
-    crash = subprocess.run([*worker, "--step", "crash"], check=False, env=worker_env)
+    worker = [sys.executable, "-B", __file__]
+    crash = subprocess.run(
+        [*worker, "--step", "crash", "--", str(root)], check=False, env=worker_env
+    )
     check_equal(crash.returncode, 77)
     check_equal((root / "source-progress").exists(), False)
     committed = DeltaTable(table_path)
     check_equal(committed.version(), compacted + 1)
     check_equal(committed.transaction_version(APP_ID), SOURCE_POSITION)
 
-    subprocess.run([*worker, "--step", "retry"], check=True, env=worker_env)
+    subprocess.run([*worker, "--step", "retry", "--", str(root)], check=True, env=worker_env)
     check_equal((root / "source-progress").read_text().strip(), str(SOURCE_POSITION))
     reader = DeltaTable(table_path)
     check_equal(reader.version(), committed.version())
@@ -166,4 +183,4 @@ if __name__ == "__main__":
     if args.step:
         replay_writer(args.root, crash=args.step == "crash")
     else:
-        run(args.root, args.duckdb_extension_dir)
+        run(args.root.absolute(), args.duckdb_extension_dir)

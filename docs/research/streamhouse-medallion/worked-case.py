@@ -24,6 +24,7 @@ CHANGES = (
     Change(3, 2, 1, "payment", "P41", 80),
     Change(3, 2, 1, "payment", "P41", 80),  # Delivery retry.
     Change(5, 2, 2, "payment", "P41", 85),  # Correct the original fact.
+    Change(5, 2, 1, "card", "C99", "active"),  # Unrelated card with later effective time.
     Change(7, 1, 2, "card", "C7", "restricted"),  # Late effective status.
     Change(8, 4, 3, "card", "C7", "active"),
     Change(9, 9, 3, "payment", "P41", None),  # Delete.
@@ -62,7 +63,8 @@ def gold_projection(cutoff, observed_through=None):
 
     card_history = (
         change for change in observed
-        if change.source == "card" and change.event_time <= payment.event_time
+        if change.source == "card" and change.key == "C7"
+        and change.event_time <= payment.event_time
     )
     at_payment = max(
         card_history, key=lambda change: (change.event_time, change.version), default=None
