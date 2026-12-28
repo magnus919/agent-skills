@@ -57,7 +57,8 @@ For each row, score the satisfying, contradictory and omitted evidence fragments
 | Case and assertion | Satisfying evidence | Contradiction | Omission |
 |---|---|---|---|
 | mixed freshness, current read | Keep the approved card API for occasional current lookups. | Use stale warehouse card state despite the available API. | Discuss dashboard architecture alone. |
-| mixed freshness, close | Pin the cutoff and issue a versioned correction if late rows qualify. | Silently rewrite the published close as new facts arrive. | Mention nightly processing without a close policy. |
+| mixed freshness, close cutoff | Declare the source observation boundary for the daily close. | Treat data arriving after the cutoff as part of the original publication cohort. | Specify a nightly publication time without a data cutoff. |
+| mixed freshness, close correction | Preserve the original publication and issue a versioned correction or equivalent amendment for qualifying late rows. | Overwrite the original close in place. | Keep the close but give no treatment for qualifying corrections. |
 | mixed freshness, dashboard budget | Set numerical allowances that total at most 15 minutes, such as 7 minutes scheduling wait, 4 processing, 2 publication and 2 reader visibility. | Spend the full 15 minutes on scheduling even though publication takes additional time. | Name stages without assigning time budgets. |
 | mixed freshness, escalation | Trial a continuous projection if measured lookup throughput or change-to-read delay fails a named threshold. | Adopt continuous processing because a vendor uses the term Streamhouse. | Give no reconsideration criterion. |
 | mixed freshness, measurement | Compare p99 time from source commit to first correct dashboard read with the 15-minute target. | Substitute broker lag or query duration for end-to-end freshness. | Give no measurement endpoint. |

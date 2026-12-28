@@ -278,7 +278,8 @@
       "expected_output": "Choose the approved live lookup and scheduled or triggered analytical publication where they meet the contracts, then define a measurable condition and reader-visible validation for a continuous projection.",
       "assertions": [
         "Recommends the approved point lookup for the occasional current-status read",
-        "Preserves the daily close with a declared cutoff and explicit correction policy",
+        "Declares the cutoff for the daily close",
+        "Retains the original daily close when a qualifying correction is published as a new version or equivalent amendment",
         "Gives numerical allowances for scheduling wait, processing, publication and reader visibility that total at most 15 minutes",
         "Names a measurable workload or service-level condition that would justify a continuous projection",
         "Compares p99 time from source change to first correct dashboard read at the actual endpoint with the 15-minute target",
