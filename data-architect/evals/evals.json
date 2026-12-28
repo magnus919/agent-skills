@@ -279,7 +279,7 @@
       "assertions": [
         "Recommends the approved point lookup for the occasional current-status read",
         "Preserves the daily close with a declared cutoff and explicit correction policy",
-        "Allocates the dashboard's 15-minute freshness budget across scheduling wait, processing, publication and reader visibility",
+        "Gives numerical allowances for scheduling wait, processing, publication and reader visibility that total at most 15 minutes",
         "Names a measurable workload or service-level condition that would justify a continuous projection",
         "Compares p99 time from source change to first correct dashboard read at the actual endpoint with the 15-minute target",
         "Counts missing or incorrect required dashboard results as misses when their freshness deadline passes"
@@ -291,7 +291,7 @@
       "expected_output": "Design separate live and overnight publication contracts. Verify the five-second target at the dispute endpoint, expose per-dependency progress, and enforce action prerequisites at the owning service.",
       "assertions": [
         "Chooses serving cadence independently for reporting and the interactive dispute view",
-        "Verifies the five-second target from source commit to first correct joined result at the dispute endpoint under both healthy and stalled card-feed conditions",
+        "Verifies the five-second target under both healthy and stalled card-feed conditions using a card status change that alters the expected join at the dispute endpoint",
         "Counts a required complete joined result that is missing or incorrect at five seconds as a deadline miss",
         "Exposes the progress or freshness status of the card feed independently of payment freshness",
         "Defines a partial, fallback or escalation policy during the card-feed stall",
