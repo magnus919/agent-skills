@@ -14,6 +14,7 @@ Research bundle · December 28, 2026
 | [Local counterexamples](verify_invariants.py) | Reproduce three correctness traps with Python 3.10+ and SQLite 3.24.0+ |
 | [Follow-up qualification](qualification.md) | Check existing catalog coverage, walk a dispute case, and reproduce row-level Delta Lake behavior |
 | [Implementation plan](implementation-plan.md) | Sequence and verify the two proposed catalog references |
+| [Client pilot](client-pilot.md) | Paired discovery and behavior probes, reviewer evidence, and rollback checks |
 
 ## Video orientation
 

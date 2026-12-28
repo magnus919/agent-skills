@@ -65,6 +65,8 @@ For multi-quarter evolution, assess current bottlenecks, sequence incremental in
 
 Load `references/data-mesh-readiness-and-operating-model.md` for adoption assessment, `references/event-driven-data-products.md` for product and recovery decisions, and `templates/architecture-design-session.md` for a facilitated workshop artifact.
 
+For a design pairing a live operating view with periodic historical publication, load [Continuous data products](references/continuous-data-products.md) to choose freshness and serving contracts before handing pipeline design to `data-engineering`.
+
 ## Discovery When the Problem Is Unclear
 
 Use `references/discovery-framework.md` when the user asks for discovery or the decision cannot yet be bounded. Start with the most costly symptom and its affected consumer. For a requested quick scan, cover reliability, cost, shared definitions, ownership, and traceability; mark unknowns and prioritize the first concrete investigation. Treat symptoms as hypotheses, not proof that a catalog, schema registry, or new platform is required. Do not score organizational maturity from a count of yes/no answers.
@@ -96,6 +98,7 @@ For in-memory primary-store selection, licensing/governance preferences, durabil
 Load these on demand when the topic comes up:
 
 - `references/architecture-patterns.md` — Decision framework for Kimball, Inmon, Data Vault, lakehouse, data fabric capabilities, data mesh, and hybrid shapes. Also covers streaming vs batch, star vs snowflake, and Medallion architecture.
+- [Continuous data products](references/continuous-data-products.md) — Load for Streamhouse, continuous medallion, or a decision about a live serving path and its reader freshness. For ordinary dimensional models and scheduled warehouse close, start with architecture patterns.
 - `references/anti-patterns.md` — 13 named anti-patterns with symptoms, root causes, and remediations. Load when doing design review or incident post-mortem.
 - [Source choice](templates/source-choice.md) — Choose between current and historical evidence or resolve conflicting source authority per consumer.
 - `references/discovery-framework.md` — Structured discovery questions and consulting session flow. Load when discovery is requested or the decision cannot yet be bounded.

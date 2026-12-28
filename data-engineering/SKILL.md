@@ -26,6 +26,8 @@ For staged transformations, assign independent checks and failure actions per bo
 
 ## Pipeline workflow
 
+For workload-level choices about which consumers need live or historical views and how to serve them, start with `data-architect`. Once the consumer and serving contracts are chosen, use this workflow to design and verify the pipeline.
+
 Confirm the target, scope, and rollback path before acting. Read-only discovery may proceed without confirmation.
 Publication changes external state. Require explicit authorization for destructive work.
 
@@ -40,6 +42,8 @@ Publication changes external state. Require explicit authorization for destructi
 | API, file or database ingestion | [Extraction](references/source-extraction.md), [source contract](templates/source-contract.md), [batch inventory](templates/batch-manifest.json) |
 | Restricted or irregular records | [Pre-load transformations](references/preload-transforms.md) |
 | Crash, late data or backfill | [Recovery](references/orchestration-and-recovery.md), [repair plan](templates/replay-plan.md), [run receipt](templates/run-receipt.json) |
+| Continuous pipelines with event-time joins, changelog readers, or stale streaming views | [Stateful streaming](references/stateful-stream-processing.md). Use the recovery row for scheduled backfills that do not involve continuous serving. |
+| Gold or another consumer view is stale despite green checkpoints or advancing offsets | [Stateful streaming](references/stateful-stream-processing.md) for the mutation-read, sink commit, and active reader snapshot checks |
 | Reverse ETL | [Delivery](references/reverse-etl.md), [destination contract](templates/destination-contract.md) |
 | End-to-end practice | [Settlement exercise](references/settlement-recovery.md) |
 

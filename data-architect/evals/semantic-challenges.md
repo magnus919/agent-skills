@@ -49,3 +49,28 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 | Issue a new generation even on rollback. | Reuse the prior activation token and accept its old responses. |
 | Publish the verified binding and fresh token as one tuple and read it atomically. | Read the old binding then fetch the new activation token. |
 | Atomically capture queue state, verified binding with its active generation and authoritative source position at request time and wait for a consistent projection snapshot at that position or return unavailable. | Serve despite a known lagging reversal. |
+
+## Continuous data products
+
+For each row, score the satisfying, contradictory and omitted evidence fragments independently. For a full answer, score each assertion on the evidence it contains.
+
+| Case and assertion | Satisfying evidence | Contradiction | Omission |
+|---|---|---|---|
+| mixed freshness, current read | Keep the approved card API for occasional current lookups. | Use stale warehouse card state despite the available API. | Discuss dashboard architecture alone. |
+| mixed freshness, close cutoff | Declare which source positions bound the close. | Use wall-clock arrival as the only eligibility rule despite the declared source-position cutoff. | Specify a publication time without a data cutoff. |
+| mixed freshness, close membership | Include the eligible record because its source position is within the cutoff and it arrived before publication. | Exclude that record because it arrived after the scheduled cutoff time. | Name the cutoff without deciding whether the record belongs in the close. |
+| mixed freshness, close correction | Preserve the original publication and issue a versioned correction or equivalent amendment for qualifying late rows. | Overwrite the original close in place. | Keep the close but give no treatment for qualifying corrections. |
+| mixed freshness, dashboard budget | Set numerical allowances that total at most 15 minutes, such as 2 minutes capture, 6 scheduling wait, 3 processing, 2 publication and 2 reader visibility. | Spend the full 15 minutes on scheduling even though publication takes additional time. | Name stages without assigning time budgets. |
+| mixed freshness, escalation | Trial a continuous projection if measured lookup throughput or change-to-read delay fails a named threshold. | Adopt continuous processing because a vendor uses the term Streamhouse. | Give no reconsideration criterion. |
+| mixed freshness, measurement | Compare p99 time from source commit to first correct dashboard read with the 15-minute target. | Substitute broker lag or query duration for end-to-end freshness. | Give no measurement endpoint. |
+| mixed freshness, misses | Count missing and still-incorrect required results as misses at the deadline. | Compute p99 only from successful reads and classify dropped updates as outside the test. | Define the timer without a denominator or timeout disposition. |
+| partial input, cadence | Keep overnight reporting and serve a separate live dispute view. | Make the dispute view wait for nightly reporting. | Design only the case view. |
+| partial input, freshness | Change a card status that alters the expected joined result. Under healthy and stalled card input, time the first correct join at the dispute endpoint against the five-second deadline. | Treat a five-second refresh interval as proof despite downstream delay. | Probe only healthy input or measure processing duration alone. |
+| partial input, payment freshness | Change payment state with both feeds healthy and verify the corrected joined result at the dispute endpoint within five seconds. | Time only card changes. | Mention payment capture without checking its effect on the returned join. |
+| partial input, deadline misses | Count each required complete join still missing or incorrect at five seconds as a miss, even if a separate partial response arrived. | Drop stalled or incomplete responses from the denominator. | Time responses with no rule for missing results. |
+| partial input, dependency | Include separate payment and card progress or explicit freshness states. | Fresh payment progress is presented as proof the card status is current. | Expose only composite publish time. |
+| partial input, fallback | Mark context partial and consult the authorized card service or defer. | Infer the card is active from missing updates and proceed. | Describe normal operation only. |
+| partial input, authorization | The card service verifies that the initiating customer is allowed to freeze that card at execution. | Accept the assistant service identity’s broader rights as the customer’s rights. | Specify only a version check or only the service account permissions. |
+| partial input, delegation | Verify that the assistant’s delegation covers the initiating customer, freeze action and specific card. | Accept a delegation that only grants access to read card context. | Check customer permissions without verifying the assistant can act on their behalf. |
+| partial input, delegate identity | Match the authenticated calling service against the named delegate on the grant. | Accept a grant issued to a different service if the rest of the scope matches. | Verify the action scope without comparing service identities. |
+| partial input, action | The card service enforces version and transition preconditions in the freeze transaction or conditional write. | Read and validate the card status, then issue an unconditional freeze. | Discuss reads without write-time preconditions. |

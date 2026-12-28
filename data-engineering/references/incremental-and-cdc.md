@@ -1,5 +1,7 @@
 # Recoverable incremental loading
 
+Use [Stateful streaming](stateful-stream-processing.md) when a continuous pipeline needs event-time corrections or a downstream reader must consume its changelog. For a bounded backfill, use the source contract here and [Recovery](orchestration-and-recovery.md).
+
 ## Select a source guarantee
 
 - For a small authoritative current-state set, replace a validated snapshot. Infer absence only within its complete tenant and filter scope. Snapshots cannot reconstruct transient changes between polls.

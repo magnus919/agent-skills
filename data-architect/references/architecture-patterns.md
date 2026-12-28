@@ -115,6 +115,8 @@ sat_order_details (order_hk, load_date, status, amount, hash_diff)
 
 ## Lakehouse (Modern Synthesis)
 
+For continuous refinement, live operational access, or a Streamhouse proposal, use [Continuous data products](continuous-data-products.md) to choose each layer's contract and publication cadence.
+
 **Philosophy:** Separate storage from compute using open table formats (Apache Iceberg, Delta Lake, Apache Hudi) on object storage (S3, GCS). Multiple compute engines (Spark, Trino, DuckDB, Snowflake, BigQuery) read from and write to the same storage.
 
 **Layer structure:**
@@ -195,6 +197,8 @@ Hybrid is a deliberate combination, not an admission of design failure. Common f
 Choose hybrid when workloads, regulatory controls, or team boundaries genuinely differ. Name the boundary for each data set: who authors it, who transforms it, which plane serves it, where the contract lives, and who pays the operating cost. Reject hybrid when it merely duplicates data across platforms without a consumer, latency, governance, or recovery reason.
 
 ## Batch vs Streaming
+
+When consumers have different freshness budgets or need both live and historical views, use [Continuous data products](continuous-data-products.md) to compare each delivery path at its reader.
 
 ### Decision Tree — When to Stream?
 
