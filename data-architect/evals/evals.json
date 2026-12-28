@@ -292,7 +292,7 @@
         "Chooses serving cadence independently for reporting and the interactive dispute view",
         "Exposes the progress or freshness status of the card feed independently of payment freshness",
         "Defines a partial, fallback or escalation policy during the card-feed stall",
-        "Checks current card status and permitted transition at the authoritative service before the freeze"
+        "Requires the authoritative service to enforce the expected card version and permitted transition atomically with the freeze"
       ]
     }
   ]

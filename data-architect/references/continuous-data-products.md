@@ -24,7 +24,7 @@ Streamhouse is a working-group term for continuously capturing, transporting, tr
 
 Measure source-commit to first correct read at the actual consumer endpoint, including capture, backlog, watermark or join waits, sink commit, view refresh and cache. Track query latency separately. Use per-input observed-through positions or a coherent publication cutoff. A fast query, new table commit, or empty broker backlog alone leaves dependency freshness unknown. Use heartbeats or known changes to distinguish quiet inputs from stalled ones.
 
-For stale or partial context decide whether bounded last-known state is acceptable, an authorized source lookup is available, or the consumer must defer or escalate. Treat absence as authoritative only when coverage is sufficient to establish it. For consequential actions the owning service checks authority, current version and allowed transition before writing. Use a stable operation identity for retry behavior.
+For stale or partial context decide whether bounded last-known state is acceptable, an authorized source lookup is available, or the consumer must defer or escalate. Treat absence as authoritative only when coverage is sufficient to establish it. For consequential actions the owning service checks authority at execution and enforces the expected current version and permitted transition in the same transaction as the write, or by an equivalent conditional write. If the condition fails, re-read and reassess the action. Use a stable operation identity for retry behavior.
 
 ## Worked choice and handoff
 

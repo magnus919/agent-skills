@@ -34,7 +34,7 @@ Some natural sessions answered directly without a file read. In a second compari
 
 ## Implementation and observed routing
 
-Pinned GitHub main `7802a524c41a7180a08a07cdc23e2161d1e55e8d` as the baseline. Both target packages matched the starting workspace's tracked package contents. The reviewed catalog candidate is `a87c878fd1499be6bebeb953380e3b2902800bee` in the isolated checkout. All eleven changed catalog files there match the shared workspace. The existing frontmatter and existing eval entries match the baseline, and each manifest has two new cases.
+Pinned GitHub main `7802a524c41a7180a08a07cdc23e2161d1e55e8d` as the baseline. Both target packages matched the starting workspace's tracked package contents. The catalog candidate used by the pilot was `a87c878fd1499be6bebeb953380e3b2902800bee` in the isolated checkout. The client observations below apply to the pinned pilot candidate. Subsequent review clarified the event-time example, allocated the freshness budget across its stages, and added an explicit route for a stale reader despite healthy checkpoints. The existing frontmatter and existing eval entries match the baseline, and each manifest has two new cases.
 
 Used Codex CLI 0.180.0, model `gpt-6.2-sol`, low reasoning effort, read-only project access, ephemeral sessions, and web search, memories, and subagents disabled. Both arms had the same three project skill names installed through `.agents/skills`. Paths observed in the trace belonged to the corresponding project installation. Earlier natural trials showed direct answers without skill reads on several prompts. The table reports the guided, matched client check on the reviewed candidate. All sixteen responses in this comparison completed.
 

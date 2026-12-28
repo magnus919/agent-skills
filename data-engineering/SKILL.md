@@ -43,6 +43,7 @@ Publication changes external state. Require explicit authorization for destructi
 | Restricted or irregular records | [Pre-load transformations](references/preload-transforms.md) |
 | Crash, late data or backfill | [Recovery](references/orchestration-and-recovery.md), [repair plan](templates/replay-plan.md), [run receipt](templates/run-receipt.json) |
 | Continuous pipelines with event-time joins, changelog readers, or stale streaming views | [Stateful streaming](references/stateful-stream-processing.md). Use the recovery row for scheduled backfills that do not involve continuous serving. |
+| Gold or another consumer view is stale despite green checkpoints or advancing offsets | [Stateful streaming](references/stateful-stream-processing.md) for the mutation-read, sink commit, and active reader snapshot checks |
 | Reverse ETL | [Delivery](references/reverse-etl.md), [destination contract](templates/destination-contract.md) |
 | End-to-end practice | [Settlement exercise](references/settlement-recovery.md) |
 
