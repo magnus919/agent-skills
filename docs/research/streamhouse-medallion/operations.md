@@ -1,0 +1,58 @@
+# Operating and verifying continuous refinement
+
+[Research index](README.md) · [Architecture](architecture.md) · [Evidence](evidence.md)
+
+## Define what healthy means from the consumer's side
+
+- **Visibility lag** measures when a known source change becomes readable at its contracted endpoint. For each trace sample, record source commit, capture, queue, processing, sink commit, and first successful reader observation. Measure end to end directly. Stage p99 values help diagnose the path. Their sum generally differs from the end-to-end p99.
+- **Completeness** describes which inputs and positions are represented, including quarantine, late data, and unknown dependencies. For a quiet source, use source-position progress, source-specific heartbeats or safely injected canaries. The age of the last business event confuses an idle system with a stalled one. Track watermarks and their skew independently.
+- **Correctness** covers source-to-view reconciliation by stable key, operation and version, plus business invariants such as balanced amounts and valid transitions. Maintain an independent oracle where practical. Sample both recently changed and quiet keys. Compare hot and historical projections at the same declared cutoff.
+- **Service fitness** includes serving p50/p95/p99, availability, stale or partial response rate, retry-safe action outcomes, and tested RPO/RTO. State how much backlog can be recovered within retained history. Monitor per source partition and writer where aggregate health masks skew.
+
+Expose input progress, observed-through boundaries, publication version, and quality status. A single Gold timestamp says little about whether all its inputs are ready. Use a coherent snapshot or version vector where the action depends on cross-source consistency. Make stale behavior a consumer contract, including bounded last-known-good, source fallback, temporary denial, or escalation. [Dataflow Model](https://research.google/pubs/the-dataflow-model-a-practical-approach-to-balancing-correctness-latency-and-cost-in-massive-scale-unbounded-out-of-order-data-processing/), [Flink metrics](https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/metrics/), [Materialize source stalls](https://materialize.com/docs/serve-results/source-stalls/)
+
+## Troubleshooting by first divergent boundary
+
+Start with a known record or canary, its source position, and the exact endpoint, principal, and read mode that exhibited the problem. Walk upstream from the first incorrect consumer-facing observation. Preserve versions, offsets, and checkpoints before any reset. Quarantine unsafe outputs or actions while keeping safe capture running if possible.
+
+| Symptom | Inspect first and discriminate | Repair and closure criterion |
+|---|---|---|
+| Source commits advance, CDC stalls | Replication slot progress, WAL headroom, connector errors, failover slot continuity, snapshot state | Restore capture at a verified source boundary. If history is unavailable, bootstrap a new generation and reconcile before cutover. Confirm the source log can drain safely. |
+| Consumer lag grows on a few partitions | Per-partition lag, source traffic/skew, operator busy/backpressured time, sink throttling | Find the first saturated operator or sink. Change partitioning only with an ordering/state migration plan. Show lag drains with total processing capacity greater than arrival rate. |
+| Late windows or state growth while traffic flows | Per-input watermarks, idle splits and reactivation, timestamp units, join bounds, state size | Fix timestamps or tune idleness/alignment and state bounds with an explicit late-data policy. Demonstrate correct results for resumed and very late inputs. |
+| Checkpoints slow or restart loops | Start delay, alignment, upload duration, state size, storage errors, time of last successful checkpoint | Address backpressure or checkpoint storage first. Qualify aligned/unaligned settings for the pinned topology and version. Restore and verify sink progress, not just job status. |
+| Broker offsets advance, Gold remains stale | Last sink checkpoint/commit, table snapshot, reader refresh/poll, serving cache, and dependency progress | Fix the first stalled publication or reader. Verify a traced mutation through the real read interface, including the cache and relevant authorization. |
+| Duplicate actions or deleted rows return | Source versions and epochs, replayed offset, destination receipts, delete fence, retries after unknown outcomes | Stop unsafe egress. Restore version fences, dedupe by business operation ID, and reconcile against the destination. Repeat a post-commit crash with the same key. |
+| Updates or deletes missing downstream | Reader mode and starting version, physical rewrites versus logical mutations, changelog exclusions or retention | Use a qualified changelog or a bounded rebuild. Reconcile insert, update, delete and late replay separately. |
+| Table publishes slowly or queries get expensive | Files per commit, file sizes, manifest/snapshot growth, delete overhead, compaction lag, catalog conflicts | Tune commit and writer granularity to the freshness budget. Schedule maintenance, verify merge and scan performance, and preserve recovery references. |
+| Quarantine rises or values silently shift | Schema ID, compatibility direction, replay horizon, default value and unit changes | Quarantine or stop affected publication. Verify backward/forward behavior against actually deployed readers and historical schemas, including semantically changed fields. |
+| Fast and historical views disagree | Cutoff versions, mutable enrichment versions, out-of-order updates, filter differences, handoff gaps/overlap | Compare at a shared logical cutoff, repair in isolation, and promote with both views at a verified boundary or disclose their distinct contracts. |
+
+Sources for the diagnostic mechanisms. [Debezium PostgreSQL](https://debezium.io/documentation/reference/stable/connectors/postgresql.html), [Flink backpressure](https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/monitoring/back_pressure/), [Flink checkpointing under backpressure](https://nightlies.apache.org/flink/flink-docs-master/docs/ops/state/checkpointing_under_backpressure/), [Iceberg Flink maintenance](https://iceberg.apache.org/docs/latest/flink-maintenance/), [Confluent schema compatibility](https://docs.confluent.io/platform/8.1/schema-registry/fundamentals/schema-evolution.html), [Uber checkpoint/commit synchronization](https://www.uber.com/us/en/blog/from-batch-to-streaming-accelerating-data-freshness-in-ubers-data-lake/)
+
+## Plan retention and recovery together
+
+Inventory source WAL retention, broker retention and compaction, CDC/Delta CDF retention, state checkpoint lifetime, table snapshot history, encryption key availability, and destination dedupe horizon. Record exact source and sink positions for a repair. The shortest usable retention along the chosen recovery path limits its replay window. Size it for detection, investigation, restoration, catch-up and margin. For a sustained source arrival rate of 1,000 events/sec and recovery capacity of 1,500/sec, a 1.8 million-event backlog needs about one hour after restore under steady conditions. Peak skew and source outages can invalidate that estimate. Keep source-recovery headroom even when reader-facing freshness is healthy. [Delta CDF retention](https://docs.delta.io/delta-change-data-feed/), [Debezium PostgreSQL](https://debezium.io/documentation/reference/stable/connectors/postgresql.html), [Iceberg Flink writes](https://iceberg.apache.org/docs/latest/flink-writes/)
+
+1. Identify the earliest damaged business position and last trustworthy publication. Preserve source evidence and destination receipts. Record code, schemas, enrichment versions, source ranges, target generation, and consumer cutover conditions.
+2. Replay into isolated state and shadow outputs with production egress disabled. Bootstrap mutable state at a tested source boundary. Rate-limit against live capacity. Use the same logic where practical and pin changing dimensions or explicitly recalculate with their intended versions.
+3. Catch up through a declared high-water boundary. Reconcile keys, deletes, per-partition ranges, event-time windows, held-back rows, and domain totals independently. Verify reader-visible state and permissions. Avoid publishing a generation built with a revoked data permission.
+4. Promote with a versioned pointer or routing switch and record its source coverage. Fence old writers and retries, validate the real serving path, and preserve rollback material for the approved window. A rollback cannot erase a downstream side effect or undo a source deletion. Handle compensations with the domain owner.
+
+## Governance runs through every boundary
+
+Version schemas and semantic contracts together. Define producer/consumer compatibility against retained data and deployed clients. Separate capture credentials, raw access, transformation access, and serving permissions. Classify and minimize data at ingestion where possible. Trace use of sensitive fields across logs, state, raw tables, snapshots, derived tables, indexes, backups, caches, and quarantine. Every retained or rehydrated copy needs an owner and a policy for lawful expiry or deletion. Prevent replay from restoring erased values or re-delivering revoked records. Attach lineage and quality results to the actual publication and observe them for completeness. A catalog entry does not establish enforcement. [OpenLineage data quality assertions](https://openlineage.io/docs/spec/facets/dataset-facets/data_quality_assertions/), [Confluent schema compatibility](https://docs.confluent.io/platform/8.1/schema-registry/fundamentals/schema-evolution.html)
+
+## Qualification matrix for a candidate deployment
+
+| Inject | Observe at the consumer and compare with an oracle |
+|---|---|
+| Duplicate, reordered change, key change, delete, stale replay, and source failover epoch | Latest versions and deletes are correct, historical mutations follow the promised contract, and stale work cannot revive a row |
+| Writes during snapshot and recovery from an interrupted snapshot | No gaps or double effects across the handoff, and published generation matches source through its declared cutoff |
+| Idle partition, resumed partition, very late record, constrained sink | Watermark, state growth, and corrections remain within the specified policy. Stale/unknown result appears at the expected boundary |
+| Crash before sink commit, after sink commit but before progress, and after one of two sinks commits | Each committed target can recover from recorded progress. Duplicate external submission has at most one business effect when the API supports that guarantee |
+| Compact, expire eligible history, run overlapping maintenance and writer, then restart | Restore works from retained positions and protected references. No update/delete is silently omitted by the consumer |
+| Backfill while live ingestion continues and revoke a key midway | Shadow reads converge before promotion, replays do not trigger real actions, and erased or revoked data stays unavailable |
+| Max realistic skew, burst, and backlog recovery | Source disk remains safe and normal plus recovery freshness, cost, and RTO meet workload targets |
+
+Record exact engine and connector versions, operators, workload seed, source and sink snapshots, failure point, reader results, and measured variation over at least three runs. This bundle's [local experiment](verify_invariants.py) tests three narrow counterexamples. It does not certify any deployed processor or connector.
