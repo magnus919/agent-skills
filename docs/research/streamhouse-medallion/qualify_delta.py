@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+from secrets import token_hex
 import subprocess
 import sys
 
@@ -13,6 +14,8 @@ from deltalake import CommitProperties, DeltaTable, Transaction, write_deltalake
 
 APP_ID = "streamhouse-payment-replay"
 SOURCE_POSITION = 7
+FIXTURE_MARKER = ".streamhouse-delta-fixture"
+FIXTURE_TOKEN = "STREAMHOUSE_DELTA_FIXTURE_TOKEN"
 
 
 def check_equal(actual, expected):
@@ -25,7 +28,19 @@ def rows(ids, amounts):
 
 
 def replay_writer(root, crash):
-    table = DeltaTable(str(root / "payments"))
+    marker = root / FIXTURE_MARKER
+    table_path = root / "payments"
+    token = os.environ.get(FIXTURE_TOKEN)
+    if (
+        not token
+        or root.is_symlink()
+        or marker.is_symlink()
+        or not marker.is_file()
+        or marker.read_text() != token
+        or table_path.is_symlink()
+    ):
+        raise SystemExit("The worker must be started inside a fixture created by this run.")
+    table = DeltaTable(str(table_path))
     version = table.transaction_version(APP_ID)
     if version is None or version < SOURCE_POSITION:
         write_deltalake(
@@ -72,6 +87,9 @@ def check_duckdb(extension_dir, reader, table_path, expected_snapshot, expected_
 
 def run(root, extension_dir):
     root.mkdir()
+    token = token_hex()
+    (root / FIXTURE_MARKER).write_text(token)
+    worker_env = {**os.environ, FIXTURE_TOKEN: token}
     table_path = str(root / "payments")
     write_deltalake(
         table_path,
@@ -91,14 +109,14 @@ def run(root, extension_dir):
         raise AssertionError("Compaction did not replace at least two small files.")
 
     worker = [sys.executable, "-B", __file__, str(root)]
-    crash = subprocess.run([*worker, "--step", "crash"], check=False)
+    crash = subprocess.run([*worker, "--step", "crash"], check=False, env=worker_env)
     check_equal(crash.returncode, 77)
     check_equal((root / "source-progress").exists(), False)
     committed = DeltaTable(table_path)
     check_equal(committed.version(), compacted + 1)
     check_equal(committed.transaction_version(APP_ID), SOURCE_POSITION)
 
-    subprocess.run([*worker, "--step", "retry"], check=True)
+    subprocess.run([*worker, "--step", "retry"], check=True, env=worker_env)
     check_equal((root / "source-progress").read_text().strip(), str(SOURCE_POSITION))
     reader = DeltaTable(table_path)
     check_equal(reader.version(), committed.version())

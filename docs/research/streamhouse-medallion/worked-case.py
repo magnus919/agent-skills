@@ -97,15 +97,15 @@ def main():
     observed = {cutoff: gold_projection(cutoff) for cutoff in expected}
     require(observed == expected, "The projections diverged from the expected rows.")
     stalled = read_context(8, {"payment": 8, "card": 5}, max_age=2)
-    require(
-        stalled["status"] == "partial" and stalled["stale_inputs"] == ["card"],
-        "The stalled card source must make the result partial.",
-    )
-    require(
-        stalled["observed_through"] == {"payment": 8, "card": 5},
-        "The reader must distinguish payment and card progress.",
-    )
-    require(stalled["status_at_payment"] == "active", "Stalled card status changed.")
+    expected_stalled = {
+        "status": "partial",
+        "stale_inputs": ["card"],
+        "observed_through": {"payment": 8, "card": 5},
+        "payment": 85,
+        "status_at_payment": "active",
+        "current_card": "active",
+    }
+    require(stalled == expected_stalled, "The stalled-source response diverged from the fixture.")
     require(observed[8]["status_at_payment"] == "restricted", "Late correction was lost.")
 
     # The scheduled report uses a declared publication cutoff and can be
