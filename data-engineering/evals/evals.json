@@ -161,8 +161,9 @@
         "Identifies restricted as the corrected card status at the charge's event time",
         "Identifies active as the current card status after observation 8",
         "Describes a versioned correction, replacement or retraction of the previously published historical result",
-        "Defines how the reader learns when card input is stale or incomplete",
-        "Defines a repair or explicit exception path after relevant state has been evicted"
+        "Verifies that a simulated card-source stall is exposed as stale or incomplete in the consumer response",
+        "Defines a repair or explicit exception path after relevant state has been evicted",
+        "Verifies that the consumer sees the post-eviction correction or an explicit unresolved gap, according to the chosen policy"
       ]
     },
     {

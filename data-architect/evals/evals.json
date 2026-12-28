@@ -293,6 +293,7 @@
       "assertions": [
         "Chooses serving cadence independently for reporting and the interactive dispute view",
         "Verifies the five-second target under both healthy and stalled card-feed conditions using a card status change that alters the expected join at the dispute endpoint",
+        "Checks whether a payment change under healthy input becomes visible in the correct joined response from the dispute endpoint within five seconds",
         "Counts a required complete joined result that is missing or incorrect at five seconds as a deadline miss",
         "Exposes the progress or freshness status of the card feed independently of payment freshness",
         "Defines a partial, fallback or escalation policy during the card-feed stall",
