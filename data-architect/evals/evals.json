@@ -297,6 +297,7 @@
         "Defines a partial, fallback or escalation policy during the card-feed stall",
         "Requires the authoritative service to verify the initiating customer’s permission to freeze the specific card at execution",
         "Requires the authoritative service to verify delegation scoped to the initiating customer, the freeze action and the specific card when the assistant acts on the customer’s behalf",
+        "Requires the authoritative service to match the grant’s named delegate to the authenticated assistant service",
         "Requires the authoritative service to enforce the expected card version and permitted transition atomically with the freeze"
       ]
     }
