@@ -274,12 +274,12 @@
     {"id": "semantic-exit", "prompt": "Our certified model assigns sales by buyer or payer region, which can differ. Our vendor exports metric labels. What should we test on import? Can we retire the certified warehouse model?", "expected_output": "Keep the approved model until the imported target reproduces distinct buyer and payer allocations on sales with opposite regions.", "assertions": ["Preserves existing authority pending verification", "Tests a distinguishing result after import"]},
     {
       "id": "continuous-product-mixed-freshness",
-      "prompt": "A fraud support desk occasionally needs the latest card status. Its approved point lookup meets the time budget. Finance also needs a dashboard updated every 15 minutes and an immutable daily close, with an explicit correction policy. A vendor proposes Streamhouse. Decide what to build now and what evidence would justify a continuous projection later.",
+      "prompt": "A fraud support desk occasionally needs the latest card status. Its approved point lookup meets the time budget. Finance also needs a dashboard with p99 source-change-to-reader freshness within 15 minutes and an immutable daily close, with an explicit correction policy. A vendor proposes Streamhouse. Decide what to build now and what evidence would justify a continuous projection later.",
       "expected_output": "Choose the approved live lookup and scheduled or triggered analytical publication where they meet the contracts, then define a measurable condition and reader-visible validation for a continuous projection.",
       "assertions": [
         "Recommends the approved point lookup for the occasional current-status read",
         "Preserves the daily close with a declared cutoff and explicit correction policy",
-        "Selects a cadence for the dashboard that can meet its stated freshness budget",
+        "Allocates the dashboard's 15-minute freshness budget across scheduling wait, processing, publication and reader visibility",
         "Names a measurable workload or service-level condition that would justify a continuous projection",
         "Measures source-change-to-visible-result freshness at the actual consumer endpoint"
       ]

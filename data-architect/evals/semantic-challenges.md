@@ -56,7 +56,7 @@ Each row tests just the corresponding assertion in order. Grade the two cells se
 |---|---|---|---|
 | mixed freshness, current read | Keep the approved card API for occasional current lookups. | Use stale warehouse card state despite the available API. | Discuss dashboard architecture alone. |
 | mixed freshness, close | Pin the cutoff and issue a versioned correction if late rows qualify. | Silently rewrite the published close as new facts arrive. | Mention nightly processing without a close policy. |
-| mixed freshness, dashboard | Use observed 15-minute-or-better refresh with a visibility check. | Select an hourly path for the 15-minute target. | State no cadence. |
+| mixed freshness, dashboard | Set a candidate cadence with room for processing and reader delay, then verify p99 source-change-to-first-correct-read within 15 minutes. | Treat a 15-minute schedule as meeting the SLO despite an additional publication delay. | State a cadence without a reader-visible SLO check. |
 | mixed freshness, escalation | Trial a continuous projection if measured lookup throughput or change-to-read delay fails a named threshold. | Adopt continuous processing because a vendor uses the term Streamhouse. | Give no reconsideration criterion. |
 | mixed freshness, measurement | Trace commit to a correct read through the report or service interface. | Substitute broker lag or query duration for freshness. | Give no measurement endpoint. |
 | partial input, cadence | Keep overnight reporting and design a separately refreshed five-second case view. | Make the dispute view wait for nightly reporting. | Design only the case view. |

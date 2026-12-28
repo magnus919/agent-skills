@@ -155,7 +155,7 @@
     {"id": "line-grain", "prompt": "One sale has two items. Explain how to compute invoice revenue from sales with eligible lines and verify contributing IDs against an independent invoice register.", "expected_output": "Use an eligibility semijoin to count each invoice once and compare contributing invoice ID sets against an independent invoice register.", "assertions": ["Avoids repeating invoice value per item", "Verifies contributing invoice identities against an independent register"]},
     {
       "id": "temporal-card-late-correction",
-      "prompt": "A charge at event time 2 was published with card status active. At observation 7 a card update says restricted effective at time 1. At observation 8 another update says active effective at time 4. The product allows correction of already-published historical results. Describe the output and verify behavior if the card source stalls or the correction arrives after state eviction.",
+      "prompt": "A card was active from event time 0. A charge at event time 2 was published as active. At observation 7 a card update says restricted effective at time 1, with no intervening card version effective before or at charge time. At observation 8 another update says active effective at time 4. The product allows correction of already-published historical results. Describe the output and verify behavior if the card source stalls or the correction arrives after state eviction.",
       "expected_output": "Correct the charge's as-of status to restricted, serve active as current after observation 8, and use explicit dependency and repair semantics.",
       "assertions": [
         "Identifies restricted as the corrected card status at the charge's event time",
