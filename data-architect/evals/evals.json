@@ -281,7 +281,7 @@
         "Declares the source-position cutoff for the daily close",
         "Includes the otherwise eligible record in the original close because its source position is within the cutoff and it arrived before publication",
         "Retains the original daily close when a qualifying correction is published as a new version or equivalent amendment",
-        "Gives numerical allowances for scheduling wait, processing, publication and reader visibility that total at most 15 minutes",
+        "Budgets source capture, scheduling wait, processing, publication and reader visibility numerically within 15 minutes",
         "Names a measurable workload or service-level condition that would justify a continuous projection",
         "Compares p99 time from source change to first correct dashboard read at the actual endpoint with the 15-minute target",
         "Counts missing or incorrect required dashboard results as misses when their freshness deadline passes"
