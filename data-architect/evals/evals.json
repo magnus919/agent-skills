@@ -281,7 +281,7 @@
         "Preserves the daily close with a declared cutoff and explicit correction policy",
         "Allocates the dashboard's 15-minute freshness budget across scheduling wait, processing, publication and reader visibility",
         "Names a measurable workload or service-level condition that would justify a continuous projection",
-        "Measures source-change-to-visible-result freshness at the actual consumer endpoint",
+        "Compares p99 time from source change to first correct dashboard read at the actual endpoint with the 15-minute target",
         "Counts missing or incorrect required dashboard results as misses when their freshness deadline passes"
       ]
     },
