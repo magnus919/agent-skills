@@ -81,10 +81,11 @@ def gold_projection(cutoff, observed_through=None, *, changes=CHANGES):
 
 def read_context(cutoff, observed_through, max_age):
     required = ("payment", "card")
-    stale = [name for name in required if cutoff - observed_through[name] > max_age]
+    lagging = [name for name in required if observed_through[name] < cutoff]
+    stale = [name for name in lagging if cutoff - observed_through[name] > max_age]
     projection = gold_projection(cutoff, observed_through)
     history_inputs = ("payment", "card")
-    if projection["payment"] is None and "payment" not in stale:
+    if projection["payment"] is None and "payment" not in lagging:
         history_inputs = ()
     field_inputs = {
         "payment": ("payment",),
@@ -92,10 +93,10 @@ def read_context(cutoff, observed_through, max_age):
         "current_card": ("card",),
     }
     return {
-        "status": "partial" if stale else "current",
+        "status": "partial" if lagging else "current",
         "stale_inputs": stale,
         "provisional_fields": [
-            field for field, inputs in field_inputs.items() if set(inputs).intersection(stale)
+            field for field, inputs in field_inputs.items() if set(inputs).intersection(lagging)
         ],
         "observed_through": observed_through,
         **projection,
@@ -155,6 +156,14 @@ def main():
             "current_card": "active",
         },
         "Payment staleness must remain visible without marking fresh current card state stale.",
+    )
+    within_budget = read_context(9, {"payment": 8, "card": 9}, max_age=1)
+    require(
+        within_budget["status"] == "partial"
+        and within_budget["stale_inputs"] == []
+        and within_budget["provisional_fields"] == ["payment", "status_at_payment"]
+        and within_budget["payment"] == 85,
+        "A within-budget frontier gap hid provisional status before a deletion.",
     )
     deleted_and_stale = read_context(10, {"payment": 10, "card": 5}, max_age=1)
     require(

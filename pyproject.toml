@@ -99,6 +99,7 @@ known_first_party = ["etl_evidence", "compliance_pilot", "release_notes", "super
 package_module_name_map = { Pillow = ["PIL"], "pydantic-ai-slim" = ["pydantic_ai"] }
 extend_exclude = [
     "unsloth",  # Isolated GPU dependencies are pinned in the skill assets.
+    "qualify_delta[.]py$",  # Standalone experiment with separate pins in qualification.md.
     "agent-council",
     "agent-production-operations",
     "binary-analysis",
