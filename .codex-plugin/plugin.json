@@ -229,6 +229,7 @@
     "./vllm",
     "./waiting-list",
     "./web-accessibility",
+    "./webmcp",
     "./wonderer-methodology",
     "./woodpecker-ci",
     "./workflow-architect",

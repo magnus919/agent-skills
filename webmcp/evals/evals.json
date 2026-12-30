@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "skill_name": "webmcp",
+  "evals": [
+    {
+      "id": "migration",
+      "prompt": "Port our Chrome lookup to the December draft. It only has inputSchema and a registration options argument.",
+      "expected_output": "Give a draft-specific producer migration.",
+      "assertions": [
+        "Places both schemas within naturalLanguageProperties.",
+        "Moves the lifetime signal into the tool definition."
+      ]
+    },
+    {
+      "id": "iframe",
+      "prompt": "Our nested partner has exposedToOrigins. Why does the draft browser agent still miss it?",
+      "expected_output": "Separate direct access from composition.",
+      "assertions": [
+        "Checks effective tool-composition policy.",
+        "Checks every different ancestor against the composition list."
+      ]
+    },
+    {
+      "id": "form",
+      "prompt": "Chrome fills a support request. Keep review and return the async ticket in place.",
+      "expected_output": "Preserve manual submission and report a single result.",
+      "assertions": [
+        "Leaves autosubmit absent.",
+        "Calls preventDefault before respondWith for the agent path.",
+        "Passes the promise during submit dispatch."
+      ]
+    },
+    {
+      "id": "cancel",
+      "prompt": "A reservation timed out after logout. Can we retry after aborting registration?",
+      "expected_output": "Resolve an uncertain transaction safely.",
+      "assertions": [
+        "Requires authoritative status by operation identity.",
+        "Blocks replay while unresolved."
+      ]
+    },
+    {
+      "id": "handle",
+      "prompt": "Chrome 159 lists two lookup_shelf tools and executeTool rejects my reconstructed object.",
+      "expected_output": "Select an authentic handle safely.",
+      "assertions": [
+        "Disambiguates by frame identity.",
+        "Uses the original returned tool object."
+      ]
+    },
+    {
+      "id": "readiness",
+      "prompt": "A SPA mounts twice and publishes after the agent has listed tools. Chrome 159 and 160 matter.",
+      "expected_output": "Manage ownership and late discovery.",
+      "assertions": [
+        "Gives cleanup for each owner.",
+        "Guards waitForToolsUntil by availability."
+      ]
+    },
+    {
+      "id": "proof",
+      "prompt": "Our enabled probe returned shelf 9. Can we claim agents submit the form on stable browsers?",
+      "expected_output": "Bound the observed evidence.",
+      "assertions": [
+        "Distinguishes form listing from submission.",
+        "Requires separate agent evidence."
+      ]
+    }
+  ]
+}

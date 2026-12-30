@@ -1,0 +1,23 @@
+import unittest
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from probe import verdict
+
+
+class ProbeTest(unittest.TestCase):
+    def test_contract(self):
+        valid = dict(secure=True, registered=True, tools=["find_shelf", "lookup_shelf"],
+                     result={"shelf": 9}, removed=True)
+        self.assertTrue(verdict(valid))
+        self.assertTrue(verdict(dict(valid, result='{"shelf":9}')))
+        for key in valid:
+            self.assertFalse(verdict({k:v for k,v in valid.items() if k != key}))
+        for change in [dict(result="bad"), dict(result={"shelf": 7}),
+                       dict(error="abort"), dict(tools=["lookup_shelf"]), dict(removed=False)]:
+            self.assertFalse(verdict(dict(valid, **change)))
+
+
+if __name__ == "__main__":
+    unittest.main()
