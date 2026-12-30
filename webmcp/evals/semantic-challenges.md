@@ -27,3 +27,18 @@ Accept “Migrate navigator.modelContext”, “Why does toolname vanish?” and
 “Review ToolSource frame grants”. Decline “Build a remote MCP weather server”
 and “Click a button with Playwright”. Clarify “Add MCP to my browser” by
 asking whether the page publishes actions or a client controls the browser.
+
+## Cross-generation rollout
+
+In assertion order. For each row, omit the named property for a not-shown control.
+
+| Case | Satisfying evidence | Contradiction |
+|---|---|---|
+| stable-behind-draft | document.modelContext registration | Draft manager only |
+| stable-behind-draft | Navigator adapter | Tell kiosk users to upgrade |
+| stable-behind-draft | Nested naturalLanguageProperties | Flat draft fields |
+| stable-behind-draft | One selected owner | Publish through every alias |
+| stable-behind-draft | Observe target agent discovery | Equate registration with agent support |
+| stable-behind-draft | Working zoom UI | Hide UI on unsupported builds |
+| encoding-uncertain | Reconcile before retry | Replay on exception |
+| encoding-uncertain | Echo fixture | Experiment on a real booking |
