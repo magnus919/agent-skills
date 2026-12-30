@@ -1,9 +1,10 @@
+import runpy
 import unittest
 from pathlib import Path
-import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from probe import verdict, validate_report
+probe = runpy.run_path(str(Path(__file__).with_name("probe.py")))
+verdict = probe["verdict"]
+validate_report = probe["validate_report"]
 
 
 class ProbeTest(unittest.TestCase):
