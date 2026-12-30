@@ -5,6 +5,7 @@ from threading import Thread
 import argparse
 from queue import Queue, Empty
 import json
+import secrets
 from pathlib import Path
 import subprocess
 import tempfile
@@ -28,8 +29,12 @@ def verdict(data):
         return False
     result = data.get("result")
     if isinstance(result, str):
+        if len(result) > 256:
+            raise ValueError("oversized shelf result")
         try:
             result = json.loads(result)
+        except RecursionError as exc:
+            raise ValueError("result exceeds nesting limit") from exc
         except ValueError:
             return False
     return bool(data.get("secure") and data.get("registered")
@@ -44,12 +49,13 @@ def main():
     parser.add_argument("--experimental", action="store_true")
     args = parser.parse_args()
     reports = Queue()
+    route = "/" + secrets.token_urlsafe(32) + "/"
 
     class Lab(BaseHTTPRequestHandler):
         timeout = 3
 
         def do_POST(self):
-            if self.path != "/report" or self.headers.get("Origin") != url.rstrip("/"):
+            if self.path != route + "report" or self.headers.get("Origin") != url.rstrip("/"):
                 return self.send_error(403)
             length = self.headers.get("Content-Length", "")
             if not length.isascii() or not length.isdigit() or len(length) > 4 or int(length) > 8192:
@@ -62,7 +68,7 @@ def main():
             self.end_headers()
 
         def do_GET(self):
-            if self.path != "/":
+            if self.path != route:
                 return self.send_error(404)
             self.send_response(200)
             self.send_header("Content-Type", "text/html")
@@ -82,10 +88,11 @@ def main():
             if args.experimental:
                 cmd.append("--enable-features=WebMCPTesting,WebMCP,WebMCPDeclarative")
             try:
-                with subprocess.Popen(cmd + [url + "#test"], stderr=subprocess.DEVNULL) as child:
+                with subprocess.Popen(cmd + [url.rstrip("/") + route + "#test"], stderr=subprocess.DEVNULL) as child:
                     try:
                         data = json.loads(reports.get(timeout=15))
                         validate_report(data)
+                        passed = verdict(data)
                     except Empty:
                         raise ValueError("no lab report within 15 seconds")
                     finally:
@@ -96,10 +103,10 @@ def main():
                             child.kill()
             finally:
                 server.shutdown()
-    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+    except (OSError, ValueError, RecursionError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
     print(json.dumps(data))
-    return 0 if verdict(data) else 1
+    return 0 if passed else 1
 
 
 if __name__ == "__main__":

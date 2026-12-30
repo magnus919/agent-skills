@@ -49,12 +49,15 @@ is proposal context. Do not infer interoperable HTML support.
 
 ```js
 function bindSearch(form, runSearch, render, showError) {
+  let generation = 0;
+  form.addEventListener("reset", () => { generation++; });
   form.addEventListener("submit", event => {
+    const current = ++generation;
     event.preventDefault();
     const fields = new FormData(form, event.submitter);
     const work = Promise.resolve().then(() => runSearch(fields))
-      .then(result => { render(result); return result; });
-    work.catch(() => showError("Search unavailable"));
+      .then(result => { if (current === generation) render(result); return result; });
+    work.catch(() => { if (current === generation) showError("Search unavailable"); });
     if (event.agentInvoked && typeof event.respondWith === "function")
       event.respondWith(work);
   });
