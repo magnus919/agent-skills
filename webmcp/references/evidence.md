@@ -1,10 +1,8 @@
 # Evidence and update log · 2026-12-30
 
-Question: what can an author publish, which callers see it, what runs, and
-what survives failure? Searched WebMCP, Web Model Context Protocol, declarative
-forms, implementation status and DevTools debugging. Compared API algorithms
-with implementer guides and a controlled fixture. Excluded third-party bridges,
-marketing estimates and demos as evidence of interoperable behavior.
+Compared draft algorithms, implementation guides and a controlled fixture.
+Searches covered WebMCP, declarative forms, implementation status and
+DevTools debugging. Excluded bridges and demos as interoperability evidence.
 
 | Source | What it establishes | Limit |
 | --- | --- | --- |

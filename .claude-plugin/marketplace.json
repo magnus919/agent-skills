@@ -1911,7 +1911,7 @@
         "./webmcp"
       ],
       "strict": false,
-      "description": "Implement, review, test and troubleshoot WebMCP (Web Model Context Protocol) tools on web pages and their in-page consumers. Use for document.modelContext, navigator.modelContext migration, window.toolManager, ToolSource, registerTool, toolname forms, toolautosubmit, iframe exposure and agent discovery failures. Do not use for standalone MCP servers, MCP Apps, browser control over MCP, generic UI automation or ordinary forms without agent integration."
+      "description": "Implement and debug WebMCP (Web Model Context Protocol) page tools and callers. Use for document.modelContext, navigator.modelContext migration, window.toolManager, ToolSource, registerTool, toolname, toolautosubmit or iframe discovery. Do not use for MCP servers, MCP Apps or generic browser automation."
     },
     {
       "name": "wonderer-methodology",

@@ -2,11 +2,9 @@
 
 ## Why Install This Skill
 
-Give an agent a reliable way to look up a shelf, fill a form for review or
-prepare a change while the person using your site stays in control.
+Let an agent look up a shelf or fill a form for human review.
 
-Browser examples and the evolving draft use different APIs. This guide helps
-you pick the right one, reproduce failures and check what a caller actually receives.
+Compare browser APIs with the draft and reproduce what callers receive.
 
 ## What You Get
 
