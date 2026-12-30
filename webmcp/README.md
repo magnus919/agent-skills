@@ -36,5 +36,5 @@ report `"chrome": false`. Each run uses a disposable profile in the current dire
 
 ## Requirements
 
-Adapter tests use Node 18+. Reading needs no setup. The probe needs Python 3.10+, writable space,
+Adapter tests use Node 20.3+. Reading needs no setup. The probe needs Python 3.10+, writable space,
 loopback access and headless Chrome. No model or account is needed.

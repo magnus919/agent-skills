@@ -30,7 +30,7 @@ service interface. A remote MCP endpoint alone cannot register page tools.
    generations by default, even for “latest Chrome”. Build one shared action
    with version-specific adapters and select one publisher per action at runtime.
    Use [read adapter](templates/compat.mjs) for same-document public reads.
-   Test its API doubles with Node 18+ and Python 3.10+ via
+   Test its API doubles with Node 20.3+ and Python 3.10+ via
    `python3 -B webmcp/scripts/test_compat.py` from the repository root.
    For draft conformance or migration read
    [draft](references/draft.md). For Chrome producers, consumers or frameworks

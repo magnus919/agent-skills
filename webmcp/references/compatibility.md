@@ -84,7 +84,8 @@ const binding = await publishRead(window, {
   disable that shim in your integration or pass only the known native owners.
   Do not patch platform globals.
 - Name-based cleanup assumes unique, exclusive ownership. Retire before
-  remounting. If signal options are silently ignored, do not keep publishing
+  remounting. Pass the combined AbortSignal to cancellable reads. The adapter
+  requires AbortSignal.any when an invocation signal is supplied. If signal options are silently ignored, do not keep publishing
   duplicates. Hold that profile out of rollout until teardown works.
 - Registration failure, denied policy or an uncertain dispatch is a stop
   condition. Never spray registrations into every namespace. Test another

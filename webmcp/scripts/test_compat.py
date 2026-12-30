@@ -9,7 +9,7 @@ class CompatibilityTest(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "Node required for adapter tests")
     def test_generations(self):
         subprocess.run(["node", "--input-type=module"], cwd=Path(__file__).resolve().parents[1],
-                       check=True, text=True, input=r"""
+                       check=True, timeout=15, text=True, input=r"""
 import assert from "node:assert/strict";
 import {publishRead, invokeRead} from "./templates/compat.mjs";
 const action = {name:"echo", description:"Return n", inputSchema:{type:"object"},
@@ -40,6 +40,19 @@ for (const family of ["draft", "document", "navigator", "named"]) {
   else assert.ok((options ?? tool).signal.aborted);
   await assert.rejects(tool.execute({}),{name:"AbortError"});
 }
+let legacyTool, tries=0;
+const legacy = {registerTool(t){legacyTool=t},unregisterTool(){
+  if (++tries === 1) throw Error("cleanup failed");
+}};
+const slow = await publishRead({navigator:{modelContext:legacy}}, {...action,
+  read: (_,signal) => new Promise((resolve,reject) =>
+    signal.addEventListener("abort",()=>reject(signal.reason),{once:true}))});
+const controller = new AbortController();
+const pending = legacyTool.execute({}, {signal:controller.signal});
+assert.throws(()=>slow.dispose(),/cleanup failed/);
+await assert.rejects(pending,{name:"AbortError"});
+slow.dispose(); slow.dispose();
+assert.equal(tries,2);
 let count=0;
 const fail = {registerTool(){throw Error("denied")}};
 const ok = {registerTool(){count++}};

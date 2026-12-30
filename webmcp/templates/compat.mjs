@@ -19,7 +19,8 @@ export async function publishRead(win, action, {preferDraft = false} = {}) {
   const execute = async (input, {signal} = {}) => {
     owner.signal.throwIfAborted();
     signal?.throwIfAborted();
-    const value = await read(input, signal);
+    const active = signal ? AbortSignal.any([owner.signal, signal]) : owner.signal;
+    const value = await read(input, active);
     owner.signal.throwIfAborted();
     signal?.throwIfAborted();
     return value;
@@ -33,10 +34,12 @@ export async function publishRead(win, action, {preferDraft = false} = {}) {
     if (named) await api.registerTool(tool);
     else await api.registerTool(tool, {signal: owner.signal});
   }
+  let removed = false;
   return {family, api, dispose() {
-    if (owner.signal.aborted) return;
+    if (removed) return;
     owner.abort();
     if (named) api.unregisterTool(name);
+    removed = true;
   }};
 }
 
