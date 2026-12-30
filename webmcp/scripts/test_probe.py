@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from probe import verdict
+from probe import verdict, validate_report
 
 
 class ProbeTest(unittest.TestCase):
@@ -12,6 +12,12 @@ class ProbeTest(unittest.TestCase):
                      result={"shelf": 9}, removed=True)
         self.assertTrue(verdict(valid))
         self.assertTrue(verdict(dict(valid, result='{"shelf":9}')))
+        for invalid in [None, [], dict(valid, tools=None), dict(valid, tools=["a", 1]),
+                        dict(valid, tools="find_shelf lookup_shelf"),
+                        *(dict(valid, **{k:"false"}) for k in ("secure","registered","removed"))]:
+            with self.assertRaises(ValueError):
+                validate_report(invalid)
+            self.assertFalse(verdict(invalid))
         for key in valid:
             self.assertFalse(verdict({k:v for k,v in valid.items() if k != key}))
         for change in [dict(result="bad"), dict(result={"shelf": 7}),

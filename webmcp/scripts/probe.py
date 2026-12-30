@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exercise only the bundled local document in a fresh Chromium profile."""
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 import argparse
 from queue import Queue, Empty
@@ -10,7 +10,22 @@ import subprocess
 import tempfile
 
 
+def validate_report(data):
+    if not isinstance(data, dict):
+        raise ValueError("expected a report object")
+    for key in ("secure", "chrome", "draft", "registered", "removed"):
+        if key in data and type(data[key]) is not bool:
+            raise ValueError(f"expected boolean {key}")
+    tools = data.get("tools", [])
+    if not isinstance(tools, list) or not all(isinstance(name, str) for name in tools):
+        raise ValueError("expected a list of tool names")
+
+
 def verdict(data):
+    try:
+        validate_report(data)
+    except ValueError:
+        return False
     result = data.get("result")
     if isinstance(result, str):
         try:
@@ -31,10 +46,18 @@ def main():
     reports = Queue()
 
     class Lab(BaseHTTPRequestHandler):
+        timeout = 3
+
         def do_POST(self):
             if self.path != "/report" or self.headers.get("Origin") != url.rstrip("/"):
                 return self.send_error(403)
-            reports.put(self.rfile.read(min(8192, int(self.headers["Content-Length"]))))
+            length = self.headers.get("Content-Length", "")
+            if not length.isascii() or not length.isdigit() or len(length) > 4 or int(length) > 8192:
+                return self.send_error(400)
+            body = self.rfile.read(int(length))
+            if len(body) != int(length):
+                return self.send_error(400)
+            reports.put(body)
             self.send_response(204)
             self.end_headers()
 
@@ -50,7 +73,7 @@ def main():
             pass
 
     try:
-        with HTTPServer(("127.0.0.1", 0), Lab) as server, tempfile.TemporaryDirectory(dir=".") as profile:
+        with ThreadingHTTPServer(("127.0.0.1", 0), Lab) as server, tempfile.TemporaryDirectory(dir=".") as profile:
             url = f"http://127.0.0.1:{server.server_port}/"
             Thread(target=server.serve_forever, daemon=True).start()
             cmd = [str(args.chrome.resolve()), "--headless", "--no-first-run",
@@ -62,6 +85,7 @@ def main():
                 with subprocess.Popen(cmd + [url + "#test"], stderr=subprocess.DEVNULL) as child:
                     try:
                         data = json.loads(reports.get(timeout=15))
+                        validate_report(data)
                     except Empty:
                         raise ValueError("no lab report within 15 seconds")
                     finally:
