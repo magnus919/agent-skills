@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>WebMCP shelf lab</title>
+<h1>Find a shelf</h1>
+<form toolname="find_shelf" tooldescription="Fill a shelf lookup for review. No inventory changes.">
+<label>Section <select name="section" required>
+<option value="art">Art</option><option value="maps">Maps</option>
+</select></label>
+<button>Find</button> <button type="reset">Reset</button>
+</form>
+<output aria-live="polite"></output>
+<pre id="report">pending</pre>
+<script type="module">
+const form = document.querySelector('form');
+function lookup(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input) ||
+      Object.keys(input).length !== 1 || !Object.hasOwn(input, 'section') ||
+      !['art', 'maps'].includes(input.section)) throw new TypeError('Choose art or maps');
+  return {shelf: input.section === 'art' ? 7 : 9};
+}
+form.onreset = form.onchange = () => { document.querySelector('output').textContent = ''; };
+form.onsubmit = event => {
+  event.preventDefault();
+  const result = lookup(Object.fromEntries(new FormData(form)));
+  document.querySelector('output').textContent = 'Shelf ' + result.shelf;
+  if (event.agentInvoked) event.respondWith(Promise.resolve(result));
+};
+const api = document.modelContext;
+const owner = new AbortController();
+const status = {secure:isSecureContext, draft:!!window.toolManager, chrome:!!api};
+try {
+  if (api?.registerTool) {
+    await api.registerTool({
+      name:'lookup_shelf', description:'Read the shelf number immediately for one section.',
+      inputSchema:{type:'object', properties:{section:{type:'string',enum:['art','maps']}},
+                   required:['section'], additionalProperties:false},
+      outputSchema:{type:'object', properties:{shelf:{type:'integer'}}, required:['shelf']},
+      annotations:{readOnlyHint:true},
+      async execute(input, {signal} = {}) {
+        signal?.throwIfAborted();
+        return lookup(input);
+      }
+    }, {signal:owner.signal});
+    status.registered = true;
+    if (api.getTools && api.executeTool) {
+      const tools = await api.getTools();
+      status.tools = tools.map(t => t.name);
+      const tool = tools.find(t => t.name === 'lookup_shelf' && (t.source ?? t.window) === window);
+      if (!tool) throw new Error('No lookup_shelf handle for this window');
+      status.fields = Object.getOwnPropertyNames(Object.getPrototypeOf(tool));
+      status.result = await api.executeTool(tool, {section:'maps'});
+      if (location.hash === '#test') {
+        owner.abort();
+        const remaining = (await api.getTools()).map(t => t.name);
+        status.removed = !remaining.includes('lookup_shelf') && remaining.includes('find_shelf');
+      }
+    }
+  }
+} catch (error) { status.error = error.name + ' ' + error.message; }
+document.querySelector('#report').textContent = JSON.stringify(status);
+</script>

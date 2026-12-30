@@ -277,7 +277,8 @@
         "terraform",
         "three",
         "traefik",
-        "vite"
+        "vite",
+        "webmcp"
       ]
     },
     {

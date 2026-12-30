@@ -1905,6 +1905,15 @@
       "description": "Design, build, and review accessible web interfaces with native semantics, keyboard and focus behavior, forms and recovery, responsive input, motion, assistive-technology testing, and WCAG 2.2-informed evidence. Use for a11y, WCAG, ARIA, screen-reader, keyboard, focus, dialog, form, widget, or accessibility review work across frameworks. Do not use this skill for unrelated requests; route to the nearest named specialist."
     },
     {
+      "name": "webmcp",
+      "source": "./",
+      "skills": [
+        "./webmcp"
+      ],
+      "strict": false,
+      "description": "Implement and debug WebMCP (Web Model Context Protocol) page tools and callers. Use for document.modelContext, navigator.modelContext migration, window.toolManager, ToolSource, registerTool, toolname, toolautosubmit or iframe discovery. Do not use for MCP servers, MCP Apps or generic browser automation."
+    },
+    {
       "name": "wonderer-methodology",
       "source": "./",
       "skills": [

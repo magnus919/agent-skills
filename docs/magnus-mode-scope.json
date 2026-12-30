@@ -843,6 +843,10 @@
     "scope": "route",
     "description_sha256": "07365a866f14181fffea6188f6271b66c6f3d03dc237d9b61e296c6fbc1002bc"
   },
+  "webmcp": {
+    "scope": "route",
+    "description_sha256": "0a8185b418f82ac4140960e17b995be025b1c91da33358532fb76b0588b9a488"
+  },
   "wonderer-methodology": {
     "scope": "unrelated",
     "description_sha256": "817036a78764d62cadc98c9cba12704bea2f8dfd62cf65e8d9507b50425dbe59"

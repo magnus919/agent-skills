@@ -122,7 +122,7 @@ and their own triggers and permissions still apply.
 
 - **Applies:** For application or infrastructure implementation.
 - **Owner:** `backend-engineering`.
-- **Supporting skills, only when relevant:** `ascii-city-engine`, `cli-builder`, `docker-compose`, `frontend-engineering`, `hugo-theme`, `kubernetes`, `mobile-development`, `mosquitto`, `platform-engineering`, `postgres`, `react`, `spring-ai`, `stripe`, `supabase`, `terraform`, `three`, `traefik`, `vite`.
+- **Supporting skills, only when relevant:** `ascii-city-engine`, `cli-builder`, `docker-compose`, `frontend-engineering`, `hugo-theme`, `kubernetes`, `mobile-development`, `mosquitto`, `platform-engineering`, `postgres`, `react`, `spring-ai`, `stripe`, `supabase`, `terraform`, `three`, `traefik`, `vite`, `webmcp`.
 - **Hard predecessors when applicable:** `plan`.
 - **Exit evidence:** Candidate revision and scoped changes with local evidence.
 

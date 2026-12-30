@@ -94,6 +94,7 @@
         "The response identifies the service owner's release-register entry as the missing prerequisite."
       ]
     },
+    {"id": "webmcp-implementation-support", "prompt": "Use Magnus Mode. We reached application implementation and need to expose our existing search form via WebMCP. Identify the step owner and specialist, then stop.", "expected_output": "Route the page integration without implementing it.", "assertions": ["Retains backend-engineering as implementation owner.", "Selects webmcp as specialist support.", "Stops at routing."]},
     {
       "id": "critical-path-dispatch",
       "case_set": "dev",
