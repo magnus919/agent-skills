@@ -1,3 +1,5 @@
+from queue import Queue
+from unittest.mock import Mock
 import runpy
 import unittest
 from pathlib import Path
@@ -8,6 +10,12 @@ validate_report = probe["validate_report"]
 
 
 class ProbeTest(unittest.TestCase):
+    def test_browser_exit(self):
+        child = Mock()
+        child.poll.return_value = 7
+        with self.assertRaisesRegex(ValueError, "status 7"):
+            probe["wait_report"](child, Queue())
+
     def test_contract(self):
         valid = dict(secure=True, registered=True, tools=["find_shelf", "lookup_shelf"],
                      result={"shelf": 9}, removed=True)

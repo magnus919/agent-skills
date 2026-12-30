@@ -51,7 +51,8 @@ try {
       status.result = await api.executeTool(tool, {section:'maps'});
       if (location.hash === '#test') {
         owner.abort();
-        status.removed = !(await api.getTools()).some(t => t.name === 'lookup_shelf');
+        const remaining = (await api.getTools()).map(t => t.name);
+        status.removed = !remaining.includes('lookup_shelf') && remaining.includes('find_shelf');
       }
     }
   }

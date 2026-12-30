@@ -9,6 +9,7 @@ import secrets
 from pathlib import Path
 import subprocess
 import tempfile
+import time
 
 
 def validate_report(data):
@@ -41,6 +42,18 @@ def verdict(data):
                 and "find_shelf" in data.get("tools", [])
                 and "lookup_shelf" in data["tools"] and result == {"shelf": 9}
                 and data.get("removed") and "error" not in data)
+
+
+def wait_report(child, reports):
+    deadline = time.monotonic() + 15
+    while time.monotonic() < deadline:
+        try:
+            return reports.get(timeout=0.1)
+        except Empty:
+            code = child.poll()
+            if code is not None:
+                raise ValueError(f"browser exited before reporting (status {code})")
+    raise ValueError("no lab report within 15 seconds")
 
 
 def main():
@@ -90,11 +103,9 @@ def main():
             try:
                 with subprocess.Popen(cmd + [url.rstrip("/") + route + "#test"], stderr=subprocess.DEVNULL) as child:
                     try:
-                        data = json.loads(reports.get(timeout=15))
+                        data = json.loads(wait_report(child, reports))
                         validate_report(data)
                         passed = verdict(data)
-                    except Empty:
-                        raise ValueError("no lab report within 15 seconds")
                     finally:
                         child.terminate()
                         try:
