@@ -19,8 +19,7 @@ class ProbeTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_report(invalid)
             self.assertFalse(verdict(invalid))
-        with self.assertRaises(ValueError):
-            verdict(dict(valid, result="[" * 3000 + "]" * 3000))
+        self.assertFalse(verdict(dict(valid, result="[" * 3000 + "]" * 3000)))
         for key in valid:
             self.assertFalse(verdict({k:v for k,v in valid.items() if k != key}))
         for change in [dict(result="bad"), dict(result={"shelf": 7}),

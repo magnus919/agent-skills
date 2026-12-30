@@ -30,7 +30,7 @@ def verdict(data):
     result = data.get("result")
     if isinstance(result, str):
         if len(result) > 256:
-            raise ValueError("oversized shelf result")
+            return False
         try:
             result = json.loads(result)
         except RecursionError as exc:
