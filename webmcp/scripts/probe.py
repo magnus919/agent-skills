@@ -86,12 +86,13 @@ def main():
             self.send_response(200)
             self.send_header("Content-Type", "text/html")
             self.end_headers()
-            self.wfile.write((Path(__file__).resolve().parents[1] / "templates/lab.html").read_bytes())
+            self.wfile.write(fixture)
 
         def log_message(self, *args):
             pass
 
     try:
+        fixture = (Path(__file__).resolve().parents[1] / "templates/lab.html").read_bytes()
         with ThreadingHTTPServer(("127.0.0.1", 0), Lab) as server, tempfile.TemporaryDirectory(dir=".") as profile:
             url = f"http://127.0.0.1:{server.server_port}/"
             Thread(target=server.serve_forever, daemon=True).start()
@@ -101,7 +102,7 @@ def main():
             if args.experimental:
                 cmd.append("--enable-features=WebMCPTesting,WebMCP,WebMCPDeclarative")
             try:
-                with subprocess.Popen(cmd + [url.rstrip("/") + route + "#test"], stderr=subprocess.DEVNULL) as child:
+                with subprocess.Popen(cmd + [url.rstrip("/") + route + "#test"], stdout=subprocess.DEVNULL) as child:
                     try:
                         data = json.loads(wait_report(child, reports))
                         validate_report(data)
