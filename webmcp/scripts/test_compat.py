@@ -46,13 +46,21 @@ const legacy = {registerTool(t){legacyTool=t},unregisterTool(){
 }};
 const slow = await publishRead({navigator:{modelContext:legacy}}, {...action,
   read: (_,signal) => new Promise((resolve,reject) =>
-    signal.addEventListener("abort",()=>reject(signal.reason),{once:true}))});
+    signal.addEventListener("abort",()=>{slow.dispose();reject(signal.reason)},{once:true}))});
 const controller = new AbortController();
 const pending = legacyTool.execute({}, {signal:controller.signal});
 assert.throws(()=>slow.dispose(),/cleanup failed/);
 await assert.rejects(pending,{name:"AbortError"});
 slow.dispose(); slow.dispose();
 assert.equal(tries,2);
+let partial;
+await assert.rejects(publishRead({document:{modelContext:{async registerTool(t){
+  partial=t; throw Error("partial");
+}}}},action), /partial/);
+await assert.rejects(partial.execute({}),{name:"AbortError"});
+const safe=await publishRead({document:{modelContext:{registerTool(){}}},
+  get toolManager(){throw Error("unused")}},action);
+safe.dispose();
 let count=0;
 const fail = {registerTool(){throw Error("denied")}};
 const ok = {registerTool(){count++}};
