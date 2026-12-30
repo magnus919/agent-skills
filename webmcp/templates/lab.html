@@ -58,5 +58,4 @@ try {
   }
 } catch (error) { status.error = error.name + ' ' + error.message; }
 document.querySelector('#report').textContent = JSON.stringify(status);
-if (location.hash === '#test') await fetch('report', {method:'POST',body:JSON.stringify(status)});
 </script>

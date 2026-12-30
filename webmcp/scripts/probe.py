@@ -6,6 +6,8 @@ import argparse
 from queue import Queue, Empty
 import json
 import secrets
+import os
+import signal
 from pathlib import Path
 import subprocess
 import tempfile
@@ -93,6 +95,8 @@ def main():
 
     try:
         fixture = (Path(__file__).resolve().parents[1] / "templates/lab.html").read_bytes()
+        fixture = fixture.replace(b"</script>", b"""await fetch('report',{method:'POST',
+            credentials:'omit',redirect:'error',body:JSON.stringify(status)});</script>""")
         with ThreadingHTTPServer(("127.0.0.1", 0), Lab) as server, tempfile.TemporaryDirectory(dir=".") as profile:
             url = f"http://127.0.0.1:{server.server_port}/"
             Thread(target=server.serve_forever, daemon=True).start()
@@ -102,7 +106,7 @@ def main():
             if args.experimental:
                 cmd.append("--enable-features=WebMCPTesting,WebMCP,WebMCPDeclarative")
             try:
-                with subprocess.Popen(cmd + [url.rstrip("/") + route + "#test"], stdout=subprocess.DEVNULL) as child:
+                with subprocess.Popen(cmd + [url.rstrip("/") + route + "#test"], start_new_session=True, stdout=subprocess.DEVNULL) as child:
                     try:
                         data = json.loads(wait_report(child, reports))
                         validate_report(data)
@@ -112,7 +116,10 @@ def main():
                         try:
                             child.wait(timeout=5)
                         except subprocess.TimeoutExpired:
-                            child.kill()
+                            if os.name == "posix":
+                                os.killpg(child.pid, signal.SIGKILL)
+                            else:
+                                child.kill()
             finally:
                 server.shutdown()
     except (OSError, ValueError, RecursionError, subprocess.SubprocessError) as exc:
