@@ -25,3 +25,8 @@ def test_delivery_rate(rate):
     pcm = encode("-f", "lavfi", "-i", f"sine=r={rate}:d=1", "-af",
                  "aformat=sample_rates=48000", "-f", "s16le", "-")
     assert len(pcm) == 48000 * 2
+
+
+def test_video_without_sound():
+    encode("-xerror", "-f", "lavfi", "-i", "testsrc2=d=0.2",
+           "-map", "0:V?", "-map", "0:a?", "-f", "null", "-")

@@ -5,13 +5,13 @@
 Start with `ffprobe`, then make selection explicit. For scripts, use JSON and fail if the expected stream is absent. For a simple conversion:
 
 ```sh
-ffmpeg -i input.mov -map 0:v:0 -map 0:a:0 -c:v libx264 -c:a aac output.mp4
+ffmpeg -n -i input.mov -map 0:v:0 -map 0:a:0 -c:v libx264 -c:a aac output.mp4
 ```
 
 For a compatible remux:
 
 ```sh
-ffmpeg -i input.mkv -map 0 -c copy output.mp4
+ffmpeg -n -i input.mkv -map 0 -c copy output.mp4
 ```
 
 Do not call remuxing a conversion of the encoded media. It changes packaging only.
@@ -26,7 +26,7 @@ Decision rule:
 - **Stream copy (`-c copy`):** packets cannot be decoded and discarded, so output starts at the packet boundary the demuxer lands on — typically the keyframe at or before the target. Accept keyframe-aligned cuts and verify the actual start time with `ffprobe`, or re-encode for frame accuracy.
 
 ```sh
-ffmpeg -ss 00:01:00 -i input.mp4 -t 00:00:20 -c copy quick-cut.mp4
+ffmpeg -n -ss 00:01:00 -i input.mp4 -map 0:V:0 -map '0:a:0?' -t 00:00:20 -c copy quick-cut.mp4
 ```
 
 Stream-copy cuts may begin on keyframe boundaries and can preserve awkward timestamps. Re-encode when frame-accurate filtering or predictable normalization is more important than speed.
@@ -53,7 +53,7 @@ Metadata can be copied, mapped, or rewritten. FFmpeg's format documentation desc
 
 For subtitles, choose between preserving the stream and rendering pixels — they are different deliverables:
 
-- **Copy (`-c:s copy` or an explicit subtitle codec)** when the text should remain selectable, restylable, or removable and the target container supports the subtitle codec. Matroska accepts text (SRT/ASS) and bitmap (PGS/DVB) subtitles; MP4 text tracks use `mov_text`, so remuxing SRT into MP4 typically requires `-c:s mov_text`, and bitmap subtitles generally do not fit MP4. Verify with `ffprobe` that the subtitle stream survived.
+- **Preserve selectable tracks** (copy with `-c:s copy` or transcode with an explicit subtitle encoder) when the text should remain selectable, restylable, or removable and the target container supports the subtitle codec. Matroska accepts text (SRT/ASS) and bitmap (PGS/DVB) subtitles; MP4 text tracks use `mov_text`, so remuxing SRT into MP4 typically requires `-c:s mov_text`, and bitmap subtitles generally do not fit MP4. Verify with `ffprobe` that the subtitle stream survived.
 - **Burn in (`subtitles=` or `ass=` filter)** when the video must render identically in players that ignore subtitle tracks. This requires a build with libass (confirm with `ffmpeg -filters` or `scripts/ffmpeg-preflight --filter subtitles`), decodes and re-encodes the video, and fixes styling at encode time.
 
 Never assume a copied subtitle stream will survive into the target container; probe the output and confirm the intended track count.

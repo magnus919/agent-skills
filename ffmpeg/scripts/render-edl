@@ -122,8 +122,10 @@ def validate_events(
             )
         input_index = sources[asset_id]["input_index"]
         for stream_ref in stream_refs:
+            if not re.fullmatch(r"(?:0|[1-9][0-9]{0,8}):[vVa]:(?:0|[1-9][0-9]{0,8})", stream_ref):
+                fail("invalid_stream_ref", "use input:v|V|a:ordinal with unpadded decimal indices")
             prefix = stream_ref.split(":", 1)[0]
-            if prefix.isdigit() and int(prefix) != input_index:
+            if prefix != str(input_index):
                 fail(
                     "stream_ref_input_mismatch",
                     f"event {index} stream reference does not match its source input index",
@@ -224,9 +226,9 @@ def validate_event_mapping(events: list[dict[str, Any]], mapping: list[str]) -> 
                 or fade.get("direction") not in ("in", "out")
                 or fade.get("curve") not in ("tri", "qsin", "hsin")
                 or not finite_number(fade.get("duration"))
-                or not 0.000001 <= fade["duration"] <= event["duration"]
+                or not 0.001 <= fade["duration"] <= event["duration"]
             ):
-                fail("invalid_audio_fade", "map audio and supply direction, curve and duration of at least one microsecond")
+                fail("invalid_audio_fade", "map audio and supply direction, curve and duration of at least one millisecond")
             start = 0 if fade["direction"] == "in" else event["duration"] - fade["duration"]
             event["fade_filter"] = (
                 f",afade=t={fade['direction']}:st={fade_time(start)}"
@@ -235,8 +237,6 @@ def validate_event_mapping(events: list[dict[str, Any]], mapping: list[str]) -> 
         for kind in mapping:
             choices = []
             for ref in event["stream_refs"]:
-                if not re.fullmatch(r"[0-9]+:[vVa]:[0-9]+", ref):
-                    fail("invalid_stream_ref", "expected input:v|V|a:ordinal")
                 if ref.split(":")[1].lower() == kind[0]:
                     choices.append(ref)
             if len(choices) != 1:
@@ -420,12 +420,16 @@ def concat_demuxer_plan(
         if not isinstance(stream, dict) or stream.get("codec_type") not in ("video", "audio"):
             fail("invalid_signature", "copy planner supports only audio/video streams")
         video = stream["codec_type"] == "video"
-        keys = ["codec_name", "time_base", "initialization"]
-        keys += ["width", "height", "pix_fmt", "r_frame_rate"] if video else ["sample_rate", "channel_layout", "sample_fmt"]
-        if any(not isinstance(stream.get(k), (str, int)) or not str(stream[k]).strip() for k in keys):
-            fail("invalid_signature", "missing codec or initialization evidence")
+        keys = ["codec_name", "pix_fmt"] if video else ["codec_name", "channel_layout", "sample_fmt"]
+        if any(not isinstance(stream.get(k), str) or not stream[k].strip() for k in keys):
+            fail("invalid_signature", "missing codec parameters")
+        if any(not re.fullmatch(r"[1-9][0-9]*", str(stream.get(k)))
+               for k in (("width", "height") if video else ("sample_rate",))):
+            fail("invalid_signature", "dimensions and sample rates must be positive integers")
+        if not re.fullmatch(r"none|SHA256:[a-fA-F0-9]{64}", str(stream.get("initialization"))):
+            fail("invalid_signature", "retain ffprobe SHA256 extradata hash or explicit none")
         for key in ("time_base", "r_frame_rate") if video else ("time_base",):
-            if not re.fullmatch(r"[1-9][0-9]*/[1-9][0-9]*", str(stream[key])):
+            if not re.fullmatch(r"[1-9][0-9]*/[1-9][0-9]*", str(stream.get(key))):
                 fail("invalid_signature", "retain exact positive rational timing fields")
     for event in events:
         if not isinstance(event.get("boundary_ref"), str) or not event["boundary_ref"].strip():
@@ -434,9 +438,14 @@ def concat_demuxer_plan(
             fail("unverified_stream_copy_boundary", "verify video keyframes")
         for kind in mapping:
             _, selector, ordinal = event[kind + "_ref"].split(":")
-            matches = [s for s in streams if s["codec_type"] == kind and
-                       (selector != "V" or s.get("attached_pic") == 0)]
-            if int(ordinal) >= len(matches):
+            candidates = [s for s in streams if s["codec_type"] == kind]
+            if selector == "V":
+                if any(type(s.get("attached_pic")) is not int or s["attached_pic"] not in (0, 1)
+                       for s in candidates):
+                    fail("invalid_signature", "V requires attached_pic flags for every video")
+                if any(s["attached_pic"] for s in candidates):
+                    fail("copy_artwork", "use decoded V selection when artwork is present")
+            if int(ordinal) >= len(candidates):
                 fail("missing_copy_track", "selected stream absent from signature")
     if any(document["output"].get(kind) for kind in ("video", "audio")):
         fail("copy_transform", "remove encoder and transformation settings for copy")

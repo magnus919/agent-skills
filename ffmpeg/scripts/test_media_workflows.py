@@ -393,6 +393,18 @@ def test_render_edl_concat_demuxer_requires_matching_probed_signatures(tmp_path:
         write_json(edl, document)
         assert error_code(run_script("render-edl", str(edl), "--strategy", "concat-demuxer")) == code
 
+    video = signature["streams"][0]
+    for key, bad in (("width", -1), ("initialization", "label"), ("time_base", None)):
+        old = video[key]
+        video[key] = bad
+        reject("invalid_signature")
+        video[key] = old
+    for i, event in enumerate(document["events"]):
+        event["stream_refs"][0] = f"{i}:V:0"
+    reject("invalid_signature")
+    video["attached_pic"] = 1
+    reject("copy_artwork")
+    video["attached_pic"] = 0
     document["output"]["video"] = {"fps": 25}
     reject("copy_transform")
     document["output"].pop("video")
@@ -1201,6 +1213,10 @@ def test_track_choice(tmp_path):
     refs.append("0:a:0")
     assert error_code(plan()) == "missing_mapped_stream_ref"
     refs.pop()
+    refs[1] = "00:a:1"
+    assert error_code(plan()) == "invalid_stream_ref"
+    refs[1] = "1:a:1"
+    assert error_code(plan()) == "stream_ref_input_mismatch"
     refs[1] = "0:a:1?"
     assert error_code(plan()) == "invalid_stream_ref"
 
@@ -1243,7 +1259,7 @@ def test_explicit_fade(tmp_path):
     assert error_code(plan("--strategy", "concat-demuxer")) == "copy_audio_fade"
     treatment["audio_fade"]["duration"] = 0.1000109
     assert ":d=0.100011:" in json.loads(plan().stdout)["filter_complex"]
-    treatment["audio_fade"]["duration"] = 0.0000001
+    treatment["audio_fade"]["duration"] = 0.000001
     assert error_code(plan()) == "invalid_audio_fade"
     treatment["audio_fade"]["duration"] = 2
     assert error_code(plan()) == "invalid_audio_fade"

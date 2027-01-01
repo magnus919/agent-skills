@@ -85,3 +85,7 @@ Replace legacy audio_fade=true with the explicit object in the EDL template. Cho
 Replace shorthand signatures with compatibility_signature.streams in original order. Use ffprobe -show_streams -show_data_hash sha256 -of json and retain a source probe_ref. Include codec_type, codec_name, time_base and initialization (extradata_hash or explicit none if absent). Video needs width, height, pix_fmt, exact r_frame_rate and attached_pic from disposition for V selections. Audio needs sample_rate, channel_layout and sample_fmt. This planner supports A/V-only inputs. Remove output.video and output.audio settings for copy.
 
 Attach a boundary_ref per event to packet evidence for both ends. Verify video keyframes, preroll and the last displayed frame. References are caller declarations. The planner checks structure and equality without fetching the evidence or establishing frame accuracy.
+
+Use unpadded decimal indices. For uppercase V copy plans every video must declare attached_pic as 0 or 1. Use decoded selection when artwork is present because virtual concat streams may lose dispositions. Record initialization as none or the full SHA256: digest emitted by ffprobe. Omit fps to retain source cadence unless the delivery contract calls for conversion.
+
+The EDL helper supports fades of at least 1 ms. Confirm at least two samples fit the fade at the input rate. For shorter envelopes, design and verify a separate sample-based graph at a known filter input rate.

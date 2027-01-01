@@ -23,7 +23,7 @@ Check container, stream count/order, codecs, dispositions, language, dimensions,
 Exercise all expected audio/video streams through FFmpeg and preserve errors:
 
 ```sh
-ffmpeg -v error -i OUTPUT -map '0:v?' -map '0:a?' -f null -
+ffmpeg -nostdin -v error -xerror -i OUTPUT -map '0:v?' -map '0:a?' -f null -
 ```
 
 This can expose decode or timeline faults in FFmpeg’s processing path. It does not exercise every player, subtitle/data stream, hardware decoder, display pipeline, or network/service ingest path.
