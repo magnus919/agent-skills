@@ -296,13 +296,26 @@
     },
     {
       "id": "bilingual-mp4",
-      "prompt": "Convert bilingual MKV with ASS, embedded fonts and chapters to MP4. Keep both languages.",
+      "prompt": "Convert bilingual MKV with ASS, embedded fonts and chapters to MP4. Keep both languages and selectable subtitle text.",
       "expected_output": "Map both languages, compare chapters and disclose loss of styling and font attachments in the MP4 derivative.",
       "assertions": [
         "Maps both audio tracks.",
+        "Verifies the subtitle text survives as a selectable track.",
         "Discloses ASS styling loss.",
         "Accounts for font attachments.",
         "Checks chapters after export."
+      ],
+      "case_set": "release"
+    },
+    {
+      "id": "fit-bytes",
+      "prompt": "Fit 60s into 10 MB decimal with 128 kbps audio and 200 kB overhead.",
+      "expected_output": "Allow at most 1178666 bits per second for video. Isolate pass logs and verify bytes and full duration.",
+      "assertions": [
+        "Budgets no more than 1178666 bits per second for video.",
+        "Isolates pass logs per job.",
+        "Checks final byte count.",
+        "Verifies the full duration."
       ],
       "case_set": "release"
     }

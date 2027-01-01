@@ -55,3 +55,17 @@ def test_alternate_audio(tmp_path):
     tracks = probe(output, "-show_streams")["streams"]
     assert [(s["tags"]["language"], s["disposition"]["default"]) for s in tracks] == [
         ("spa", 1), ("eng", 0)]
+
+
+def test_two_pass(tmp_path):
+    if "libx264 " not in subprocess.check_output(["ffmpeg", "-hide_banner", "-encoders"], text=True):
+        pytest.skip("no x264")
+    output = tmp_path / "small.mp4"
+    common = ["-f", "lavfi", "-i", "testsrc2=s=160x120:d=2:r=25", "-map", "0:V:0",
+              "-c:v", "libx264", "-b:v", "120k", "-passlogfile", tmp_path / "private"]
+    encode(*common, "-pass", "1", "-f", "null", "-")
+    encode(*common, "-pass", "2", output)
+    assert output.stat().st_size <= 50000
+    assert float(probe(output, "-show_format")["format"]["duration"]) == 2
+    encode("-i", output, *common[:4], "-filter_complex",
+           "[0:v][1:v]ssim=shortest=1[q]", "-map", "[q]", "-f", "null", "-")

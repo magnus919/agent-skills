@@ -127,3 +127,4 @@ Finish only when the requested artifact exists at a new path, required probes an
 
 - For packet order, VFR and visible cut boundaries read `references/timestamp-inspection.md`.
 - For languages, dispositions, chapters and attachments read `references/track-preservation.md`.
+- For file-size targets, two-pass bitrate and quality comparison read `references/size-and-quality.md`.
