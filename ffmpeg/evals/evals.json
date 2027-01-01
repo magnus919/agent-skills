@@ -196,6 +196,16 @@
         "keeps technical findings separate from attributed editorial approval"
       ],
       "case_set": "release"
+    },
+    {
+      "id": "silence-cli",
+      "prompt": "Give an audio-inspect command to flag pauses below -50dB in talk.wav.",
+      "expected_output": "Measure silence with the requested threshold.",
+      "assertions": [
+        "Binds the negative value with --silence-threshold=-50dB.",
+        "Requests silence measurement explicitly."
+      ],
+      "case_set": "release"
     }
   ]
 }
