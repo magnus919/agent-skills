@@ -130,3 +130,4 @@ Finish only when the requested artifact exists at a new path, required probes an
 - For file-size targets, two-pass bitrate and quality comparison read `references/size-and-quality.md`.
 - For rotation, aspect ratio, HDR and animated images read `references/picture-delivery.md`.
 - For Annex B, ADTS and packet filters read `references/bitstream-packaging.md`.
+- For local adaptive HLS and DASH delivery read `references/local-streaming.md`.

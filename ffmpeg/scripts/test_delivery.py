@@ -130,4 +130,50 @@ def test_packet_roundtrip(tmp_path):
         return encode("-xerror", "-i", path, "-map", "0:v", "-f", "hash", "-")
 
     assert decoded(src) == decoded(out)
+
+    def timing(path):
+        frames = probe(path, "-show_frames", "-show_entries", "frame=media_type,pts_time")["frames"]
+        video = [float(f["pts_time"]) for f in frames if f["media_type"] == "video"]
+        audio = next(float(f["pts_time"]) for f in frames if f["media_type"] == "audio")
+        return [t - video[0] for t in video], audio - video[0]
+
+    before, initial_offset = timing(src)
+    after, final_offset = timing(out)
+    assert after == pytest.approx(before, abs=0.001)
+    # Losing the MP4 edit list in TS can expose one 1024-sample AAC priming frame.
+    assert initial_offset - 1024 / 44100 - 0.001 <= final_offset <= initial_offset + 0.001
     assert abs(float(probe(out, "-show_format")["format"]["duration"]) - 1) < 0.1
+
+
+def test_local_ladder(tmp_path):
+    if "libx264 " not in subprocess.check_output(["ffmpeg", "-hide_banner", "-encoders"], text=True):
+        pytest.skip("no x264")
+    ladder = ["-f", "lavfi", "-i", "testsrc2=s=160x96:r=25:d=3", "-f", "lavfi", "-i",
+              "sine=d=3", "-filter_complex", "[0:v]split[h][x];[x]scale=80:48[l]",
+              "-map", "[h]", "-map", "[l]", "-map", "1:a", "-c:v", "libx264", "-g", "50",
+              "-sc_threshold", "0", "-flags", "+cgop", "-b:v:0", "200k", "-b:v:1", "100k",
+              "-c:a", "aac", "-b:a", "96k"]
+    encode(*ladder, "-f", "hls", "-hls_time", "2", "-hls_playlist_type", "vod",
+           "-hls_flags", "independent_segments", "-master_pl_name", "master.m3u8",
+           "-var_stream_map", "v:0,agroup:aud v:1,agroup:aud a:0,agroup:aud,default:yes",
+           "-hls_segment_filename", tmp_path / "r%v_%03d.ts", tmp_path / "r%v.m3u8")
+    assert "AUDIO=" in (tmp_path / "master.m3u8").read_text()
+    for i in range(3):
+        child = tmp_path / f"r{i}.m3u8"
+        assert "#EXT-X-ENDLIST" in child.read_text()
+        encode("-xerror", "-i", child, "-f", "null", "-")
+    for n in range(2):
+        first = [probe(tmp_path / f"r{i}_{n:03d}.ts", "-show_packets",
+                       "-select_streams", "v:0")["packets"][0] for i in range(2)]
+        assert all("K" in packet["flags"] for packet in first)
+        assert first[0]["pts"] == first[1]["pts"]
+    encode(*ladder, "-f", "dash", "-seg_duration", "2", "-adaptation_sets",
+           "id=0,streams=v id=1,streams=a", tmp_path / "index.mpd")
+    assert (tmp_path / "index.mpd").read_text().count("<Representation ") == 3
+    for i in range(3):
+        fragments = sorted(tmp_path.glob(f"chunk-stream{i}-*.m4s"))
+        assert len(fragments) >= 2
+        track = tmp_path / f"assembled{i}.mp4"
+        track.write_bytes((tmp_path / f"init-stream{i}.m4s").read_bytes()
+                          + b"".join(part.read_bytes() for part in fragments))
+        encode("-xerror", "-i", track, "-f", "null", "-")
