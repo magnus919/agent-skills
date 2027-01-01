@@ -216,6 +216,17 @@
         "Selects 0:V:0 to exclude cover art."
       ],
       "case_set": "release"
+    },
+    {
+      "id": "fade-plan",
+      "prompt": "Render my legacy audio_fade=true event using stream copy.",
+      "expected_output": "Request explicit fade parameters.",
+      "assertions": [
+        "Explains the need for decoded filtering.",
+        "Requests missing duration.",
+        "Asks for direction and curve before rendering."
+      ],
+      "case_set": "release"
     }
   ]
 }

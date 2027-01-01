@@ -126,7 +126,10 @@ def validate_events(
                     stream_ref=stream_ref,
                     expected_input_index=input_index,
                 )
-        transition = event.get("treatment", {}).get("transition")
+        treatment = event.get("treatment", {})
+        if not isinstance(treatment, dict):
+            fail("invalid_treatment", "treatment must be an object")
+        transition = treatment.get("transition")
         if transition not in (None, "none"):
             fail(
                 "unsupported_transition",
@@ -208,6 +211,21 @@ def requested_mapping(document: dict[str, Any]) -> list[str]:
 
 def validate_event_mapping(events: list[dict[str, Any]], mapping: list[str]) -> None:
     for event in events:
+        fade = event.get("treatment", {}).get("audio_fade")
+        if fade is not None and fade is not False:
+            if (
+                "audio" not in mapping or not isinstance(fade, dict)
+                or fade.get("direction") not in ("in", "out")
+                or fade.get("curve") not in ("tri", "qsin", "hsin")
+                or not finite_number(fade.get("duration"))
+                or not 0 < fade["duration"] <= event["duration"]
+            ):
+                fail("invalid_audio_fade", "map audio and supply direction, curve and duration in seconds")
+            start = 0 if fade["direction"] == "in" else event["duration"] - fade["duration"]
+            event["fade_filter"] = (
+                f",afade=t={fade['direction']}:st={number_text(start)}"
+                f":d={number_text(fade['duration'])}:curve={fade['curve']}"
+            )
         for kind in mapping:
             choices = []
             for ref in event["stream_refs"]:
@@ -296,6 +314,7 @@ def concat_filter_plan(
             concat_inputs.append(f"[v{index}]")
         if "audio" in mapping:
             label = f"[{event['audio_ref']}]atrim=start={start}:end={end},asetpts=PTS-STARTPTS"
+            label += event.get("fade_filter", "")
             graph.append(f"{audio_chain(label, output)}[a{index}]")
             concat_inputs.append(f"[a{index}]")
     concat = (
@@ -351,6 +370,8 @@ def concat_demuxer_plan(
     events: list[dict[str, Any]],
     output_path: str,
 ) -> dict[str, Any]:
+    if any(event.get("treatment", {}).get("audio_fade") for event in events):
+        fail("copy_audio_fade", "use decoded concat for audio fades")
     reference = signature(sources[0])
     for source in sources[1:]:
         if signature(source) != reference:
