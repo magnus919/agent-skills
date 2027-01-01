@@ -318,6 +318,18 @@
         "Verifies the full duration."
       ],
       "case_set": "release"
+    },
+    {
+      "id": "hdr-pixels",
+      "prompt": "Can I just set bt709 tags on this PQ export for SDR playback?",
+      "expected_output": "Linearize the PQ input before tone mapping, then verify SDR signaling and decoded highlights.",
+      "assertions": [
+        "Explains why tags alone leave pixels unchanged.",
+        "Linearizes before software tone mapping.",
+        "Checks decoded highlights.",
+        "Checks output color metadata."
+      ],
+      "case_set": "release"
     }
   ]
 }

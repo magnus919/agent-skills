@@ -4,20 +4,21 @@ Ask for the exact byte limit, duration, tracks, codec constraints and playback d
 
 For a strict upload limit, use floor(8 × (limit_bytes − reserve_bytes) / duration_seconds − sum_audio_bits_per_second). Reserve muxing and other streams explicitly. For 60 seconds, 10,000,000 bytes, 200,000 reserved and 128,000 bit/s audio, budget 1,178,666 bit/s for video. Round down. If the remainder is unusable, negotiate duration, resolution or tracks. Never truncate with -fs to claim a complete file.
 
-Use a unique empty private directory per job for pass logs. Both passes need identical video selection, frame range, filters, rate and encoder settings. This POSIX example assumes one required audio stream.
+Use a unique empty private directory per job for pass logs. Both passes need identical video selection, frame range, filters, rate and encoder settings. This POSIX example assumes one required audio stream and an approved 25 fps CFR delivery. If preserving VFR, choose identical passthrough and encoder time-base settings on both passes and verify the timestamps. Set JOB to a new empty directory. Stop on any failure and probe only the newly encoded file.
 
 ```sh
-ffmpeg -n -i INPUT -map 0:V:0 -an -c:v libx264 -b:v 1178k -preset medium \
-  -pass 1 -passlogfile "$JOB/video" -f null -
-ffmpeg -n -i INPUT -map 0:V:0 -map 0:a:0 -c:v libx264 -b:v 1178k -preset medium \
-  -pass 2 -passlogfile "$JOB/video" -c:a aac -b:a 128k output.mp4
-ffprobe -v error -show_entries format=size,duration -show_streams -of json output.mp4
+test -n "$JOB" && test -d "$JOB" && test ! -e "$JOB/output.mp4" &&
+ffmpeg -n -i INPUT -map 0:V:0 -an -c:v libx264 -vf fps=25 -fps_mode:v cfr -b:v 1178k -preset medium \
+  -pass 1 -passlogfile "$JOB/video" -f null - &&
+ffmpeg -n -i INPUT -map 0:V:0 -map 0:a:0 -c:v libx264 -vf fps=25 -fps_mode:v cfr -b:v 1178k -preset medium \
+  -pass 2 -passlogfile "$JOB/video" -c:a aac -b:a 128k "$JOB/output.mp4" &&
+ffprobe -v error -show_entries format=size,duration -show_streams -of json "$JOB/output.mp4"
 ```
 
-If oversized, reduce bitrate using observed overhead and rerun both passes in a fresh directory. Verify exact bytes, duration, audio endpoints and target playback. Log actual dimensions, color interpretation and decoded frame count. Only compare matching frames with identical geometry, cadence, range and transfer. Reject unequal lengths before this diagnostic.
+If oversized, reduce bitrate using observed overhead and rerun both passes in a fresh directory. Verify exact bytes, duration, audio endpoints and target playback. Log actual dimensions, color interpretation and decoded frame count. Only compare matching frames with identical geometry, cadence, range and transfer. Reject unequal lengths before this diagnostic. For the 25 fps example, apply the same fps=25 filter to the reference before comparing if the source cadence differs.
 
 ```sh
-ffmpeg -i output.mp4 -i INPUT -filter_complex \
+ffmpeg -i "$JOB/output.mp4" -i INPUT -filter_complex \
  '[0:V:0]settb=AVTB,setpts=PTS-STARTPTS[d];[1:V:0]settb=AVTB,setpts=PTS-STARTPTS[r];[d][r]ssim=shortest=1[q]' \
  -map '[q]' -an -f null -
 ```
