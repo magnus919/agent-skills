@@ -136,7 +136,7 @@ def parse_encoders(stdout: str) -> set[str]:
     names: set[str] = set()
     for line in stdout.splitlines():
         fields = line.split()
-        if len(fields) < 3 or not ENCODER_FLAG_RE.fullmatch(fields[0]):
+        if len(fields) < 2 or not ENCODER_FLAG_RE.fullmatch(fields[0]):
             continue
         if NAME_RE.fullmatch(fields[1]):
             names.add(fields[1])
@@ -166,8 +166,10 @@ def parse_formats(stdout: str, kind: str) -> set[str]:
         "devices": r"(?:D|E|DE)",
     }[kind]
     for line in stdout.splitlines():
-        match = re.fullmatch(rf"{flags} +([^ ]+) +.+", line.strip())
+        match = re.fullmatch(rf"{flags} +([^ ]+)(?: +.+)?", line.strip())
         if not match:
+            continue
+        if match[1] == "d" and line.strip() == "D d":
             continue
         aliases = match[1].split(",")
         if all(NAME_RE.fullmatch(name) for name in aliases):

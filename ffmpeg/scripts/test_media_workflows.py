@@ -1223,7 +1223,8 @@ def test_track_choice(tmp_path):
 
 def test_render_second_tone(tmp_path):
     if not shutil.which("ffmpeg"):
-        return
+        import pytest
+        pytest.skip("ffmpeg is required for audio track selection")
     import array
 
     src = tmp_path / "tones.mka"
@@ -1239,6 +1240,8 @@ def test_render_second_tone(tmp_path):
     subprocess.run(json.loads(result.stdout)["argv"], check=True, capture_output=True)
     samples = array.array("h", subprocess.check_output(
         ["ffmpeg", "-v", "error", "-i", str(out), "-f", "s16le", "-"]))
+    if sys.byteorder == "big":
+        samples.byteswap()
     assert 878 <= sum(a <= 0 < b for a, b in zip(samples, samples[1:])) <= 882
 
 
@@ -1267,7 +1270,8 @@ def test_explicit_fade(tmp_path):
 
 def test_silence_partial_window(tmp_path):
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
-        return
+        import pytest
+        pytest.skip("ffmpeg and ffprobe are required for silence window checks")
     path = tmp_path / "quiet.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
                     "anullsrc=r=8000:cl=mono:d=3", str(path)], check=True)

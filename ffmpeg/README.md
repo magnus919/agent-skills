@@ -8,6 +8,21 @@ FFmpeg failures often happen at boundaries: the wrong stream is selected, a cut 
 
 This skill provides a repeatable intake-to-acceptance workflow. It separates technical measurements from editorial judgment, preserves originals, makes cuts reviewable in an edit decision list, and records what was actually checked.
 
+## FFmpeg 9.1 workflow guide
+
+| Task | Start here |
+| --- | --- |
+| Fit an upload limit or compare encodes | [Bitrate budgets and quality](references/size-and-quality.md) |
+| Fix uneven timing or a bad cut | [Packet and frame inspection](references/timestamp-inspection.md) |
+| Preserve alternate audio, subtitles and artwork | [Track preservation](references/track-preservation.md) |
+| Handle HDR, rotation and aspect ratios | [Picture delivery](references/picture-delivery.md) |
+| Normalize a podcast and check AAC peaks | [Two-pass loudness](references/audio-and-podcast-editing.md) |
+| Repackage without re-encoding | [Bitstream filters](references/bitstream-packaging.md) |
+| Test two streaming renditions offline | [Local HLS and DASH](references/local-streaming.md) |
+| Monitor jobs and identify capture devices | [Batch and capture](references/batch-capture.md) |
+
+Older edit plans need explicit fade settings and stronger evidence for copy joins. See [migration and verified builds](references/qualification-9.1.md).
+
 ## What You Get
 
 ### Core guidance
@@ -58,7 +73,7 @@ This skill provides a repeatable intake-to-acceptance workflow. It separates tec
 
 | Path | Purpose |
 |---|---|
-| `scripts/ffmpeg-preflight` | Tool status, inventory counts, and named filter/encoder/hwaccel checks |
+| `scripts/ffmpeg-preflight` | Tool status, inventory counts, and named codec, filter, format, protocol, device and accelerator checks |
 | `scripts/test_ffmpeg_preflight.py` | Deterministic tests for the capability preflight |
 | `scripts/fixtures/ffmpeg-8.1.2-inventories.json` | Small version-labeled parser fixture |
 | `scripts/media-intake` | Read-only input inventory with bounded `ffprobe` metadata |

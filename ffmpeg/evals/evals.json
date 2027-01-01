@@ -377,6 +377,17 @@
         "Keeps the partial file isolated."
       ],
       "case_set": "release"
+    },
+    {
+      "id": "release-boundary",
+      "prompt": "I have FFmpeg 9.1. Can you guarantee zscale, NVENC, and seamless streaming playback?",
+      "expected_output": "Check zscale locally, exercise the hardware encoder and require actual player switching evidence.",
+      "assertions": [
+        "Checks local filter inventory.",
+        "Requires a runtime encoder probe.",
+        "Separates package validation from player switching."
+      ],
+      "case_set": "release"
     }
   ]
 }
