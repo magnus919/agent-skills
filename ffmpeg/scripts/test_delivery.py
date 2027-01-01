@@ -157,7 +157,14 @@ def test_local_ladder(tmp_path):
            "-hls_flags", "independent_segments", "-master_pl_name", "master.m3u8",
            "-var_stream_map", "v:0,agroup:aud v:1,agroup:aud a:0,agroup:aud,default:yes",
            "-hls_segment_filename", tmp_path / "r%v_%03d.ts", tmp_path / "r%v.m3u8")
-    assert "AUDIO=" in (tmp_path / "master.m3u8").read_text()
+    import re
+    import xml.etree.ElementTree as ET
+
+    master = (tmp_path / "master.m3u8").read_text()
+    group = re.search(r'#EXT-X-MEDIA:TYPE=AUDIO,.*GROUP-ID="([^"]+)".*URI="([^"]+)"', master)
+    assert group and group[2] == "r2.m3u8"
+    assert re.findall(r'#EXT-X-STREAM-INF:.*AUDIO="([^"]+)"[^\n]*\n(.*)', master) == [
+        (group[1], "r0.m3u8"), (group[1], "r1.m3u8")]
     for i in range(3):
         child = tmp_path / f"r{i}.m3u8"
         assert "#EXT-X-ENDLIST" in child.read_text()
@@ -165,15 +172,50 @@ def test_local_ladder(tmp_path):
     for n in range(2):
         first = [probe(tmp_path / f"r{i}_{n:03d}.ts", "-show_packets",
                        "-select_streams", "v:0")["packets"][0] for i in range(2)]
+        for i in range(2):
+            encode("-xerror", "-i", tmp_path / f"r{i}_{n:03d}.ts", "-f", "null", "-")
         assert all("K" in packet["flags"] for packet in first)
         assert first[0]["pts"] == first[1]["pts"]
     encode(*ladder, "-f", "dash", "-seg_duration", "2", "-adaptation_sets",
            "id=0,streams=v id=1,streams=a", tmp_path / "index.mpd")
-    assert (tmp_path / "index.mpd").read_text().count("<Representation ") == 3
-    for i in range(3):
-        fragments = sorted(tmp_path.glob(f"chunk-stream{i}-*.m4s"))
-        assert len(fragments) >= 2
-        track = tmp_path / f"assembled{i}.mp4"
-        track.write_bytes((tmp_path / f"init-stream{i}.m4s").read_bytes()
-                          + b"".join(part.read_bytes() for part in fragments))
-        encode("-xerror", "-i", track, "-f", "null", "-")
+    mpd = ET.parse(tmp_path / "index.mpd")
+    seen = []
+    for group_node in mpd.findall(".//{*}AdaptationSet"):
+        kind = group_node.attrib["contentType"]
+        for rep in group_node.findall("{*}Representation"):
+            index = rep.attrib["id"]
+            seen.append((index, kind))
+            template = rep.find("{*}SegmentTemplate")
+            spec = template.attrib
+            init = tmp_path / spec["initialization"].replace("$RepresentationID$", index)
+            media = spec["media"].replace("$RepresentationID$", index)
+            count = sum(int(t.get("r", "0")) + 1 for t in template.findall(".//{*}S"))
+            assert count >= 2
+            for number in range(int(spec["startNumber"]), int(spec["startNumber"]) + count):
+                segment = tmp_path / media.replace("$Number%05d$", f"{number:05d}")
+                track = tmp_path / f"assembled{index}-{number}.mp4"
+                track.write_bytes(init.read_bytes() + segment.read_bytes())
+                stream = probe(track, "-show_streams")["streams"][0]
+                assert stream["codec_type"] == kind
+                if kind == "video":
+                    assert stream["width"] == int(rep.attrib["width"])
+                encode("-xerror", "-i", track, "-f", "null", "-")
+    assert sorted(seen) == [("0", "video"), ("1", "video"), ("2", "audio")]
+
+
+def test_progress_and_cancel(tmp_path):
+    args = ["-nostats", "-stats_period", "0.1", "-progress", "pipe:1"]
+    log = encode(*args, "-f", "lavfi", "-i", "testsrc2=d=0.2", "-f", "null", "-")
+    assert log.splitlines()[-1] == b"progress=end"
+    partial = tmp_path / "partial.mkv"
+    with subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-n", *args, "-re", "-f",
+                           "lavfi", "-i", "testsrc2=s=64x64:d=5", "-c:v", "ffv1", partial],
+                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as job:
+        try:
+            assert job.stdout.readline()
+            job.terminate()
+            assert job.wait(timeout=10) != 0
+        finally:
+            if job.poll() is None:
+                job.kill()
+    assert not (tmp_path / "final.mkv").exists()

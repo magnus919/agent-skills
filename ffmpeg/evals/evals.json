@@ -366,6 +366,17 @@
         "Reserves switch acceptance for player evidence."
       ],
       "case_set": "release"
+    },
+    {
+      "id": "capture-cancel",
+      "prompt": "The job was canceled but progress=end arrived and the partial file plays. Should we publish it?",
+      "expected_output": "Keep the canceled file isolated even if FFmpeg reports progress=end. Check process status independently.",
+      "assertions": [
+        "Rejects promotion of canceled output.",
+        "Separates progress from process status.",
+        "Keeps the partial file isolated."
+      ],
+      "case_set": "release"
     }
   ]
 }
