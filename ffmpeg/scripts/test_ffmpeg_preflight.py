@@ -89,7 +89,7 @@ def install_tools(
         f'  *-filters*) emit "$FIXTURES/filters.txt"; exit {filters_rc} ;;\n'
         f'  *-encoders*) emit "$FIXTURES/encoders.txt"; exit {encoders_rc} ;;\n'
         f'  *-hwaccels*) emit "$FIXTURES/hwaccels.txt"; exit {hwaccels_rc} ;;\n'
-        '  *-muxers*) echo " E mp4 MPEG-4"; exit 0 ;;\n'
+        '  *-muxers*) echo " DD fake invalid"; echo " E mp4 MPEG-4"; exit 0 ;;\n'
         '  *-devices*) echo " D d"; exit 0 ;;\n'
         '  *-demuxers*) echo " D d lavfi virtual"; echo " D  mov,mp4 movie"; exit 0 ;;\n'
         '  *-protocols*) echo "Input:"; echo "  file"; exit 0 ;;\n'
@@ -372,6 +372,7 @@ def test_extended_inventory(environment):
     result = run("--json", "--muxer", "mp4")
     assert result.returncode == 0
     assert json.loads(result.stdout)["queries"]["muxer"]["mp4"] is True
+    assert run("--json", "--muxer", "fake").returncode == 2
     result = run("--json", "--bsf", "trim", "--device", "lavfi", "--decoder", "aac")
     assert result.returncode == 1
     assert json.loads(result.stdout)["queries"] == {

@@ -157,22 +157,28 @@ def parse_hwaccels(stdout: str) -> set[str]:
     return names
 
 
-def parse_formats(stdout: str) -> set[str]:
+def parse_formats(stdout: str, kind: str) -> set[str]:
+    """Read FFmpeg's positional demux, mux and optional device flags."""
     names = set()
+    flags = {
+        "muxers": r"E[d]?",
+        "demuxers": r"D(?: +d)?",
+        "devices": r"(?:D|E|DE)",
+    }[kind]
     for line in stdout.splitlines():
-        fields = line.split()
-        if len(fields) >= 2 and re.fullmatch(r"[DE]+d?", fields[0]):
-            if fields[1] == "d" and len(fields) == 2:
-                continue
-            field = fields[2] if fields[1] == "d" else fields[1]
-            names.update(n for n in field.split(",") if NAME_RE.fullmatch(n))
+        match = re.fullmatch(rf"{flags} +([^ ]+) +.+", line.strip())
+        if not match:
+            continue
+        aliases = match[1].split(",")
+        if all(NAME_RE.fullmatch(name) for name in aliases):
+            names.update(aliases)
     return names
 
 
 EXTRA = {
-    "muxers": parse_formats,
-    "demuxers": parse_formats,
-    "devices": parse_formats,
+    "muxers": lambda text: parse_formats(text, "muxers"),
+    "demuxers": lambda text: parse_formats(text, "demuxers"),
+    "devices": lambda text: parse_formats(text, "devices"),
     "decoders": parse_encoders,
     "protocols": parse_hwaccels,
     "bsfs": parse_hwaccels,
