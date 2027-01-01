@@ -195,6 +195,11 @@ def test_edit_evidence(tmp_path):
     )
     assert cli("verify-edits", approved, repacked)["verdict"] == "PASS"
 
+    for start in (0.01, 0.000001):
+        offgrid = json.loads(approved.read_text())
+        offgrid["events"][0].update({"in": start, "out": 1 + start})
+        edit.write_text(json.dumps(offgrid))
+        assert cli("verify-edits", edit, tmp_path / "none.mkv", status=2)["verdict"] == "BLOCKED"
     manifest = tmp_path / "list.ffconcat"
     manifest.write_text("ffconcat version 1.0\nfile none.mkv\n")
     assert cli("verify-edits", approved, manifest, status=2)["verdict"] == "BLOCKED"
@@ -207,7 +212,8 @@ def test_edit_evidence(tmp_path):
         )
 
 
-def test_matching_short_audio_is_incomplete(tmp_path):
+@pytest.mark.parametrize("length", ["1", "1.99998"])
+def test_matching_short_audio_is_incomplete(tmp_path, length):
     source = tmp_path / "short.mkv"
     subprocess.run(
         [
@@ -222,7 +228,7 @@ def test_matching_short_audio_is_incomplete(tmp_path):
             "-f",
             "lavfi",
             "-i",
-            "sine=d=1",
+            f"sine=r=48000:d={length}",
             "-c:v",
             "ffv1",
             "-c:a",

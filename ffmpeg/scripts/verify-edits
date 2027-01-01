@@ -40,7 +40,7 @@ def coverage(path, ref, start, end, settings):
             "-read_intervals",
             f"%+{end+1:.6f}",
             "-show_entries",
-            "format=start_time:stream=sample_rate,channels,channel_layout,width,height,pix_fmt:frame=best_effort_timestamp_time,duration_time,pkt_duration_time,nb_samples",
+            "format=start_time:stream=codec_name,sample_rate,channels,channel_layout,width,height,pix_fmt:frame=best_effort_timestamp_time,duration_time,pkt_duration_time,nb_samples",
             "-of",
             "json",
             path,
@@ -50,6 +50,10 @@ def coverage(path, ref, start, end, settings):
     audio = ref.startswith("a:")
     if audio:
         rate = int(stream["sample_rate"])
+        if stream["codec_name"] != "pcm_s16le":
+            raise ValueError("require native pcm_s16le source and master")
+        if any(abs(t * rate - round(t * rate)) > 1e-6 for t in (start, end)):
+            raise ValueError("cut is not sample aligned")
         channels = stream["channels"]
         layout = stream.get("channel_layout") or {1: "mono", 2: "stereo"}.get(channels)
         if (
@@ -65,19 +69,29 @@ def coverage(path, ref, start, end, settings):
             raise ValueError(f"pixel format conversion for {ref}")
         signature = (stream["width"], stream["height"], stream["pix_fmt"])
     origin = float(data["format"]["start_time"])
-    cursor = 0 if audio else start
+    samples = 0
+    cursor = start
     for frame in data.get("frames", []):
         pts = float(frame["best_effort_timestamp_time"]) - origin
-        span = (
-            frame["nb_samples"] / rate
-            if audio
-            else float(frame.get("duration_time", frame.get("pkt_duration_time", 0)))
-        )
-        if span <= 0 or pts > cursor + 0.0011:
-            break
-        cursor = max(cursor, pts + span)
-        if cursor >= end - 0.0011:
-            return signature
+        if audio:
+            # Compare every packet with the cumulative sample clock so rounding
+            # cannot accumulate into an undetected gap or overlap.
+            if abs(pts - samples / rate) > 0.0011:
+                break
+            samples += frame["nb_samples"]
+            if samples >= round(end * rate):
+                return signature
+        else:
+            if pts < start - 1e-7:
+                continue
+            span = float(frame.get("duration_time", frame.get("pkt_duration_time", 0)))
+            if span <= 0 or abs(pts - cursor) > 1e-7:
+                break
+            cursor = pts + span
+            if abs(cursor - end) <= 1e-7:
+                return signature
+            if cursor > end:
+                break
     raise ValueError(f"incomplete {ref} coverage from {start} to {end}")
 
 
