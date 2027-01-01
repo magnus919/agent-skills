@@ -87,7 +87,13 @@ def test_validation_runner_contract() -> None:
         """fromJSON('["self-hosted","linux","x64","agent-skills-ci"]') }}"""
     )
     assert shadow["runs-on"] == "ubuntu-24.04"
-    assert "github.event.pull_request.head.repo.full_name == github.repository" in shadow["if"]
+    assert shadow["if"] == (
+        "github.event_name == 'pull_request' && "
+        "github.event.pull_request.head.repo.full_name == github.repository && "
+        "startsWith(github.head_ref, 'ci/compare-')"
+    )
+    assert "continue-on-error" not in shadow
+    assert required["timeout-minutes"] == shadow["timeout-minutes"] == 40
     assert shadow["steps"] == required["steps"]
     assert required["steps"][0]["with"]["persist-credentials"] is False
     for step in required["steps"]:
