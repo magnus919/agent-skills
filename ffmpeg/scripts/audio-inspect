@@ -337,11 +337,20 @@ def main(argv: list[str] | None = None) -> int:
                 }
             )
             if log is not None:
-                analysis_end = args.analysis_start + min(
-                    args.analysis_duration,
-                    source_duration or args.analysis_duration,
-                )
-                result["intervals"] = parse_silence(log, analysis_end)
+                offset = args.analysis_start
+                limit = args.analysis_duration
+                if source_duration is not None:
+                    limit = max(0.0, min(limit, source_duration - offset))
+                result["interval_timebase"] = "window_seconds"
+                result["intervals"] = []
+                for interval in parse_silence(log, limit):
+                    start = max(0.0, interval["start"])
+                    end = min(interval["end"], limit)
+                    if end <= start:
+                        continue
+                    interval.update(start=start, end=end, duration=end-start,
+                                    source_start=offset+start, source_end=offset+end)
+                    result["intervals"].append(interval)
             evidence["silence"] = result
 
         if args.measure_loudness:

@@ -1240,3 +1240,16 @@ def test_explicit_fade(tmp_path):
     assert error_code(plan("--strategy", "concat-demuxer")) == "copy_audio_fade"
     treatment["audio_fade"]["duration"] = 2
     assert error_code(plan()) == "invalid_audio_fade"
+
+
+def test_silence_partial_window(tmp_path):
+    if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
+        return
+    path = tmp_path / "quiet.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                    "anullsrc=r=8000:cl=mono:d=3", str(path)], check=True)
+    report = run_script("audio-inspect", str(path), "--analysis-start", "2",
+                        "--analysis-duration", "4", "--measure-silence", "--json")
+    interval = json.loads(report.stdout)["analysis"]["silence"]["intervals"][0]
+    assert (interval["start"], interval["end"]) == (0, 1)
+    assert (interval["source_start"], interval["source_end"]) == (2, 3)

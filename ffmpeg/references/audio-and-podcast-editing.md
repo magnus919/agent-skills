@@ -68,3 +68,5 @@ Keep review records privacy-safe: use opaque speaker labels, quote only the mini
 - [FFmpeg Codecs Documentation](https://ffmpeg.org/ffmpeg-codecs.html) — codec-specific capabilities and options.
 
 Official documentation establishes mechanics, not local component availability, editorial correctness, or compliance with an external delivery specification.
+
+Silence intervals use window-relative start and end in seconds. Match source_start and source_end to source-relative transcripts. Check alignment by listening before cutting. An open_ended interval stops at the analysis boundary, which may precede the actual end of silence.
