@@ -79,3 +79,9 @@ The sources define FFmpeg’s timeline and assembly mechanisms. The EDL conventi
 Select one exact input:type:ordinal per mapped kind per event. Use 0:V:0 to exclude attached pictures, 0:v:0 to include them in numbering and 0:a:1 for the second audio track. Probe first. Copy joins require the same selection across files.
 
 Replace legacy audio_fade=true with the explicit object in the EDL template. Choose direction in or out, duration in seconds within the event and curve tri, qsin or hsin. Omit or set false for no fade. Decoded fades leave duration unchanged. Copy joins cannot fade.
+
+### Migrate copy plans
+
+Replace shorthand signatures with compatibility_signature.streams in original order. Use ffprobe -show_streams -show_data_hash sha256 -of json and retain a source probe_ref. Include codec_type, codec_name, time_base and initialization (extradata_hash or explicit none if absent). Video needs width, height, pix_fmt, exact r_frame_rate and attached_pic from disposition for V selections. Audio needs sample_rate, channel_layout and sample_fmt. This planner supports A/V-only inputs. Remove output.video and output.audio settings for copy.
+
+Attach a boundary_ref per event to packet evidence for both ends. Verify video keyframes, preroll and the last displayed frame. References are caller declarations. The planner checks structure and equality without fetching the evidence or establishing frame accuracy.

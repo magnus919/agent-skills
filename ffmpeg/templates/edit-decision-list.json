@@ -5,11 +5,7 @@
     {
       "asset_id": "asset-001",
       "source": "input-a.mkv",
-      "duration": 120.0,
-      "compatibility_signature": {
-        "video": "h264:1920x1080:yuv420p:30000/1001",
-        "audio": "aac:48000:stereo"
-      }
+      "duration": 120.0
     }
   ],
   "events": [
@@ -17,28 +13,50 @@
       "id": "event-001",
       "action": "keep",
       "asset_id": "asset-001",
-      "stream_refs": ["0:v:0", "0:a:0"],
+      "stream_refs": [
+        "0:v:0",
+        "0:a:0"
+      ],
       "in": 10.0,
       "out": 25.0,
       "reason": "<editorial reason>",
-      "evidence": [{"type": "transcript", "locator": "00:10-00:25", "confidence": 0.8}],
+      "evidence": [
+        {
+          "type": "transcript",
+          "locator": "00:10-00:25",
+          "confidence": 0.8
+        }
+      ],
       "boundary_precision": "not_verified",
       "keyframe_status": "not_verified",
-      "treatment": {"transition": null, "audio_fade": {"direction": "out", "duration": 0.2, "curve": "tri"}},
+      "treatment": {
+        "transition": null,
+        "audio_fade": {
+          "direction": "out",
+          "duration": 0.2,
+          "curve": "tri"
+        }
+      },
       "review_status": "needs_review",
       "verification": []
     }
   ],
   "output": {
-    "mapping": ["video", "audio"],
+    "mapping": [
+      "video",
+      "audio"
+    ],
     "video": {
       "codec": "libx264",
       "width": 1920,
       "height": 1080,
-      "fps": 29.97,
       "pixel_format": "yuv420p"
     },
-    "audio": {"codec": "aac", "sample_rate": 48000, "channel_layout": "stereo"},
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channel_layout": "stereo"
+    },
     "expected_duration": 15.0,
     "tolerance_seconds": 0.1
   }

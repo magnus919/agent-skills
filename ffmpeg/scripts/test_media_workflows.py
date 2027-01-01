@@ -362,10 +362,18 @@ def test_render_edl_multi_event_same_source_reuses_input_index(tmp_path: Path) -
 
 def test_render_edl_concat_demuxer_requires_matching_probed_signatures(tmp_path: Path) -> None:
     document = edl_document()
-    signature = {"video": "mpeg4:320x180:24", "audio": "pcm_s16le:48000:stereo"}
+    document["output"] = {"mapping": ["video", "audio"]}
+    signature = {"streams": [
+        dict(codec_type="video", codec_name="ffv1", time_base="1/1000", initialization="none",
+             width=320, height=180, pix_fmt="yuv420p", r_frame_rate="24/1"),
+        dict(codec_type="audio", codec_name="pcm_s16le", time_base="1/1000", initialization="none",
+             sample_rate="48000", channel_layout="stereo", sample_fmt="s16"),
+    ]}
     for source in document["sources"]:
+        source["probe_ref"] = source["source"] + ".json"
         source["compatibility_signature"] = signature
     for event in document["events"]:
+        event["boundary_ref"] = event["id"] + ".json"
         event["boundary_precision"] = "packet"
         event["keyframe_status"] = "verified"
     edl = write_json(tmp_path / "copy.json", document)
@@ -381,12 +389,27 @@ def test_render_edl_concat_demuxer_requires_matching_probed_signatures(tmp_path:
     assert "inpoint 1" in concat_text
     assert report["argv"][-3:] == ["-c", "copy", "output.mkv"]
 
+    def reject(code):
+        write_json(edl, document)
+        assert error_code(run_script("render-edl", str(edl), "--strategy", "concat-demuxer")) == code
+
+    document["output"]["video"] = {"fps": 25}
+    reject("copy_transform")
+    document["output"].pop("video")
+    signature["streams"][0]["r_frame_rate"] = 29.97
+    reject("invalid_signature")
+    signature["streams"][0]["r_frame_rate"] = "30000/1001"
+    document["sources"][1]["compatibility_signature"] = json.loads(json.dumps(signature))
+    signature["streams"][0]["time_base"] = "1/90000"
+    reject("incompatible_concat_sources")
+
 
 def test_render_edl_rejects_incompatible_concat_signatures(tmp_path: Path) -> None:
     document = edl_document()
     document["sources"][0]["compatibility_signature"] = {"fps": 24}
     document["sources"][1]["compatibility_signature"] = {"fps": 25}
     for event in document["events"]:
+        event["boundary_ref"] = event["id"] + ".json"
         event["boundary_precision"] = "packet"
         event["keyframe_status"] = "verified"
     edl = write_json(tmp_path / "incompatible.json", document)

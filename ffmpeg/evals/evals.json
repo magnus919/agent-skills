@@ -227,6 +227,17 @@
         "Asks for direction and curve before rendering."
       ],
       "case_set": "release"
+    },
+    {
+      "id": "copy-signature",
+      "prompt": "Both EDL sources say fps=24. Can I use concat-demuxer with a requested scale?",
+      "expected_output": "Decline an unsupported copy join.",
+      "assertions": [
+        "Requires ordered stream evidence.",
+        "Rejects scaling during copy.",
+        "Requires packet evidence at both ends."
+      ],
+      "case_set": "release"
     }
   ]
 }

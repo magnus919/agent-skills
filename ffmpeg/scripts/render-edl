@@ -404,6 +404,36 @@ def concat_demuxer_plan(
         )
     mapping = requested_mapping(document)
     validate_event_mapping(events, mapping)
+    streams = reference.get("streams")
+    if not isinstance(streams, list) or not streams:
+        fail("invalid_signature", "use an ordered streams array from ffprobe")
+    for source in sources:
+        if not isinstance(source.get("probe_ref"), str) or not source["probe_ref"].strip():
+            fail("missing_probe", "retain a probe reference per source")
+    for stream in streams:
+        if not isinstance(stream, dict) or stream.get("codec_type") not in ("video", "audio"):
+            fail("invalid_signature", "copy planner supports only audio/video streams")
+        video = stream["codec_type"] == "video"
+        keys = ["codec_name", "time_base", "initialization"]
+        keys += ["width", "height", "pix_fmt", "r_frame_rate"] if video else ["sample_rate", "channel_layout", "sample_fmt"]
+        if any(not isinstance(stream.get(k), (str, int)) or not str(stream[k]).strip() for k in keys):
+            fail("invalid_signature", "missing codec or initialization evidence")
+        for key in ("time_base", "r_frame_rate") if video else ("time_base",):
+            if not re.fullmatch(r"[1-9][0-9]*/[1-9][0-9]*", str(stream[key])):
+                fail("invalid_signature", "retain exact positive rational timing fields")
+    for event in events:
+        if not isinstance(event.get("boundary_ref"), str) or not event["boundary_ref"].strip():
+            fail("missing_boundary", "retain packet evidence for both cuts")
+        if "video" in mapping and event["keyframe_status"] != "verified":
+            fail("unverified_stream_copy_boundary", "verify video keyframes")
+        for kind in mapping:
+            _, selector, ordinal = event[kind + "_ref"].split(":")
+            matches = [s for s in streams if s["codec_type"] == kind and
+                       (selector != "V" or s.get("attached_pic") == 0)]
+            if int(ordinal) >= len(matches):
+                fail("missing_copy_track", "selected stream absent from signature")
+    if any(document["output"].get(kind) for kind in ("video", "audio")):
+        fail("copy_transform", "remove encoder and transformation settings for copy")
     argv = [
         "ffmpeg",
         "-n",
@@ -426,7 +456,7 @@ def concat_demuxer_plan(
         "filter_complex": None,
         "auxiliary_files": [{"path": "edit.ffconcat", "content": "\n".join(lines) + "\n"}],
         "mechanism_boundaries": {
-            "concat_filter": "not selected because probed signatures match and packet boundaries are approved",
+            "concat_filter": "not selected because caller-supplied signatures match and boundary references are present",
             "concat_protocol": "never selected for structured EDL assembly",
         },
     }
