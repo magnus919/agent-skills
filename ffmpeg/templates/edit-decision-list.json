@@ -24,7 +24,7 @@
       "evidence": [{"type": "transcript", "locator": "00:10-00:25", "confidence": 0.8}],
       "boundary_precision": "not_verified",
       "keyframe_status": "not_verified",
-      "treatment": {"transition": null, "audio_fade": true},
+      "treatment": {"transition": null, "audio_fade": {"direction": "out", "duration": 0.2, "curve": "tri"}},
       "review_status": "needs_review",
       "verification": []
     }

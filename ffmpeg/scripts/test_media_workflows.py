@@ -1201,3 +1201,19 @@ def test_render_second_tone(tmp_path):
     samples = array.array("h", subprocess.check_output(
         ["ffmpeg", "-v", "error", "-i", str(out), "-f", "s16le", "-"]))
     assert 878 <= sum(a <= 0 < b for a, b in zip(samples, samples[1:])) <= 882
+
+
+def test_explicit_fade(tmp_path):
+    doc = edl_document()
+    treatment = doc["events"][0]["treatment"] = {"audio_fade": True}
+
+    def plan(*args):
+        return run_script("render-edl", str(write_json(tmp_path / "fade.json", doc)), *args)
+
+    assert error_code(plan()) == "invalid_audio_fade"
+    treatment["audio_fade"] = {"direction": "out", "duration": 0.25, "curve": "tri"}
+    graph = json.loads(plan().stdout)["filter_complex"]
+    assert graph.count("afade=t=out:st=0.75:d=0.25:curve=tri") == 1
+    assert error_code(plan("--strategy", "concat-demuxer")) == "copy_audio_fade"
+    treatment["audio_fade"]["duration"] = 2
+    assert error_code(plan()) == "invalid_audio_fade"
