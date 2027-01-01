@@ -89,6 +89,9 @@ def install_tools(
         f'  *-filters*) emit "$FIXTURES/filters.txt"; exit {filters_rc} ;;\n'
         f'  *-encoders*) emit "$FIXTURES/encoders.txt"; exit {encoders_rc} ;;\n'
         f'  *-hwaccels*) emit "$FIXTURES/hwaccels.txt"; exit {hwaccels_rc} ;;\n'
+        '  *-demuxers*) echo " D d lavfi virtual"; echo " D  mov,mp4 movie"; exit 0 ;;\n'
+        '  *-protocols*) echo "Input:"; echo "  file"; exit 0 ;;\n'
+        '  *-bsfs*) echo "Bitstream filters:"; exit 0 ;;\n'
         "esac\n"
         'echo "unexpected arguments: $*" >&2\n'
         "exit 99\n"
@@ -355,3 +358,15 @@ def test_human_mode_failure_line_for_missing_binary(environment, tmp_path):
     result = run(bin_dir=empty_bin)
     assert result.returncode == 1
     assert "ffmpeg: unavailable" in result.stdout
+
+
+def test_extended_inventory(environment):
+    _, run = environment
+    result = run("--json", "--demuxer", "mp4", "--demuxer", "lavfi",
+                 "--protocol", "file", "--protocol", "unknown")
+    assert result.returncode == 2
+    assert json.loads(result.stdout)["queries"] == {
+        "demuxer": {"mp4": True, "lavfi": True}, "protocol": {"file": True, "unknown": False}}
+    result = run("--json", "--bsf", "trim", "--muxer", "mp4")
+    assert result.returncode == 1
+    assert json.loads(result.stdout)["queries"] == {"bsf": {"trim": None}, "muxer": {"mp4": None}}

@@ -271,6 +271,17 @@
         "Checks required track presence separately."
       ],
       "case_set": "release"
+    },
+    {
+      "id": "packaging-preflight",
+      "prompt": "Check whether this build can mux MP4 and lists the trim bitstream filter. The BSF inventory failed.",
+      "expected_output": "Use --muxer mp4 and --bsf trim. Report the failed BSF probe as unknown.",
+      "assertions": [
+        "Queries --muxer mp4.",
+        "Queries --bsf trim.",
+        "Reports unavailable inventory as unknown."
+      ],
+      "case_set": "release"
     }
   ]
 }

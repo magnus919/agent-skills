@@ -15,6 +15,7 @@ Checks reported:
 
 Named capability queries:
   --filter NAME, --encoder NAME, --hwaccel NAME (each repeatable)
+  --muxer, --demuxer, --device, --decoder, --protocol and --bsf add inventories on demand.
   Report whether each exact name appears in the corresponding inventory.
   Matching is case-sensitive and exact. A query against an unavailable, empty,
   or unparseable inventory is unknown (JSON null) and is a probe failure.
@@ -156,7 +157,28 @@ def parse_hwaccels(stdout: str) -> set[str]:
     return names
 
 
+def parse_formats(stdout: str) -> set[str]:
+    names = set()
+    for line in stdout.splitlines():
+        fields = line.split()
+        if len(fields) >= 2 and re.fullmatch(r"[DE]+d?", fields[0]):
+            field = fields[2] if fields[1] == "d" and len(fields) > 2 else fields[1]
+            names.update(n for n in field.split(",") if NAME_RE.fullmatch(n))
+    return names
+
+
+EXTRA = {
+    "muxers": parse_formats,
+    "demuxers": parse_formats,
+    "devices": parse_formats,
+    "decoders": parse_encoders,
+    "protocols": parse_hwaccels,
+    "bsfs": parse_hwaccels,
+}
+
+
 PARSERS = {
+    **EXTRA,
     "filters": parse_filters,
     "encoders": parse_encoders,
     "hwaccels": parse_hwaccels,
@@ -215,6 +237,8 @@ def main(argv: list[str] | None = None) -> int:
         "--hwaccel", action="append", default=[], metavar="NAME",
         help="check whether hardware acceleration method NAME is available (repeatable)",
     )
+    for kind in EXTRA:
+        parser.add_argument("--" + kind[:-1], action="append", default=[], metavar="NAME")
     args = parser.parse_args(argv)
 
     requested = {
@@ -222,6 +246,10 @@ def main(argv: list[str] | None = None) -> int:
         "encoders": list(dict.fromkeys(args.encoder)),
         "hwaccels": list(dict.fromkeys(args.hwaccel)),
     }
+    for kind in EXTRA:
+        names = getattr(args, kind[:-1])
+        if names:
+            requested[kind] = list(dict.fromkeys(names))
     has_named_queries = any(requested.values())
 
     ffmpeg_report, _ = probe("ffmpeg", "-version", timeout=args.timeout)
@@ -231,7 +259,7 @@ def main(argv: list[str] | None = None) -> int:
 
     inventories: dict[str, dict[str, Any]] = {}
     entries: dict[str, set[str]] = {}
-    for kind in ("filters", "encoders", "hwaccels"):
+    for kind in requested:
         if ffmpeg_report.get("available"):
             inventory_report, stdout = probe(
                 "ffmpeg",
@@ -249,6 +277,7 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     query_labels = {
+        **{kind: kind[:-1] for kind in EXTRA},
         "filters": "filter",
         "encoders": "encoder",
         "hwaccels": "hwaccel",
@@ -266,9 +295,7 @@ def main(argv: list[str] | None = None) -> int:
     report = {
         "ffmpeg": ffmpeg_report,
         "ffprobe": ffprobe_report,
-        "filters": inventories["filters"],
-        "encoders": inventories["encoders"],
-        "hwaccels": inventories["hwaccels"],
+        **inventories,
         "queries": queries,
     }
 
@@ -280,7 +307,7 @@ def main(argv: list[str] | None = None) -> int:
             state = "available" if result["available"] else "unavailable"
             detail = result.get("first_line") or result.get("error", "")
             print(f"{name}: {state} - {detail}")
-        for kind in ("filters", "encoders", "hwaccels"):
+        for kind in requested:
             summary = report[kind]
             if not summary["available"]:
                 detail = summary.get("error") or f"probe exited {summary.get('returncode')}"
@@ -291,7 +318,8 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{kind}: {summary['entry_count']} entries parsed")
         for kind, names in queries.items():
             for name, present in names.items():
-                print(f"{kind} '{name}': {'present' if present else 'absent'}")
+                state = 'unknown' if present is None else ('present' if present else 'absent')
+                print(f"{kind} '{name}': {state}")
 
     probe_failures = (
         not ffmpeg_report["available"]
