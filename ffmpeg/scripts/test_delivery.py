@@ -30,3 +30,15 @@ def test_delivery_rate(rate):
 def test_video_without_sound():
     encode("-xerror", "-f", "lavfi", "-i", "testsrc2=d=0.2",
            "-map", "0:V?", "-map", "0:a?", "-f", "null", "-")
+
+
+def test_vfr_clock(tmp_path):
+    def times(mode):
+        path = tmp_path / (mode + ".mkv")
+        encode("-f", "lavfi", "-i", "testsrc2=s=64x64:r=10:d=1",
+               "-vf", "select='not(eq(n,4))'", "-fps_mode", mode, "-c:v", "ffv1", path)
+        frames = probe(path, "-show_frames", "-show_entries", "frame=best_effort_timestamp_time")
+        return [round(float(f["best_effort_timestamp_time"]) * 10) for f in frames["frames"]]
+
+    assert times("passthrough") == [0, 1, 2, 3, 5, 6, 7, 8, 9]
+    assert times("cfr") == list(range(10))
