@@ -80,12 +80,36 @@ def test_display_geometry(tmp_path):
 
 
 def test_linear_ramp():
-    import array
+    import struct
 
-    plane = array.array("f", [0.0, 0.25, 1.0, 4.0] * 4)
+    plane = struct.pack("<16f", *([0.0, 0.25, 1.0, 4.0] * 4))
     result = subprocess.run(
         ["ffmpeg", "-v", "error", "-f", "rawvideo", "-s", "4x4", "-pix_fmt", "gbrpf32le",
          "-i", "-", "-vf", "tonemap=tonemap=mobius:peak=4:desat=0", "-f", "rawvideo", "-"],
-        input=plane.tobytes() * 3, capture_output=True, check=True)
-    a, b, c, d = array.array("f", result.stdout)[:4]
+        input=plane * 3, capture_output=True, check=True)
+    a, b, c, d = struct.unpack_from("<4f", result.stdout)
     assert a < b < c < d <= 1.001
+
+
+def test_measured_normalization(tmp_path):
+    import math
+
+    def measure(args, extra="", output=None):
+        target = ["-ar", "48000", "-c:a", "aac", output] if output else ["-f", "null", "-"]
+        log = subprocess.check_output(
+            ["ffmpeg", "-n", "-nostats", *args, "-map", "0:a:0", "-af",
+             "loudnorm=I=-16:LRA=11:TP=-1.5:print_format=json" + extra, *target],
+            stderr=subprocess.STDOUT, text=True)
+        return json.JSONDecoder().raw_decode(log[log.rindex("{"):])[0]
+
+    source = ["-f", "lavfi", "-i", "sine=d=4"]
+    data = measure(source)
+    output = tmp_path / "mix.m4a"
+    extra = "".join(f":measured_{k}={data['input_'+k.lower()]}" for k in ("I", "LRA", "TP", "thresh"))
+    second = measure(source, extra + ":linear=true:offset=" + data["target_offset"], output)
+    assert second["normalization_type"] in ("linear", "dynamic")
+    decoded = measure(["-i", output])
+    assert abs(float(decoded["input_i"]) + 16) < 1
+    assert float(decoded["input_tp"]) <= -1.5
+    silence = measure(["-f", "lavfi", "-i", "anullsrc=d=2"])
+    assert not math.isfinite(float(silence["input_i"]))

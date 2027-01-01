@@ -15,11 +15,11 @@ ffmpeg -n -i INPUT -map 0:V:0 -map 0:a:0 -c:v libx264 -vf fps=25 -fps_mode:v cfr
 ffprobe -v error -show_entries format=size,duration -show_streams -of json "$JOB/output.mp4"
 ```
 
-If oversized, reduce bitrate using observed overhead and rerun both passes in a fresh directory. Verify exact bytes, duration, audio endpoints and target playback. Log actual dimensions, color interpretation and decoded frame count. Only compare matching frames with identical geometry, cadence, range and transfer. Reject unequal lengths before this diagnostic. For the 25 fps example, apply the same fps=25 filter to the reference before comparing if the source cadence differs.
+If oversized, reduce bitrate using observed overhead and rerun both passes in a fresh directory. Verify exact bytes, duration, audio endpoints and target playback. Log actual dimensions, color interpretation and decoded frame count. Only compare matching frames with identical geometry, cadence, range and transfer. Reject unequal lengths before this diagnostic. The example applies the identical 25 fps filter to the reference. For passthrough VFR, remove it and verify frame alignment.
 
 ```sh
 ffmpeg -i "$JOB/output.mp4" -i INPUT -filter_complex \
- '[0:V:0]settb=AVTB,setpts=PTS-STARTPTS[d];[1:V:0]settb=AVTB,setpts=PTS-STARTPTS[r];[d][r]ssim=shortest=1[q]' \
+ '[0:V:0]settb=AVTB,setpts=PTS-STARTPTS[d];[1:V:0]fps=25,settb=AVTB,setpts=PTS-STARTPTS[r];[d][r]ssim=shortest=1[q]' \
  -map '[q]' -an -f null -
 ```
 

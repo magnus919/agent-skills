@@ -70,3 +70,22 @@ Keep review records privacy-safe: use opaque speaker labels, quote only the mini
 Official documentation establishes mechanics, not local component availability, editorial correctness, or compliance with an external delivery specification.
 
 Silence intervals use window-relative start and end in seconds. Match source_start and source_end to source-relative transcripts. Check alignment by listening before cutting. An open_ended interval stops at the analysis boundary, which may precede the actual end of silence.
+
+## Two-pass delivery loudness
+
+Use the requested integrated loudness, range and true-peak ceiling. This example assumes a complete stereo program, -16 LUFS, 11 LU and -1.5 dBTP. Measure the final mix after cuts, channel mapping and processing. Keep those steps identical on both passes.
+
+```sh
+ffmpeg -nostats -i mix.wav -map 0:a:0 -af loudnorm=I=-16:LRA=11:TP=-1.5:print_format=json -f null -
+```
+
+Read the final JSON on stderr. Reject missing, nonfinite or out-of-range values, including gated silence. Bind I0, R0, P0, T0 and O0 to validated input_i, input_lra, input_tp, input_thresh and target_offset respectively.
+
+```sh
+ffmpeg -n -nostats -i mix.wav -map 0:a:0 \
+ -af "loudnorm=I=-16:LRA=11:TP=-1.5:measured_I=$I0:measured_LRA=$R0:measured_TP=$P0:measured_thresh=$T0:offset=$O0:linear=true:print_format=json" \
+ -ar 48000 -c:a aac -b:a 160k delivery.m4a
+ffmpeg -nostats -i delivery.m4a -map 0:a:0 -af ebur128=peak=true -f null -
+```
+
+Read normalization_type on pass two. Linear gain may fall back to dynamic processing if source range exceeds the target or gain breaches the ceiling. If dynamics must stay intact, stop and renegotiate. For mono intended for stereo playback, choose dual_mono=true on both loudnorm passes and dualmono=true for ebur128 verification. Keep native mono measurement for mono playback. Check decoded integrated LUFS within the agreed tolerance and true peak against the ceiling. AAC can overshoot. Lower the requested peak and repeat from the mix if necessary. Listen for pumping and compare the quietest speech.
