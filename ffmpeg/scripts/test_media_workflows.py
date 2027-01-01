@@ -1253,3 +1253,16 @@ def test_silence_partial_window(tmp_path):
     interval = json.loads(report.stdout)["analysis"]["silence"]["intervals"][0]
     assert (interval["start"], interval["end"]) == (0, 1)
     assert (interval["source_start"], interval["source_end"]) == (2, 3)
+
+
+def test_window_boundaries():
+    import runpy
+
+    measure = runpy.run_path(str(SCRIPTS / "audio-inspect"))["window_intervals"]
+    log = "silence_start: 1\nsilence_end: 3 | silence_duration: 2"
+    observed = measure(log, 10, 4, 10.5)[0]
+    assert observed["source_end"] == 13 and not observed.get("open_ended")
+    clipped = measure(log, 10, 2, 14)[0]
+    assert clipped["open_ended"] and clipped["source_end"] == 12
+    unmatched = measure("silence_start: 1", 10, 4, 12)[0]
+    assert unmatched["open_ended"] and unmatched["source_end"] == 12
