@@ -35,7 +35,7 @@ ffmpeg -n -i input.mov -map 0:v:0 -map 0:a:0 \
 ## Scale and resample
 
 ```sh
-ffmpeg -n -i input.mp4 -vf 'scale=1280:-2' -ar 48000 output.mp4
+ffmpeg -n -i input.mp4 -map 0:V:0 -map '0:a:0?' -vf 'scale=1280:-2' -ar 48000 output.mp4
 ```
 
 ## Overlay a second input
@@ -49,7 +49,7 @@ ffmpeg -n -i video.mp4 -i logo.png \
 ## Fast exploratory cut
 
 ```sh
-ffmpeg -n -ss 00:01:00 -i input.mp4 -t 00:00:20 -c copy cut.mp4
+ffmpeg -n -ss 00:01:00 -i input.mp4 -map 0:V:0 -map '0:a:0?' -t 00:00:20 -c copy cut.mp4
 ```
 
 ## Extract audio
@@ -61,15 +61,19 @@ ffmpeg -n -i input.mp4 -map 0:a:0 -vn -c:a flac output.flac
 ## Generate a synthetic test asset
 
 ```sh
-ffmpeg -f lavfi -i 'testsrc2=size=320x180:rate=30' \
+ffmpeg -n -f lavfi -i 'testsrc2=size=320x180:rate=30' \
   -f lavfi -i 'sine=frequency=440:sample_rate=48000' \
-  -t 2 -c:v libx264 -pix_fmt yuv420p -c:a aac test.mp4
+  -map 0:v:0 -map 1:a:0 -t 2 -c:v libx264 -pix_fmt yuv420p -c:a aac test.mp4
 ```
+
+The scale and cut recipes select one non-artwork video and optional first audio. They discard alternate tracks and subtitles. The overlay and transcode examples require audio. Probe required streams before decoding. Use -map 0 only if every stream fits the destination.
 
 ## Diagnostic null output
 
+Decode all ordinary video and audio streams, including secondary tracks. Inspect artwork, captions, chapters and attachments separately. A missing required track must fail the probe contract even if optional maps succeed.
+
 ```sh
-ffmpeg -hide_banner -loglevel verbose -i input.mp4 -f null -
+ffmpeg -nostdin -v error -xerror -i input.mp4 -map '0:V?' -map '0:a?' -f null -
 ```
 
 ## Build-aware filter check

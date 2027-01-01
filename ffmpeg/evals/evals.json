@@ -260,6 +260,17 @@
         "Checks intended delay before shifting."
       ],
       "case_set": "release"
+    },
+    {
+      "id": "decode-all",
+      "prompt": "The commentary track breaks halfway through but default playback works. Verify all audio.",
+      "expected_output": "Check required tracks with ffprobe and decode all audio with fatal error handling.",
+      "assertions": [
+        "Maps all audio streams for decode.",
+        "Makes decode errors fatal.",
+        "Checks required track presence separately."
+      ],
+      "case_set": "release"
     }
   ]
 }
