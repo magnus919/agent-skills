@@ -2,7 +2,8 @@
 name: ffmpeg
 description: >-
   Use this skill for local FFmpeg/FFprobe media inspection, remuxing, transcoding,
-  filtering, evidence-bounded video review, transcript-assisted editorial plans,
+  filtering, file-size budgets, HDR conversion, VFR diagnosis, local HLS/DASH,
+  loudness normalization, capture diagnostics, bitstream filters, evidence-bounded video review, transcript-assisted editorial plans,
   edit decision lists, podcast/audio cleanup, rendering, and output acceptance.
   It emphasizes explicit stream selection, source preservation, build-aware commands,
   bounded evidence, and verified new outputs. Do not use it for libav API programming,
@@ -75,6 +76,15 @@ For shipped helper workflows, run the helper from the skill root with explicit o
 
 ### Core FFmpeg work
 
+- For packet order, VFR and visible cut boundaries read `references/timestamp-inspection.md`.
+- For languages, dispositions, chapters and attachments read `references/track-preservation.md`.
+- For file-size targets, two-pass bitrate and quality comparison read `references/size-and-quality.md`.
+- For rotation, aspect ratio, HDR and animated images read `references/picture-delivery.md`.
+- For Annex B, ADTS and packet filters read `references/bitstream-packaging.md`.
+- For local adaptive HLS and DASH delivery read `references/local-streaming.md`.
+- For progress, cancellation and device selection read `references/batch-capture.md`.
+- For 9.1 migration and tested build limits read `references/qualification-9.1.md`.
+
 - Read `references/core-model-and-command-anatomy.md` for containers, streams, codecs, option scope, mapping, copy/transcode, and timestamps.
 - Read `references/filters-and-transformations.md` for filtergraphs, labels, audio/video processing, and incremental graph debugging.
 - Read `references/intermediate-workflows.md` for seeking, trimming, concat, metadata, subtitles, batching, pipes, and streaming.
@@ -124,11 +134,3 @@ Copy a template into the task workspace and replace its placeholder/example valu
 ## Completion
 
 Finish only when the requested artifact exists at a new path, required probes and bounded reviews are recorded, the output has been exercised at the relevant downstream boundary, and every acceptance criterion is passed or explicitly blocked. Report untested claims and remaining assumptions instead of filling gaps with plausible output.
-
-- For packet order, VFR and visible cut boundaries read `references/timestamp-inspection.md`.
-- For languages, dispositions, chapters and attachments read `references/track-preservation.md`.
-- For file-size targets, two-pass bitrate and quality comparison read `references/size-and-quality.md`.
-- For rotation, aspect ratio, HDR and animated images read `references/picture-delivery.md`.
-- For Annex B, ADTS and packet filters read `references/bitstream-packaging.md`.
-- For local adaptive HLS and DASH delivery read `references/local-streaming.md`.
-- For progress, cancellation and device selection read `references/batch-capture.md`.
