@@ -1164,3 +1164,40 @@ def test_target_compatibility_keeps_unavailable_lane_separate(tmp_path: Path) ->
         report["target_consumer_result"]["reason"] == "headless CI has no authorized editor session"
     )
     assert report["overall_verdict"] == "FAIL"
+
+
+def test_track_choice(tmp_path):
+    doc = edl_document()
+    refs = doc["events"][0]["stream_refs"] = ["0:V:0", "0:a:1"]
+
+    def plan():
+        return run_script("render-edl", str(write_json(tmp_path / "tracks.json", doc)))
+
+    graph = json.loads(plan().stdout)["filter_complex"]
+    assert "[0:V:0]trim" in graph and "[0:a:1]atrim" in graph
+    refs.append("0:a:0")
+    assert error_code(plan()) == "missing_mapped_stream_ref"
+    refs.pop()
+    refs[1] = "0:a:1?"
+    assert error_code(plan()) == "invalid_stream_ref"
+
+
+def test_render_second_tone(tmp_path):
+    if not shutil.which("ffmpeg"):
+        return
+    import array
+
+    src = tmp_path / "tones.mka"
+    out = tmp_path / "chosen.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=440:d=3",
+                    "-f", "lavfi", "-i", "sine=880:d=3", "-map", "0:a", "-map", "1:a",
+                    "-c:a", "pcm_s16le", str(src)], check=True)
+    doc = edl_document()
+    doc["sources"] = [dict(doc["sources"][0], source=str(src), duration=3)]
+    doc["events"] = [dict(doc["events"][0], stream_refs=["0:a:1"])]
+    doc["output"] = {"mapping": ["audio"], "expected_duration": 1}
+    result = run_script("render-edl", str(write_json(tmp_path / "tone.json", doc)), "--output", str(out))
+    subprocess.run(json.loads(result.stdout)["argv"], check=True, capture_output=True)
+    samples = array.array("h", subprocess.check_output(
+        ["ffmpeg", "-v", "error", "-i", str(out), "-f", "s16le", "-"]))
+    assert 878 <= sum(a <= 0 < b for a, b in zip(samples, samples[1:])) <= 882

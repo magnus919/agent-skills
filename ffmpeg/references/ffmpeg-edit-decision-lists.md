@@ -75,3 +75,5 @@ Record FFmpeg/ffprobe versions, complete generated command, mapping, codec setti
 - [FFmpeg Utilities Documentation](https://ffmpeg.org/ffmpeg-utils.html) — duration and time expression syntax.
 
 The sources define FFmpeg’s timeline and assembly mechanisms. The EDL conventions above are workflow rules; they are not an FFmpeg-native interchange standard.
+
+Select one exact input:type:ordinal per mapped kind per event. Use 0:V:0 to exclude attached pictures, 0:v:0 to include them in numbering and 0:a:1 for the second audio track. Probe first. Copy joins require the same selection across files.

@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -208,14 +209,16 @@ def requested_mapping(document: dict[str, Any]) -> list[str]:
 def validate_event_mapping(events: list[dict[str, Any]], mapping: list[str]) -> None:
     for event in events:
         for kind in mapping:
-            marker = f":{kind[0]}:"
-            if not any(marker in stream_ref for stream_ref in event["stream_refs"]):
-                fail(
-                    "missing_mapped_stream_ref",
-                    f"event {event['event_index']} lacks an explicit {kind} stream reference",
-                    event_index=event["event_index"],
-                    stream_type=kind,
-                )
+            choices = []
+            for ref in event["stream_refs"]:
+                if not re.fullmatch(r"[0-9]+:[vVa]:[0-9]+", ref):
+                    fail("invalid_stream_ref", "expected input:v|V|a:ordinal")
+                if ref.split(":")[1].lower() == kind[0]:
+                    choices.append(ref)
+            if len(choices) != 1:
+                fail("missing_mapped_stream_ref", f"need exactly one {kind} selection per event")
+            event[kind + "_ref"] = choices[0]
+
 
 
 def codec_options(document: dict[str, Any], mapping: list[str]) -> list[str]:
@@ -285,15 +288,14 @@ def concat_filter_plan(
     graph: list[str] = []
     concat_inputs: list[str] = []
     for index, event in enumerate(events):
-        input_index = event["input_index"]
         start = number_text(event["in"])
         end = number_text(event["out"])
         if "video" in mapping:
-            label = f"[{input_index}:v:0]trim=start={start}:end={end},setpts=PTS-STARTPTS"
+            label = f"[{event['video_ref']}]trim=start={start}:end={end},setpts=PTS-STARTPTS"
             graph.append(f"{video_chain(label, output)}[v{index}]")
             concat_inputs.append(f"[v{index}]")
         if "audio" in mapping:
-            label = f"[{input_index}:a:0]atrim=start={start}:end={end},asetpts=PTS-STARTPTS"
+            label = f"[{event['audio_ref']}]atrim=start={start}:end={end},asetpts=PTS-STARTPTS"
             graph.append(f"{audio_chain(label, output)}[a{index}]")
             concat_inputs.append(f"[a{index}]")
     concat = (
@@ -391,10 +393,11 @@ def concat_demuxer_plan(
         "-i",
         "<generated:edit.ffconcat>",
     ]
-    if "video" in mapping:
-        argv.extend(["-map", "0:v:0?"])
-    if "audio" in mapping:
-        argv.extend(["-map", "0:a:0?"])
+    for kind in mapping:
+        selections = {event[kind + "_ref"].split(":", 1)[1] for event in events}
+        if len(selections) != 1:
+            fail("copy_track_switch", "use decoded concat to switch tracks between events")
+        argv.extend(["-map", "0:" + selections.pop()])
     argv.extend(["-c", "copy", output_path])
     return {
         "selected_mechanism": "concat_demuxer",

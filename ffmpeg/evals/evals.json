@@ -206,6 +206,16 @@
         "Requests silence measurement explicitly."
       ],
       "case_set": "release"
+    },
+    {
+      "id": "select-track",
+      "prompt": "Plan a decoded EDL cut using the second audio track and first non-artwork video in input zero.",
+      "expected_output": "Preserve the selected dub.",
+      "assertions": [
+        "Uses 0:a:1 for the dub.",
+        "Selects 0:V:0 to exclude cover art."
+      ],
+      "case_set": "release"
     }
   ]
 }
