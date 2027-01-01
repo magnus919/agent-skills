@@ -1,16 +1,16 @@
 # Dedicated agent-skills CPU CI pool
 
-One clean, single-job worker on Saru (2 CPU / 3 GiB) and one on gpuslut01
-(2 CPU / 3 GiB). Neither receives a GPU, host directory, Docker socket,
+The pool design allows one clean, single-job worker on Saru and one on gpuslut01
+(2 CPU / 3 GiB each). Check current registrations before estimating capacity. Neither receives a GPU, host directory, Docker socket,
 SSH identity, durable GitHub credential, shared cache, or privileged capability.
-The existing GPU evaluator stays separate. Credential-free validation, paired tests/smoke,
+The existing GPU evaluator stays separate. Credential-free PR validation, paired tests/smoke,
 Raleigh matrix tests and the keyless advisory scanner use this pool. Workflows with
 private API credentials remain GitHub-hosted. Common routing labels are
 `[self-hosted, linux, x64, agent-skills-ci]`.
 
 ## Activation gate
 
-Both controller services are deployed; current evidence is in [VERIFICATION.md](VERIFICATION.md).
+Historical deployment evidence is in [VERIFICATION.md](VERIFICATION.md).
 Merge workflow routing only after the current-head required checks pass. The public repository currently requires approval for all external
 contributors; preserve that setting and the `pull_request` trigger. Do not replace
 it with `pull_request_target`. External PR approval is not a sandbox.
