@@ -1,5 +1,58 @@
 # Changelog
 
+## [0.13.0](https://github.com/magnus919/agent-skills/compare/v0.12.0...v0.13.0) (2027-01-01)
+
+
+### Features
+
+* add continuous data and stateful streaming references ([#1164](https://github.com/magnus919/agent-skills/issues/1164)) ([48af2a5](https://github.com/magnus919/agent-skills/commit/48af2a57c96f957a734554f415bf9002184a796a))
+* add hardware product development and manufacturing sourcing ([#1154](https://github.com/magnus919/agent-skills/issues/1154)) ([e5c5b6f](https://github.com/magnus919/agent-skills/commit/e5c5b6f023cc369ae9d848ef798cfd0742d70b7a))
+* add SLC reviews and solo app launch decisions ([#1156](https://github.com/magnus919/agent-skills/issues/1156)) ([bf9499f](https://github.com/magnus919/agent-skills/commit/bf9499f9dc647331ea49a0da259180398fe08b95))
+* add WebMCP implementation and diagnostics skill ([#1167](https://github.com/magnus919/agent-skills/issues/1167)) ([7262836](https://github.com/magnus919/agent-skills/commit/72628367201c5e1b57a8fb255aee7e8c723719fd))
+* connect ESP32, electronics and product decisions to manufacturing ([#1155](https://github.com/magnus919/agent-skills/issues/1155)) ([105c5c6](https://github.com/magnus919/agent-skills/commit/105c5c6f92396f4a5a16085d732b3b24118aadfd))
+* extend Docker Compose with optional GitOps and reversible fleet maintenance ([f02d3b5](https://github.com/magnus919/agent-skills/commit/f02d3b50031129271efe469c386acf4dba4bc31f))
+* extend Docker Compose with optional GitOps, multi-host maintenance and recovery ([44383ce](https://github.com/magnus919/agent-skills/commit/44383ce316b944c3f53922f31cccc4a025c3beca))
+* **ffmpeg:** adapt compressed streams for remuxing without re-encoding ([#1186](https://github.com/magnus919/agent-skills/issues/1186)) ([e059cc6](https://github.com/magnus919/agent-skills/commit/e059cc62e3face12f7b02f5dae12c3d8216e0897))
+* **ffmpeg:** check formats, devices, protocols and bitstream filters before use ([#1180](https://github.com/magnus919/agent-skills/issues/1180)) ([73f9119](https://github.com/magnus919/agent-skills/commit/73f9119c22bcf2c198b9c792cd06af407f09cef5))
+* **ffmpeg:** diagnose variable frame rates and inaccurate cuts with packet evidence ([#1181](https://github.com/magnus919/agent-skills/issues/1181)) ([1616a5d](https://github.com/magnus919/agent-skills/commit/1616a5dae168795dcb79f3f3d5b9db87c367724f))
+* **ffmpeg:** guide users through verified FFmpeg 9.1 workflows ([#1190](https://github.com/magnus919/agent-skills/issues/1190)) ([2270c35](https://github.com/magnus919/agent-skills/commit/2270c35abcb2247f8ec45abe8ce8543eb25cbe2f))
+* **ffmpeg:** handle HDR conversion, rotation and display geometry ([#1184](https://github.com/magnus919/agent-skills/issues/1184)) ([7b240ed](https://github.com/magnus919/agent-skills/commit/7b240ed58fb17544d0b0e5140e83326cc1adba45))
+* **ffmpeg:** monitor batch jobs and select capture devices reliably ([#1189](https://github.com/magnus919/agent-skills/issues/1189)) ([fe507c4](https://github.com/magnus919/agent-skills/commit/fe507c49cc4813818ed098a540ce6af97db7c8a9))
+* **ffmpeg:** normalize loudness in two passes and verify encoded peaks ([#1185](https://github.com/magnus919/agent-skills/issues/1185)) ([2f1a768](https://github.com/magnus919/agent-skills/commit/2f1a7686adac2dd304a85e2a7e3247ca46fbe10e))
+* **ffmpeg:** package and verify local HLS and DASH renditions ([#1187](https://github.com/magnus919/agent-skills/issues/1187)) ([d7aebf0](https://github.com/magnus919/agent-skills/commit/d7aebf07f44df94798231caece3429ed29db4f69))
+* **ffmpeg:** preserve alternate tracks, subtitles, artwork and chapters ([#1182](https://github.com/magnus919/agent-skills/issues/1182)) ([6576c13](https://github.com/magnus919/agent-skills/commit/6576c13424a896c87441442e60b27ea3f7412989))
+* **ffmpeg:** target file sizes and compare encoding quality ([#1183](https://github.com/magnus919/agent-skills/issues/1183)) ([d544bd2](https://github.com/magnus919/agent-skills/commit/d544bd2eb62ab0364460d84da00ef2985d0aa8f4))
+* **houseplants:** add Open Plantbook profiles, OAuth onboarding and sensor workflows ([b0ee09a](https://github.com/magnus919/agent-skills/commit/b0ee09a220e6cfdbe84324b0a7c82df28667ca82))
+* **houseplants:** integrate Open Plantbook profiles, private OAuth setup and sensor workflows ([791a113](https://github.com/magnus919/agent-skills/commit/791a1137e15b428188fbd1587dc3bfc4921f972b))
+* make incremental ETL and CDC recovery explicit ([0c70f88](https://github.com/magnus919/agent-skills/commit/0c70f887e6091c259151051fa71d16f27ff02f35))
+* make incremental ETL and CDC recovery explicit ([b721dd6](https://github.com/magnus919/agent-skills/commit/b721dd67d43acf01f245aa5eb69dedc1493a4685))
+* **product-design-and-ux:** teach visual judgment through annotated comparisons ([#1157](https://github.com/magnus919/agent-skills/issues/1157)) ([1aa55d2](https://github.com/magnus919/agent-skills/commit/1aa55d25a114f58f1f6b9e3bc5511b2142bdede7))
+* support multiple deployed WebMCP generations by default ([#1168](https://github.com/magnus919/agent-skills/issues/1168)) ([51be758](https://github.com/magnus919/agent-skills/commit/51be758e4d99149d34693e344014ee63825b0a3c))
+* surface optional Compose GitOps and drift recovery in catalog discovery ([ce8ffa4](https://github.com/magnus919/agent-skills/commit/ce8ffa4246560b0b99fb44a186fa2dd9584c75b2))
+* surface optional Compose GitOps in the catalog and trigger index ([52db017](https://github.com/magnus919/agent-skills/commit/52db017bbd13a16f32ac01a510fd2515ebbd5fd0))
+* verify ETL inputs, postings and recovery through reverse delivery ([#1161](https://github.com/magnus919/agent-skills/issues/1161)) ([6308548](https://github.com/magnus919/agent-skills/commit/6308548cb7f53eacd5ab5feddd9e798e68457178))
+
+
+### Bug Fixes
+
+* **ci:** classify the bundled houseplants modules as first-party imports ([a01b747](https://github.com/magnus919/agent-skills/commit/a01b747faebb79ff26414871eb45df2d3395c645))
+* default missing replay bounds to the full nonnegative sequence ([68fc805](https://github.com/magnus919/agent-skills/commit/68fc805ff488e69d385bed366e58dac062decf9f))
+* **ffmpeg:** accept documented negative silence thresholds in audio tests ([#1171](https://github.com/magnus919/agent-skills/issues/1171)) ([74d7d08](https://github.com/magnus919/agent-skills/commit/74d7d0818019ccc6d3d2263948acd7272db456dc))
+* **ffmpeg:** correct audio drift advice and replace obsolete sync options ([#1178](https://github.com/magnus919/agent-skills/issues/1178)) ([88bf998](https://github.com/magnus919/agent-skills/commit/88bf998a2e316fb7fbbea8bc788536f453309b48))
+* **ffmpeg:** honor selected audio and video tracks in edit plans ([#1172](https://github.com/magnus919/agent-skills/issues/1172)) ([1b16b96](https://github.com/magnus919/agent-skills/commit/1b16b963d0f0d0f5f2ec0ff8b23bf6bb0a0ad351))
+* **ffmpeg:** locate silence accurately within source audio ([#1176](https://github.com/magnus919/agent-skills/issues/1176)) ([b751a69](https://github.com/magnus919/agent-skills/commit/b751a6989ed19efa8d9c476409ce7c1818e83a89))
+* **ffmpeg:** make cookbook track selection and decode checks explicit ([#1179](https://github.com/magnus919/agent-skills/issues/1179)) ([ca05669](https://github.com/magnus919/agent-skills/commit/ca05669ba3c5c8bc8dd33b2483acada8f1ce3a0c))
+* **ffmpeg:** prevent silent loss of audio fades during rendering ([#1173](https://github.com/magnus919/agent-skills/issues/1173)) ([2a889e5](https://github.com/magnus919/agent-skills/commit/2a889e5f24549cc56729c3bc39c9f5c19a520e06))
+* **ffmpeg:** validate stream compatibility and cut boundaries before copy joins ([#1175](https://github.com/magnus919/agent-skills/issues/1175)) ([702424c](https://github.com/magnus919/agent-skills/commit/702424c1edf23d79642badd2319736f905c2682b))
+* guard truncated targets and verify transaction membership ([4b359e2](https://github.com/magnus919/agent-skills/commit/4b359e22d8e798dcc31b3e467b15151d1f6241eb))
+* **houseplants:** bound shared quota use and verify edits with expanded care data ([52ba353](https://github.com/magnus919/agent-skills/commit/52ba35302df1ca324bf9396b44ccf6890f5aa20c))
+* **houseplants:** identify CLI to provider and verify private setup failure paths ([fd9ba4e](https://github.com/magnus919/agent-skills/commit/fd9ba4e9b0803a7887beabbb05a1c107b0da91a0))
+* isolate validated publication and grade concrete dbt application ([adc1dba](https://github.com/magnus919/agent-skills/commit/adc1dbadb1bd3deac90a5d39f225c09b01649637))
+* report invalid UTF-8 in eval manifests (thanks to Satyam More) ([#1169](https://github.com/magnus919/agent-skills/issues/1169)) ([e3529a8](https://github.com/magnus919/agent-skills/commit/e3529a8ff67ef5ee541aa20a9eb9e0b7e078016d))
+* require reliable cursor updates and ordered CDC publication ([b68a079](https://github.com/magnus919/agent-skills/commit/b68a0796275e683bdc2fd744cd44ad5b94fea24b))
+* retain dbt deletion flags and expose only active orders ([eb936c7](https://github.com/magnus919/agent-skills/commit/eb936c761423f39a81e60e7ee1f832f304e0cb98))
+* validate frozen state and separate capture from publication ([cef3c4a](https://github.com/magnus919/agent-skills/commit/cef3c4a70e3377113e6e519db788eb1cdd8b0b37))
+
 ## [0.12.0](https://github.com/magnus919/agent-skills/compare/v0.11.0...v0.12.0) (2026-12-17)
 
 
