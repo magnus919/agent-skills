@@ -131,6 +131,26 @@ def parse_silence(log: str, analysis_end: float | None) -> list[dict[str, Any]]:
     return intervals
 
 
+def window_intervals(log: str, offset: float, duration: float, source_duration: float | None):
+    # A probe is only a fallback for an unmatched start. Observed ends take precedence.
+    fallback = duration if source_duration is None else min(duration, max(0, source_duration-offset))
+    intervals = []
+    for interval in parse_silence(log, fallback):
+        start = max(0.0, interval["start"])
+        if start >= duration:
+            continue
+        end = interval["end"]
+        if end > duration:
+            interval["open_ended"] = True
+            end = duration
+        if end <= start:
+            continue
+        interval.update(start=start, end=end, duration=end-start,
+                        source_start=offset+start, source_end=offset+end)
+        intervals.append(interval)
+    return intervals
+
+
 def last_measure(pattern: str, log: str) -> float | None:
     values = re.findall(pattern, log, flags=re.MULTILINE)
     if not values:
@@ -337,11 +357,10 @@ def main(argv: list[str] | None = None) -> int:
                 }
             )
             if log is not None:
-                analysis_end = args.analysis_start + min(
-                    args.analysis_duration,
-                    source_duration or args.analysis_duration,
+                result["interval_timebase"] = "window_seconds"
+                result["intervals"] = window_intervals(
+                    log, args.analysis_start, args.analysis_duration, source_duration
                 )
-                result["intervals"] = parse_silence(log, analysis_end)
             evidence["silence"] = result
 
         if args.measure_loudness:

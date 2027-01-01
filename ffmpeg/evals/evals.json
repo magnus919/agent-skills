@@ -238,6 +238,16 @@
         "Requires packet evidence at both ends."
       ],
       "case_set": "release"
+    },
+    {
+      "id": "window-silence",
+      "prompt": "At analysis start 90s the silence interval is 1\u20133s. Where do I listen?",
+      "expected_output": "Translate the window before comparing transcripts.",
+      "assertions": [
+        "Locates 91\u201393 seconds in the source.",
+        "Does not authorize an automatic deletion."
+      ],
+      "case_set": "release"
     }
   ]
 }
