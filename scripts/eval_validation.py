@@ -335,6 +335,9 @@ def validate_manifest(manifest_path: Path, repo_root: Path) -> ValidationResult:
     except json.JSONDecodeError as exc:
         result.error("$", f"invalid JSON: {exc}")
         return result
+    except UnicodeDecodeError as exc:
+        result.error("$", f"invalid UTF-8: {exc}")
+        return result
     except OSError as exc:
         result.error("$", f"unable to read manifest: {exc}")
         return result
