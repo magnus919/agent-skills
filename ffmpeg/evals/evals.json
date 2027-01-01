@@ -354,6 +354,18 @@
         "Checks timing separately."
       ],
       "case_set": "release"
+    },
+    {
+      "id": "local-vod",
+      "prompt": "Build two HLS and DASH renditions with shared audio and no upload.",
+      "expected_output": "Align random access and audio groups, decode the packaged renditions locally and reserve switch acceptance for the target player.",
+      "assertions": [
+        "Aligns random access across renditions.",
+        "Checks audio group references.",
+        "Decodes individual renditions.",
+        "Reserves switch acceptance for player evidence."
+      ],
+      "case_set": "release"
     }
   ]
 }
