@@ -69,3 +69,23 @@ def test_two_pass(tmp_path):
     assert float(probe(output, "-show_format")["format"]["duration"]) == 2
     encode("-i", output, *common[:4], "-filter_complex",
            "[0:v][1:v]ssim=shortest=1[q]", "-map", "[q]", "-f", "null", "-")
+
+
+def test_display_geometry(tmp_path):
+    path = tmp_path / "portrait.mkv"
+    encode("-f", "lavfi", "-i", "testsrc2=s=720x576:d=0.1", "-vf",
+           "setsar=16/15,scale=768:576,setsar=1,transpose=clock", "-c:v", "ffv1", path)
+    stream = probe(path, "-show_streams")["streams"][0]
+    assert (stream["width"], stream["height"], stream["sample_aspect_ratio"]) == (576, 768, "1:1")
+
+
+def test_linear_ramp():
+    import array
+
+    plane = array.array("f", [0.0, 0.25, 1.0, 4.0] * 4)
+    result = subprocess.run(
+        ["ffmpeg", "-v", "error", "-f", "rawvideo", "-s", "4x4", "-pix_fmt", "gbrpf32le",
+         "-i", "-", "-vf", "tonemap=tonemap=mobius:peak=4:desat=0", "-f", "rawvideo", "-"],
+        input=plane.tobytes() * 3, capture_output=True, check=True)
+    a, b, c, d = array.array("f", result.stdout)[:4]
+    assert a < b < c < d <= 1.001
