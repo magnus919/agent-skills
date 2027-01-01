@@ -23,15 +23,15 @@ ffprobe -v error -show_streams -show_format -of json input
 ffmpeg -loglevel verbose -i input -f null -
 ```
 
-Compare stream start times, durations, time bases, frame rates, sample rates, packet ordering, and whether a muxer is buffering sparse streams. Avoid cargo-culting timestamp flags. Options such as `-start_at_zero`, `-copyts`, `-vsync`/the modern synchronization controls, `setpts`, `asetpts`, `aresample`, and `avoid_negative_ts` solve different problems and can interact.
+Compare stream start times, durations, time bases, frame rates, sample rates, packet ordering, and whether a muxer is buffering sparse streams. Avoid cargo-culting timestamp flags. Options such as `-start_at_zero`, `-copyts`, per-output-stream `-fps_mode`, `setpts`, `asetpts`, `aresample`, and `avoid_negative_ts` solve different problems and can interact.
 
 ### Audio drift: diagnose before adjusting
 
-Audio drift (gradually increasing A/V offset, or audio that ends before/after video) is a timing or rate mismatch, not a volume problem. Diagnose in this order:
+Match visible and audible events near the beginning, middle and end. Record signed audio-minus-video offsets. A constant +120 ms suggests a fixed delay. Growth from zero to +120 ms over 600 s suggests a 200 ppm rate error. A step at a splice suggests discontinuity. Check edit lists and priming before shifting audio.
 
-1. **Probe both streams.** Compare `start_time`, `duration`, `time_base`, `sample_rate`, and codec with `ffprobe`. A nonzero or mismatched `start_time` between audio and video shifts the whole track; different `sample_rate` or a rate-labeling mismatch causes progressive drift.
-2. **Check the operation history.** Concatenating sources with different sample rates or time bases, trimming without `asetpts`, or re-encoding AAC (encoder delay/priming samples) each produce characteristic offset patterns. AAC priming shifts audio by a fixed amount; rate mismatch grows over time.
-3. **Normalize deliberately.** `aresample=async=1:first_pts=0` resamples and stretches/squeezes audio onto the video clock, compensating small drift; `asetpts=PTS-STARTPTS` resets timestamps after trimming or concat; `aformat` plus an explicit `sample_rate` makes both inputs share one rate before joining. Apply these where the mismatch originates rather than at the final output only.
+Correctly labeled 44.1 and 48 kHz tracks can stay synchronized. Use `aformat=sample_rates=48000` or `aresample=48000` for a delivery rate. Resampling alone preserves elapsed time. Check source clock labels before correcting a slope. `aresample=async=1` fills or trims against audio timestamps. Values above 1 bound stretch or squeeze in samples per second. This filter cannot inspect the video clock. `first_pts=0` can pad or trim the opening.
+
+Preserve intentional delay with a common timeline and explicit padding when needed. Stop before using render-edl for offset streams until aligned copies preserve that delay. Independent STARTPTS resets may erase it. Recheck all three events after export. Use `-fps_mode:v passthrough` to retain timestamps where supported, vfr to avoid duplicate timestamps, or cfr with a requested rate to duplicate or drop frames. FFmpeg 9 removed the global vsync option.
 
 If drift appears only in a specific player or receiver, verify the container edit lists and stream timestamps there before changing the encode; the muxer may be preserving an offset the encoder did not create.
 

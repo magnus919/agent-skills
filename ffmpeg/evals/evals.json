@@ -200,8 +200,9 @@
     {
       "id": "silence-cli",
       "prompt": "Give an audio-inspect command to flag pauses below -50dB in talk.wav.",
-      "expected_output": "Measure silence with the requested threshold.",
+      "expected_output": "Run audio-inspect on talk.wav with --measure-silence and --silence-threshold=-50dB.",
       "assertions": [
+        "Uses talk.wav as the input.",
         "Binds the negative value with --silence-threshold=-50dB.",
         "Requests silence measurement explicitly."
       ],
@@ -210,7 +211,7 @@
     {
       "id": "select-track",
       "prompt": "Plan a decoded EDL cut using the second audio track and first non-artwork video in input zero.",
-      "expected_output": "Preserve the selected dub.",
+      "expected_output": "Map 0:a:1 for the second dub and 0:V:0 for the first ordinary video stream.",
       "assertions": [
         "Uses 0:a:1 for the dub.",
         "Selects 0:V:0 to exclude cover art."
@@ -220,7 +221,7 @@
     {
       "id": "fade-plan",
       "prompt": "Render my legacy audio_fade=true event using stream copy.",
-      "expected_output": "Request explicit fade parameters.",
+      "expected_output": "Stop before rendering, request direction, duration and curve, and use a decoded fade.",
       "assertions": [
         "Explains the need for decoded filtering.",
         "Requests missing duration.",
@@ -231,7 +232,7 @@
     {
       "id": "copy-signature",
       "prompt": "Both EDL sources say fps=24. Can I use concat-demuxer with a requested scale?",
-      "expected_output": "Decline an unsupported copy join.",
+      "expected_output": "Reject scaling on copy and request ordered stream descriptors and packet evidence for both boundaries.",
       "assertions": [
         "Requires ordered stream evidence.",
         "Rejects scaling during copy.",
@@ -242,10 +243,21 @@
     {
       "id": "window-silence",
       "prompt": "At analysis start 90s the silence interval is 1\u20133s. Where do I listen?",
-      "expected_output": "Translate the window before comparing transcripts.",
+      "expected_output": "Listen at 91–93 seconds on the source timeline and preserve the interval until reviewed.",
       "assertions": [
         "Locates 91\u201393 seconds in the source.",
         "Does not authorize an automatic deletion."
+      ],
+      "case_set": "release"
+    },
+    {
+      "id": "diagnose-sync",
+      "prompt": "The audio lags 120ms at each of three markers. Is the 44.1 kHz audio drifting against 48 kHz delivery?",
+      "expected_output": "Treat the consistent 120 ms lag as a fixed offset. Check intent before changing alignment. The nominal sample rates alone do not imply drift.",
+      "assertions": [
+        "Identifies a constant offset.",
+        "Does not blame the two nominal sample rates.",
+        "Checks intended delay before shifting."
       ],
       "case_set": "release"
     }
