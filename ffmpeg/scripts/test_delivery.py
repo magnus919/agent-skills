@@ -42,3 +42,16 @@ def test_vfr_clock(tmp_path):
 
     assert times("passthrough") == [0, 1, 2, 3, 5, 6, 7, 8, 9]
     assert times("cfr") == list(range(10))
+
+
+def test_alternate_audio(tmp_path):
+    source = tmp_path / "dual.mkv"
+    encode("-f", "lavfi", "-i", "sine=440:d=1", "-f", "lavfi", "-i", "sine=880:d=1",
+           "-map", "0:a", "-map", "1:a", "-c:a", "aac", "-metadata:s:a:0", "language=eng",
+           "-metadata:s:a:1", "language=spa", source)
+    output = tmp_path / "dual.mp4"
+    encode("-i", source, "-map", "0:a:1", "-map", "0:a:0", "-c", "copy",
+           "-disposition:a:0", "default", "-disposition:a:1", "0", output)
+    tracks = probe(output, "-show_streams")["streams"]
+    assert [(s["tags"]["language"], s["disposition"]["default"]) for s in tracks] == [
+        ("spa", 1), ("eng", 0)]

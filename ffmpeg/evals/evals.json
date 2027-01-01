@@ -293,6 +293,18 @@
         "Accounts for interval seek imprecision."
       ],
       "case_set": "release"
+    },
+    {
+      "id": "bilingual-mp4",
+      "prompt": "Convert bilingual MKV with ASS, embedded fonts and chapters to MP4. Keep both languages.",
+      "expected_output": "Map both languages, compare chapters and disclose loss of styling and font attachments in the MP4 derivative.",
+      "assertions": [
+        "Maps both audio tracks.",
+        "Discloses ASS styling loss.",
+        "Accounts for font attachments.",
+        "Checks chapters after export."
+      ],
+      "case_set": "release"
     }
   ]
 }
