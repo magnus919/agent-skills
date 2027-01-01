@@ -29,7 +29,12 @@ def finite_number(value: Any) -> bool:
 
 
 def number_text(value: int | float) -> str:
-    return f"{value:g}"
+    return f"{value:.9f}".rstrip("0").rstrip(".")
+
+
+def fade_time(value: float) -> str:
+    # FFmpeg parses durations in microseconds. Round once before parsing.
+    return f"{value:.6f}".rstrip("0").rstrip(".")
 
 
 def load_edl(path: str) -> dict[str, Any]:
@@ -211,6 +216,7 @@ def requested_mapping(document: dict[str, Any]) -> list[str]:
 
 def validate_event_mapping(events: list[dict[str, Any]], mapping: list[str]) -> None:
     for event in events:
+        event.pop("fade_filter", None)
         fade = event.get("treatment", {}).get("audio_fade")
         if fade is not None and fade is not False:
             if (
@@ -218,13 +224,13 @@ def validate_event_mapping(events: list[dict[str, Any]], mapping: list[str]) -> 
                 or fade.get("direction") not in ("in", "out")
                 or fade.get("curve") not in ("tri", "qsin", "hsin")
                 or not finite_number(fade.get("duration"))
-                or not 0 < fade["duration"] <= event["duration"]
+                or not 0.000001 <= fade["duration"] <= event["duration"]
             ):
-                fail("invalid_audio_fade", "map audio and supply direction, curve and duration in seconds")
+                fail("invalid_audio_fade", "map audio and supply direction, curve and duration of at least one microsecond")
             start = 0 if fade["direction"] == "in" else event["duration"] - fade["duration"]
             event["fade_filter"] = (
-                f",afade=t={fade['direction']}:st={number_text(start)}"
-                f":d={number_text(fade['duration'])}:curve={fade['curve']}"
+                f",afade=t={fade['direction']}:st={fade_time(start)}"
+                f":d={fade_time(fade['duration'])}:curve={fade['curve']}"
             )
         for kind in mapping:
             choices = []
