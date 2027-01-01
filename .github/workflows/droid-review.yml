@@ -89,7 +89,7 @@ jobs:
           jq -c '.usage // {}' "$response_file"
           echo 'Nous GPT-6.2 Sol Chat Completions function-call probe passed'
       - name: Run Droid Auto Review
-        uses: Factory-AI/droid-action@035954f0d86a72304d87a75a8625aa34699e1274
+        uses: Factory-AI/droid-action@57bb2e3bbbd607ce18816537b8c00f40ed024b4e
         with:
           factory_api_key: ${{ secrets.FACTORY_API_KEY }}
           automatic_review: true
