@@ -1241,6 +1241,8 @@ def test_explicit_fade(tmp_path):
     graph = json.loads(plan().stdout)["filter_complex"]
     assert graph.count("afade=t=out:st=0.75:d=0.25:curve=tri") == 1
     assert error_code(plan("--strategy", "concat-demuxer")) == "copy_audio_fade"
+    treatment["audio_fade"]["duration"] = 0.1000109
+    assert ":d=0.100011:" in json.loads(plan().stdout)["filter_complex"]
     treatment["audio_fade"]["duration"] = 0.0000001
     assert error_code(plan()) == "invalid_audio_fade"
     treatment["audio_fade"]["duration"] = 2

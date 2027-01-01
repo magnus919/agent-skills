@@ -32,6 +32,11 @@ def number_text(value: int | float) -> str:
     return f"{value:.9f}".rstrip("0").rstrip(".")
 
 
+def fade_time(value: float) -> str:
+    # FFmpeg parses durations in microseconds. Round once before parsing.
+    return f"{value:.6f}".rstrip("0").rstrip(".")
+
+
 def load_edl(path: str) -> dict[str, Any]:
     try:
         document = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -224,8 +229,8 @@ def validate_event_mapping(events: list[dict[str, Any]], mapping: list[str]) -> 
                 fail("invalid_audio_fade", "map audio and supply direction, curve and duration of at least one microsecond")
             start = 0 if fade["direction"] == "in" else event["duration"] - fade["duration"]
             event["fade_filter"] = (
-                f",afade=t={fade['direction']}:st={number_text(start)}"
-                f":d={number_text(fade['duration'])}:curve={fade['curve']}"
+                f",afade=t={fade['direction']}:st={fade_time(start)}"
+                f":d={fade_time(fade['duration'])}:curve={fade['curve']}"
             )
         for kind in mapping:
             choices = []
