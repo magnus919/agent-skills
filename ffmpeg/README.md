@@ -174,3 +174,7 @@ Use another capability first for online media/transcript acquisition, semantic i
 - Listening playback for editorial audio acceptance
 - Network access only for linked documentation or an explicitly requested network protocol
 - Hardware acceleration only with the relevant device, drivers, compiled support, and a verified end-to-end path
+
+### Check your build before planning an export
+
+`scripts/ffmpeg-preflight --demuxer mov --decoder aac --muxer mp4 --protocol file --bsf aac_adtstoasc --json` checks exact names. Add `--device lavfi` for synthetic inputs. Extra inventories appear only when requested. A null result means the probe failed. Protocol and device listings combine input and output support. Check direction and permissions separately.
