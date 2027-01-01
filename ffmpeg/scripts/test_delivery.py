@@ -102,14 +102,32 @@ def test_measured_normalization(tmp_path):
             stderr=subprocess.STDOUT, text=True)
         return json.JSONDecoder().raw_decode(log[log.rindex("{"):])[0]
 
-    source = ["-f", "lavfi", "-i", "sine=d=4"]
+    source = ["-f", "lavfi", "-i", "sine=d=10,volume='if(lt(t,5),0.5,1)':eval=frame"]
     data = measure(source)
     output = tmp_path / "mix.m4a"
     extra = "".join(f":measured_{k}={data['input_'+k.lower()]}" for k in ("I", "LRA", "TP", "thresh"))
     second = measure(source, extra + ":linear=true:offset=" + data["target_offset"], output)
-    assert second["normalization_type"] in ("linear", "dynamic")
+    assert 0 < float(data["input_lra"]) < 11
+    assert second["normalization_type"] == "linear"
+    assert measure(source, extra + ":linear=true:LRA=1")["normalization_type"] == "dynamic"
     decoded = measure(["-i", output])
     assert abs(float(decoded["input_i"]) + 16) < 1
     assert float(decoded["input_tp"]) <= -1.5
     silence = measure(["-f", "lavfi", "-i", "anullsrc=d=2"])
     assert not math.isfinite(float(silence["input_i"]))
+
+
+def test_packet_roundtrip(tmp_path):
+    if "libx264 " not in subprocess.check_output(["ffmpeg", "-hide_banner", "-encoders"], text=True):
+        pytest.skip("no x264")
+    src, ts, out = [tmp_path / name for name in ("source.mp4", "transport.ts", "return.mp4")]
+    encode("-f", "lavfi", "-i", "testsrc2=s=96x64:d=1", "-f", "lavfi", "-i", "sine=d=1",
+           "-c:v", "libx264", "-c:a", "aac", src)
+    encode("-i", src, "-map", "0:v", "-map", "0:a", "-c", "copy", "-bsf:v", "h264_mp4toannexb", ts)
+    encode("-i", ts, "-map", "0:v", "-map", "0:a", "-c", "copy", "-bsf:a", "aac_adtstoasc", out)
+
+    def decoded(path):
+        return encode("-xerror", "-i", path, "-map", "0:v", "-f", "hash", "-")
+
+    assert decoded(src) == decoded(out)
+    assert abs(float(probe(out, "-show_format")["format"]["duration"]) - 1) < 0.1
