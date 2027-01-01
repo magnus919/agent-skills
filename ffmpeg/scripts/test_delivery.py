@@ -459,6 +459,10 @@ def test_progress_and_cancel(tmp_path):
                 "testsrc2=s=64x64:d=30",
                 "-c:v",
                 "ffv1",
+                "-flush_packets",
+                "1",
+                "-cluster_time_limit",
+                "100",
                 partial,
             ],
             stdout=sink,
@@ -467,7 +471,12 @@ def test_progress_and_cancel(tmp_path):
     ):
         try:
             deadline = time.monotonic() + 10
-            while b"progress=continue" not in progress.read_bytes():
+            # A hard stop may discard buffered bytes. Confirm a real partial first.
+            while (
+                b"progress=continue" not in progress.read_bytes()
+                or not partial.is_file()
+                or partial.stat().st_size == 0
+            ):
                 assert job.poll() is None and time.monotonic() < deadline
                 time.sleep(0.05)
             job.terminate()
