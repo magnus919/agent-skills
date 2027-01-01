@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Compare contiguous lossless cuts with the selected source streams."""
+
+import argparse
+import hashlib
+import json
+import math
+import runpy
+import subprocess
+from pathlib import Path
+
+edl = runpy.run_path(str(Path(__file__).with_name("render-edl")))
+
+
+def local(name):
+    path = Path(name).resolve(strict=True)
+    if not path.is_file():
+        raise ValueError("expected local media file")
+    return str(path)
+
+
+def run(*args):
+    return subprocess.check_output(args, stdin=subprocess.DEVNULL, timeout=60, text=True)
+
+
+def digest(path, ref, start, end, fade=None):
+    audio = ref.startswith("a:")
+    prefix = "a" if audio else ""
+    chain = f"{prefix}trim=start={start:.6f}:end={end:.6f},{prefix}setpts=PTS-STARTPTS"
+    if fade:
+        offset = 0 if fade["direction"] == "in" else end - start - fade["duration"]
+        chain += ",afade="
+        chain += (
+            f"t={fade['direction']}:st={offset:.6f}:d={fade['duration']:.6f}:curve={fade['curve']}"
+        )
+    options = (
+        ["-af", chain, "-c:a", "pcm_s16le"]
+        if audio
+        else ["-vf", chain, "-fps_mode", "passthrough", "-c:v", "rawvideo"]
+    )
+    result = run(
+        "ffmpeg",
+        "-v",
+        "error",
+        "-xerror",
+        "-protocol_whitelist",
+        "file",
+        "-i",
+        path,
+        "-map",
+        "0:" + ref,
+        *options,
+        "-f",
+        "hash",
+        "-hash",
+        "sha256",
+        "-",
+    ).strip()
+    if not result.startswith("SHA256=") or result.endswith(hashlib.sha256().hexdigest()):
+        raise ValueError(f"no decoded evidence for {ref} at {start}")
+    return result
+
+
+def verify(args):
+    doc = edl["load_edl"](args.edl)
+    _, sources = edl["validate_sources"](doc)
+    events = edl["validate_events"](doc, sources)
+    mapping = edl["requested_mapping"](doc)
+    edl["validate_event_mapping"](events, mapping)
+    duration = edl["expected_duration"](events)
+    tolerance = edl["validate_declared_duration"](doc, duration)
+    output = local(args.master)
+    probe = json.loads(
+        run(
+            "ffprobe",
+            "-v",
+            "error",
+            "-protocol_whitelist",
+            "file",
+            "-show_streams",
+            "-show_format",
+            "-of",
+            "json",
+            output,
+        )
+    )
+    codecs = {"video": "ffv1", "audio": "pcm_s16le"}
+    for kind in mapping:
+        tracks = [s["codec_name"] for s in probe["streams"] if s["codec_type"] == kind]
+        if tracks != [codecs[kind]]:
+            raise ValueError(f"need one {codecs[kind]} stream for exact comparison")
+        if set(doc["output"].get(kind, {})) - {
+            "codec",
+            "pixel_format",
+            "sample_rate",
+            "channel_layout",
+        }:
+            raise ValueError("use native geometry and cadence")
+    checks = [
+        {
+            "criterion": "duration",
+            "match": math.isclose(float(probe["format"]["duration"]), duration, abs_tol=tolerance),
+        }
+    ]
+    cursor = 0
+    for i, event in enumerate(events, 1):
+        treatment = event.get("treatment", {})
+        if abs(event["destination_start"] - cursor) > 1e-9 or set(treatment) - {
+            "audio_fade",
+            "transition",
+        }:
+            raise ValueError("only contiguous cuts and audio fades supported")
+        source = local(sources[event["asset_id"]]["source"])
+        for kind in mapping:
+            ref = event[kind + "_ref"]
+            fade = treatment.get("audio_fade") if kind == "audio" else None
+            expected = digest(source, ref.split(":", 1)[1], event["in"], event["out"], fade)
+            actual = digest(output, kind[0] + ":0", cursor, event["destination_end"])
+            checks.append(
+                {
+                    "event": i,
+                    "stream": ref,
+                    "expected": expected,
+                    "actual": actual,
+                    "match": actual == expected,
+                }
+            )
+        cursor = event["destination_end"]
+    return checks
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("edl")
+    parser.add_argument("master")
+    try:
+        checks = verify(parser.parse_args())
+    except (
+        edl["EDLError"],
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+        OverflowError,
+        subprocess.SubprocessError,
+    ) as exc:
+        print(json.dumps({"verdict": "BLOCKED", "reason": str(exc)}))
+        return 2
+    passed = all(c["match"] for c in checks)
+    print(json.dumps({"verdict": "PASS" if passed else "FAIL", "checks": checks}))
+    return 0 if passed else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
