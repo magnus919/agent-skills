@@ -1266,3 +1266,4 @@ def test_window_boundaries():
     assert clipped["open_ended"] and clipped["source_end"] == 12
     unmatched = measure("silence_start: 1", 10, 4, 12)[0]
     assert unmatched["open_ended"] and unmatched["source_end"] == 12
+    assert not measure("silence_start: 2", 10, 4, 12)

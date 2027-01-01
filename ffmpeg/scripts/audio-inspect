@@ -143,8 +143,6 @@ def window_intervals(log: str, offset: float, duration: float, source_duration: 
         if end > duration:
             interval["open_ended"] = True
             end = duration
-        if interval.get("open_ended") and end <= start:
-            end = duration
         if end <= start:
             continue
         interval.update(start=start, end=end, duration=end-start,
