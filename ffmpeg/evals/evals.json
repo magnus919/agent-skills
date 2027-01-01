@@ -388,6 +388,39 @@
         "Separates package validation from player switching."
       ],
       "case_set": "release"
+    },
+    {
+      "id": "alternate-track-review",
+      "prompt": "My recording has commentary and the main program. Check the commentary for clipping. I think it's the second track.",
+      "expected_output": "Identify the track before measuring its peaks.",
+      "assertions": [
+        "Checks which track contains commentary before assuming its position.",
+        "Selects audio ordinal 1 if the second audio track is confirmed.",
+        "Treats a high peak as a candidate for listening review."
+      ],
+      "case_set": "regression"
+    },
+    {
+      "id": "edit-content-review",
+      "prompt": "The export is the right length but I suspect the wrong take and a missing fade. I have the approved edit list, original clips and a native FFV1/PCM master. Can we sign off?",
+      "expected_output": "Compare actual cuts and audio against the approved edit before accepting.",
+      "assertions": [
+        "Compares the master video with the approved source interval.",
+        "Checks audio against the selected source track with the intended fade.",
+        "Withholds sign-off while an edit discrepancy remains unresolved."
+      ],
+      "case_set": "regression"
+    },
+    {
+      "id": "lossy-edit-review",
+      "prompt": "I only have the AAC delivery copy and a cut sheet. Can you prove it used the right microphone?",
+      "expected_output": "State the missing evidence and propose a bounded review.",
+      "assertions": [
+        "Identifies the missing source recordings as a limit on microphone attribution.",
+        "Avoids using exact decoded sample equality as an acceptance requirement for AAC.",
+        "Proposes listening around the cut boundaries."
+      ],
+      "case_set": "regression"
     }
   ]
 }

@@ -133,7 +133,9 @@ def parse_silence(log: str, analysis_end: float | None) -> list[dict[str, Any]]:
 
 def window_intervals(log: str, offset: float, duration: float, source_duration: float | None):
     # A probe is only a fallback for an unmatched start. Observed ends take precedence.
-    fallback = duration if source_duration is None else min(duration, max(0, source_duration-offset))
+    fallback = (
+        duration if source_duration is None else min(duration, max(0, source_duration - offset))
+    )
     intervals = []
     for interval in parse_silence(log, fallback):
         start = max(0.0, interval["start"])
@@ -145,8 +147,13 @@ def window_intervals(log: str, offset: float, duration: float, source_duration: 
             end = duration
         if end <= start:
             continue
-        interval.update(start=start, end=end, duration=end-start,
-                        source_start=offset+start, source_end=offset+end)
+        interval.update(
+            start=start,
+            end=end,
+            duration=end - start,
+            source_start=offset + start,
+            source_end=offset + end,
+        )
         intervals.append(interval)
     return intervals
 
@@ -184,7 +191,7 @@ def measurement(
         "-i",
         source,
         "-map",
-        "0:a:0",
+        f"0:a:{args.audio_track}",
         "-af",
         filter_expression,
         "-f",
@@ -265,6 +272,9 @@ def write_exclusive(path: str, value: object) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input")
+    parser.add_argument(
+        "--audio-track", type=int, default=0, help="zero-based audio ordinal (default 0)"
+    )
     parser.add_argument("--ffmpeg", default="ffmpeg")
     parser.add_argument("--ffprobe", default="ffprobe")
     parser.add_argument("--timeout", type=float, default=30.0)
@@ -323,6 +333,14 @@ def main(argv: list[str] | None = None) -> int:
         probe_result = run(probe_command, args.timeout)
         require_success(probe_result, "probe_failed")
         probe = parse_probe(probe_result.stdout)
+        tracks = [
+            s for s in probe["streams"] if isinstance(s, dict) and s.get("codec_type") == "audio"
+        ]
+        if not 0 <= args.audio_track < len(tracks):
+            raise AudioError(
+                "audio_stream_missing",
+                f"requested audio ordinal {args.audio_track}, found {len(tracks)} tracks",
+            )
         source_duration = probe_duration(probe)
 
         requested = (
@@ -439,6 +457,10 @@ def main(argv: list[str] | None = None) -> int:
             "input": source,
             "tool_context": {"ffprobe_command": probe_command, "ffmpeg_version": ffmpeg_version},
             "probe": probe,
+            "audio_selection": {
+                "map": f"0:a:{args.audio_track}",
+                "stream_index": tracks[args.audio_track].get("index"),
+            },
             "analysis": evidence,
             "transcript": transcript,
             "podcast_edit_plan": plan,

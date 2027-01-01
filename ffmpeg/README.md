@@ -82,6 +82,7 @@ Older edit plans need explicit fade settings and stronger evidence for copy join
 | `scripts/import-vision-review` | Validate attributed observations and link them to EDL events without rendering |
 | `scripts/render-edl` | Validate single- or multi-source EDLs and emit non-executing concat-filter or concat-demuxer plans |
 | `scripts/audio-inspect` | Bounded silence, loudness, peak/clipping, transcript-candidate, and podcast-plan evidence |
+| `scripts/verify-edits` | Find wrong cuts, track substitutions and missed fades in short FFV1/PCM masters against an approved edit list |
 | `scripts/media-verify` | Evaluate output probe and review evidence against a declared acceptance contract |
 | `scripts/target-compatibility` | Separate technical probe conformance from one named player's/editor's/host's result |
 | `scripts/editorial-workflow-example` | Generate synthetic audio/video and exercise the complete workflow with durable evidence |
@@ -133,6 +134,10 @@ Generated media remains task-local; commit the generator and test assertions, no
 Produce measured audio evidence and a reviewable plan without changing the source:
 
 ```sh
+# Measure the second audio track, then check a lossless edit against its sources.
+scripts/audio-inspect input.mkv --audio-track 1 --measure-clipping
+scripts/verify-edits approved.json master.mkv
+
 scripts/audio-inspect input.wav \
   --measure-silence --silence-threshold=-45dB --silence-duration 0.7 \
   --measure-loudness --measure-clipping --json
