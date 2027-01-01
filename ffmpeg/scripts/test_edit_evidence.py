@@ -137,6 +137,64 @@ def test_edit_evidence(tmp_path):
     assert blocked["verdict"] == "BLOCKED"
     assert "pcm_s16le" in blocked["reason"]
 
+    for override, reason in [
+        ({"audio": {"codec": "aac"}}, "declared codec"),
+        ({"mapping": ["video"]}, "inventory"),
+    ]:
+        changed = json.loads(approved.read_text())
+        changed["output"].update(override)
+        if "mapping" in override:
+            for part in changed["events"]:
+                part.pop("treatment")
+        edit.write_text(json.dumps(changed))
+        assert reason in cli("verify-edits", edit, tmp_path / "none.mkv", status=2)["reason"]
+    offset = tmp_path / "offset.mkv"
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-n",
+            "-i",
+            source,
+            "-map",
+            "0",
+            "-c",
+            "copy",
+            "-output_ts_offset",
+            "1",
+            offset,
+        ],
+        check=True,
+        timeout=30,
+    )
+    shifted = json.loads(approved.read_text())
+    shifted["sources"][0]["source"] = str(offset)
+    edit.write_text(json.dumps(shifted))
+    assert cli("verify-edits", edit, tmp_path / "none.mkv")["verdict"] == "PASS"
+
+    repacked = tmp_path / "repacked.mkv"
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-n",
+            "-i",
+            tmp_path / "none.mkv",
+            "-c:v",
+            "copy",
+            "-af",
+            "asetnsamples=n=997:p=0",
+            "-c:a",
+            "pcm_s16le",
+            repacked,
+        ],
+        check=True,
+        timeout=30,
+    )
+    assert cli("verify-edits", approved, repacked)["verdict"] == "PASS"
+
     manifest = tmp_path / "list.ffconcat"
     manifest.write_text("ffconcat version 1.0\nfile none.mkv\n")
     assert cli("verify-edits", approved, manifest, status=2)["verdict"] == "BLOCKED"

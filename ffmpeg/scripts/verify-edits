@@ -40,7 +40,7 @@ def coverage(path, ref, start, end, settings):
             "-read_intervals",
             f"%+{end+1:.6f}",
             "-show_entries",
-            "stream=sample_rate,channels,channel_layout,width,height,pix_fmt:frame=best_effort_timestamp_time,duration_time,pkt_duration_time,nb_samples",
+            "format=start_time:stream=sample_rate,channels,channel_layout,width,height,pix_fmt:frame=best_effort_timestamp_time,duration_time,pkt_duration_time,nb_samples",
             "-of",
             "json",
             path,
@@ -64,9 +64,10 @@ def coverage(path, ref, start, end, settings):
         if settings.get("pixel_format", stream["pix_fmt"]) != stream["pix_fmt"]:
             raise ValueError(f"pixel format conversion for {ref}")
         signature = (stream["width"], stream["height"], stream["pix_fmt"])
-    cursor = start
+    origin = float(data["format"]["start_time"])
+    cursor = 0 if audio else start
     for frame in data.get("frames", []):
-        pts = float(frame["best_effort_timestamp_time"])
+        pts = float(frame["best_effort_timestamp_time"]) - origin
         span = (
             frame["nb_samples"] / rate
             if audio
@@ -80,10 +81,15 @@ def coverage(path, ref, start, end, settings):
     raise ValueError(f"incomplete {ref} coverage from {start} to {end}")
 
 
-def digest(path, ref, start, end, fade=None):
+def digest(path, ref, start, end, signature, fade=None):
     audio = ref.startswith("a:")
     prefix = "a" if audio else ""
     chain = f"{prefix}trim=start={start:.6f}:end={end:.6f},{prefix}setpts=PTS-STARTPTS"
+    if audio:
+        rate = signature[0]
+        chain = (
+            f"atrim=start_sample={round(start*rate)}:end_sample={round(end*rate)},asetpts=N/SR/TB"
+        )
     if fade:
         offset = 0 if fade["direction"] == "in" else end - start - fade["duration"]
         chain += ",afade="
@@ -140,7 +146,11 @@ def verify(args):
         )
     )
     codecs = {"video": "ffv1", "audio": "pcm_s16le"}
+    if sorted(s["codec_type"] for s in probe["streams"]) != sorted(mapping):
+        raise ValueError("master inventory differs from approved mapping")
     for kind in mapping:
+        if doc["output"].get(kind, {}).get("codec", codecs[kind]) != codecs[kind]:
+            raise ValueError(f"declared codec must be {codecs[kind]}")
         tracks = [s["codec_name"] for s in probe["streams"] if s["codec_type"] == kind]
         if tracks != [codecs[kind]]:
             raise ValueError(f"need one {codecs[kind]} stream for exact comparison")
@@ -175,8 +185,8 @@ def verify(args):
             rendered = coverage(output, kind[0] + ":0", cursor, event["destination_end"], settings)
             if native != rendered:
                 raise ValueError(f"source and master formats differ for {ref}")
-            expected = digest(source, selection, event["in"], event["out"], fade)
-            actual = digest(output, kind[0] + ":0", cursor, event["destination_end"])
+            expected = digest(source, selection, event["in"], event["out"], native, fade)
+            actual = digest(output, kind[0] + ":0", cursor, event["destination_end"], rendered)
             checks.append(
                 {
                     "event": i,
