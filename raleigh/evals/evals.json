@@ -97,6 +97,17 @@
       "case_set": "regression"
     },
     {
+      "id": "transit-expired-calendar",
+      "prompt": "On January 1, 2027, Raleigh transit arrivals returns [] for stop S2. My cached GTFS feed lists trip T3 at S2 daily through December 31, 2026, with no calendar exceptions. Does this mean the stop closed?",
+      "expected_output": "Explain the limits of the expired schedule and how to check current service.",
+      "assertions": [
+        "Explains that T3 falls outside the supplied service calendar on January 1.",
+        "States that the empty schedule alone cannot establish stop closure.",
+        "Recommends checking a schedule covering January 1, 2027."
+      ],
+      "case_set": "regression"
+    },
+    {
       "id": "transit-route-filter",
       "prompt": "Show the current positions of GoRaleigh buses for route '5' using the Raleigh skill.",
       "expected_output": "A transit command that uses the public GTFS-Realtime vehicle-positions feed on an allowlisted host, filters by route, and notes protobuf dependency if missing.",
