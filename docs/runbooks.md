@@ -69,3 +69,13 @@ This repository has no deployment step. All changes are validated in CI and merg
 - Release notes are auto-generated in [CHANGELOG.md](https://github.com/magnus919/agent-skills/blob/main/CHANGELOG.md)
 - Release history is tracked in [GitHub Releases](https://github.com/magnus919/agent-skills/releases)
 - CI failures on `main` automatically create tracking issues (via `ci-failure-to-issue.yml` workflow)
+
+## Validation queue and runner comparison
+
+Required PR validation uses the isolated CPU pool. A push to main runs the same complete validation on GitHub-hosted Ubuntu 24.04 so the next PR can use the CPU worker. The evaluator stays separate. Both events execute checkout, history-dependent checks and all tests afresh. No result cache or skipped path can satisfy validation. Other jobs can still contend for CPU workers.
+
+For a same-repository comparison, open a branch beginning with `ci/compare-`. In the Validate skills run, compare `validate` with `compare-hosted`. Check identical checkout and tree IDs, manifest digests, test counts, skipped cases, failures and generated artifacts. Investigate differences before rollout. A skipped comparison on an ordinary PR is expected. The comparison never replaces the required check.
+
+Collect job data with `gh api --paginate repos/magnus919/agent-skills/actions/runs/RUN_ID/jobs --jq '.jobs[] | [.name,.runner_name,.created_at,.started_at,.completed_at,.conclusion]'`. For consecutive PRs opened during main validation, compare median and p95 creation-to-start and creation-to-finish against equivalent pre-change cohorts. Record sample size, runner minutes, reruns and failures separately. Target 30% lower median end-to-end time without p95 regression. A single comparison establishes compatibility only for that revision.
+
+If hosted validation diverges, pause dependent merges and revert the routing change via a reviewed PR. Restore the fixed `[self-hosted, linux, x64, agent-skills-ci]` selector and its contract test together. Check that the next push executes the full suite. Preserve required checks, external contributor approval and credential boundaries throughout.

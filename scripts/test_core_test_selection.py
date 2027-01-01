@@ -68,3 +68,40 @@ def test_manifest_contains_required_validation_modules() -> None:
         "scripts/test_validate_case_checklist.py",
         "eval_runner/tests/",
     }
+
+
+def test_validation_runner_contract() -> None:
+    import yaml
+
+    workflow = yaml.safe_load(WORKFLOW.read_text())
+    # PyYAML reads the unquoted Actions key "on" as a YAML 1.1 boolean.
+    events = workflow.get("on", workflow.get(True))
+    assert events == {"pull_request": None, "push": {"branches": ["main"]}}
+    assert workflow["permissions"] == {"contents": "read"}
+    required = workflow["jobs"]["validate"]
+    shadow = workflow["jobs"]["compare-hosted"]
+    assert "if" not in required and "needs" not in required
+    assert "continue-on-error" not in required
+    assert required["runs-on"] == (
+        "${{ github.event_name == 'push' && 'ubuntu-24.04' || "
+        """fromJSON('["self-hosted","linux","x64","agent-skills-ci"]') }}"""
+    )
+    assert shadow["runs-on"] == "ubuntu-24.04"
+    assert "github.event.pull_request.head.repo.full_name == github.repository" in shadow["if"]
+    assert shadow["steps"] == required["steps"]
+    assert required["steps"][0]["with"]["persist-credentials"] is False
+    for step in required["steps"]:
+        assert "continue-on-error" not in step and "if" not in step
+    commands = "\n".join(step.get("run", "") for step in required["steps"])
+    for check in (
+        "scripts/check-artifacts.py",
+        "scripts/validate-evals.py",
+        "scripts/eval-coverage.py --modified-from",
+        "scripts/gen-llms-txt.rb",
+        "scripts/validate-skill-quality.rb",
+        "scripts/check-skill-tests.py --run",
+        "scripts/additional-test-files.txt",
+        "--cov-fail-under=60",
+        "-n auto",
+    ):
+        assert check in commands

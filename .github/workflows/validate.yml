@@ -10,14 +10,20 @@ permissions:
 
 jobs:
   validate:
-    runs-on: [self-hosted, linux, x64, agent-skills-ci]
+    # Keep the protected PR check on the isolated CPU pool. A main push
+    # repeats the entire suite independently without occupying that pool.
+    runs-on: ${{ github.event_name == 'push' && 'ubuntu-24.04' || fromJSON('["self-hosted","linux","x64","agent-skills-ci"]') }}
     timeout-minutes: 40
-    steps:
+    steps: &full-validation
       - name: Check out repository
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Record validation inputs
+        run: |
+          echo "Commit $(git rev-parse HEAD), tree $(git rev-parse HEAD^{tree})" >> "$GITHUB_STEP_SUMMARY"
+          sha256sum .github/workflows/validate.yml scripts/{core,additional}-test-files.txt >> "$GITHUB_STEP_SUMMARY"
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -148,6 +154,13 @@ jobs:
             python3 -m pip wheel --no-deps "./$(dirname "$pyproject")" --wheel-dir "$wheel_dir"
           done < <(git ls-files -- ':(glob)**/pyproject.toml')
 
+
+  # Opt into a side-by-side run for a same-repo runner comparison PR.
+  compare-hosted:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'ci/compare-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps: *full-validation
 
   epub-edit-convert:
     name: EPUB edit and conversion
