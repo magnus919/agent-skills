@@ -71,7 +71,7 @@ def test_manifest_contains_required_validation_modules() -> None:
 
 
 def test_validation_runner_contract() -> None:
-    import yaml
+    import yaml  # type: ignore[import-untyped]
 
     workflow = yaml.safe_load(WORKFLOW.read_text())
     # PyYAML reads the unquoted Actions key "on" as a YAML 1.1 boolean.
