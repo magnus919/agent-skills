@@ -216,6 +216,24 @@ class EvalValidationTest(unittest.TestCase):
         self.assertFalse(result.states["schema_valid"])
         self.assertTrue(any("invalid JSON" in error for error in result.errors))
 
+    def test_invalid_utf8_manifest_is_present_but_schema_invalid(self) -> None:
+        self.manifest.write_bytes(b'{"skill_name": "example", "evals": ["\xff"]}')
+        git(self.root, "add", "-A")
+        result = validate_manifest(self.manifest, self.root)
+        self.assertTrue(result.states["manifest_present"])
+        self.assertFalse(result.states["schema_valid"])
+        self.assertEqual(1, len(result.errors))
+        self.assertIn(str(self.manifest), result.errors[0])
+        self.assertIn("invalid UTF-8", result.errors[0])
+
+    def test_valid_non_ascii_utf8_manifest_passes(self) -> None:
+        data = self.valid(evals=[eval_case(prompt="Vérifier les résultats.")])
+        self.manifest.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        git(self.root, "add", "-A")
+        result = validate_manifest(self.manifest, self.root)
+        self.assertTrue(result.states["schema_valid"])
+        self.assertEqual([], result.errors)
+
     def test_skill_name_must_match_containing_directory(self) -> None:
         errors = self.errors(self.valid(skill_name="wrong"))
         self.assertTrue(any("containing skill directory" in error for error in errors))
