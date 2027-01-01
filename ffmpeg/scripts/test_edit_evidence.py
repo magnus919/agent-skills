@@ -200,6 +200,11 @@ def test_edit_evidence(tmp_path):
         offgrid["events"][0].update({"in": start, "out": 1 + start})
         edit.write_text(json.dumps(offgrid))
         assert cli("verify-edits", edit, tmp_path / "none.mkv", status=2)["verdict"] == "BLOCKED"
+    short = json.loads(approved.read_text())
+    short["events"].pop()
+    short["output"].update(expected_duration=1, tolerance_seconds=1)
+    edit.write_text(json.dumps(short))
+    assert "trailing video" in cli("verify-edits", edit, tmp_path / "none.mkv", status=2)["reason"]
     manifest = tmp_path / "list.ffconcat"
     manifest.write_text("ffconcat version 1.0\nfile none.mkv\n")
     assert cli("verify-edits", approved, manifest, status=2)["verdict"] == "BLOCKED"
