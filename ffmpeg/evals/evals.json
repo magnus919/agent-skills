@@ -282,6 +282,17 @@
         "Reports unavailable inventory as unknown."
       ],
       "case_set": "release"
+    },
+    {
+      "id": "inspect-vfr",
+      "prompt": "Packet PTS runs backward near a B-frame cut. Is it broken?",
+      "expected_output": "Check decoded frame times around the actual seek point before treating reordered packet PTS as a defect.",
+      "assertions": [
+        "Distinguishes DTS from PTS.",
+        "Checks decoded presentation order.",
+        "Accounts for interval seek imprecision."
+      ],
+      "case_set": "release"
     }
   ]
 }

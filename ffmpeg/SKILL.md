@@ -124,3 +124,5 @@ Copy a template into the task workspace and replace its placeholder/example valu
 ## Completion
 
 Finish only when the requested artifact exists at a new path, required probes and bounded reviews are recorded, the output has been exercised at the relevant downstream boundary, and every acceptance criterion is passed or explicitly blocked. Report untested claims and remaining assumptions instead of filling gaps with plausible output.
+
+- For packet order, VFR and visible cut boundaries read `references/timestamp-inspection.md`.
