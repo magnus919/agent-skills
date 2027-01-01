@@ -12,6 +12,10 @@ from pathlib import Path
 edl = runpy.run_path(str(Path(__file__).with_name("render-edl")))
 
 
+# Force a standalone demuxer before probing. Never autodetect playlists.
+INPUT = ["-protocol_whitelist", "file", "-f", "matroska"]
+
+
 def local(name):
     path = Path(name).resolve(strict=True)
     if not path.is_file():
@@ -21,6 +25,59 @@ def local(name):
 
 def run(*args):
     return subprocess.check_output(args, stdin=subprocess.DEVNULL, timeout=60, text=True)
+
+
+def coverage(path, ref, start, end, settings):
+    """Require contiguous decoded frames, allowing Matroska millisecond rounding."""
+    data = json.loads(
+        run(
+            "ffprobe",
+            "-v",
+            "error",
+            *INPUT,
+            "-select_streams",
+            ref,
+            "-read_intervals",
+            f"%+{end+1:.6f}",
+            "-show_entries",
+            "stream=sample_rate,channels,channel_layout,width,height,pix_fmt:frame=best_effort_timestamp_time,duration_time,pkt_duration_time,nb_samples",
+            "-of",
+            "json",
+            path,
+        )
+    )
+    (stream,) = data["streams"]
+    audio = ref.startswith("a:")
+    if audio:
+        rate = int(stream["sample_rate"])
+        channels = stream["channels"]
+        layout = stream.get("channel_layout") or {1: "mono", 2: "stereo"}.get(channels)
+        if (
+            not layout
+            or layout == "unknown"
+            or settings.get("sample_rate", rate) != rate
+            or settings.get("channel_layout", layout) != layout
+        ):
+            raise ValueError(f"unsupported or conflicting audio format for {ref}")
+        signature = (rate, channels, layout)
+    else:
+        if settings.get("pixel_format", stream["pix_fmt"]) != stream["pix_fmt"]:
+            raise ValueError(f"pixel format conversion for {ref}")
+        signature = (stream["width"], stream["height"], stream["pix_fmt"])
+    cursor = start
+    for frame in data.get("frames", []):
+        pts = float(frame["best_effort_timestamp_time"])
+        span = (
+            frame["nb_samples"] / rate
+            if audio
+            else float(frame.get("duration_time", frame.get("pkt_duration_time", 0)))
+        )
+        if span <= 0 or pts > cursor + 0.0011:
+            break
+        cursor = max(cursor, pts + span)
+        if cursor >= end - 0.0011:
+            return signature
+    raise ValueError(f"incomplete {ref} coverage from {start} to {end}")
 
 
 def digest(path, ref, start, end, fade=None):
@@ -43,8 +100,7 @@ def digest(path, ref, start, end, fade=None):
         "-v",
         "error",
         "-xerror",
-        "-protocol_whitelist",
-        "file",
+        *INPUT,
         "-i",
         path,
         "-map",
@@ -75,8 +131,7 @@ def verify(args):
             "ffprobe",
             "-v",
             "error",
-            "-protocol_whitelist",
-            "file",
+            *INPUT,
             "-show_streams",
             "-show_format",
             "-of",
@@ -114,7 +169,13 @@ def verify(args):
         for kind in mapping:
             ref = event[kind + "_ref"]
             fade = treatment.get("audio_fade") if kind == "audio" else None
-            expected = digest(source, ref.split(":", 1)[1], event["in"], event["out"], fade)
+            settings = doc["output"].get(kind, {})
+            selection = ref.split(":", 1)[1]
+            native = coverage(source, selection, event["in"], event["out"], settings)
+            rendered = coverage(output, kind[0] + ":0", cursor, event["destination_end"], settings)
+            if native != rendered:
+                raise ValueError(f"source and master formats differ for {ref}")
+            expected = digest(source, selection, event["in"], event["out"], fade)
             actual = digest(output, kind[0] + ":0", cursor, event["destination_end"])
             checks.append(
                 {

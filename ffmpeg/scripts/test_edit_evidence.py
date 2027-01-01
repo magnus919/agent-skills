@@ -136,3 +136,54 @@ def test_edit_evidence(tmp_path):
     blocked = cli("verify-edits", approved, lossy, status=2)
     assert blocked["verdict"] == "BLOCKED"
     assert "pcm_s16le" in blocked["reason"]
+
+    manifest = tmp_path / "list.ffconcat"
+    manifest.write_text("ffconcat version 1.0\nfile none.mkv\n")
+    assert cli("verify-edits", approved, manifest, status=2)["verdict"] == "BLOCKED"
+    for key, value in [("sample_rate", 24000), ("channel_layout", "stereo")]:
+        mismatch = json.loads(approved.read_text())
+        mismatch["output"]["audio"][key] = value
+        edit.write_text(json.dumps(mismatch))
+        assert (
+            "audio format" in cli("verify-edits", edit, tmp_path / "none.mkv", status=2)["reason"]
+        )
+
+
+def test_matching_short_audio_is_incomplete(tmp_path):
+    source = tmp_path / "short.mkv"
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-n",
+            "-f",
+            "lavfi",
+            "-i",
+            "testsrc2=s=160x90:r=25:d=2",
+            "-f",
+            "lavfi",
+            "-i",
+            "sine=d=1",
+            "-c:v",
+            "ffv1",
+            "-c:a",
+            "pcm_s16le",
+            source,
+        ],
+        check=True,
+        timeout=30,
+    )
+    edit = tmp_path / "edit.json"
+    edit.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "sources": [{"asset_id": "a", "source": str(source), "duration": 2}],
+                "events": [{"asset_id": "a", "stream_refs": ["0:v:0", "0:a:0"], "in": 0, "out": 2}],
+                "output": {"mapping": ["video", "audio"]},
+            }
+        )
+    )
+    result = cli("verify-edits", edit, source, status=2)
+    assert "incomplete a:0 coverage" in result["reason"]
