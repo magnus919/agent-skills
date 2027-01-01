@@ -330,6 +330,18 @@
         "Checks output color metadata."
       ],
       "case_set": "release"
+    },
+    {
+      "id": "normalize-mix",
+      "prompt": "Normalize a stereo mix to -16 LUFS and -1.5 dBTP in AAC while preserving dynamics.",
+      "expected_output": "Carry measured values into pass two, check for dynamic fallback and reject decoded AAC peaks above the ceiling.",
+      "assertions": [
+        "Carries measured values into pass two.",
+        "Checks for dynamic fallback.",
+        "Remeasures the decoded AAC.",
+        "Rejects peak overshoot."
+      ],
+      "case_set": "release"
     }
   ]
 }

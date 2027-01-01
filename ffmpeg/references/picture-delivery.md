@@ -8,11 +8,11 @@ Probe streams and a bounded set of decoded frames. Record coded dimensions, samp
 
 ## HDR derivative
 
-Changing color tags alone leaves sample values unchanged. For confirmed limited-range BT.2020 nonconstant-luminance PQ input, this example assumes valid input tags, a 100-nit nominal reference and a compatible audio stream. Check zscale, tonemap and libx264 first. Stop if the transfer or source peak is uncertain. HLG and dynamic metadata need separate decisions.
+Changing color tags alone leaves sample values unchanged. For confirmed limited-range BT.2020 nonconstant-luminance PQ input, this example assumes valid input tags, a verified 1,000-nit source peak and a 100-nit nominal reference (peak=10 in linear reference units) and a compatible audio stream. Check zscale, tonemap and libx264 first. Stop if the transfer or source peak is uncertain. HLG and dynamic metadata need separate decisions.
 
 ```sh
 ffmpeg -n -i hdr.mkv -map 0:V:0 -map '0:a:0?' \
- -vf 'zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=mobius:desat=2,zscale=t=bt709:m=bt709:r=limited:dither=error_diffusion,format=yuv420p' \
+ -vf 'zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=mobius:peak=10:desat=2,zscale=t=bt709:m=bt709:r=limited:dither=error_diffusion,format=yuv420p' \
  -c:v libx264 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -c:a copy sdr.mkv
 ```
 
