@@ -25,7 +25,10 @@ Decision rule:
 - **Re-encoding anyway:** put `-ss` before `-i`. With the default accurate seek, frames between the keyframe and the target are decoded and discarded, so the cut is frame-accurate and still fast.
 - **Stream copy (`-c copy`):** packets cannot be decoded and discarded, so output starts at the packet boundary the demuxer lands on — typically the keyframe at or before the target. Accept keyframe-aligned cuts and verify the actual start time with `ffprobe`, or re-encode for frame accuracy.
 
+For video with optional first audio, confirm the intended tracks before selecting them. For an audio-only MP4, omit the video map and require the selected audio. These two examples assume track zero is wanted. Substitute the actual ordinal or add maps for other tracks.
+
 ```sh
+ffmpeg -n -ss 00:01:00 -i audio.mp4 -map 0:a:0 -t 00:00:20 -c copy excerpt.m4a
 ffmpeg -n -ss 00:01:00 -i input.mp4 -map 0:V:0 -map '0:a:0?' -t 00:00:20 -c copy quick-cut.mp4
 ```
 
