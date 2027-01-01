@@ -342,6 +342,18 @@
         "Rejects peak overshoot."
       ],
       "case_set": "release"
+    },
+    {
+      "id": "transport-copy",
+      "prompt": "Round trip H264 and AAC from MP4 through TS and check video fidelity.",
+      "expected_output": "Account for Annex B conversion and automatic insertion. Compare decoded picture hashes and timing separately.",
+      "assertions": [
+        "Identifies Annex B conversion for TS.",
+        "Accounts for automatic BSF insertion.",
+        "Compares decoded video.",
+        "Checks timing separately."
+      ],
+      "case_set": "release"
     }
   ]
 }

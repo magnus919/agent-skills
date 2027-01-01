@@ -84,8 +84,8 @@ Read the final JSON on stderr. Reject missing, nonfinite or out-of-range values,
 ```sh
 ffmpeg -n -nostats -i mix.wav -map 0:a:0 \
  -af "loudnorm=I=-16:LRA=11:TP=-1.5:measured_I=$I0:measured_LRA=$R0:measured_TP=$P0:measured_thresh=$T0:offset=$O0:linear=true:print_format=json" \
- -ar 48000 -c:a aac -b:a 160k delivery.m4a
+ -ar 48000 -c:a aac -b:a 160k delivery.m4a &&
 ffmpeg -nostats -i delivery.m4a -map 0:a:0 -af ebur128=peak=true -f null -
 ```
 
-Read normalization_type on pass two. Linear gain may fall back to dynamic processing if source range exceeds the target or gain breaches the ceiling. If dynamics must stay intact, stop and renegotiate. For mono intended for stereo playback, choose dual_mono=true on both loudnorm passes and dualmono=true for ebur128 verification. Keep native mono measurement for mono playback. Check decoded integrated LUFS within the agreed tolerance and true peak against the ceiling. AAC can overshoot. Lower the requested peak and repeat from the mix if necessary. Listen for pumping and compare the quietest speech.
+Read normalization_type on pass two. Linear gain may fall back to dynamic processing if source range exceeds the target or gain breaches the ceiling. If dynamics must stay intact, stop and renegotiate. For mono intended for stereo playback, choose dual_mono=true on both loudnorm passes and dualmono=true for ebur128 verification. Keep native mono measurement for mono playback. Check decoded integrated LUFS within the agreed tolerance and true peak against the ceiling. The summary rounds peaks to tenths. A displayed -1.5 dBTP cannot establish compliance at a -1.5 ceiling. Require headroom beyond rounding uncertainty or verify with a higher precision meter and keep borderline readings unresolved. AAC can overshoot. Lower the requested peak and repeat from the mix if necessary. Listen for pumping and compare the quietest speech.
