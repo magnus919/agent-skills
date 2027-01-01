@@ -162,7 +162,9 @@ def parse_formats(stdout: str) -> set[str]:
     for line in stdout.splitlines():
         fields = line.split()
         if len(fields) >= 2 and re.fullmatch(r"[DE]+d?", fields[0]):
-            field = fields[2] if fields[1] == "d" and len(fields) > 2 else fields[1]
+            if fields[1] == "d" and len(fields) == 2:
+                continue
+            field = fields[2] if fields[1] == "d" else fields[1]
             names.update(n for n in field.split(",") if NAME_RE.fullmatch(n))
     return names
 
