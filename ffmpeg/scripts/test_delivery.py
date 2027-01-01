@@ -476,6 +476,7 @@ def test_progress_and_cancel(tmp_path):
             if job.poll() is None:
                 job.kill()
     assert partial.stat().st_size > 0
+    assert set(tmp_path.iterdir()) == {progress, partial}
     # A graceful stop can still emit a terminal progress record.
     if b"progress=end" in progress.read_bytes():
         assert job.returncode != 0
